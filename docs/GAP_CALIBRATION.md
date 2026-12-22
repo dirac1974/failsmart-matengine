@@ -2,6 +2,8 @@
 
 **Provenance notice:** This document reports the empirical calibration of the repository's closed-form PBE-to-fundamental band-gap heuristic (`_estimate_gap_from_mp_pbe` in [`mp_live_discovery.py`](../failsmart_matengine/mp_live_discovery.py)) against **50 Materials Project semiconductors** with opened primary/review experimental optical band-gap sources (`data/gap_benchmark.csv`), together with the literature audit of all promoted Materials Project finalists (`data/finalist_literature.json`). Every reported quantity carries an explicit provenance tag (`MP_DFT`, `LITERATURE`, `COMPUTED_HERE`, `HEURISTIC`, or `ASSUMED`).
 
+**Audit of 2026-12-22 (read this first).** Every benchmark row was checked against opened pages; verdicts, quotes and other reported values are in `data/gap_benchmark_audit.json`. Six Materials Project rows were removed: `AgBiSCl2` (the `1.27` eV was a calculated gap of another compound), `AgBiS2`, `Ag3SI`, `Ag3SBr` and `Pb2SbS2I3` (measured on another phase), and `CuBiS2` (`1.65` eV unverified and contradicted). `ZnSe` was corrected from `2.82` to `2.70` eV. The benchmark now has 44 Materials Project rows plus `BiCuOS`. Sections 1 to 5 and 6.4 describe the earlier 50-row set and are kept as history; Section 6.1 is current. Only rows marked `CONFIRMED` or `SECOND_HAND` in the column `verification` are served as measured gaps.
+
 ---
 
 ## 1. Literature Gate on Promoted Materials Project Finalists (`data/finalist_literature.json`)
@@ -15,10 +17,10 @@ The eight original Materials Project finalists (`v3`–`v8`) plus `mp-1195160` (
 | `mp-1078776` | `BiInS3` | `P2_1/m` (10) | `True` | `icsd-290195` | `null` (linked to `icsd-290195` in MP metadata but flagged `theoretical=True`; primary crystal paper not open-access) | `1.40` | `1.90 +/- 0.37` (refit `2.13`) | `null` | `null` | Unresolved in opened sources |
 | `mp-1223998` | `Bi3InSe6` | `R3m` (10) | `True` | none | **No** (theoretical `R3m` substitution structure) | `0.52` | `0.75 +/- 0.37` (refit `0.68`) | `null` | `null` | Un-synthesised theoretical entry |
 | `mp-1224922` | `CuGaSnSe4` | `I-4` (7) | `True` | none | **No** (ordered defect-chalcopyrite cell with no ICSD entry) | `0.42` | `0.85 +/- 0.37` (refit `1.15`) | `null` | `null` | Unresolved in opened sources |
-| `mp-22982` | `CuBiS2` | `Pnma` (16) | `False` | `icsd-85134`, `34936`, `38779`, `171052` | **Yes** (orthorhombic `Pnma` emplectite) | `0.47` | `0.85 +/- 0.37` (refit `1.09`) | **`1.65`** (lit. range `1.50`–`1.65`) | `null` | Temple et al., *Phys. Chem. Chem. Phys.* 2012 (`10.1039/c2cp40916j`): measured gap is `1.65 eV`, transparent to the `0.70`–`0.85 eV` IR window |
+| `mp-22982` | `CuBiS2` | `Pnma` (16) | `False` | `icsd-85134`, `34936`, `38779`, `171052` | **Yes** (orthorhombic `Pnma` emplectite) | `0.47` | `0.85 +/- 0.37` (refit `1.09`) | `null` (`1.65` withdrawn 2026-12-22) | `null` | The cited 2012 paper could not be opened; an opened film study reports `2.33`–`2.44 eV` (`10.1515/msp-2017-0056`) |
 | `mp-23474` | `AgBi3S5` | `C2/m` (18) | `False` | `icsd-200110`, `171229` | **Yes** (monoclinic `C2/m` pavonite on the `Ag2S`–`Bi2S3` tie-line) | `0.53` | `0.85 +/- 0.37` (refit `0.97`) | `null` | `null` | Phase confirmed in `10.3390/mi14122211` (`PMC10746013`); optical gap unresolved in opened full texts |
 | `mp-1224129` | `CuInSnSe4` | `I-4` (7) | `True` | none | **No** (ordered defect-chalcopyrite cell with no ICSD entry) | `0.36` | `0.78 +/- 0.37` (refit `1.08`) | `null` | `null` | Unresolved in opened sources |
-| `mp-1195160` | `Al2Bi2Cu2S3Cl8` | `P6_3/m` (34) | `False` | `icsd-428727` | **Yes** (hexagonal `P6_3/m` `CuBiSCl2(AlCl3)`) | `1.27` | `1.82 +/- 0.37` (refit `2.18`) | `null` (explicitly listed as unmeasured `-`) | `null` | *Adv. Sci.* 2025 (`10.1002/advs.202413131`, `PMC12097054` Table 1: Theory `1.27 eV`, Exp. `-`) |
+| `mp-1195160` | `Al2Bi2Cu2S3Cl8` | `P6_3/m` (34) | `False` | `icsd-428727` | **Yes** (hexagonal `P6_3/m` `CuBiSCl2(AlCl3)`) | `1.27` | `1.82 +/- 0.37` (refit `2.18`) | `null` (`1.6` reported, polytype not stated) | `null` | *Adv. Sci.* 2025 (`10.1002/advs.202413131`, `PMC12097054` Table 1: Theory `1.27 eV`); measured `1.6 eV` in the synthesis abstract, https://cris.fau.de/publications/292686567) |
 
 ---
 
@@ -108,17 +110,17 @@ Sections 3 to 5 describe the first calibration pass. Three things were wrong wit
 
 `python -m failsmart_matengine.gap_model` refits the correction from `data/gap_benchmark.csv` and writes `data/gap_model.json` (`COMPUTED_HERE`). The non-negative fit drives the dielectric coefficient to zero, so the model reduces to a constant shift minus the spin-orbit proxy:
 
-| Quantity | Value |
-| :--- | :--- |
-| Form | `E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)` |
-| Coefficients `(c0, c1, c2)` | `(1.2381, 0.0, 2.9331)` |
-| Benchmark size | `50` |
-| Leave-one-out MAE / RMSE (eV) | `0.3674` / `0.4364` |
-| Leave-one-family-out MAE / RMSE (eV) | `0.4187` / `0.4887` |
-| Raw PBE MAE / RMSE (eV) | `0.7555` / `0.8927` |
-| Error bar used by the pipeline | `0.44` eV (leave-one-out RMSE) |
+| Quantity | Current (44 rows) | Before the audit (50 rows) |
+| :--- | :--- | :--- |
+| Form | `E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)` | same |
+| Coefficients `(c0, c1, c2)` | `(1.2828, 0.0, 3.0948)` | `(1.2381, 0.0, 2.9331)` |
+| Benchmark size | `44` | `50` |
+| Leave-one-out MAE / RMSE (eV) | `0.3549` / `0.4286` | `0.3674` / `0.4364` |
+| Leave-one-family-out MAE / RMSE (eV) | `0.4189` / `0.49` | `0.4187` / `0.4887` |
+| Raw PBE MAE / RMSE (eV) | `0.7798` / `0.917` | `0.7555` / `0.8927` |
+| Error bar used by the pipeline | `0.43` eV (leave-one-out RMSE) | `0.44` eV |
 
-Five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-element, halide and oxygen terms) were compared by the same cross-validation; none beat this form on leave-one-family-out error. About `0.44` eV is the floor for a correction built on PBE gaps and composition for this chemistry.
+Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-element, halide and oxygen terms) were compared by the same cross-validation; none beat this form on leave-one-family-out error. About `0.44` eV is the floor for a correction built on PBE gaps and composition for this chemistry.
 
 ### 6.2 Which gap the pipeline uses
 
@@ -126,9 +128,9 @@ Five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-element, halide an
 
 | Order | `gap_basis` | Source | Error bar (eV) |
 | :---: | :--- | :--- | :--- |
-| 1 | `LITERATURE` | measured optical gap for the same `mp_id` in `data/gap_benchmark.csv` | `0.10` (`ASSUMED`) |
+| 1 | `LITERATURE` | measured optical gap for the same `mp_id` in `data/gap_benchmark.csv`, verified rows only | `0.10` (`ASSUMED`) |
 | 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | from the control compounds, else `0.25` (`ASSUMED`) |
-| 3 | `HEURISTIC` | calibrated correction above | `0.44` |
+| 3 | `HEURISTIC` | calibrated correction above | `0.43` |
 
 ### 6.3 Gate, layer and ranking
 

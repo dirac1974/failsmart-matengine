@@ -137,3 +137,19 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 **What happened:** the recipe file kept a chemical system if it contained at least one failed recipe. Systems where everything worked were left out.
 **Why it mattered:** failure rates came out too high, most of all for the chalcogenides this project is about, and they were used to reject materials.
 **Check that would have caught it:** rebuild derived data from its source with a committed script, and compare rates before and after each filter.
+
+### L23. "Measured" needs a quote and a crystal phase
+
+**What happened:** the gap benchmark listed calculated values and gaps of other polymorphs as measurements of the database entry.
+**Why it mattered:** those rows fitted the gap model, and two of them rejected materials as if on strong evidence.
+**Check that would have caught it:** every measured value carries a source that was opened, a quote, the phase, and a verification status that code reads (`data/gap_benchmark_audit.json`).
+
+### L24. A floor can turn a dead device into a plausible one
+
+**What happened:** a cell with no usable voltage was clamped to 0.05 V, and a string of about 1000 of them was reported as matched.
+**Check that would have caught it:** when a model leaves its valid range, return "dead" and flag it.
+
+### L25. Know which copy of the code runs
+
+**What happened:** `python scripts/x.py` in a second worktree imported the package from the main checkout, so a result came from old code and data.
+**Check that would have caught it:** run with `PYTHONPATH` set to the worktree and print `failsmart_matengine.__file__`.

@@ -1,0 +1,1023 @@
+{
+  "audited_on": "2026-12-22",
+  "rules": {
+    "CONFIRMED": "an opened page reports its own measurement for this compound and phase",
+    "SECOND_HAND": "an opened page cites the value for this compound; the phase comes from that page or from the note",
+    "UNVERIFIED": "no opened page supports the value as a measurement of this phase; kept in the fit only if nothing contradicts it, never served as a measured gap",
+    "NOT_MEASURED / WRONG_PHASE": "removed from data/gap_benchmark.csv",
+    "WRONG_VALUE": "corrected; the CSV column verification gives the standing of the new value"
+  },
+  "note_on_other_values": "other_measured_values are the other gaps found on opened pages; the field 'what' says which are measured there and which are only cited",
+  "rows": {
+    "mp-2809": {
+      "formula": "Sb2S3",
+      "value_before_ev": 1.7,
+      "value_now_ev": 1.7,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "a direct bandgap energy of 1.7 eV at room temperature",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8777826/fullTextXML",
+      "opened": true,
+      "note": "Paper's own ALD shells are identified as stibnite (Pbnm = Pnma) and give 1.72 to 1.78 eV by absorption.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.72,
+          "what": "absorption, 90-cycle stibnite shell",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8777826/fullTextXML"
+        },
+        {
+          "gap_ev": 1.78,
+          "what": "absorption, 30-cycle stibnite shell",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8777826/fullTextXML"
+        }
+      ]
+    },
+    "mp-2160": {
+      "formula": "Sb2Se3",
+      "value_before_ev": 1.18,
+      "value_now_ev": 1.18,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "in comparison to an optically determined bandgap of 1.18 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12557190/fullTextXML",
+      "opened": true,
+      "note": "Optical value for Sb2Se3 quoted beside the paper's own device analysis (1.2 eV). This paper does not state the space group; PMC5115312 gives Pbnm (= Pnma) for Sb2Se3 and cites 1.21 eV.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.2,
+          "what": "quantum-efficiency edge of a Sb2Se3 device",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12557190/fullTextXML"
+        },
+        {
+          "gap_ev": 1.21,
+          "what": "cited value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5115312/fullTextXML"
+        }
+      ]
+    },
+    "mp-22856": {
+      "formula": "Bi2S3",
+      "value_before_ev": 1.32,
+      "value_now_ev": 1.32,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The Tauc plots of Bi2S3 and Bi2S3/NiS for direct allowed transitions revealed a band gap of ~ 1.32 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8956779/fullTextXML",
+      "opened": true,
+      "note": "Own absorption measurement; X-ray pattern matched to orthorhombic bismuthinite (JCPDS 017-0320).",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.3,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13107977/fullTextXML"
+        }
+      ]
+    },
+    "mp-2231": {
+      "formula": "SnS",
+      "value_before_ev": 1.28,
+      "value_now_ev": 1.28,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The band gap of SnS was estimated to be 1.28 eV by extrapolation",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10856387/fullTextXML",
+      "opened": true,
+      "note": "Own measurement from the quantum-efficiency edge of an SnS cell; pattern indexed to PDF 00-039-0354. The indirect edge is lower.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.28,
+          "what": "optical, direct, alpha-SnS film",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9064236/fullTextXML"
+        },
+        {
+          "gap_ev": 1.32,
+          "what": "cited, direct",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9064236/fullTextXML"
+        },
+        {
+          "gap_ev": 1.1,
+          "what": "cited, indirect",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9064236/fullTextXML"
+        }
+      ]
+    },
+    "mp-4468": {
+      "formula": "CuSbS2",
+      "value_before_ev": 1.52,
+      "value_now_ev": 1.52,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "By UV-VIS-NIR spectroscopy the optical band gap was determined to be 1.41 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9181617/fullTextXML",
+      "opened": true,
+      "note": "The source cited before (Dufton 2012) could not be opened. The value 1.52 is kept because it lies inside the opened measurements, 1.41 (Pnma powder, the quote) to 1.60 eV (film); no opened page gives exactly 1.52 for a confirmed Pnma sample.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.41,
+          "what": "diffuse reflectance, Pnma powder",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9181617/fullTextXML"
+        },
+        {
+          "gap_ev": 1.6,
+          "what": "optical, film",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8621277/fullTextXML"
+        },
+        {
+          "gap_ev": 1.58,
+          "what": "cited experimental value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11886777/fullTextXML"
+        }
+      ]
+    },
+    "mp-20331": {
+      "formula": "CuSbSe2",
+      "value_before_ev": 1.1,
+      "value_now_ev": 1.1,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The p-type CuSbSe2 absorber has a 1.1 eV optical absorption onset",
+      "url": "https://arxiv.org/pdf/1505.02311",
+      "opened": true,
+      "note": "Own absorption measurement on films; the paper gives the orthorhombic space group Pmnb, a setting of Pnma.",
+      "other_measured_values": []
+    },
+    "mp-22982": {
+      "formula": "CuBiS2",
+      "value_before_ev": 1.65,
+      "value_now_ev": null,
+      "verdict": "UNVERIFIED",
+      "in_benchmark": false,
+      "quote": null,
+      "url": "https://eprints.hud.ac.uk/id/eprint/13517/",
+      "opened": true,
+      "note": "Leaves the benchmark: unverified and contradicted. The cited copy of Dufton 2012 is offline, the journal page refuses access, and the abstract that opened describes a calculation. An opened deposition study measures 2.33 to 2.44 eV on orthorhombic films. No opened page gives 1.65 eV as a measurement.",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.33,
+          "what": "optical, orthorhombic chemical-bath film",
+          "url": "https://reference-global.com/article/10.1515/msp-2017-0056"
+        },
+        {
+          "gap_ev": 2.44,
+          "what": "optical, orthorhombic chemical-bath film",
+          "url": "https://reference-global.com/article/10.1515/msp-2017-0056"
+        },
+        {
+          "gap_ev": 1.5,
+          "what": "cited range 1.5 to 2.1 eV, phase and method not stated",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7609917/fullTextXML"
+        },
+        {
+          "gap_ev": 2.19,
+          "what": "cited range 2.19 to 2.62 eV, phase not stated",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7897925/fullTextXML"
+        }
+      ]
+    },
+    "mp-29678": {
+      "formula": "AgBiS2",
+      "value_before_ev": 0.98,
+      "value_now_ev": null,
+      "verdict": "WRONG_PHASE",
+      "in_benchmark": false,
+      "quote": "The cubic AgBiS2",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10746013/fullTextXML",
+      "opened": true,
+      "note": "0.98 eV was measured on cubic AgBiS2 (PDF 89-2045); the Materials Project entry is R-3m.",
+      "other_measured_values": []
+    },
+    "mp-22811": {
+      "formula": "CuInSe2",
+      "value_before_ev": 1.04,
+      "value_now_ev": 1.04,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "the band gap of CIGS varies from 1.04 eV to 1.67 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10096457/fullTextXML",
+      "opened": true,
+      "note": "Chalcopyrite alloy series; 1.04 eV is the Ga-free end (CuInSe2). Temperature not stated.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.04,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9064769/fullTextXML"
+        }
+      ]
+    },
+    "mp-4840": {
+      "formula": "CuGaSe2",
+      "value_before_ev": 1.66,
+      "value_now_ev": 1.66,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "the film is CuGaSe2, and the band gap is 1.66 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10096457/fullTextXML",
+      "opened": true,
+      "note": "Own photoluminescence measurement on a chalcopyrite film.",
+      "other_measured_values": []
+    },
+    "mp-1079541": {
+      "formula": "Cu2ZnSnS4",
+      "value_before_ev": 1.5,
+      "value_now_ev": 1.5,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "CZTS, has the highest band gap (1.4–1.6 eV)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11243532/fullTextXML",
+      "opened": true,
+      "note": "1.5 is the middle of the cited kesterite range.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.55,
+          "what": "diffuse reflectance, kesterite particles",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4013540/fullTextXML"
+        }
+      ]
+    },
+    "mp-1078918": {
+      "formula": "Cu2ZnSnSe4",
+      "value_before_ev": 1.0,
+      "value_now_ev": 1.0,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "A direct energy optical Eg of ca. 1.0 eV has been extracted",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11243532/fullTextXML",
+      "opened": true,
+      "note": "Own optical measurement. The paper calls the phase kesterite but its reference card is labelled I-42m; X-ray patterns barely separate that from I-4 because Cu and Zn scatter alike.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.8,
+          "what": "cited range 0.8 to 1.0 eV",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11243532/fullTextXML"
+        }
+      ]
+    },
+    "mp-406": {
+      "formula": "CdTe",
+      "value_before_ev": 1.5,
+      "value_now_ev": 1.5,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "which is in agreement with the experimental value of 1.501 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10134220/fullTextXML",
+      "opened": true,
+      "note": "Zinc-blende stated in the same sentence.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.5,
+          "what": "cited, 300 K",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12655797/fullTextXML"
+        },
+        {
+          "gap_ev": 1.49,
+          "what": "cited, room temperature",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11831362/fullTextXML"
+        },
+        {
+          "gap_ev": 1.45,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12873411/fullTextXML"
+        }
+      ]
+    },
+    "mp-22987": {
+      "formula": "BiOI",
+      "value_before_ev": 1.8,
+      "value_now_ev": 1.8,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "a value of around 1.8 eV (690 nm light)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6016733/fullTextXML",
+      "opened": true,
+      "note": "Own indirect Tauc analysis of phase-pure P4/nmm films.",
+      "other_measured_values": []
+    },
+    "mp-23514": {
+      "formula": "BiSI",
+      "value_before_ev": 1.67,
+      "value_now_ev": 1.67,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The energy band gap of 1.67(1) eV was determined by extrapolating the straight line",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10232605/fullTextXML",
+      "opened": true,
+      "note": "Own diffuse reflectance on orthorhombic (Pnam = Pnma) BiSI with 13 percent Bi13S18I2 present. The same paper lists reported values from 1.33 to 1.8 eV.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.57,
+          "what": "tabulated film measurement, Pnma",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        },
+        {
+          "gap_ev": 1.51,
+          "what": "tabulated, indirect",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        },
+        {
+          "gap_ev": 1.33,
+          "what": "lowest literature value listed",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10232605/fullTextXML"
+        },
+        {
+          "gap_ev": 1.8,
+          "what": "highest literature value listed",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10232605/fullTextXML"
+        }
+      ]
+    },
+    "mp-23041": {
+      "formula": "SbSI",
+      "value_before_ev": 2.05,
+      "value_now_ev": 2.05,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "The bandgap gradually decreased from 2.05 to 1.69 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "2.05 eV is the x = 0 end (SbSI) of a film series Sb(S1-xSex)I. The review gives Pnma for SbSI; the ferroelectric transition is near 291 K (PMC6523164), so room temperature is at the edge of the Pnma phase.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.862,
+          "what": "diffuse reflectance, nanowires, indirect forbidden",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6523164/fullTextXML"
+        },
+        {
+          "gap_ev": 2.11,
+          "what": "tabulated range 2.11 to 2.31 eV for SbSX",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        }
+      ]
+    },
+    "mp-22939": {
+      "formula": "BiOCl",
+      "value_before_ev": 3.3,
+      "value_now_ev": 3.3,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "BiOCl exhibits the largest indirect bandgap of around 3.3 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6016733/fullTextXML",
+      "opened": true,
+      "note": "Own indirect Tauc analysis of phase-pure P4/nmm films.",
+      "other_measured_values": []
+    },
+    "mp-540771": {
+      "formula": "BaZrS3",
+      "value_before_ev": 1.78,
+      "value_now_ev": 1.78,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "decreases the band gap from 1.78",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7407533/fullTextXML",
+      "opened": true,
+      "note": "Own Tauc analysis of the unalloyed powder (x = 0); Pnma stated.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.8,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10982297/fullTextXML"
+        }
+      ]
+    },
+    "mp-10695": {
+      "formula": "ZnS",
+      "value_before_ev": 3.6,
+      "value_now_ev": 3.6,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "from 3.6 eV (pure ZnS)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12909901/fullTextXML",
+      "opened": true,
+      "note": "The sentence is about sphalerite, the F-43m phase.",
+      "other_measured_values": []
+    },
+    "mp-23116": {
+      "formula": "BiCuSeO",
+      "value_before_ev": 0.8,
+      "value_now_ev": 0.8,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The estimated band gap is 0.8 eV for BiCuSeO and 1.1 eV for BiCuSO",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5455453/fullTextXML",
+      "opened": true,
+      "note": "Own room-temperature diffuse reflectance; P4/nmm stated. The review cited before gives the same value second-hand.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.8,
+          "what": "cited experimental indirect gap",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8531848/fullTextXML"
+        }
+      ]
+    },
+    "mp-23072": {
+      "formula": "BiOBr",
+      "value_before_ev": 2.7,
+      "value_now_ev": 2.7,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "the indirect bandgap red shifts to a value of 2.7 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6016733/fullTextXML",
+      "opened": true,
+      "note": "Own indirect Tauc analysis of phase-pure P4/nmm films.",
+      "other_measured_values": []
+    },
+    "mp-28711": {
+      "formula": "Sb2S2O",
+      "value_before_ev": 2.04,
+      "value_now_ev": 2.04,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Their measurements confirmed a bandgap of 2.04 eV",
+      "url": "https://arxiv.org/pdf/2602.08622",
+      "opened": true,
+      "note": "Bulk Sb2S2O, triclinic, as stated in the same paper.",
+      "other_measured_values": []
+    },
+    "mp-23020": {
+      "formula": "BiSeI",
+      "value_before_ev": 1.29,
+      "value_now_ev": 1.29,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "analysis of pure BiSeI bandgap (1.29 eV)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "Review; Pnma in its table.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.15,
+          "what": "tabulated, nanosheets",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        },
+        {
+          "gap_ev": 1.17,
+          "what": "tabulated, Pnma needles",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        }
+      ]
+    },
+    "mp-23324": {
+      "formula": "BiSBr",
+      "value_before_ev": 1.71,
+      "value_now_ev": 1.71,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "the indirect bandgap decreased from 1.71 to 1.51 eV as x increased from 0 to 1",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "1.71 eV is the x = 0 end (BiSBr) of BiSBr1-xIx; Pnma in the review's table. The spread is large compared with the 0.10 eV error bar used.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.7,
+          "what": "tabulated range 1.7 to 1.91 eV, Pnma",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        },
+        {
+          "gap_ev": 1.91,
+          "what": "tabulated range 1.7 to 1.91 eV, Pnma",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        },
+        {
+          "gap_ev": 1.95,
+          "what": "nanocrystals, indirect",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        },
+        {
+          "gap_ev": 1.88,
+          "what": "top of the range given",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11434017/fullTextXML"
+        }
+      ]
+    },
+    "mp-22996": {
+      "formula": "SbSeI",
+      "value_before_ev": 1.74,
+      "value_now_ev": 1.74,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Orthorhombic, Pnma | Nanorods | 1.74",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML",
+      "opened": true,
+      "note": "Listed as an experimental entry.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.67,
+          "what": "tabulated film measurement, Pnma",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML"
+        }
+      ]
+    },
+    "mp-22965": {
+      "formula": "BiTeI",
+      "value_before_ev": 0.33,
+      "value_now_ev": 0.33,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "bulk band gap of BiTeI (∼0.33 eV)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13564961/fullTextXML",
+      "opened": true,
+      "note": "P3m1 is given for BiTeI crystals in PMC9354013 and in the review's table.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.33,
+          "what": "tabulated experimental range 0.33 to 0.72 eV for BiTeX",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        }
+      ]
+    },
+    "mp-22995": {
+      "formula": "Ag3SI",
+      "value_before_ev": 0.88,
+      "value_now_ev": null,
+      "verdict": "WRONG_PHASE",
+      "in_benchmark": false,
+      "quote": "The room-temperature phase of both Ag3SI and Ag3SBr have been experimentally identified as cubic",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12035675/fullTextXML",
+      "opened": true,
+      "note": "0.88 eV was measured on cubic Pm-3m films; the Materials Project entry is another phase.",
+      "other_measured_values": []
+    },
+    "mp-1105645": {
+      "formula": "Ag3SBr",
+      "value_before_ev": 0.97,
+      "value_now_ev": null,
+      "verdict": "WRONG_PHASE",
+      "in_benchmark": false,
+      "quote": "The room-temperature phase of both Ag3SI and Ag3SBr have been experimentally identified as cubic",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12035675/fullTextXML",
+      "opened": true,
+      "note": "0.97 eV was measured on cubic Pm-3m films; the Materials Project entry is another phase.",
+      "other_measured_values": []
+    },
+    "mp-578882": {
+      "formula": "Pb2SbS2I3",
+      "value_before_ev": 2.19,
+      "value_now_ev": null,
+      "verdict": "WRONG_PHASE",
+      "in_benchmark": false,
+      "quote": "Pb2SbS2I3 [ 31a ] | orthorhombic | Cmc21 | 2.19",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "The entry is P2_1/c, the ordered structure solved at 100 K (PMC10273231, and the review itself); the 2.19 eV sample is listed as orthorhombic. One 2026 paper (PMC13339132) does assign P2_1/c to its room-temperature film, but sees the absorption edge near 1.8 eV, so 2.19 eV is not supported for that phase either.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.8,
+          "what": "absorption rise of a film the authors assign to P2_1/c",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13339132/fullTextXML"
+        },
+        {
+          "gap_ev": 1.9,
+          "what": "diffuse reflectance, nanorods",
+          "url": "https://ddd.uab.cat/pub/artpub/2023/274565/chemat_a2023v35n5p2165.pdf"
+        }
+      ]
+    },
+    "mp-561134": {
+      "formula": "Sn2SbS2I3",
+      "value_before_ev": 1.5,
+      "value_now_ev": 1.5,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "Cmcm Sn2SbS2I3 (Sn1.9SbS2.0I3.1) | 1.45 (855), 1.55",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11099925/fullTextXML",
+      "opened": true,
+      "note": "Own measurements on Cmcm material: 1.45 eV by reflectance and 1.55 eV by voltammetry; 1.5 lies between.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.45,
+          "what": "diffuse reflectance, Cmcm",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11099925/fullTextXML"
+        },
+        {
+          "gap_ev": 1.55,
+          "what": "cyclic voltammetry, Cmcm",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11099925/fullTextXML"
+        },
+        {
+          "gap_ev": 1.8,
+          "what": "top of the tabulated experimental range 1.5 to 1.8 eV",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        }
+      ]
+    },
+    "mp-554238": {
+      "formula": "CuBiSCl2",
+      "value_before_ev": 1.44,
+      "value_now_ev": 1.44,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "orthorhombic | Cmcm | 1.44 | 1.37 | direct",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "Experimental column of the review's table; the text says measured.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.44,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11099918/fullTextXML"
+        }
+      ]
+    },
+    "mp-556094": {
+      "formula": "AgBiSCl2",
+      "value_before_ev": 1.27,
+      "value_now_ev": null,
+      "verdict": "NOT_MEASURED",
+      "in_benchmark": false,
+      "quote": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "opened": true,
+      "note": "Leaves the benchmark. In the review's Table 1 the joint row Al2Cu2Bi2S3Cl8 / AgBiSCl2 has a dash for experiment and theory 1.27 / 1.08 eV, so 1.27 eV is a calculated gap, and of the other compound. The same review and the original paper report 2.9 eV for AgBiSCl2 nanocrystals; it is recorded here and not adopted, because it is not a bulk value.",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.9,
+          "what": "optical, Cmcm nanocrystals",
+          "url": "https://iris.cnr.it/retrieve/97b0a0ee-1b0f-4e1a-a837-7c66bc2fa46a/prod_489760-doc_203968.pdf"
+        }
+      ]
+    },
+    "mp-7073": {
+      "formula": "BaTiS3",
+      "value_before_ev": 0.2,
+      "value_now_ev": 0.2,
+      "verdict": "UNVERIFIED",
+      "in_benchmark": true,
+      "quote": "BaTiS3 is known to crystallize in the hexagonal phase with a small band gap of 0.2 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7407533/fullTextXML",
+      "opened": true,
+      "note": "The page cites the value without saying it was measured. Opened sources disagree on the room-temperature space group (P6_3cm in PMC12622517; patterns indexed as P6_3/mmc in PMC12429050). No opened measurement contradicts 0.2 eV, so it stays in the fit but is not served.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.3,
+          "what": "cited, method not stated",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12622517/fullTextXML"
+        },
+        {
+          "gap_ev": 0.5,
+          "what": "cited range 0.5 to 1.25 eV, method not stated",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13158525/fullTextXML"
+        }
+      ]
+    },
+    "mp-2242": {
+      "formula": "GeS",
+      "value_before_ev": 1.6,
+      "value_now_ev": 1.6,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "with a band gap of about 1.6 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9289947/fullTextXML",
+      "opened": true,
+      "note": "Orthorhombic structure stated in the same paper.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.66,
+          "what": "photoluminescence, room temperature",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11989776/fullTextXML"
+        },
+        {
+          "gap_ev": 1.77,
+          "what": "top of the cited range 1.6 to 1.77 eV",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10165653/fullTextXML"
+        }
+      ]
+    },
+    "mp-541837": {
+      "formula": "Bi2Se3",
+      "value_before_ev": 0.3,
+      "value_now_ev": 0.3,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "due to a narrow bulk band gap of 0.3 eV, is bismuth selenide",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10005201/fullTextXML",
+      "opened": true,
+      "note": "Rhombohedral structure stated in the same paper.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.25,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10375579/fullTextXML"
+        }
+      ]
+    },
+    "mp-22736": {
+      "formula": "CuInS2",
+      "value_before_ev": 1.55,
+      "value_now_ev": 1.55,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "predicted from the bandgap (1.55 eV)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10143793/fullTextXML",
+      "opened": true,
+      "note": "Chalcopyrite CuInS2 review.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.52,
+          "what": "diffuse reflectance, phase not read",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9328383/fullTextXML"
+        },
+        {
+          "gap_ev": 1.53,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9318497/fullTextXML"
+        }
+      ]
+    },
+    "mp-19833": {
+      "formula": "AgInS2",
+      "value_before_ev": 1.87,
+      "value_now_ev": 1.87,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "2d (1.86 eV) and orthorhombic Pna21 (1.98 eV) polymorphs",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8954084/fullTextXML",
+      "opened": true,
+      "note": "Same paper gives 1.86 to 1.87 eV for the I-42d polymorph.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.86,
+          "what": "cited, I-42d",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8954084/fullTextXML"
+        },
+        {
+          "gap_ev": 1.98,
+          "what": "cited, other polymorph Pna21",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8954084/fullTextXML"
+        }
+      ]
+    },
+    "mp-20554": {
+      "formula": "AgInSe2",
+      "value_before_ev": 1.24,
+      "value_now_ev": 1.24,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "1.24 eV for AgInSe2",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13860926/fullTextXML",
+      "opened": true,
+      "note": "Chalcopyrite stated in the same sentence.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.21,
+          "what": "optical, film",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9037312/fullTextXML"
+        }
+      ]
+    },
+    "mp-5342": {
+      "formula": "AgGaS2",
+      "value_before_ev": 2.65,
+      "value_now_ev": 2.65,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "slightly underestimating the experimental value of 2.65 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML",
+      "opened": true,
+      "note": "I-42d stated.",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.7,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML"
+        },
+        {
+          "gap_ev": 2.58,
+          "what": "cited, x = 0 of a Li alloy series",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML"
+        }
+      ]
+    },
+    "mp-5518": {
+      "formula": "AgGaSe2",
+      "value_before_ev": 1.8,
+      "value_now_ev": 1.8,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "AgGaSe2 | I-42d | 1.8 | Direct",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML",
+      "opened": true,
+      "note": "Table of optical crystals; method not stated.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.83,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9093175/fullTextXML"
+        }
+      ]
+    },
+    "mp-3647": {
+      "formula": "LiGaS2",
+      "value_before_ev": 3.7,
+      "value_now_ev": 3.7,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "LiGaS2 | Pna21 | 3.7 | Direct",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML",
+      "opened": true,
+      "note": "Table of optical crystals; method not stated. Other opened values are mostly higher.",
+      "other_measured_values": [
+        {
+          "gap_ev": 3.65,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6050524/fullTextXML"
+        },
+        {
+          "gap_ev": 3.88,
+          "what": "crystals, room temperature",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9044440/fullTextXML"
+        },
+        {
+          "gap_ev": 4.15,
+          "what": "cited range 3.93 to 4.15 eV, depends on temperature and thickness",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9055547/fullTextXML"
+        }
+      ]
+    },
+    "mp-1190399": {
+      "formula": "Na2ZnGe2S6",
+      "value_before_ev": 3.2,
+      "value_now_ev": 3.2,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Na2ZnGe2S6 | Cc | 3.2 | Direct",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML",
+      "opened": true,
+      "note": "Table of optical crystals; method not stated.",
+      "other_measured_values": [
+        {
+          "gap_ev": 3.25,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5432528/fullTextXML"
+        }
+      ]
+    },
+    "mp-1190388": {
+      "formula": "Na2Ga2GeS6",
+      "value_before_ev": 3.1,
+      "value_now_ev": 3.1,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Na2Ga2GeS6 | Fdd2 | 3.1 | Direct",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11767431/fullTextXML",
+      "opened": true,
+      "note": "The text says the gap comes from optical characterisation.",
+      "other_measured_values": []
+    },
+    "mp-672": {
+      "formula": "CdS",
+      "value_before_ev": 2.42,
+      "value_now_ev": 2.42,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "the bulk bandgap of hexagonal CdS is 2.42 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13329695/fullTextXML",
+      "opened": true,
+      "note": "Wurtzite (P6_3mc) phase; the same number is cited for 300 K in PMC10563831.",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.4,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10189405/fullTextXML"
+        }
+      ]
+    },
+    "mp-1070": {
+      "formula": "CdSe",
+      "value_before_ev": 1.73,
+      "value_now_ev": 1.73,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "1.72 eV for CdSe and 2.42 eV for CdS",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10563831/fullTextXML",
+      "opened": true,
+      "note": "Wurtzite, 300 K. The kept value 1.73 lies between this and 1.74.",
+      "other_measured_values": [
+        {
+          "gap_ev": 1.72,
+          "what": "cited, wurtzite, 300 K",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10563831/fullTextXML"
+        },
+        {
+          "gap_ev": 1.74,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5269642/fullTextXML"
+        }
+      ]
+    },
+    "mp-1190": {
+      "formula": "ZnSe",
+      "value_before_ev": 2.82,
+      "value_now_ev": 2.7,
+      "verdict": "WRONG_VALUE",
+      "in_benchmark": true,
+      "quote": "At ambient temperature, the bulk band gap Eg of cubic ZnSe is 2.7 eV",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12704589/fullTextXML",
+      "opened": true,
+      "note": "Was 2.82 eV, above every opened room-temperature value; the page cited for it (PMC2711767) calls it an experimental zinc-blende value but gives no temperature. Corrected to 2.70 eV, a cited value (second-hand).",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.82,
+          "what": "cited, temperature not stated",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2711767"
+        },
+        {
+          "gap_ev": 2.72,
+          "what": "cited bulk value",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9318497/fullTextXML"
+        },
+        {
+          "gap_ev": 2.67,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12704589/fullTextXML"
+        }
+      ]
+    },
+    "mp-2176": {
+      "formula": "ZnTe",
+      "value_before_ev": 2.25,
+      "value_now_ev": 2.25,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "band gap energy of 2.26 eV, in the cubic phase",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12067192/fullTextXML",
+      "opened": true,
+      "note": "At 300 K. The kept value 2.25 is the bulk value in PMC9318497.",
+      "other_measured_values": [
+        {
+          "gap_ev": 2.26,
+          "what": "cited, cubic, 300 K",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12067192/fullTextXML"
+        },
+        {
+          "gap_ev": 2.2,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12186751/fullTextXML"
+        }
+      ]
+    },
+    "mp-21276": {
+      "formula": "PbS",
+      "value_before_ev": 0.41,
+      "value_now_ev": 0.41,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "which has a bulk band gap of 0.41 eV at room temperature",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11923650/fullTextXML",
+      "opened": true,
+      "note": "Rock-salt structure stated in the sentence before.",
+      "other_measured_values": []
+    },
+    "mp-2201": {
+      "formula": "PbSe",
+      "value_before_ev": 0.28,
+      "value_now_ev": 0.28,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "narrow bandgap of 0.28 eV at 300 K",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10537198/fullTextXML",
+      "opened": true,
+      "note": "Rock-salt structure stated in the same paper.",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.27,
+          "what": "cited, room temperature",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10004645/fullTextXML"
+        }
+      ]
+    },
+    "mp-19717": {
+      "formula": "PbTe",
+      "value_before_ev": 0.31,
+      "value_now_ev": 0.31,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "narrow band-gap energy of 0.31 eV at room temperature with a rock-salt crystal structure",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6165867/fullTextXML",
+      "opened": true,
+      "note": "",
+      "other_measured_values": [
+        {
+          "gap_ev": 0.29,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6648550/fullTextXML"
+        },
+        {
+          "gap_ev": 0.28,
+          "what": "cited",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12376500/fullTextXML"
+        }
+      ]
+    },
+    "BiCuOS": {
+      "formula": "BiCuOS",
+      "value_before_ev": 1.1,
+      "value_now_ev": 1.1,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The estimated band gap is 0.8 eV for BiCuSeO and 1.1 eV for BiCuSO",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5455453/fullTextXML",
+      "opened": true,
+      "note": "Own room-temperature diffuse reflectance; P4/nmm stated. No Materials Project entry, so not in the fit.",
+      "other_measured_values": []
+    }
+  }
+}
