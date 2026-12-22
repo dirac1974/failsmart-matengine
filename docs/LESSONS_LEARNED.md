@@ -131,3 +131,9 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 **What happened:** 117 compounds were cached but a default argument screened the first 100, sorted by hull distance.
 **Why it mattered:** results described as "all candidates" left out 17.
 **Check that would have caught it:** the auditor now requires the screened set to equal the cached set.
+
+### L22. A filter must not look at the outcome
+
+**What happened:** the recipe file kept a chemical system if it contained at least one failed recipe. Systems where everything worked were left out.
+**Why it mattered:** failure rates came out too high, most of all for the chalcogenides this project is about, and they were used to reject materials.
+**Check that would have caught it:** rebuild derived data from its source with a committed script, and compare rates before and after each filter.
