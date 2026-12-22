@@ -33,7 +33,7 @@ from .independent_verifier import (
     independently_verify_phase11a_synthesis_and_contacts,
     independently_verify_phase11b_realistic_commercialization,
 )
-from .kinetics_and_optics import _solve_cell_iv
+from .kinetics_and_optics import _AM15G_PIN_MW_CM2, _solve_cell_iv
 from .schemas import (
     Phase10BifacialLossAndStringDossier,
     Phase11ASynthesisContactDossier,
@@ -347,7 +347,7 @@ def _solve_realistic_tf_cell_wavelength(
     )
     if ff_cap is not None:
         ff_real = min(ff_real, float(ff_cap))
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / _AM15G_PIN_MW_CM2
     return jsc_real, voc_real, ff_real, eta_real
 
 
@@ -374,7 +374,7 @@ def _solve_realistic_csi_cell_wavelength(
         * max(0.50, 1.0 - 1.1 * rs_norm)
         * max(0.50, 1.0 - ((v_norm + 0.70) * ff0) / max(1e-9, v_norm * rsh_norm))
     )
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / _AM15G_PIN_MW_CM2
     return jsc_real, voc_real, ff_real, eta_real
 
 

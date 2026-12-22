@@ -2151,7 +2151,7 @@ def _solve_realistic_thin_film_p11(
     )
     if ff_cap is not None:
         ff_real = min(ff_real, float(ff_cap))
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / P_IN_MW_CM2
     return {"jsc": jsc_real, "voc": voc_real, "ff": ff_real, "eff": eta_real}
 
 
@@ -2181,7 +2181,7 @@ def _solve_realistic_si_p11(
         * max(0.50, 1.0 - 1.1 * r_s)
         * max(0.50, 1.0 - ((v_si + 0.70) * ff_0) / (v_si * r_sh))
     )
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / P_IN_MW_CM2
     return {"jsc": jsc_real, "voc": voc_real, "ff": ff_real, "eff": eta_real}
 
 
