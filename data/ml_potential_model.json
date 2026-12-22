@@ -1,0 +1,17 @@
+{
+  "purpose": "Names the machine-learned potential used by failsmart_matengine/ml_screen.py. Results are tagged MLIP.",
+  "package": "mace-torch",
+  "calculator_module": "mace.calculators",
+  "calculator_factory": "mace_mp",
+  "model": "medium-0b3",
+  "model_name": "MACE-MP-0b3 (medium)",
+  "model_license": "MIT",
+  "package_license": "MIT",
+  "training_data": "MPTrj, DFT (PBE+U)",
+  "model_url": "https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0b3/mace-mp-0b3-medium.model",
+  "sha256": "2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012",
+  "dispersion_correction": false,
+  "source_url": "https://github.com/ACEsuit/mace",
+  "opened_on": "2026-12-22",
+  "why_this_model": "Chosen between the two newest inorganic models the package lists under an MIT licence, medium-0b3 and medium-mpa-0 (the package default), by their error on the silicon optical phonon (data/phonon_silicon_check.json), before any control or candidate was run. The OMAT, MATPES and MH models are listed under the Academic Software License, so they were not tried for a project with a commercial aim."
+}

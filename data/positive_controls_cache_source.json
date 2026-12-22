@@ -1,0 +1,25 @@
+{
+  "source": "https://materialsproject-build.s3.amazonaws.com/collections/{summary,dielectric,elasticity}/version=2026-09-28/",
+  "release": "2026-09-28",
+  "access": "public AWS Open Data bucket, no key",
+  "license": "each row of the release carries builder_meta.license; see license_values",
+  "license_values": [
+    "BY-C"
+  ],
+  "null_fields": {
+    "dfpt_dielectric": [
+      "mp-1079541",
+      "mp-1078918",
+      "mp-29678"
+    ],
+    "dft_elasticity": [
+      "mp-2160",
+      "mp-1079541",
+      "mp-1078918",
+      "mp-22856",
+      "mp-20331"
+    ]
+  },
+  "null_note": "null means the public release has no dielectric or elastic entry for that id, or its values fail the helper's sanity limits",
+  "provenance": "MP_DFT"
+}
