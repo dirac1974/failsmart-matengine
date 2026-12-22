@@ -43,6 +43,8 @@ CHALCOGENS = frozenset({"S", "Se", "Te"})
 HALOGENS = frozenset({"Cl", "Br", "I"})
 PNICTOGENS = frozenset({"Bi", "Sb"})
 COINAGE = frozenset({"Cu", "Ag"})
+# Cations allowed beside Sn in the tin(II) chalcogenide family (SnS relatives)
+TIN_LIKE = frozenset({"Sn", "Ge", "Pb"})
 
 # Judgement thresholds (ASSUMED). Change them here, not in the logic below.
 RULES: Dict[str, Any] = {
@@ -312,15 +314,27 @@ def device_records() -> List[Dict[str, Any]]:
 
 
 def material_family(elements: Iterable[str]) -> Optional[str]:
-    """Family used to look up analog device records. None if no studied relatives are on file."""
+    """Family used to look up analog device records. None if no studied relatives are on file.
+
+    Assigned from the element list alone, so relatives share chemistry but not always the
+    structure or the oxidation state (SnS is tin(II), layered SnS2-type phases are tin(IV);
+    AlCuSnS4 is not a kesterite). Analogy only, tier T2.
+    """
     els = set(elements)
-    if not (els & PNICTOGENS) or not (els & CHALCOGENS):
-        return None
+    if not els & CHALCOGENS:
+        return "BISMUTH_OXYHALIDE" if {"Bi", "O"} <= els and els & HALOGENS else None
     if els & HALOGENS:
-        return "PNICTOGEN_CHALCOHALIDE"
-    if els & COINAGE:
-        return "COINAGE_PNICTOGEN_CHALCOGENIDE"
-    return "PNICTOGEN_CHALCOGENIDE"
+        if "Sn" in els:
+            return "TIN_CHALCOHALIDE"
+        return "PNICTOGEN_CHALCOHALIDE" if els & PNICTOGENS else None
+    if els & PNICTOGENS:
+        return "COINAGE_PNICTOGEN_CHALCOGENIDE" if els & COINAGE else "PNICTOGEN_CHALCOGENIDE"
+    if "Sn" in els:
+        if els & COINAGE:
+            return "COINAGE_TIN_CHALCOGENIDE"
+        if els <= TIN_LIKE | CHALCOGENS:
+            return "TIN_CHALCOGENIDE"
+    return None
 
 
 def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
@@ -329,7 +343,9 @@ def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
     This is evidence by analogy (tier T2). It produces flags and context, never a rejection.
     """
     fam = material_family(elements)
-    recs = [r for r in device_records() if r["family"] == fam] if fam else []
+    family_recs = [r for r in device_records() if r["family"] == fam] if fam else []
+    # Mitigations are shown, never computed with: they add no flag, efficiency or limit
+    recs = [r for r in family_recs if r["finding_type"] != "mitigation"]
     eff = [r["value"] for r in recs if r["finding_type"] in ("record_efficiency", "certified_efficiency")]
     lim = [r["value"] for r in recs if r["finding_type"] == "theoretical_efficiency_limit"]
     mechanisms = sorted({r["mechanism_class"] for r in recs})
@@ -340,6 +356,7 @@ def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
         "best_analog_efficiency_percent": max(eff) if eff else None,
         "lowest_analog_theoretical_limit_percent": min(lim) if lim else None,
         "analog_mechanisms": mechanisms,
+        "known_mitigations": [r["record_id"] for r in family_recs if r["finding_type"] == "mitigation"],
         "flags": flags,
         "sources": sorted({r["source_doi"] or r["source_url"] for r in recs}),
         "basis": "analogy to studied relatives (LITERATURE records; the inference is not a measurement of this material)",
@@ -448,6 +465,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "synthesizable": synthesizable,
         "analog_family": dev["family"],
         "analog_records": dev["records"],
+        "known_mitigations": dev["known_mitigations"],
     }
 
 
