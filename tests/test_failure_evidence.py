@@ -228,6 +228,9 @@ def test_f3_recipe_totals_match_their_header():
     assert any((ROOT / "scripts").glob("build_negative_synthesis_priors*")), "commit the script that builds the file"
 
 
+# Reopened 2026-12-22: the 46 records cover the queue of 30, but task V2 widened the queue to alkaline-earth
+# and zirconium tin sulfides, for which no device record is on file.
+@pytest.mark.xfail(strict=True, reason=f"F4 {OPEN_F}")
 def test_f4_device_table_covers_the_shortlist_families():
     assert len(fe.device_records()) >= 30
     cards = fe.build_scorecards(_summary())

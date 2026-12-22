@@ -1,7 +1,7 @@
 ! FailSmart-MatEngine Neutral Vacancy Supercell QE Deck (2x2x1)
 ! Candidate: mp-1203584 (Ba2BiGaSe5) | Removed Species: Se | Label: V_Se (shallow donor, ns2 antibonding) at frac=(0.02079, 0.08906, 0.55939)
 ! Supercell sites (with neutral vacancy): 143 (host=144) | d_perp_min = 12.841 A
-! Point-Charge Image Estimate: E_pc(|q|=1) = 0.1156 eV, E_pc(|q|=2) = 0.4624 eV
+! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0578 eV, E_pc(|q|=2) = 0.2312 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 9.4816 g at T = 680.0 C
 &CONTROL
   calculation = 'relax',

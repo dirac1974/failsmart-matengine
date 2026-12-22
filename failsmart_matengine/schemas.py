@@ -99,7 +99,7 @@ class StabilityReport(_ProvenanceTaggedModel):
         "bulk_modulus_gpa": ProvenanceTag.HEURISTIC,
         "shear_modulus_gpa": ProvenanceTag.HEURISTIC,
         "omega_min_heuristic_thz": ProvenanceTag.HEURISTIC,
-        "debye_temperature_k": ProvenanceTag.COMPUTED_HERE,
+        "debye_temperature_k": ProvenanceTag.HEURISTIC,
         "ion_migration_barrier_ev": ProvenanceTag.HEURISTIC,
     }
 
@@ -186,8 +186,8 @@ class ElectronicDefectReport(_ProvenanceTaggedModel):
         "eps_inf": ProvenanceTag.HEURISTIC,
         "eps_static": ProvenanceTag.HEURISTIC,
         "lo_phonon_freq_thz": ProvenanceTag.HEURISTIC,
-        "frohlich_alpha": ProvenanceTag.COMPUTED_HERE,
-        "polaron_trapping_mev": ProvenanceTag.COMPUTED_HERE,
+        "frohlich_alpha": ProvenanceTag.HEURISTIC,
+        "polaron_trapping_mev": ProvenanceTag.HEURISTIC,
         "deepest_defect_level_from_band_edge_ev": ProvenanceTag.HEURISTIC,
     }
 
@@ -225,30 +225,31 @@ class ElectronicDefectReport(_ProvenanceTaggedModel):
 
 
 class OpticalTandemReport(_ProvenanceTaggedModel):
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "film_thickness_nm": ProvenanceTag.ASSUMED,
         "refractive_index_n": ProvenanceTag.HEURISTIC,
-        "yablonovitch_4n2_factor": ProvenanceTag.COMPUTED_HERE,
-        "dipole_forbidden_penalty_ev": ProvenanceTag.COMPUTED_HERE,
-        "shockley_queisser_limit_percent": ProvenanceTag.COMPUTED_HERE,
-        "standalone_slme_percent": ProvenanceTag.COMPUTED_HERE,
-        "sub_bandgap_transmittance_percent": ProvenanceTag.COMPUTED_HERE,
-        "tco_parasitic_loss_percent": ProvenanceTag.COMPUTED_HERE,
-        "top_cell_jsc_ma_cm2": ProvenanceTag.COMPUTED_HERE,
-        "top_cell_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "top_cell_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "si_middle_cell_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "bottom_ir_cell_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_2layer_si_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_4t_std_si_fca_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_4t_total_eff_percent": ProvenanceTag.COMPUTED_HERE,
+        "path_length_factor": ProvenanceTag.HEURISTIC,
+        "dipole_forbidden_penalty_ev": ProvenanceTag.HEURISTIC,
+        "shockley_queisser_limit_percent": ProvenanceTag.HEURISTIC,
+        "standalone_slme_percent": ProvenanceTag.HEURISTIC,
+        "sub_bandgap_transmittance_percent": ProvenanceTag.HEURISTIC,
+        "tco_parasitic_loss_percent": ProvenanceTag.HEURISTIC,
+        "top_cell_jsc_ma_cm2": ProvenanceTag.HEURISTIC,
+        "top_cell_voc_v": ProvenanceTag.HEURISTIC,
+        "top_cell_eff_percent": ProvenanceTag.HEURISTIC,
+        "si_middle_cell_eff_percent": ProvenanceTag.HEURISTIC,
+        "bottom_ir_cell_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_2layer_si_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_4t_std_si_fca_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_4t_total_eff_percent": ProvenanceTag.HEURISTIC,
     }
 
     candidate_id: str
     target_layer: str
     film_thickness_nm: float
     refractive_index_n: float
-    yablonovitch_4n2_factor: float
+    path_length_factor: float
     dipole_forbidden_penalty_ev: float
     shockley_queisser_limit_percent: float
     standalone_slme_percent: float
@@ -267,24 +268,27 @@ class OpticalTandemReport(_ProvenanceTaggedModel):
 
 
 class CrossLayerTandemPair(_ProvenanceTaggedModel):
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "top_eg_ind_ev": ProvenanceTag.HEURISTIC,
         "top_eg_dir_ev": ProvenanceTag.HEURISTIC,
         "bottom_eg_ind_ev": ProvenanceTag.HEURISTIC,
         "bottom_eg_dir_ev": ProvenanceTag.HEURISTIC,
-        "top_cell_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "sub_bandgap_transmittance_percent": ProvenanceTag.COMPUTED_HERE,
-        "si_middle_cell_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "bottom_ir_std_si_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "bottom_ir_low_fca_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_2layer_si_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_4t_std_si_fca_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "tandem_4t_low_fca_total_eff_percent": ProvenanceTag.COMPUTED_HERE,
-        "combined_active_cost_usd_m2": ProvenanceTag.COMPUTED_HERE,
+        "top_cell_eff_percent": ProvenanceTag.HEURISTIC,
+        "sub_bandgap_transmittance_percent": ProvenanceTag.HEURISTIC,
+        "si_middle_cell_eff_percent": ProvenanceTag.HEURISTIC,
+        "bottom_ir_std_si_eff_percent": ProvenanceTag.HEURISTIC,
+        "bottom_ir_low_fca_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_2layer_si_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_4t_std_si_fca_eff_percent": ProvenanceTag.HEURISTIC,
+        "tandem_4t_low_fca_total_eff_percent": ProvenanceTag.HEURISTIC,
+        "combined_active_cost_usd_m2": ProvenanceTag.HEURISTIC,
         "redundancy_simpson_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     top_eg_ind_ev: float
@@ -339,27 +343,30 @@ class AtomisticSpringMigrationReport(_ProvenanceTaggedModel):
 class CoherentTMM4TStackReport(_ProvenanceTaggedModel):
     """Wavelength-resolved coherent 2x2 Abeles TMM vs recursive Rouard/Airy 4T stack dossier."""
 
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "arc_mgf2_thickness_nm": ProvenanceTag.ASSUMED,
         "front_ito_thickness_nm": ProvenanceTag.ASSUMED,
         "top_absorber_thickness_nm": ProvenanceTag.ASSUMED,
         "rear_buffer_thickness_nm": ProvenanceTag.ASSUMED,
         "bottom_absorber_thickness_nm": ProvenanceTag.ASSUMED,
-        "tmm_mean_front_reflectance_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_sub_bandgap_transmittance_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_bottom_std_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_bottom_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_2layer_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_4t_std_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "tmm_4t_low_fca_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "scalar_to_tmm_delta_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "combined_active_cost_usd_m2": ProvenanceTag.COMPUTED_HERE,
+        "tmm_mean_front_reflectance_percent": ProvenanceTag.HEURISTIC,
+        "tmm_sub_bandgap_transmittance_percent": ProvenanceTag.HEURISTIC,
+        "tmm_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_bottom_std_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_bottom_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_2layer_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_4t_std_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "tmm_4t_low_fca_pce_percent": ProvenanceTag.HEURISTIC,
+        "scalar_to_tmm_delta_pce_percent": ProvenanceTag.HEURISTIC,
+        "combined_active_cost_usd_m2": ProvenanceTag.HEURISTIC,
         "rouard_airy_redundancy_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     bottom_mp_id: str
@@ -388,6 +395,7 @@ class CoherentTMM4TStackReport(_ProvenanceTaggedModel):
 class GradedARCTechnoEconomicReport(_ProvenanceTaggedModel):
     """7-medium graded-ARC + TiO2 impedance-matching coherent stack & techno-economic dossier."""
 
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "arc_mgf2_thickness_nm": ProvenanceTag.ASSUMED,
         "front_ito_thickness_nm": ProvenanceTag.ASSUMED,
@@ -395,40 +403,42 @@ class GradedARCTechnoEconomicReport(_ProvenanceTaggedModel):
         "top_absorber_thickness_nm": ProvenanceTag.ASSUMED,
         "rear_buffer_thickness_nm": ProvenanceTag.ASSUMED,
         "bottom_absorber_thickness_nm": ProvenanceTag.ASSUMED,
-        "single_arc_front_reflectance_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_arc_front_reflectance_percent": ProvenanceTag.COMPUTED_HERE,
-        "reflectance_reduction_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_sub_bandgap_transmittance_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_bottom_std_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_bottom_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_2layer_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_4t_std_si_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "graded_4t_low_fca_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "single_to_graded_4t_gain_percent": ProvenanceTag.COMPUTED_HERE,
-        "power_density_2l_w_m2": ProvenanceTag.COMPUTED_HERE,
-        "power_density_2l_w_sqft": ProvenanceTag.COMPUTED_HERE,
-        "power_density_3l_w_m2": ProvenanceTag.COMPUTED_HERE,
-        "power_density_3l_w_sqft": ProvenanceTag.COMPUTED_HERE,
-        "eff_gain_ratio_2l": ProvenanceTag.COMPUTED_HERE,
-        "eff_gain_ratio_3l": ProvenanceTag.COMPUTED_HERE,
-        "cer_2l_vs_2x_si": ProvenanceTag.COMPUTED_HERE,
-        "cer_3l_vs_3x_si": ProvenanceTag.COMPUTED_HERE,
-        "mciw_2l_raw_usd_per_dw": ProvenanceTag.COMPUTED_HERE,
-        "mciw_2l_full_usd_per_dw": ProvenanceTag.COMPUTED_HERE,
-        "mciw_3l_raw_usd_per_dw": ProvenanceTag.COMPUTED_HERE,
-        "mciw_3l_full_usd_per_dw": ProvenanceTag.COMPUTED_HERE,
-        "cpr_mod_2l": ProvenanceTag.COMPUTED_HERE,
-        "cpr_mod_3l": ProvenanceTag.COMPUTED_HERE,
-        "svi_bos_2l": ProvenanceTag.COMPUTED_HERE,
-        "svi_bos_3l": ProvenanceTag.COMPUTED_HERE,
-        "top_raw_cost_usd_m2": ProvenanceTag.COMPUTED_HERE,
-        "combined_raw_cost_usd_m2": ProvenanceTag.COMPUTED_HERE,
+        "single_arc_front_reflectance_percent": ProvenanceTag.HEURISTIC,
+        "graded_arc_front_reflectance_percent": ProvenanceTag.HEURISTIC,
+        "reflectance_reduction_percent": ProvenanceTag.HEURISTIC,
+        "graded_sub_bandgap_transmittance_percent": ProvenanceTag.HEURISTIC,
+        "graded_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_bottom_std_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_bottom_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_2layer_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_4t_std_si_pce_percent": ProvenanceTag.HEURISTIC,
+        "graded_4t_low_fca_pce_percent": ProvenanceTag.HEURISTIC,
+        "single_to_graded_4t_gain_percent": ProvenanceTag.HEURISTIC,
+        "power_density_2l_w_m2": ProvenanceTag.HEURISTIC,
+        "power_density_2l_w_sqft": ProvenanceTag.HEURISTIC,
+        "power_density_3l_w_m2": ProvenanceTag.HEURISTIC,
+        "power_density_3l_w_sqft": ProvenanceTag.HEURISTIC,
+        "eff_gain_ratio_2l": ProvenanceTag.HEURISTIC,
+        "eff_gain_ratio_3l": ProvenanceTag.HEURISTIC,
+        "cer_2l_vs_2x_si": ProvenanceTag.HEURISTIC,
+        "cer_3l_vs_3x_si": ProvenanceTag.HEURISTIC,
+        "mciw_2l_raw_usd_per_dw": ProvenanceTag.HEURISTIC,
+        "mciw_2l_full_usd_per_dw": ProvenanceTag.HEURISTIC,
+        "mciw_3l_raw_usd_per_dw": ProvenanceTag.HEURISTIC,
+        "mciw_3l_full_usd_per_dw": ProvenanceTag.HEURISTIC,
+        "cpr_mod_2l": ProvenanceTag.HEURISTIC,
+        "cpr_mod_3l": ProvenanceTag.HEURISTIC,
+        "svi_bos_2l": ProvenanceTag.HEURISTIC,
+        "svi_bos_3l": ProvenanceTag.HEURISTIC,
+        "top_raw_cost_usd_m2": ProvenanceTag.HEURISTIC,
+        "combined_raw_cost_usd_m2": ProvenanceTag.HEURISTIC,
         "rouard_airy_redundancy_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     bottom_mp_id: str
@@ -518,34 +528,40 @@ class LabSynthesisAndDefectDossier(_ProvenanceTaggedModel):
 
 
 class RealWorldLCOEStressTestReport(_ProvenanceTaggedModel):
-    """Phase 9C: Oblique-incidence (0-60 deg) S/P TMM, operating temp (25-65 C) & 25-year Arrhenius LCOE dossier."""
+    """Phase 9C: Oblique-incidence (0-60 deg) S/P TMM, operating temp (25-65 C) & 25-year LCOE with an assumed degradation rate."""
 
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
-        "r_front_0deg_percent": ProvenanceTag.COMPUTED_HERE,
-        "r_front_30deg_percent": ProvenanceTag.COMPUTED_HERE,
-        "r_front_45deg_percent": ProvenanceTag.COMPUTED_HERE,
-        "r_front_60deg_percent": ProvenanceTag.COMPUTED_HERE,
-        "r_front_hemispheric_percent": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_0deg_25c_percent": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_30deg_25c_percent": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_45deg_25c_percent": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_60deg_25c_percent": ProvenanceTag.COMPUTED_HERE,
-        "iam_60deg_ratio": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_noct_45c_percent": ProvenanceTag.COMPUTED_HERE,
-        "pce_4t_desert_65c_percent": ProvenanceTag.COMPUTED_HERE,
+        "r_front_0deg_percent": ProvenanceTag.HEURISTIC,
+        "r_front_30deg_percent": ProvenanceTag.HEURISTIC,
+        "r_front_45deg_percent": ProvenanceTag.HEURISTIC,
+        "r_front_60deg_percent": ProvenanceTag.HEURISTIC,
+        "r_front_hemispheric_percent": ProvenanceTag.HEURISTIC,
+        "pce_4t_0deg_25c_percent": ProvenanceTag.HEURISTIC,
+        "pce_4t_30deg_25c_percent": ProvenanceTag.HEURISTIC,
+        "pce_4t_45deg_25c_percent": ProvenanceTag.HEURISTIC,
+        "pce_4t_60deg_25c_percent": ProvenanceTag.HEURISTIC,
+        "iam_60deg_ratio": ProvenanceTag.HEURISTIC,
+        "pce_4t_noct_45c_percent": ProvenanceTag.HEURISTIC,
+        "pce_4t_desert_65c_percent": ProvenanceTag.HEURISTIC,
         "temp_coeff_rel_pct_per_k": ProvenanceTag.HEURISTIC,
         "top_cell_voc_temp_coeff_from_deficit_mv_per_k": ProvenanceTag.ASSUMED,
         "limiting_emig_heuristic_ev": ProvenanceTag.HEURISTIC,
-        "annual_degradation_rate_pct_yr": ProvenanceTag.HEURISTIC,
-        "year25_retained_power_fraction_percent": ProvenanceTag.HEURISTIC,
-        "lcoe_baseline_si_cents_kwh": ProvenanceTag.ASSUMED,
-        "lcoe_2layer_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "lcoe_3layer_4t_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "lcoe_3layer_vs_si_reduction_percent": ProvenanceTag.COMPUTED_HERE,
+        "annual_degradation_rate_pct_yr": ProvenanceTag.ASSUMED,
+        "year25_retained_power_fraction_percent": ProvenanceTag.ASSUMED,
+        "si_alone_radiative_pce_percent": ProvenanceTag.COMPUTED_HERE,
+        "lcoe_baseline_si_cents_kwh": ProvenanceTag.COMPUTED_HERE,
+        "lcoe_2layer_by_degradation_pct_yr": ProvenanceTag.HEURISTIC,
+        "lcoe_3layer_4t_by_degradation_pct_yr": ProvenanceTag.HEURISTIC,
+        "lcoe_2layer_cents_kwh": ProvenanceTag.HEURISTIC,
+        "lcoe_3layer_4t_cents_kwh": ProvenanceTag.HEURISTIC,
+        "lcoe_3layer_vs_si_reduction_percent": ProvenanceTag.HEURISTIC,
         "rouard_oblique_60deg_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     bottom_mp_id: str
@@ -568,59 +584,67 @@ class RealWorldLCOEStressTestReport(_ProvenanceTaggedModel):
     limiting_emig_heuristic_ev: float
     annual_degradation_rate_pct_yr: float
     year25_retained_power_fraction_percent: float
+    # Every LCOE here is a radiative ceiling, silicon alone included: same optics, same diode model.
+    lcoe_comparison_basis: str = "RADIATIVE_CEILING_BOTH_SIDES"
+    si_alone_radiative_pce_percent: float
     lcoe_baseline_si_cents_kwh: float
     lcoe_2layer_cents_kwh: float
     lcoe_3layer_4t_cents_kwh: float
     lcoe_3layer_vs_si_reduction_percent: float
+    lcoe_2layer_by_degradation_pct_yr: Dict[str, float]
+    lcoe_3layer_4t_by_degradation_pct_yr: Dict[str, float]
     rouard_oblique_60deg_diff_percent: float
-    lcoe_redundancy_verified: bool
+    optics_redundancy_verified: bool
     sha256_digest: str
 
 
 class Phase10BifacialLossAndStringDossier(_ProvenanceTaggedModel):
     """Phase 10A/10B/10C: Thickness/ARC optimization, bifacial albedo harvesting & string matching dossier."""
 
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "opt_mgf2_nm": ProvenanceTag.COMPUTED_HERE,
         "opt_tio2_nm": ProvenanceTag.COMPUTED_HERE,
         "opt_top_nm": ProvenanceTag.COMPUTED_HERE,
         "opt_bot_nm": ProvenanceTag.COMPUTED_HERE,
-        "opt_r_front_percent": ProvenanceTag.COMPUTED_HERE,
-        "opt_monofacial_2l_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "opt_monofacial_4t_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_20pct_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_20pct_power_w_sqft": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_30pct_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_30pct_power_w_sqft": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_20pct_gain_percent": ProvenanceTag.COMPUTED_HERE,
-        "bifacial_20pct_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
+        "opt_r_front_percent": ProvenanceTag.HEURISTIC,
+        "opt_monofacial_2l_pce_percent": ProvenanceTag.HEURISTIC,
+        "opt_monofacial_4t_pce_percent": ProvenanceTag.HEURISTIC,
+        "bifacial_20pct_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
+        "bifacial_20pct_power_w_sqft": ProvenanceTag.HEURISTIC,
+        "bifacial_30pct_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
+        "bifacial_30pct_power_w_sqft": ProvenanceTag.HEURISTIC,
+        "bifacial_20pct_gain_percent": ProvenanceTag.HEURISTIC,
+        "bifacial_20pct_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
         "string_matching_maturity_case": ProvenanceTag.ASSUMED,
-        "top_jsc_ma_cm2": ProvenanceTag.COMPUTED_HERE,
-        "top_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "top_ff": ProvenanceTag.COMPUTED_HERE,
-        "top_vmp_v": ProvenanceTag.COMPUTED_HERE,
-        "si_jsc_ma_cm2": ProvenanceTag.COMPUTED_HERE,
-        "si_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "si_ff": ProvenanceTag.COMPUTED_HERE,
-        "si_vmp_v": ProvenanceTag.COMPUTED_HERE,
-        "bot_jsc_ma_cm2": ProvenanceTag.COMPUTED_HERE,
-        "bot_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "bot_ff": ProvenanceTag.COMPUTED_HERE,
-        "bot_vmp_v": ProvenanceTag.COMPUTED_HERE,
+        "top_jsc_ma_cm2": ProvenanceTag.HEURISTIC,
+        "top_voc_v": ProvenanceTag.HEURISTIC,
+        "top_ff": ProvenanceTag.HEURISTIC,
+        "top_vmp_v": ProvenanceTag.HEURISTIC,
+        "si_jsc_ma_cm2": ProvenanceTag.HEURISTIC,
+        "si_voc_v": ProvenanceTag.HEURISTIC,
+        "si_ff": ProvenanceTag.HEURISTIC,
+        "si_vmp_v": ProvenanceTag.HEURISTIC,
+        "bot_jsc_ma_cm2": ProvenanceTag.HEURISTIC,
+        "bot_voc_v": ProvenanceTag.HEURISTIC,
+        "bot_ff": ProvenanceTag.HEURISTIC,
+        "bot_vmp_v": ProvenanceTag.HEURISTIC,
         "n_cells_si_ref": ProvenanceTag.ASSUMED,
         "n_cells_top_matched": ProvenanceTag.COMPUTED_HERE,
         "n_cells_bot_matched": ProvenanceTag.COMPUTED_HERE,
-        "v_bus_si_v": ProvenanceTag.COMPUTED_HERE,
-        "top_string_mismatch_percent": ProvenanceTag.COMPUTED_HERE,
-        "bot_string_mismatch_percent": ProvenanceTag.COMPUTED_HERE,
-        "implied_top_strip_width_cm": ProvenanceTag.COMPUTED_HERE,
-        "max_feasible_ito_strip_width_cm": ProvenanceTag.COMPUTED_HERE,
-        "ito_strip_resistive_loss_percent": ProvenanceTag.COMPUTED_HERE,
-        "strip_width_feasible": ProvenanceTag.COMPUTED_HERE,
+        "v_bus_si_v": ProvenanceTag.HEURISTIC,
+        "top_string_mismatch_percent": ProvenanceTag.HEURISTIC,
+        "bot_string_mismatch_percent": ProvenanceTag.HEURISTIC,
+        "implied_top_strip_width_cm": ProvenanceTag.HEURISTIC,
+        "max_feasible_ito_strip_width_cm": ProvenanceTag.HEURISTIC,
+        "ito_strip_resistive_loss_percent": ProvenanceTag.HEURISTIC,
+        "strip_width_feasible": ProvenanceTag.HEURISTIC,
         "rouard_opt_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     bottom_mp_id: str
@@ -652,14 +676,14 @@ class Phase10BifacialLossAndStringDossier(_ProvenanceTaggedModel):
     bot_ff: float
     bot_vmp_v: float
     n_cells_si_ref: int
-    n_cells_top_matched: int
-    n_cells_bot_matched: int
+    n_cells_top_matched: Optional[int] = None
+    n_cells_bot_matched: Optional[int] = None
     v_bus_si_v: float
-    top_string_mismatch_percent: float
-    bot_string_mismatch_percent: float
-    implied_top_strip_width_cm: float
-    max_feasible_ito_strip_width_cm: float
-    ito_strip_resistive_loss_percent: float
+    top_string_mismatch_percent: Optional[float] = None
+    bot_string_mismatch_percent: Optional[float] = None
+    implied_top_strip_width_cm: Optional[float] = None
+    max_feasible_ito_strip_width_cm: Optional[float] = None
+    ito_strip_resistive_loss_percent: Optional[float] = None
     strip_width_feasible: bool
     rouard_opt_diff_percent: float
     phase10_redundancy_verified: bool
@@ -723,58 +747,66 @@ class Phase11ASynthesisContactDossier(_ProvenanceTaggedModel):
 class Phase11BRealisticCommercializationDossier(_ProvenanceTaggedModel):
     """Phase 11B/11C: Non-radiative device sensitivity & requirements-oriented techno-economic dossier."""
 
+    # Computed here from HEURISTIC gaps and optical constants, so no stronger than those inputs.
     _DEFAULT_PROVENANCE: ClassVar[Dict[str, ProvenanceTag]] = {
         "default_stack_layers": ProvenanceTag.ASSUMED,
         "include_rear_ir_cell": ProvenanceTag.ASSUMED,
         "maturity_case_assumptions": ProvenanceTag.ASSUMED,
-        "radiative_2l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "radiative_3l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "radiative_3l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
+        "radiative_2l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "radiative_3l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "radiative_3l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
         "path0_si_mono_pce_percent": ProvenanceTag.ASSUMED,
         "path0_si_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.ASSUMED,
         "path0_utility_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
         "path0_rooftop_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_top_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_top_ff": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_2l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_3l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "stretch_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "stretch_top_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "stretch_2l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "stretch_3l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_top_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_bot_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_bot_mono_voc_v": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_2l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "ceiling_3l_mono_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "gap_sens_2l_mono_low_percent": ProvenanceTag.COMPUTED_HERE,
-        "gap_sens_2l_mono_high_percent": ProvenanceTag.COMPUTED_HERE,
-        "gap_sens_3l_mono_low_percent": ProvenanceTag.COMPUTED_HERE,
-        "gap_sens_3l_mono_high_percent": ProvenanceTag.COMPUTED_HERE,
-        "path1_3l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
+        "demonstrated_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "demonstrated_top_voc_v": ProvenanceTag.HEURISTIC,
+        "demonstrated_top_ff": ProvenanceTag.HEURISTIC,
+        "demonstrated_2l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "demonstrated_3l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "stretch_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "stretch_top_voc_v": ProvenanceTag.HEURISTIC,
+        "stretch_2l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "stretch_3l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "ceiling_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "ceiling_top_voc_v": ProvenanceTag.HEURISTIC,
+        "ceiling_bot_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "ceiling_bot_mono_voc_v": ProvenanceTag.HEURISTIC,
+        "ceiling_2l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "ceiling_3l_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "gap_sens_top_shift_ev": ProvenanceTag.COMPUTED_HERE,
+        "gap_sens_bottom_shift_ev": ProvenanceTag.COMPUTED_HERE,
+        "gap_sens_2l_mono_low_percent": ProvenanceTag.HEURISTIC,
+        "gap_sens_2l_mono_high_percent": ProvenanceTag.HEURISTIC,
+        "gap_sens_3l_mono_low_percent": ProvenanceTag.HEURISTIC,
+        "gap_sens_3l_mono_high_percent": ProvenanceTag.HEURISTIC,
+        "path1_3l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
         "path1_module_cost_usd_m2": ProvenanceTag.ASSUMED,
-        "path1_utility_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path1_rooftop_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path2_2l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
+        "path1_utility_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "path1_rooftop_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "path2_2l_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
         "path2_module_cost_usd_m2": ProvenanceTag.ASSUMED,
-        "demonstrated_path2_utility_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "demonstrated_path2_rooftop_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path2_utility_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path2_rooftop_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path3_2t_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.COMPUTED_HERE,
+        "demonstrated_path2_utility_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "demonstrated_path2_rooftop_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "path2_utility_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "path2_rooftop_lcoe_cents_kwh": ProvenanceTag.HEURISTIC,
+        "path3_2t_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.ASSUMED,
         "path3_module_cost_usd_m2": ProvenanceTag.ASSUMED,
-        "path3_utility_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE,
-        "path4_bipv_window_pce_percent": ProvenanceTag.COMPUTED_HERE,
+        "path3_utility_lcoe_cents_kwh": ProvenanceTag.ASSUMED,
+        "path4_bipv_window_pce_percent": ProvenanceTag.ASSUMED,
         "path4_dgu_cost_usd_m2": ProvenanceTag.ASSUMED,
-        "utility_breakeven_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "rooftop_breakeven_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
-        "optics_only_breakeven_top_pce_percent": ProvenanceTag.COMPUTED_HERE,
+        "si_band_transmittance_fraction": ProvenanceTag.HEURISTIC,
+        "filtered_si_mono_pce_percent": ProvenanceTag.HEURISTIC,
+        "path2_filtered_si_bif20_equivalent_power_density_mw_cm2": ProvenanceTag.HEURISTIC,
+        "utility_breakeven_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "rooftop_breakeven_top_pce_percent": ProvenanceTag.HEURISTIC,
+        "optics_only_breakeven_top_pce_percent": ProvenanceTag.HEURISTIC,
         "rouard_ceiling_2l_diff_percent": ProvenanceTag.COMPUTED_HERE,
     }
 
     pair_id: str
+    # Reasons the modelled stack could not be built as described; its efficiencies do not include them.
+    device_flags: List[str] = Field(default_factory=list)
     top_mp_id: str
     top_formula: str
     bottom_mp_id: str
@@ -804,6 +836,8 @@ class Phase11BRealisticCommercializationDossier(_ProvenanceTaggedModel):
     ceiling_bot_mono_voc_v: Optional[float] = None
     ceiling_2l_mono_pce_percent: float
     ceiling_3l_mono_pce_percent: Optional[float] = None
+    gap_sens_top_shift_ev: float
+    gap_sens_bottom_shift_ev: float
     gap_sens_2l_mono_low_percent: float
     gap_sens_2l_mono_high_percent: float
     gap_sens_3l_mono_low_percent: Optional[float] = None
@@ -823,6 +857,9 @@ class Phase11BRealisticCommercializationDossier(_ProvenanceTaggedModel):
     path3_utility_lcoe_cents_kwh: float
     path4_bipv_window_pce_percent: float
     path4_dgu_cost_usd_m2: float
+    si_band_transmittance_fraction: float
+    filtered_si_mono_pce_percent: float
+    path2_filtered_si_bif20_equivalent_power_density_mw_cm2: float
     utility_breakeven_top_pce_percent: float
     rooftop_breakeven_top_pce_percent: float
     optics_only_breakeven_top_pce_percent: float

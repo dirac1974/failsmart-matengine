@@ -123,7 +123,7 @@ A further 68 compounds are parked (critical elements, far from the hull, or larg
 |---|---|
 | DEEP_DEFECT_HEURISTIC | 1 |
 | HEAVY_CARRIER_MASS_HEURISTIC | 13 |
-| HIGH_ELEMENT_COST | 16 |
+| HIGH_ELEMENT_COST | 11 |
 | HIGH_TEMPERATURE_ROUTE_EXPECTED | 34 |
 | ION_MIGRATION_HEURISTIC | 5 |
 | LOW_DIMENSIONAL_ORIENTATION_REQUIRED | 13 |
@@ -171,6 +171,7 @@ Refreshing the compound list needs a free Materials Project key ([next-gen.mater
 |---|---|
 | [`docs/WORK_ORDER.md`](docs/WORK_ORDER.md) | Open tasks and their order |
 | [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) | Decisions and the reasons for them |
+| [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md): modelling shortcuts that are known and not fixed
 | [`docs/MATERIAL_EVALUATION_RULES.md`](docs/MATERIAL_EVALUATION_RULES.md) | What evidence may do what |
 | [`docs/GAP_CALIBRATION.md`](docs/GAP_CALIBRATION.md) | The gap estimate and its error |
 | [`docs/LESSONS_LEARNED.md`](docs/LESSONS_LEARNED.md) | Mistakes found and how they are prevented |
