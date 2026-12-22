@@ -1598,8 +1598,9 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
             # 12. Stage 5 optical SLME / sub-gap transmittance gate
             # The optical thresholds never reject; they flag when the gap is measured or computed.
-            # mp-22982 (CuBiS2) has a measured gap of 1.65 eV in data/gap_benchmark.csv.
-            d_opt = build_live_mp_candidate_dossier(cache_by_id["mp-22982"], priors, ledger)
+            # mp-23041 (SbSI) has a measured gap of 2.05 eV in data/gap_benchmark.csv. This was mp-22982
+            # (CuBiS2) until the audit of 2026-12-22 could not verify its 1.65 eV.
+            d_opt = build_live_mp_candidate_dossier(cache_by_id["mp-23041"], priors, ledger)
             self.assertEqual(d_opt["electronics"]["gap_basis"], "LITERATURE")
             self.assertTrue(d_opt["optical_flag_applies"])
             self.assertEqual(d_opt["status"], "PROMOTED")
@@ -1856,7 +1857,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         self.assertEqual(violations, [], f"T2 false-method-label violations:\n" + "\n".join(violations))
 
     def test_27_t4_gap_calibration_and_literature_gate(self):
-        """T4: Verify data/finalist_literature.json, data/gap_benchmark.csv (>=50 compounds), docs/GAP_CALIBRATION.md, and error bars."""
+        """T4: Verify data/finalist_literature.json, data/gap_benchmark.csv (>=44 compounds), docs/GAP_CALIBRATION.md, and error bars."""
         import csv
         from pathlib import Path
 
@@ -1900,15 +1901,17 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             ):
                 self.assertIn(k, entry, f"{req_id} missing key {k} in finalist_literature.json")
 
-        self.assertAlmostEqual(fins_by_id["mp-22982"]["measured_optical_gap_ev"], 1.65, places=2)
+        # 1.65 eV until the audit of 2026-12-22: no opened source supports it as a measurement.
+        self.assertIsNone(fins_by_id["mp-22982"]["measured_optical_gap_ev"])
         self.assertTrue(fins_by_id["mp-22982"]["corresponds_to_synthesised_phase"])
         self.assertFalse(fins_by_id["mp-861911"]["corresponds_to_synthesised_phase"])
 
-        # 2. Verify gap_benchmark.csv (>= 50 matched MP rows with citations)
+        # 2. Verify gap_benchmark.csv (matched MP rows with citations; 50 until the audit of
+        # 2026-12-22 removed six, see data/gap_benchmark_audit.json)
         with open(csv_path, "r", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         matched_rows = [r for r in rows if r["mp_status"] == "matched"]
-        self.assertGreaterEqual(len(matched_rows), 50, f"Expected >= 50 matched rows in gap_benchmark.csv, got {len(matched_rows)}")
+        self.assertGreaterEqual(len(matched_rows), 44, f"Expected >= 44 matched rows in gap_benchmark.csv, got {len(matched_rows)}")
         for r in matched_rows:
             self.assertTrue(r["mp_id"].startswith("mp-"), f"Invalid mp_id in benchmark row: {r}")
             self.assertGreater(float(r["measured_gap_ev"]), 0.0)
@@ -1926,8 +1929,8 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertIn(el["gap_basis"], ("HEURISTIC", "LITERATURE", "COMPUTED_HERE"))
             if el["gap_basis"] == "HEURISTIC":
                 # sigma is the leave-one-out RMSE in data/gap_model.json
-                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.44, places=2)
-                self.assertLessEqual(el["window_probability"], 0.18)
+                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.43, places=2)  # 0.44 before the audit of 2026-12-22
+                self.assertLessEqual(el["window_probability"], 0.185)  # ceiling: 0.180 at 0.44 eV, 0.184 at 0.43 eV
             self.assertGreater(el["window_probability"], 0.0)
 
     def test_28_t8_requirements_tea_and_device_model_remediation(self):

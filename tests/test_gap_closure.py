@@ -54,7 +54,8 @@ def test_c1_committed_gap_model_matches_a_fresh_fit():
     for k in ("c0", "c1", "c2"):
         assert committed["coefficients"][k] == pytest.approx(fresh["coefficients"][k], abs=1e-4)
     assert committed["sigma_ev"] == pytest.approx(fresh["sigma_ev"], abs=1e-9)
-    assert committed["n_benchmark"] == fresh["n_benchmark"] >= 50
+    # At least 50 until the audit of 2026-12-22 removed six rows (data/gap_benchmark_audit.json).
+    assert committed["n_benchmark"] == fresh["n_benchmark"] >= 44
 
 
 def test_c2_error_bar_is_leave_one_out_rmse_not_mae():
@@ -88,16 +89,54 @@ def test_c3_pipeline_uses_the_calibrated_model_for_estimated_gaps():
 def test_c4_measured_gap_overrides_the_estimate():
     """C4: an entry with a measured gap uses it, and is judged on it."""
     recs = _records_by_id()
-    cubis2 = recs["mp-22982"]
-    assert cubis2["electronics"]["gap_basis"] == "LITERATURE"
-    assert cubis2["electronics"]["gap_est_indirect_ev"] == pytest.approx(1.65, abs=0.01)
-    # 1.65 +/- 0.10 eV touches the window at 1.75. Until task V2 this entry was rejected by a modelled
-    # absorption limit; that limit now only flags (rule R2).
-    assert cubis2["status"] == "PROMOTED"
-    assert "LOW_MODELLED_ABSORPTION" in cubis2["screening_flags"]
+    # This test used mp-22982 (CuBiS2, 1.65 eV) until the audit of 2026-12-22 found no opened source for
+    # that value (data/gap_benchmark_audit.json). SbSI covers the same case, and CuBiS2 must now be estimated.
+    sbsi = recs["mp-23041"]
+    assert sbsi["electronics"]["gap_basis"] == "LITERATURE"
+    assert sbsi["electronics"]["gap_est_indirect_ev"] == pytest.approx(2.05, abs=0.01)
+    # 2.05 +/- 0.10 eV touches the window at 1.95; the modelled absorption limit only flags (rule R2).
+    assert sbsi["status"] == "PROMOTED"
+    assert "LOW_MODELLED_ABSORPTION" in sbsi["screening_flags"]
+    assert recs["mp-22982"]["electronics"]["gap_basis"] == "HEURISTIC"
     cusbse2 = recs["mp-20331"]
     assert cusbse2["electronics"]["gap_basis"] == "LITERATURE"
     assert cusbse2["primary_failure_mode"] == "BANDGAP_OUT_OF_WINDOW"
+
+
+def test_c4b_only_verified_measured_gaps_are_served_or_reject():
+    """Audit of 2026-12-22: an unverified or non-measured gap never stands in for a measurement."""
+    import csv
+
+    from failsmart_matengine import gap_model
+
+    audit = json.loads((ROOT / "data" / "gap_benchmark_audit.json").read_text(encoding="utf-8"))["rows"]
+    with open(ROOT / "data" / "gap_benchmark.csv", newline="", encoding="utf-8") as fh:
+        rows = {r["mp_id"] or r["formula"]: r for r in csv.DictReader(fh)}
+    for key, row in rows.items():
+        assert row["verification"] in ("CONFIRMED", "SECOND_HAND", "UNVERIFIED"), key
+    for key, entry in audit.items():
+        assert (key in rows) == entry["in_benchmark"], key
+        if entry["verdict"] in ("NOT_MEASURED", "WRONG_PHASE"):
+            assert key not in rows, key
+        if key in rows:
+            assert float(rows[key]["measured_gap_ev"]) == pytest.approx(entry["value_now_ev"]), key
+            if entry["verdict"] != "WRONG_VALUE":
+                assert rows[key]["verification"] == entry["verdict"], key
+
+    verified = {k for k, r in rows.items() if r["verification"] in ("CONFIRMED", "SECOND_HAND") and r["mp_id"]}
+    gap_model.clear_caches()
+    assert set(gap_model.measured_gap_table()) == verified
+    unverified = next(r for r in rows.values() if r["verification"] == "UNVERIFIED")
+    stoich = json.loads(unverified["stoichiometry_json"])
+    resolved = gap_model.resolve_gap(unverified["mp_id"], float(unverified["mp_pbe_gap_ev"]), stoich)
+    assert resolved["basis"] != "LITERATURE"
+
+    for cid, rec in _records_by_id().items():
+        el = rec.get("electronics") or {}
+        if el.get("gap_basis") == "LITERATURE":
+            assert cid in verified, cid
+        if rec.get("primary_failure_mode") == "BANDGAP_OUT_OF_WINDOW":
+            assert el["gap_basis"] == "COMPUTED_HERE" or cid in verified, cid
 
 
 def test_c5_optical_thresholds_never_reject_an_estimated_gap():
