@@ -77,7 +77,7 @@ The older decks in `outputs/mp_live_qe_decks/` use a mesh of 1 or 2 in every dir
 Inside Ubuntu, with conda or miniforge:
 
 ```
-conda create -n qe --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy
+conda create -n qe --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
 conda activate qe
 ```
 

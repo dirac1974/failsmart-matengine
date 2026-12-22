@@ -7,5 +7,7 @@ python -m failsmart_matengine.dft_slice prepare "$id" --level "$level" --out res
 d="results/${id}_$level"
 if [ "$rest" != "$level" ]; then sed -i "s/ $level.nscf:[a-z_]*//" "$d/run.sh"; fi
 cat "$d/README.txt"
-timeout 2940 bash "$d/run.sh" --start || echo "FAILED or stopped by the time limit"
+timeout 2940 bash "$d/run.sh" --start ; rc=$?
 tail -n 25 "$d"/*.out
+[ $rc = 0 ] || echo "FAILED or stopped by the time limit (exit $rc)"
+exit $rc

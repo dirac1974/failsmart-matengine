@@ -114,6 +114,27 @@ def load_structure(entry_id: str) -> Dict[str, Any]:
     raise KeyError(f"{entry_id}: no structure in {CACHE_JSON.name} or {CONTROLS_JSON.name}")
 
 
+def standard_primitive(struct: Dict[str, Any], symprec: float = 0.01) -> Dict[str, Any]:
+    """Same crystal in spglib's standard primitive cell.
+
+    Reduced cells of centred lattices have vectors of unequal length that symmetry relates. pw.x then
+    picks real-space grids that break the symmetry, and hybrid runs stop ("rotation not compatible with FFT grid").
+    """
+    import spglib
+
+    species = sorted({s[0] for s in struct["sites"]})
+    cell = (struct["lattice"], [s[1:] for s in struct["sites"]], [species.index(s[0]) for s in struct["sites"]])
+    std = spglib.standardize_cell(cell, to_primitive=True, no_idealize=False, symprec=symprec)
+    if std is None:
+        raise ValueError(f"{struct['id']}: spglib could not standardise the cell")
+    lat, pos, num = std
+    ratio = len(cell[2]) // len(num)
+    if Counter({k: v * ratio for k, v in Counter(num.tolist()).items()}) != Counter(cell[2]):
+        raise ValueError(f"{struct['id']}: the standard cell has another composition")
+    return {**struct, "lattice": [[float(x) for x in v] for v in lat],
+            "sites": [[species[n], *[float(x) % 1.0 for x in p]] for p, n in zip(pos, num)]}
+
+
 def _reciprocal_lengths(lattice: Sequence[Sequence[float]]) -> np.ndarray:
     return np.linalg.norm(2.0 * math.pi * np.linalg.inv(np.array(lattice, dtype=float)).T, axis=1)
 
@@ -124,6 +145,21 @@ def k_mesh(lattice: Sequence[Sequence[float]], spacing: float, even: bool = True
         n = max(1, math.ceil(b / spacing - 1e-6))
         out.append(n + n % 2 if even else n)
     return tuple(out)  # type: ignore[return-value]
+
+
+def symmetric_mesh(struct: Dict[str, Any], mesh: Sequence[int]) -> Tuple[int, int, int]:
+    """The mesh itself if the crystal's symmetry maps it onto itself, else the cube of its largest division."""
+    import spglib
+
+    species = sorted({s[0] for s in struct["sites"]})
+    sym = spglib.get_symmetry((struct["lattice"], [s[1:] for s in struct["sites"]],
+                               [species.index(s[0]) for s in struct["sites"]]), symprec=0.01)
+    n = np.array(mesh)
+    for w in sym["rotations"]:
+        m = np.rint(np.linalg.inv(w).T).astype(int)  # action on reciprocal coordinates
+        if np.any((m * n[:, None]) % n[None, :]):
+            return (int(n.max()),) * 3
+    return tuple(int(x) for x in n)  # type: ignore[return-value]
 
 
 def q_mesh(lattice: Sequence[Sequence[float]], k: Sequence[int], spacing: float = HYBRID_SPACING) -> Tuple[int, int, int]:
@@ -254,7 +290,7 @@ def prepare(
     files: List[Path] = []
     folders: List[Path] = []
     for entry_id in ids:
-        s = load_structure(entry_id)
+        s = standard_primitive(load_structure(entry_id))
         folder = Path(out_dir) / f"{entry_id}_{level}"
         folder.mkdir(parents=True, exist_ok=True)
         folders.append(folder)
@@ -266,14 +302,14 @@ def prepare(
             steps.append((name, _pseudo_set(lv)))
 
         if level == "hse_nosoc":
-            mesh = tuple(k or k_mesh(s["lattice"], HYBRID_SPACING, even=False))
-            q = tuple(nq or q_mesh(s["lattice"], mesh))
+            mesh = tuple(k or symmetric_mesh(s, k_mesh(s["lattice"], HYBRID_SPACING, even=False)))
+            q = tuple(nq or symmetric_mesh(s, q_mesh(s["lattice"], mesh)))
             add("pbesol_nosoc", "scf", mesh)
             add("hse_nosoc", "scf", mesh, q)
             mesh_note = f"k-mesh {mesh}, exchange mesh {q}"
         else:
-            mesh = tuple(k or k_mesh(s["lattice"], SCF_SPACING))
-            dense = tuple(k_dense or k_mesh(s["lattice"], DENSE_SPACING))
+            mesh = tuple(k or symmetric_mesh(s, k_mesh(s["lattice"], SCF_SPACING)))
+            dense = tuple(k_dense or symmetric_mesh(s, k_mesh(s["lattice"], DENSE_SPACING)))
             add(level, "scf", mesh)
             add(level, "nscf", dense)
             mesh_note = f"k-mesh {mesh} self-consistent, {dense} for the gap"

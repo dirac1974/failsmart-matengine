@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install pw.x
         run: |
-          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
           echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
       - name: Keep the pseudopotential archives between jobs
         uses: actions/cache@v4

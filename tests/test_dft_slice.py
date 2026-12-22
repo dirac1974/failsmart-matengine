@@ -177,3 +177,12 @@ def test_committed_control_results_are_labelled():
     for e in json.loads(p.read_text(encoding="utf-8"))["results"].values():
         assert e["usable_as_candidate_gap"] is (e["gap_level"] == "HYBRID_PLUS_SOC_SHIFT")
         assert all(r["output_sha256"] and r["input_sha256"] for r in e["runs"])
+
+
+def test_meshes_respect_the_lattice_symmetry():
+    """AgGaS2 (body-centred): the first runs with a reduced cell and unequal grids stopped in pw.x."""
+    s = dft.standard_primitive(dft.load_structure("mp-5342"))
+    lengths = [sum(x * x for x in v) ** 0.5 for v in s["lattice"]]
+    assert max(lengths) - min(lengths) < 1e-6
+    assert dft.symmetric_mesh(s, (3, 3, 4)) == (4, 4, 4)
+    assert dft.symmetric_mesh(dft.standard_primitive(dft.load_structure("mp-23072")), (4, 4, 2)) == (4, 4, 2)
