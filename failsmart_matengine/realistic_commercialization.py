@@ -42,6 +42,9 @@ from .schemas import (
 
 V_TH_300K = 0.02585199
 
+# LITERATURE: Pearson, Inorg. Chem. 27, 734 (1988), doi:10.1021/ic00277a030
+# All 16 values checked on 2026-12-22 against the tabulation of that paper at
+# https://www.knowledgedoor.com/2/elements_handbook/pearson_absolute_electronegativity.html
 MULLIKEN_CHI_EV: Dict[str, float] = {
     "Bi": 4.69,
     "Sb": 4.85,
@@ -53,6 +56,12 @@ MULLIKEN_CHI_EV: Dict[str, float] = {
     "O": 7.54,
     "S": 6.22,
     "Se": 5.89,
+    "Zn": 4.45,
+    "Ba": 2.4,
+    "Sr": 2.0,
+    "Cl": 8.30,
+    "Br": 7.59,
+    "I": 6.76,
 }
 
 

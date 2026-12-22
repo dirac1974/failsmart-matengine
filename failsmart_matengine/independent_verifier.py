@@ -1985,6 +1985,9 @@ def independently_verify_phase10_bifacial_and_string_dossier(
 # 11b. Independent Phase 11 (v8.0) Realistic Synthesis, Contact Alignment & 4-Path Commercialization Verifier
 # =============================================================================
 
+# LITERATURE: Pearson, Inorg. Chem. 27, 734 (1988), doi:10.1021/ic00277a030
+# All 16 values checked on 2026-12-22 against the tabulation of that paper at
+# https://www.knowledgedoor.com/2/elements_handbook/pearson_absolute_electronegativity.html
 _MULLIKEN_CHI_EV: Dict[str, float] = {
     "Bi": 4.69,
     "Sb": 4.85,
@@ -1996,6 +1999,12 @@ _MULLIKEN_CHI_EV: Dict[str, float] = {
     "O": 7.54,
     "S": 6.22,
     "Se": 5.89,
+    "Zn": 4.45,
+    "Ba": 2.4,
+    "Sr": 2.0,
+    "Cl": 8.30,
+    "Br": 7.59,
+    "I": 6.76,
 }
 
 _V_TH_P11: float = 0.02585199
@@ -2019,27 +2028,32 @@ def independently_verify_phase11a_synthesis_and_contacts(
     present_stoich = {el: cnt for el, cnt in stoichiometry.items() if cnt > 0}
     n_tot = float(max(1, sum(present_stoich.values())))
 
-    chi_comp = math.exp(
-        sum(cnt * math.log(_MULLIKEN_CHI_EV.get(el, 4.50)) for el, cnt in present_stoich.items())
-        / n_tot
-    )
-    delta_e_lp = 1.65 * float(present_stoich.get("Bi", 0) + present_stoich.get("Sb", 0)) / n_tot
+    # No default electronegativity: with an unknown element, everything that depends on the
+    # contact estimate is None ("not evaluated"), as in realistic_commercialization.
+    contacts_evaluated = all(el in _MULLIKEN_CHI_EV for el in present_stoich)
+    cbm = vbm = cbo_tio2 = cbo_sno2 = vbo_niox = best_cbo = v_contact = None
+    best_etl = "not evaluated"
+    if contacts_evaluated:
+        chi_comp = math.exp(
+            sum(cnt * math.log(_MULLIKEN_CHI_EV[el]) for el, cnt in present_stoich.items()) / n_tot
+        )
+        delta_e_lp = 1.65 * float(present_stoich.get("Bi", 0) + present_stoich.get("Sb", 0)) / n_tot
 
-    cbm = -chi_comp + delta_e_lp + 0.5 * float(eg_ind_ev)
-    vbm = -chi_comp + delta_e_lp - 0.5 * float(eg_ind_ev)
+        cbm = -chi_comp + delta_e_lp + 0.5 * float(eg_ind_ev)
+        vbm = -chi_comp + delta_e_lp - 0.5 * float(eg_ind_ev)
 
-    cbo_tio2 = -4.20 - cbm
-    cbo_sno2 = -4.35 - cbm
-    vbo_niox = vbm + 5.30
+        cbo_tio2 = -4.20 - cbm
+        cbo_sno2 = -4.35 - cbm
+        vbo_niox = vbm + 5.30
 
-    if abs(cbo_tio2) <= abs(cbo_sno2):
-        best_etl = "TiO2"
-        best_cbo = cbo_tio2
-    else:
-        best_etl = "SnO2"
-        best_cbo = cbo_sno2
+        if abs(cbo_tio2) <= abs(cbo_sno2):
+            best_etl = "TiO2"
+            best_cbo = cbo_tio2
+        else:
+            best_etl = "SnO2"
+            best_cbo = cbo_sno2
 
-    v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
+        v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
 
     if len(present_stoich) >= 4 and ("Cu" in present_stoich and "Sn" in present_stoich):
         v_antisite = 0.110
@@ -2061,33 +2075,38 @@ def independently_verify_phase11a_synthesis_and_contacts(
         + 0.55 * float(present_stoich.get("Ag", 0))
     ) / n_tot
 
-    raw_sps = (
-        92.0
-        - 0.90 * float(mp_gga_hull_mev_per_atom)
-        + 10.0 * min(0.80, float(anion_chempot_window_ev))
-        + 8.0 * min(0.50, float(min_cation_chempot_window_ev))
-        - 0.25 * abs(float(rxn_in2o3_mev_per_atom))
-        - 0.50 * abs(float(rxn_sno2_mev_per_atom))
-        - 95.0 * s_crit
-        - 110.0 * v_antisite
-        - 25.0 * v_contact
-    )
-    sps = float(np.clip(raw_sps, 0.0, 100.0))
+    sps = None
+    if contacts_evaluated:
+        raw_sps = (
+            92.0
+            - 0.90 * float(mp_gga_hull_mev_per_atom)
+            + 10.0 * min(0.80, float(anion_chempot_window_ev))
+            + 8.0 * min(0.50, float(min_cation_chempot_window_ev))
+            - 0.25 * abs(float(rxn_in2o3_mev_per_atom))
+            - 0.50 * abs(float(rxn_sno2_mev_per_atom))
+            - 95.0 * s_crit
+            - 110.0 * v_antisite
+            - 25.0 * v_contact
+        )
+        sps = float(np.clip(raw_sps, 0.0, 100.0))
+
+    def _r4(value: Optional[float]) -> Optional[float]:
+        return None if value is None else round(float(value), 4)
 
     res: Dict[str, Any] = {
-        "cbm_vs_vacuum_ev": round(float(cbm), 4),
-        "vbm_vs_vacuum_ev": round(float(vbm), 4),
-        "cbo_vs_tio2_ev": round(float(cbo_tio2), 4),
-        "cbo_vs_sno2_ev": round(float(cbo_sno2), 4),
-        "vbo_vs_niox_ev": round(float(vbo_niox), 4),
+        "cbm_vs_vacuum_ev": _r4(cbm),
+        "vbm_vs_vacuum_ev": _r4(vbm),
+        "cbo_vs_tio2_ev": _r4(cbo_tio2),
+        "cbo_vs_sno2_ev": _r4(cbo_sno2),
+        "vbo_vs_niox_ev": _r4(vbo_niox),
         "recommended_etl_barrier": best_etl,
-        "best_cbo_ev": round(float(best_cbo), 4),
-        "contact_voltage_penalty_v": round(float(v_contact), 4),
+        "best_cbo_ev": _r4(best_cbo),
+        "contact_voltage_penalty_v": _r4(v_contact),
         "antisite_voltage_penalty_v": round(float(v_antisite), 4),
         "ribbon_orientation_factor": round(float(f_orient), 4),
         "critical_mineral_index": round(float(s_crit), 4),
         "has_critical_mineral": bool(any(el in stoichiometry for el in ("In", "Ga", "Ag"))),
-        "synthesis_practicality_score_100": round(float(sps), 2),
+        "synthesis_practicality_score_100": None if sps is None else round(float(sps), 2),
     }
 
     sig_payload = {k: v for k, v in res.items() if k != "sha256_digest"}
