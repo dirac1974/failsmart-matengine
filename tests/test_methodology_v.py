@@ -225,7 +225,6 @@ def test_seed_positive_controls_are_sourced():
 WEAK_MODES = {m for m, reg in mc.GATE_REGISTRY.items() if not reg["may_reject"]}
 
 
-@pytest.mark.xfail(strict=True, reason=f"V2 {OPEN_V}")
 def test_v2_no_candidate_is_rejected_on_weak_evidence():
     summary = _summary()
     audit = mc.gate_audit(summary)
@@ -272,7 +271,6 @@ def test_v4_the_top_window_is_a_recorded_owner_decision():
     assert isinstance(decision["keep_bottom_layer"], bool)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V5 {OPEN_V}")
 def test_v5_published_hybrid_gaps_were_tested_before_use():
     from failsmart_matengine import gap_model
 
@@ -292,7 +290,6 @@ def test_v5_published_hybrid_gaps_were_tested_before_use():
         assert gap_model.published_hybrid_gap_table()[some_id]["gap_ev"] == table["entries"][some_id]["gap_ev"]
 
 
-@pytest.mark.xfail(strict=True, reason=f"V6 {OPEN_V}")
 def test_v6_the_pipeline_queue_is_ordered_by_expected_results_per_unit_cost():
     summary = _summary()
     shortlist = summary["ranked_shortlist"]
@@ -305,7 +302,6 @@ def test_v6_the_pipeline_queue_is_ordered_by_expected_results_per_unit_cost():
     assert shortlist["queue_cost_exponent"] == mc.RULES_V["cost_exponent"]
 
 
-@pytest.mark.xfail(strict=True, reason=f"V7 {OPEN_V}")
 def test_v7_temperature_rule_of_thumb_is_labelled_and_the_deficit_formula_reported():
     from failsmart_matengine.schemas import ProvenanceTag, RealWorldLCOEStressTestReport
 
@@ -321,7 +317,6 @@ def test_v7_temperature_rule_of_thumb_is_labelled_and_the_deficit_formula_report
         assert isinstance(s["temperature_flags"], list)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V8 {OPEN_V}")
 def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error():
     rows = _rows("band_edge_benchmark.csv")
     assert len(rows) >= 10
@@ -345,7 +340,6 @@ def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error(
         assert d["contact_alignment_class"] == expected
 
 
-@pytest.mark.xfail(strict=True, reason=f"V9 {OPEN_V}")
 def test_v9_mitigations_are_records_with_sources_not_multipliers():
     from failsmart_matengine import failure_evidence as fe
 

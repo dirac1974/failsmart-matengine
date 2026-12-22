@@ -4,7 +4,9 @@ This module is the single place the pipeline gets a band gap from. For a
 Materials Project entry it returns the best available value, in this order:
 
 1. ``LITERATURE``    a measured optical gap for that exact entry
-                     (``data/gap_benchmark.csv``, rows with an ``mp_id``).
+                     (``data/gap_benchmark.csv``, rows with an ``mp_id`` whose
+                     ``verification`` is CONFIRMED or SECOND_HAND; the evidence
+                     is in ``data/gap_benchmark_audit.json``).
 2. ``COMPUTED_HERE`` a first-principles gap computed with the DFT run kit
                      (``data/dft_results.json``, written by ``dft_slice collect``).
 3. ``HEURISTIC``     the calibrated correction to the Materials Project PBE gap
@@ -44,12 +46,15 @@ WINDOWS: Dict[str, Tuple[float, float]] = {
     "BOTTOM_IR_075EV": (0.70, 0.85),
 }
 
+# Only a gap whose source was opened and supports it is served as measured, because a measured gap
+# can reject a compound. Other benchmark rows stay in the fit only.
+SERVED_VERIFICATIONS = ("CONFIRMED", "SECOND_HAND")
+
 # Error bars (eV, one standard deviation) by basis.
 # ASSUMED: spread between reported optical gaps of the same compound (method, temperature, film vs crystal).
 SIGMA_LITERATURE_EV = 0.10
-# ASSUMED until the DFT controls are run: typical hybrid-functional error for these chemistries.
-# `dft_slice collect` replaces it with the error measured on the control compounds.
-SIGMA_DFT_DEFAULT_EV = 0.25
+# LITERATURE: RMSE of one-shot screened-hybrid gaps against 116 measured gaps (Kim et al., Sci. Data 7, 387, 2020). Replaced by the run kit's own controls once they exist.
+SIGMA_DFT_DEFAULT_EV = 0.36
 
 
 # ----------------------------------------------------------------------------
@@ -109,6 +114,7 @@ def load_benchmark(path: Path = BENCHMARK_CSV) -> List[Dict[str, Any]]:
                     "measured": float(r["measured_gap_ev"]),
                     "doi": r.get("source_doi", ""),
                     "url": r.get("source_url", ""),
+                    "verification": (r.get("verification") or "UNVERIFIED").strip(),
                 }
             )
     return rows
@@ -195,10 +201,12 @@ def predict_gap(pbe_gap_ev: float, stoich: Dict[str, float], eps_inf: Optional[f
 
 @lru_cache(maxsize=1)
 def measured_gap_table() -> Dict[str, Dict[str, Any]]:
-    """Measured optical gaps keyed by Materials Project id (LITERATURE)."""
+    """Verified measured optical gaps keyed by Materials Project id (LITERATURE)."""
     table: Dict[str, Dict[str, Any]] = {}
     if BENCHMARK_CSV.exists():
         for r in load_benchmark():
+            if r["verification"] not in SERVED_VERIFICATIONS:
+                continue
             table[r["mp_id"]] = {"gap_ev": r["measured"], "doi": r["doi"], "url": r["url"], "formula": r["formula"]}
     return table
 
@@ -219,8 +227,32 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     }
 
 
+@lru_cache(maxsize=1)
+def measured_polymorph_table() -> Dict[str, Tuple[str, float]]:
+    """Measured gaps keyed by reduced formula, so a different polymorph can be flagged.
+
+    With several measured polymorphs the first by id is shown: one is enough to say that this
+    composition has been measured.
+    """
+    from pymatgen.core import Composition
+
+    table: Dict[str, Tuple[str, float]] = {}
+    for mp_id, row in sorted(measured_gap_table().items()):
+        table.setdefault(Composition(row["formula"]).reduced_formula, (mp_id, round(float(row["gap_ev"]), 2)))
+    return table
+
+
+def measured_polymorph(mp_id: str, stoich: Dict[str, float]) -> Optional[Tuple[str, float]]:
+    """(id, measured gap) of another polymorph of this composition, or None."""
+    from pymatgen.core import Composition
+
+    hit = measured_polymorph_table().get(Composition(stoich).reduced_formula)
+    return hit if hit and hit[0] != mp_id else None
+
+
 def clear_caches() -> None:
     load_model.cache_clear()
+    measured_polymorph_table.cache_clear()
     measured_gap_table.cache_clear()
     dft_gap_table.cache_clear()
 
@@ -239,6 +271,10 @@ def resolve_gap(mp_id: str, pbe_gap_ev: float, stoich: Dict[str, float], eps_inf
             source=measured["doi"] or measured["url"],
         )
         return out
+
+    polymorph = measured_polymorph(mp_id, stoich)
+    if polymorph:
+        out.update(measured_polymorph_mp_id=polymorph[0], measured_polymorph_gap_ev=polymorph[1])
 
     dft = dft_gap_table().get(mp_id)
     if dft:
@@ -276,7 +312,30 @@ def within_one_sigma(gap_ev: float, sigma_ev: float, layer: str) -> bool:
     return (lo - sigma_ev) <= gap_ev <= (hi + sigma_ev)
 
 
+def refresh_benchmark_estimates(path: Path = BENCHMARK_CSV) -> None:
+    """Rewrite the fitted and leave-one-out estimate columns of the benchmark for the current rows."""
+    rows = load_benchmark(path)
+    x = np.array([_design_row(r["pbe"], r["stoich"]) for r in rows], dtype=float)
+    pbe = np.array([r["pbe"] for r in rows], dtype=float)
+    target = np.array([r["measured"] for r in rows], dtype=float) - pbe
+    fitted = np.maximum(0.0, pbe + x @ _nnls(x, target))
+    held_out = np.maximum(0.0, pbe + target + _cv_errors(x, target, list(range(len(rows)))))
+    by_id = {r["mp_id"]: (f, h) for r, f, h in zip(rows, fitted, held_out)}
+    with open(path, newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        fields, table = list(reader.fieldnames or []), list(reader)
+    for row in table:
+        if row["mp_id"].strip() in by_id:
+            f, h = by_id[row["mp_id"].strip()]
+            row["refit_gap_est_ev"], row["loocv_gap_est_ev"] = str(round(float(f), 3)), str(round(float(h), 3))
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+
+
 def main() -> None:
+    refresh_benchmark_estimates()
     model = fit_from_benchmark()
     MODEL_JSON.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
     clear_caches()

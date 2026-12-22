@@ -1,0 +1,60 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-1105202 (Ba2BiInSe5) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: Cmc2_1 (#36) | nat = 18
+&CONTROL
+  calculation = 'scf',
+  prefix = 'ba2biinse5',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 18,
+  ntyp = 4,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Ba     137.3270  Ba_ONCV_PBE_FR-1.2.upf
+  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
+  In     114.8180  In_ONCV_PBE_FR-1.2.upf
+  Se      78.9600  Se_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      9.97104506      0.00000000      0.00000000
+     -9.00944894      4.27218556      0.00000000
+      0.00000000      0.00000000     13.42813400
+ATOMIC_POSITIONS (crystal)
+  Ba     0.38681500    0.61318500    0.14588100
+  Ba     0.61318500    0.38681500    0.64588100
+  Ba     0.62815000    0.37185000    0.01975500
+  Ba     0.37185000    0.62815000    0.51975500
+  In     0.94079700    0.05920300    0.88827600
+  In     0.05920300    0.94079700    0.38827600
+  Bi     0.28267900    0.71732100    0.80898800
+  Bi     0.71732100    0.28267900    0.30898800
+  Se     0.78345900    0.21654100    0.66361200
+  Se     0.21654100    0.78345900    0.16361200
+  Se     0.00339300    0.99660700    0.05747800
+  Se     0.99660700    0.00339300    0.55747800
+  Se     0.45412000    0.54588000    0.77607800
+  Se     0.54588000    0.45412000    0.27607800
+  Se     0.14178000    0.85822000    0.83025300
+  Se     0.85822000    0.14178000    0.33025300
+  Se     0.81252700    0.18747300    0.96409800
+  Se     0.18747300    0.81252700    0.46409800
+K_POINTS automatic
+  2 2 2 0 0 0

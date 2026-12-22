@@ -1,0 +1,53 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: CAND-A06 (BiZnOSCl) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: P4/nmm (#129) | nat = 10
+&CONTROL
+  calculation = 'scf',
+  prefix = 'biznoscl',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 10,
+  ntyp = 5,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 1,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
+  Zn      65.4090  Zn_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+  O       15.9994  O_ONCV_PBE_FR-1.2.upf
+  Cl      35.4530  Cl_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      6.66559748      0.00000000      0.00000000
+      0.00000000      6.66559748      0.00000000
+      0.00000000      0.00000000      8.52856632
+ATOMIC_POSITIONS (crystal)
+  Zn     0.75000000    0.25000000    0.50000000
+  Zn     0.25000000    0.75000000    0.50000000
+  Bi     0.25000000    0.25000000    0.98975122
+  Bi     0.75000000    0.75000000    0.01024878
+  S      0.75000000    0.25000000    0.00000000
+  S      0.25000000    0.75000000    0.00000000
+  Cl     0.25000000    0.25000000    0.25122541
+  Cl     0.75000000    0.75000000    0.74877459
+  O      0.25000000    0.25000000    0.64201348
+  O      0.75000000    0.75000000    0.35798652
+K_POINTS automatic
+  4 4 3 0 0 0

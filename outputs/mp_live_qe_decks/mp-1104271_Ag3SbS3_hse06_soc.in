@@ -1,0 +1,55 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-1104271 (Ag3SbS3) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: R3c (#161) | nat = 14
+&CONTROL
+  calculation = 'scf',
+  prefix = 'ag3sbs3',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 14,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 1, nqx2 = 1, nqx3 = 1,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Ag     107.8682  Ag_ONCV_PBE_FR-1.2.upf
+  Sb     121.7600  Sb_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      7.27511820      0.00000000     -2.20962289
+     -2.98040569      6.63660506     -2.20962289
+      0.00000000      0.00000000      7.60327403
+ATOMIC_POSITIONS (crystal)
+  Ag     0.95320600    0.46008400    0.88052100
+  Ag     0.38052100    0.96008400    0.45320600
+  Ag     0.88052100    0.95320600    0.46008400
+  Ag     0.45320600    0.38052100    0.96008400
+  Ag     0.46008400    0.88052100    0.95320600
+  Ag     0.96008400    0.45320600    0.38052100
+  Sb     0.40170000    0.40170000    0.40170000
+  Sb     0.90170000    0.90170000    0.90170000
+  S      0.68254700    0.57450900    0.32273300
+  S      0.82273300    0.07450900    0.18254700
+  S      0.32273300    0.68254700    0.57450900
+  S      0.18254700    0.82273300    0.07450900
+  S      0.57450900    0.32273300    0.68254700
+  S      0.07450900    0.18254700    0.82273300
+K_POINTS automatic
+  3 3 3 0 0 0

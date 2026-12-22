@@ -1,0 +1,37 @@
+# Known limitations of the device and cost models
+
+Found in the physics review of 2026-12-22 and left in place. The numbers were measured on commit `3a50129` by
+separate review scripts, except where a line says otherwise. The device models select nothing: they run on a few
+example pairs after the screen.
+
+| Area | Limitation | Size of the effect |
+|---|---|---|
+| Silicon cell | Absorption near the band edge is about four times too low: 203 per cm at 800 nm, against 850 per cm in Green 2008 (doi 10.1016/j.solmat.2008.06.009). There is no Auger recombination, so the open-circuit voltage is 0.805 V. An opened paper (par.nsf.gov/servlets/purl/10281907) describes measured values just over 0.760 V | The two errors partly cancel. Correcting both, with coherent top-cell absorption, moved the best three-layer stack from 43.05 % to 42.69 % and its bottom cell from 5.19 % to 4.41 % |
+| Absorption of new compounds | Every compound gets the same absorption constants, so the modelled efficiency (SLME) depends only on the gap. The offset between direct and indirect gap is a placeholder of 0.01 or 0.04 eV | At 1.8 eV that choice alone gives 26.00 % or 24.82 % |
+| Ion migration | The second migration heuristic never fails anything | Its minimum over 100 compounds is 0.871 eV against a limit of 0.65 eV. That includes four compounds the first heuristic puts at 0.49 to 0.52 eV |
+| Water stability | The field called "Pourbaix" is a lookup by composition. It contains no pH and no potential | Four distinct values occur. Treat `AQUEOUS_LEACHING_HEURISTIC` as a reminder, not a result |
+| Cost effectiveness ratio (CER) and capital intensity (MCIW) | CER is multiplied by the number of layers. MCIW divides by a power gain clamped to one millionth of a watt when the stack does not beat 22 % silicon | Plain silicon at zero added cost scores 2.0 and 3.0 instead of 1. MCIW returns 6.8 million USD per W at 20 % efficiency |
+| Reflection over the day | The "hemispheric" average uses arbitrary weights and stops at 60 degrees | Reported 3.33 %. An isotropic average from 0 to 90 degrees gives 7.52 % |
+
+## How to read the device results
+
+- **LCOE in `real_world_lcoe_stress_test_stacks` and the Phase 10 dossiers is a radiative ceiling.** In the first,
+  silicon alone uses the same optics and diode model. Neither is a forecast for a product.
+- **Degradation is an assumption**, 0.50 % per year by default, with 1 % and 2 % reported beside it. Nothing in this
+  project can predict it.
+- **`device_flags` lists reasons a stack cannot be built as modelled.** The efficiencies and costs next to it do not
+  include those losses. In the run committed with this file all 16 example stacks carry the strip flag.
+- **A bottom cell with a few tens of millivolts still gets a string count** in the hundreds. Contact and interconnect
+  losses between its cells are not modelled, and the fill-factor formula is not reliable at such low voltage.
+- **The second code path (`independent_verifier.py`) tests optics and integration only.** The loss chain, LCOE,
+  string matching and image-charge energy have one copy each, tested in `tests/test_device_and_cost_physics.py`.
+  Material constants are the same on both sides, so agreement says nothing about them.
+
+## Duplicates and doubtful entries in the queue
+
+Found by the literature check of 2026-12-22 (`data/literature_checks.json`); not corrected in the ranking.
+
+- mp-16988 and mp-17322 are mirror images of one Cu2SrSnS4 structure and are counted twice.
+- mp-1208730 (Sr3Sn2S7) is a predicted structure; a 2026 synthesis found another one.
+- The Cu3SbS3 entry is the form stable below -9 C. The measured 1.7 eV belongs to the room-temperature form.
+- BiSI is used at 1.67 eV, from a film that was 87% BiSI. A phase-pure film gave 1.57 eV.

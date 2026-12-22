@@ -1,0 +1,49 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-675977 (AgBiS2) | Target: BOTTOM_IR_075EV
+! Space Group: Cc (#9) | nat = 8
+&CONTROL
+  calculation = 'scf',
+  prefix = 'agbis2',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 8,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 1,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Ag     107.8682  Ag_ONCV_PBE_FR-1.2.upf
+  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      5.14883140      0.00000000      2.25540818
+     -0.97729034      5.05523178      2.25540818
+      0.00000000      0.00000000      7.01200625
+ATOMIC_POSITIONS (crystal)
+  Ag     0.75820100    0.49954400    0.49726700
+  Ag     0.49954400    0.75820100    0.99726700
+  Bi     0.00221200    0.25532500    0.99737700
+  Bi     0.25532500    0.00221200    0.49737700
+  S      0.99981800    0.74619900    0.99260400
+  S      0.48243100    0.24450300    0.00895700
+  S      0.74619900    0.99981800    0.49260400
+  S      0.24450300    0.48243100    0.50895700
+K_POINTS automatic
+  4 4 3 0 0 0

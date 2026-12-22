@@ -86,9 +86,18 @@ GATE_REGISTRY: Dict[str, Dict[str, Any]] = {
     # when the gap behind it is the calibrated estimate (gap_basis == HEURISTIC).
     "BANDGAP_OUT_OF_WINDOW_ESTIMATED": {
         "tier": T1, "may_reject": False, "replace_with": "LOW_WINDOW_PROBABILITY", "owner": "V2",
-        "basis": "calibrated estimate with a 0.44 eV error bar, more than one error bar outside "
+        "basis": "calibrated estimate with its own error bar, more than one error bar outside "
                  "the window. Such an entry still has up to a 0.09 chance of being inside, against "
                  "0.18 for the best-placed estimate: lower priority, not grounds to reject.",
+    },
+    # Emitted only when the masses or the defect level were computed here or measured (task G4).
+    "HEAVY_CARRIER_MASS_COMPUTED": {
+        "tier": "T4_COMPUTED_HERE", "may_reject": True, "replace_with": None, "owner": None,
+        "basis": "carrier masses computed here or measured, above the 0.80 m0 or Frohlich 5.0 limit",
+    },
+    "DEEP_SRH_DEFECT_COMPUTED": {
+        "tier": "T4_COMPUTED_HERE", "may_reject": True, "replace_with": None, "owner": None,
+        "basis": "defect level computed here or measured, deeper than 0.15 eV",
     },
     "ELASTIC_INSTABILITY": {
         "tier": T1, "may_reject": False, "replace_with": "SOFT_LATTICE", "owner": "V2",

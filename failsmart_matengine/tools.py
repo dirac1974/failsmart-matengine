@@ -181,7 +181,7 @@ def stage2_evaluate_stability(cand: CandidateMaterial) -> StabilityReport:
             "bulk_modulus_gpa": base_tag,
             "shear_modulus_gpa": base_tag,
             "omega_min_heuristic_thz": base_tag,
-            "debye_temperature_k": ProvenanceTag.COMPUTED_HERE,
+            "debye_temperature_k": ProvenanceTag.HEURISTIC,
             "ion_migration_barrier_ev": base_tag,
         },
     )
@@ -197,7 +197,7 @@ def stage3_evaluate_synthesis_and_speciation(
     return SynthesisRouteReport(**res)
 
 
-_GATE_A_DATA: Dict[str, Dict[str, Any]] = {
+_SYNTHETIC_FIXTURE_GATE_A_DATA: Dict[str, Dict[str, Any]] = {
     "CAND-A01": {"hmix": 8.2,  "seg": "LOW",  "tco_rxn": -18.0, "notes": "Ordered PbFCl-type [Bi2O2]2+ / [Cu2S2]2- layers prevent anion unmixing; stable on ITO/FTO."},
     "CAND-A02": {"hmix": 11.4, "seg": "LOW",  "tco_rxn": -24.0, "notes": "Distinct Wyckoff sites for O2-, S2-, and Cl- (size/charge mismatch) lock against photo-segregation."},
     "CAND-A03": {"hmix": 14.8, "seg": "LOW",  "tco_rxn": -31.0, "notes": "3D Cu2SbS2Cl corner-sharing chalcohalide network shows low mixing enthalpy and clean SnO2/ITO interface."},
@@ -248,8 +248,8 @@ def gate_a_adversarial_audit(
     cand: CandidateMaterial, stab: StabilityReport, synth: SynthesisRouteReport
 ) -> AdversarialAuditReport:
     """Agent 6 (adversarial_critic): Pre-DFT Red-Team Veto Gate."""
-    is_fixture = cand.candidate_id in _GATE_A_DATA
-    d = _GATE_A_DATA.get(cand.candidate_id) or _infer_ood_gate_a(cand)
+    is_fixture = cand.candidate_id in _SYNTHETIC_FIXTURE_GATE_A_DATA
+    d = _SYNTHETIC_FIXTURE_GATE_A_DATA.get(cand.candidate_id) or _infer_ood_gate_a(cand)
     polaron_flag = cand.structural_dimensionality in ("0D-Isolated", "1D-Chain")
     tco_ok = d["tco_rxn"] > -100.0
     seg_ok = d["hmix"] < 35.0

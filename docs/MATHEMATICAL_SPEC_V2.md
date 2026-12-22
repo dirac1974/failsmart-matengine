@@ -313,7 +313,7 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
      $$N_a = \max\!\left(1, \left\lceil \frac{10.0}{a} \right\rceil\right), \quad N_b = \max\!\left(1, \left\lceil \frac{10.0}{b} \right\rceil\right), \quad N_c = \max\!\left(1, \left\lceil \frac{10.0}{c} \right\rceil\right)$$
      yielding supercell site count $N_{\text{super}} = N_a N_b N_c N_{\text{unit}}$ and minimum periodic image separation $L_{\min} = \min(N_a a, N_b b, N_c c) \ge 10.0\text{ \AA}$.
    * Isotropic point-charge electrostatic finite-size correction estimate (Madelung constant $\alpha_{\text{M}} = 2.8373$ for cubic-equivalent volume $L_{\text{eff}} = \Omega_{\text{super}}^{1/3}$):
-     $$E_{\text{img}}(q) = \frac{q^2 \alpha_{\text{M}} \cdot 14.399645}{\varepsilon_0 \cdot L_{\text{eff}}}\text{ [eV]}$$
+     $$E_{\text{img}}(q) = \frac{q^2 \alpha_{\text{M}} \cdot 14.399645}{2\,\varepsilon_0 \cdot L_{\text{eff}}}\text{ [eV]}$$
      evaluated at $q = \pm 1, \pm 2$.
 
 ### 9.3 Phase 9C — Oblique-Incidence ($0^\circ\text{–}60^\circ$) S/P-Polarized Coherent TMM, Operating Temperature ($25^\circ\text{C}\text{–}65^\circ\text{C}$), and 25-Year Arrhenius LCOE Stress-Test
@@ -340,10 +340,8 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
    * Total 4T stack efficiency at $45^\circ\text{C}$ (NOCT) and $65^\circ\text{C}$ (desert peak) is $\eta_{\text{4T}}(T_{\text{C}}) = \eta_{\text{top}}(T_{\text{C}}) + \eta_{\text{Si}}(T_{\text{C}}) + \eta_{\text{bot}}(T_{\text{C}})$, with effective stack temperature coefficient:
      $$\beta_{\text{4T,rel}} = \frac{\eta_{\text{4T}}(65^\circ\text{C}) - \eta_{\text{4T}}(25^\circ\text{C})}{40.0 \cdot \eta_{\text{4T}}(25^\circ\text{C})} \times 100\text{ [\%/K]}$$
 
-3. **25-Year Arrhenius Ion-Migration Reliability & Real-World LCOE ($\$/\text{kWh}$ and $\text{cents/kWh}$):**
-   * Given the closed-form migration barrier heuristic $E_{\text{mig}}^{\text{heur}}\text{ [eV]}$ of the limiting subcell (`limiting_emig_heuristic_ev = min(E_mig_top, E_mig_bot)`; NEB not run), the annual kinetic + environmental degradation rate $r_{\text{deg}}\text{ [yr}^{-1}\text{]}$ at field temperature $T_{\text{field}} = 318.15\text{ K}$ ($45^\circ\text{C}$) is:
-     $$r_{\text{deg}} = 0.0035 + 0.0010 \cdot \exp\!\left(-\frac{E_{\text{mig}}^{\text{heur}} - 0.65}{k_{\text{B}} T_{\text{field}}}\right)$$
-     *(For immobile lattices with $E_{\text{mig}}^{\text{heur}} \ge 0.99\text{ eV}$, the exponential ionic drift term vanishes to $< 10^{-8}\text{ yr}^{-1}$, locking degradation at the $0.35\%/\text{yr}$ glass-encapsulated baseline and retaining $91.60\%$ of initial power at Year 25).*
+3. **Assumed Degradation & 25-Year LCOE at the Radiative Ceiling ($\$/\text{kWh}$ and $\text{cents/kWh}$):**
+   * The annual degradation rate $r_{\text{deg}}$ is an ASSUMED input: $0.50\%/\text{yr}$ for a tandem and $0.45\%/\text{yr}$ for silicon, with $1\%$ and $2\%/\text{yr}$ reported as a sweep. It is not derived from the migration heuristic.
    * **25-Year Discounted LCOE ($r_{\text{disc}} = 6.0\%$, Solar Resource $Y_0 = 1800\text{ kWh/kW}_{\text{p}}\text{/yr} = 1.80\text{ kWh/W}_{\text{p}}\text{/yr}$, Inverter/Electronics BOS $C_{\text{BOS,power}} = \$0.22/\text{W}_{\text{p}}$, O&M $C_{\text{OM}} = \$2.50/\text{m}^2/\text{yr}$):**
      * Initial installed CAPEX ($\$/\text{m}^2$) for a stack with module cost $C_{\text{mod}}\text{ [\$/m}^2\text{]}$ and nameplate power $P_{\text{m2}} = 10 \cdot \eta(25^\circ\text{C})\text{ [W}_{\text{p}}\text{/m}^2\text{]}$:
        $$\text{CAPEX}_{\text{m2}} = C_{\text{mod}} + C_{\text{BOS,area}} + C_{\text{BOS,power}} \cdot P_{\text{m2}}$$
@@ -353,11 +351,11 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
        $$\text{OM}_{\text{disc,25yr}} = \sum_{t=1}^{25} \frac{2.50}{(1.0 + 0.06)^t}\text{ [\$/m}^2\text{]}$$
      * Levelized Cost of Energy (in $\text{cents/kWh}$):
        $$\text{LCOE}_{\text{cents/kWh}} = 100.0 \times \frac{\text{CAPEX}_{\text{m2}} + \text{OM}_{\text{disc,25yr}}}{E_{\text{disc,25yr}}}$$
-     *(Compared directly against standalone $22.0\%$ single-junction c-Si baseline $\text{LCOE}_{\text{Si,ref}}$ under identical $45^\circ\text{C}$ NOCT and $0.45\%/\text{yr}$ c-Si degradation).*
+     *(Compared against silicon alone computed with the same silicon absorptance and diode model under the same AM1.5G light, so both sides are radiative ceilings.)*
 
 ---
 
-## 10. Phase 10 Engineering Extensions: 2D Thickness & Graded-ARC Global Optimization (10A), Bifacial Albedo Harvesting (10B), and SPICE Subcell $J\text{–}V$ String Architecture (10C) (v7.0)
+## 10. Phase 10 Engineering Extensions: 2D Thickness & Graded-ARC Global Optimization (10A), Bifacial Albedo Harvesting (10B), and Subcell $J\text{–}V$ String Architecture (10C) (v7.0)
 
 ### 10.1 Phase 10A — 2D Thickness & Graded-ARC Global Coherent Optimization
 1. **7-Layer Coherent Stack Parameter Space ($2^4 = 16$ Full-Factorial Design Grid):**
@@ -385,7 +383,7 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
      $$P_{\text{bif,eq}}(R_{\text{albedo}}) = P_{\text{top}}^* + P_{\text{Si}}^*(R_{\text{albedo}}) + P_{\text{bot}}^*(R_{\text{albedo}})\text{ [mW/cm}^2\text{]}$$
      $$P_{\text{sqft}}(R_{\text{albedo}}) = 10.0 \cdot P_{\text{bif,eq}}(R_{\text{albedo}}) \cdot 0.09290304\text{ [W/ft}^2\text{]}$$
      $$\text{Gain}_{\text{bifacial},20\%}(\%) = \frac{P_{\text{bif,eq}}(0.20) - P_{\text{bif,eq}}(0.00)}{P_{\text{bif,eq}}(0.00)} \times 100$$
-   * **25-Year Bifacial Radiative LCOE at $R_{\text{albedo}} = 0.20$:** Evaluated using the exact Section 9.3 discounted 25-year LCOE formula (`_compute_lcoe_cents_kwh`) with $P_{\text{m2,bifacial}} = 10.0 \cdot \text{round}(P_{\text{bif,eq}}(0.20), 2)\text{ [W}_{\text{p}}\text{/m}^2\text{]}$, active layer material costs scaled to the optimized thicknesses $(d_{\text{top}}^* / d_{1,0})\cdot C_{\text{raw,top}}$ and $(d_{\text{bot}}^* / d_{3,0})\cdot C_{\text{raw,bot}}$, NOCT derating factor $f_{\text{NOCT,3L}}$, and Arrhenius degradation rate $r_{\text{deg}}$ (whilst keeping nameplate inverter/power BOS scaled to $P_{\text{m2,bifacial}}$).
+   * **25-Year Bifacial Radiative LCOE at $R_{\text{albedo}} = 0.20$:** Evaluated using the exact Section 9.3 discounted 25-year LCOE formula (`compute_lcoe_cents_kwh`) with $P_{\text{m2,bifacial}} = 10.0 \cdot \text{round}(P_{\text{bif,eq}}(0.20), 2)\text{ [W}_{\text{p}}\text{/m}^2\text{]}$, active layer material costs scaled to the optimized thicknesses $(d_{\text{top}}^* / d_{1,0})\cdot C_{\text{raw,top}}$ and $(d_{\text{bot}}^* / d_{3,0})\cdot C_{\text{raw,bot}}$, NOCT derating factor $f_{\text{NOCT,3L}}$, and the assumed degradation rate $r_{\text{deg}}$ (whilst keeping nameplate inverter/power BOS scaled to $P_{\text{m2,bifacial}}$).
 
 ### 10.3 Phase 10C — Subcell $J\text{–}V$ Operating-Point (`J_sc`, `V_oc`, `FF`, `V_mp`), `"demonstrated"` Maturity-Case String Matching & ITO Strip Sheet-Resistance Check
 1. **Exact Subcell $J\text{–}V$ Operating Point Decomposition:**
@@ -394,9 +392,10 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
    * Given a standard $N_{\text{Si}} = 72$-cell crystalline silicon string with bus voltage $V_{\text{bus,Si}} = N_{\text{Si}} \cdot V_{\text{mp,Si}}^{(\text{case})}$, the integer series cell count $N_{\text{top}}$ for parallel DC-bus coupling is computed from the operating voltage $V_{\text{mp,top}}^{(\text{case})}$ of the selected maturity case (not the radiative voltage):
      $$N_{\text{top}} = \text{int}\!\left(\text{round}\!\left(\frac{72 \cdot V_{\text{mp,Si}}^{(\text{case})}}{V_{\text{mp,top}}^{(\text{case})}}\right)\right)$$
      (When `include_rear_ir_cell = False`, $N_{\text{bot}} = \text{None}$; when `include_rear_ir_cell = True`, $N_{\text{bot}} = \text{int}(\text{round}(72\cdot V_{\text{mp,Si}}^{(\text{case})} / V_{\text{mp,bot}}^{(\text{case})}))$.)
-   * **ITO Strip Sheet-Resistance Power Loss Check:** For a standard module width $W_{\text{mod}} = 100.0\text{ cm}$ divided into $N_{\text{top}}$ monolithically scribed strips of active width $w_{\text{top}} = (W_{\text{mod}} / N_{\text{top}})\cdot f_{\text{ap,scen}}\text{ [cm]}$ on $R_{\text{sh,ITO}} = 12.0\text{ }\Omega/\square$ front ITO, the fractional lateral sheet-resistance power loss is:
-     $$\left(\frac{\Delta P}{P}\right)_{\text{top}}(\%) = \frac{1}{3}\,\frac{(J_{\text{mp,top}}^{(\text{case})} / 1000.0) \cdot R_{\text{sh,ITO}} \cdot w_{\text{top}}^2}{V_{\text{mp,top}}^{(\text{case})}} \times 100$$
-     A strip design is flagged as feasible (`strip_width_feasible = True`) iff $w_{\text{top}} \ge 0.40\text{ cm}$ and $(\Delta P / P)_{\text{top}} \le 2.0\%$ (and similarly for the bottom cell when `include_rear_ir_cell = True`).
+   * A cell whose losses exceed its voltage delivers no power and has no string: $N = \text{None}$ and a `device_flags` entry.
+   * **ITO Strip Sheet-Resistance Power Loss Check:** For a $200\text{ cm}$ module divided into $N_{\text{top}}$ strips of width $w_{\text{top}} = 200 / N_{\text{top}}\text{ [cm]}$ on $15\text{ }\Omega/\square$ ITO, the fractional loss is:
+     $$\left(\frac{\Delta P}{P}\right)_{\text{top}}(\%) = \frac{1}{3}\,\frac{(J_{\text{top}}^{(\text{case})} / 1000.0) \cdot 15 \cdot w_{\text{top}}^2}{V_{\text{mp,top}}^{(\text{case})}} \times 100$$
+     The strip is feasible (`strip_width_feasible = True`) when the loss is at most $3\%$. Otherwise `device_flags` carries `TOP_STRIP_RESISTIVE_LOSS_INFEASIBLE`; the reported efficiencies and LCOE do not include the loss.
 
 ---
 
@@ -428,7 +427,7 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
    * **Synthesis & Commercialization Practicality Score ($\text{SPS} \in [0, 100]$):**
      $$\text{SPS} = \text{clip}\!\Big(92.0 - 0.90\,E_{\text{hull,GGA}} + 10.0\,\min(0.80, \Delta\mu_{\text{anion}}) + 8.0\,\min(0.50, \Delta\mu_{\text{cation,min}}) - 0.25\,|\Delta E_{\text{rxn,In2O3}}| - 0.50\,|\Delta E_{\text{rxn,SnO2}}| - 95.0\,S_{\text{crit}} - 110.0\,\Delta V_{\text{antisite}} - 25.0\,\Delta V_{\text{contact}},\; 0.0,\; 100.0\Big)$$
 
-### 11.2 Phase 11B — Realistic Non-Radiative SRH Device Model (`demonstrated`, `stretch`, `ceiling`) vs. Radiative Ceiling & $\pm 0.15\text{ eV}$ Gap Sensitivity ($N=15$ Pairs)
+### 11.2 Phase 11B — Realistic Non-Radiative SRH Device Model (`demonstrated`, `stretch`, `ceiling`) vs. Radiative Ceiling & Gap Sensitivity ($N=15$ Pairs)
 1. **Realistic Thin-Film Subcell Operating Solver ($T = 300\text{ K}$, $V_{\text{th}} = 0.02585199\text{ V}$):**
    * Evaluated at Phase 10 optimal thicknesses $(d_{\text{MgF}_2}^*, d_{\text{TiO}_2}^*, d_{\text{top}}^*, d_{\text{bot}}^*)$ across 3 non-radiative External Radiative Efficiency ($\text{ERE}$) maturity tiers (each tagged `ASSUMED` with literature citations):
      * **`"demonstrated"` (Demonstrated Pnictogen Chalcogenide Baseline):** $\text{ERE} = 10^{-9}$, $f_{\text{ap,scen}} = 0.90$, $R_s = 3.2\text{ }\Omega\cdot\text{cm}^2$, $\alpha_{\text{def}} = 1.00$, fill-factor cap $\text{FF}_{\text{cap}} = 0.73$ (`ASSUMED`; Wang et al., *Adv. Energy Mater.* 12, 2200736, 2022, DOI: `10.1002/aenm.202200736`; Kondrotas et al., *Adv. Energy Mater.* 8, 1703055, 2018, DOI: `10.1002/aenm.201703055`).
@@ -448,7 +447,8 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
      with $\text{FF}_{\text{Si,real}}$ evaluated identically with $\max(0.50, \dots)$ bounds.
    * **Path 0 Standalone Commodity Bifacial c-Si Baseline:** Monofacial $\Phi_{\text{Si,mono}} = \Phi_{\text{sun}}$ (`22.94%`) and $20\%$ ground-albedo bifacial-equivalent power density $\Phi_{\text{Si,bif20}} = \Phi_{\text{sun}}\cdot(1.0 + 0.20\times 0.80)$ (`26.65 mW/cm²`) absorbed with $0.98\,f_{\text{abs,Si,2L}}$.
    * Under the `"demonstrated"` case ($\text{ERE} = 10^{-9}$, $\text{FF} \le 0.73$), the 2-layer stack (`demonstrated_2l_mono_pce_percent` $\approx 19.90\%\text{–}19.91\%$) reports lower efficiency than standalone silicon (`22.94%`), matching measured chalcogenide tandems.
-3. **Band-Gap Uncertainty Sensitivity ($\delta E_g = \pm 0.15\text{ eV}$) & Default 2-Layer Architecture:**
+3. **Band-Gap Uncertainty Sensitivity & Default 2-Layer Architecture:**
+   * The range is evaluated at $E_g$, $E_g \pm 0.5\sigma$ and $E_g \pm \sigma$, where $\sigma$ is each entry's own `gap_error_bar_ev`.
    * The 2-layer stack (`Top + c-Si`) is the default configuration (`include_rear_ir_cell = False`); 3-layer rear IR subcell fields are set to `None` unless `include_rear_ir_cell = True` is explicitly passed.
 
 ### 11.3 Phase 11C — Realistic Industrial Fab Cost & Inverted Techno-Economic Requirements (`requirements_tea.py`)
@@ -461,7 +461,7 @@ For both 2-Layer ($\eta = \eta_{\text{2L}}, N=2, \Delta C = \Delta C_{\text{2L}}
 2. **Inverted Techno-Economic Break-Even Requirements (`requirements_tea.py`):**
    * **Optics-Only Break-Even Top-Cell Efficiency ($\eta_{\text{top,BE}}^{\text{optics}}$):** Filtering standalone c-Si with a top cell of sub-bandgap transmittance $T_{\text{sub}} \in (0, 1]$ reduces c-Si power from $\approx 24.5\%$ to $\approx 13.1\,T_{\text{sub}}\%$, so the top cell must exceed:
      $$\eta_{\text{top,BE}}^{\text{optics}}(T_{\text{sub}}) = 24.5 - 13.1\,T_{\text{sub}}\text{ [\%]}$$
-     ($12.972\%$ at $T_{\text{sub}} = 0.88$).
+     ($12.972\%$ at $T_{\text{sub}} = 0.88$). This line and the figures below use ASSUMED silicon constants and serve the standalone report only. A stack dossier uses silicon alone minus filtered silicon, both computed from its own optics.
    * **25-Year LCOE Break-Even Top-Cell Efficiency ($\eta_{\text{top,BE}}^{\text{LCOE}}$):** Solving $\text{LCOE}_{\text{2L}}(\eta_{\text{top}}, T_{\text{sub}}, \Delta C_{\text{mod}}, r_{\text{deg,2L}}) = \text{LCOE}_{\text{Si,0}}$ yields the exact break-even top-cell efficiency:
      * At $T_{\text{sub}} = 0.88$, $\Delta C_{\text{mod}} = +\$23.88/\text{m}^2$, $r_{\text{deg,2L}} = 0.50\%/\text{yr}$: $\eta_{\text{top,BE}}^{\text{utility}} = 15.72\%$ (matching $\text{LCOE}_{\text{Si,0}} = 4.246\text{ cents/kWh}$) and $\eta_{\text{top,BE}}^{\text{rooftop}} = 14.02\%$ (matching $\text{LCOE}_{\text{Si,0}} = 6.802\text{ cents/kWh}$).
    * **Allowable Added Module Cost per Efficiency Point ($\text{d}(\Delta C_{\text{mod}})/\text{d}(\Delta\eta_{\text{sys}})$):**

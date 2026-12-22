@@ -54,7 +54,8 @@ def test_c1_committed_gap_model_matches_a_fresh_fit():
     for k in ("c0", "c1", "c2"):
         assert committed["coefficients"][k] == pytest.approx(fresh["coefficients"][k], abs=1e-4)
     assert committed["sigma_ev"] == pytest.approx(fresh["sigma_ev"], abs=1e-9)
-    assert committed["n_benchmark"] == fresh["n_benchmark"] >= 50
+    # At least 50 until the audit of 2026-12-22 removed six rows (data/gap_benchmark_audit.json).
+    assert committed["n_benchmark"] == fresh["n_benchmark"] >= 44
 
 
 def test_c2_error_bar_is_leave_one_out_rmse_not_mae():
@@ -88,13 +89,54 @@ def test_c3_pipeline_uses_the_calibrated_model_for_estimated_gaps():
 def test_c4_measured_gap_overrides_the_estimate():
     """C4: an entry with a measured gap uses it, and is judged on it."""
     recs = _records_by_id()
-    cubis2 = recs["mp-22982"]
-    assert cubis2["electronics"]["gap_basis"] == "LITERATURE"
-    assert cubis2["electronics"]["gap_est_indirect_ev"] == pytest.approx(1.65, abs=0.01)
-    assert cubis2["status"] == "REJECTED"
+    # This test used mp-22982 (CuBiS2, 1.65 eV) until the audit of 2026-12-22 found no opened source for
+    # that value (data/gap_benchmark_audit.json). SbSI covers the same case, and CuBiS2 must now be estimated.
+    sbsi = recs["mp-23041"]
+    assert sbsi["electronics"]["gap_basis"] == "LITERATURE"
+    assert sbsi["electronics"]["gap_est_indirect_ev"] == pytest.approx(2.05, abs=0.01)
+    # 2.05 +/- 0.10 eV touches the window at 1.95; the modelled absorption limit only flags (rule R2).
+    assert sbsi["status"] == "PROMOTED"
+    assert "LOW_MODELLED_ABSORPTION" in sbsi["screening_flags"]
+    assert recs["mp-22982"]["electronics"]["gap_basis"] == "HEURISTIC"
     cusbse2 = recs["mp-20331"]
     assert cusbse2["electronics"]["gap_basis"] == "LITERATURE"
     assert cusbse2["primary_failure_mode"] == "BANDGAP_OUT_OF_WINDOW"
+
+
+def test_c4b_only_verified_measured_gaps_are_served_or_reject():
+    """Audit of 2026-12-22: an unverified or non-measured gap never stands in for a measurement."""
+    import csv
+
+    from failsmart_matengine import gap_model
+
+    audit = json.loads((ROOT / "data" / "gap_benchmark_audit.json").read_text(encoding="utf-8"))["rows"]
+    with open(ROOT / "data" / "gap_benchmark.csv", newline="", encoding="utf-8") as fh:
+        rows = {r["mp_id"] or r["formula"]: r for r in csv.DictReader(fh)}
+    for key, row in rows.items():
+        assert row["verification"] in ("CONFIRMED", "SECOND_HAND", "UNVERIFIED"), key
+    for key, entry in audit.items():
+        assert (key in rows) == entry["in_benchmark"], key
+        if entry["verdict"] in ("NOT_MEASURED", "WRONG_PHASE"):
+            assert key not in rows, key
+        if key in rows:
+            assert float(rows[key]["measured_gap_ev"]) == pytest.approx(entry["value_now_ev"]), key
+            if entry["verdict"] != "WRONG_VALUE":
+                assert rows[key]["verification"] == entry["verdict"], key
+
+    verified = {k for k, r in rows.items() if r["verification"] in ("CONFIRMED", "SECOND_HAND") and r["mp_id"]}
+    gap_model.clear_caches()
+    assert set(gap_model.measured_gap_table()) == verified
+    unverified = next(r for r in rows.values() if r["verification"] == "UNVERIFIED")
+    stoich = json.loads(unverified["stoichiometry_json"])
+    resolved = gap_model.resolve_gap(unverified["mp_id"], float(unverified["mp_pbe_gap_ev"]), stoich)
+    assert resolved["basis"] != "LITERATURE"
+
+    for cid, rec in _records_by_id().items():
+        el = rec.get("electronics") or {}
+        if el.get("gap_basis") == "LITERATURE":
+            assert cid in verified, cid
+        if rec.get("primary_failure_mode") == "BANDGAP_OUT_OF_WINDOW":
+            assert el["gap_basis"] == "COMPUTED_HERE" or cid in verified, cid
 
 
 def test_c5_optical_thresholds_never_reject_an_estimated_gap():
@@ -113,11 +155,13 @@ def test_c6_shortlist_is_ranked_and_honest_about_resolution():
     for r in s["not_excluded"]:
         if r["gap_basis"] == "HEURISTIC":
             assert r["window_probability"] <= ceiling[r["target_layer"]] + 1e-4
-    known_first = [r["is_experimentally_known"] for r in sorted(
-        (r for r in s["not_excluded"] if r["gap_basis"] == "HEURISTIC"),
-        key=lambda r: s["dft_queue"].index(r["candidate_id"]),
-    )]
-    assert known_first == sorted(known_first, reverse=True), "synthesised phases must head the DFT queue"
+    # Since task V6 the class decides first: a synthesised phase that needs critical elements is
+    # parked and no longer precedes an unmade phase without them.
+    by_id = {r["candidate_id"]: r for r in s["not_excluded"]}
+    order = {"CALCULATE_FIRST": 0, "CALCULATE_NEXT": 1, "PARK": 2}
+    classes = [order[by_id[cid]["queue_class"]] for cid in s["dft_queue"]]
+    assert classes == sorted(classes)
+    assert all(by_id[c]["is_experimentally_known"] for c in s["dft_queue"] if by_id[c]["queue_class"] == "CALCULATE_FIRST")
 
 
 def test_c7_lessons_file_and_memory_instructions_exist():
@@ -133,7 +177,6 @@ def test_c7_lessons_file_and_memory_instructions_exist():
 # Open gaps (strict expected failures; remove the marker when closed)
 # ---------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason=f"G1 {OPEN}")
 def test_g1_repository_auditor_passes_without_hardcoded_live_results():
     """G1: the auditor passes and contains no pinned numbers from a past run of the live funnel."""
     proc = subprocess.run(
@@ -146,7 +189,6 @@ def test_g1_repository_auditor_passes_without_hardcoded_live_results():
         assert stale not in src, f"pinned live-run value {stale!r} still in repo_auditor.py"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G2 {OPEN}")
 def test_g2_readme_results_block_is_generated_from_outputs():
     """G2: README holds a generated results block that matches the current summary exactly."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -156,7 +198,6 @@ def test_g2_readme_results_block_is_generated_from_outputs():
     assert m.group(1) == mod.render_results_block(_summary())
 
 
-@pytest.mark.xfail(strict=True, reason=f"G3 {OPEN}")
 def test_g3_measured_polymorph_gap_is_flagged():
     """G3: a theoretical entry whose composition has a measured polymorph carries that gap as a flag."""
     rec = _records_by_id()["mp-861911"]  # Sb2OS2, C2/m theoretical; kermesite mp-28711 measured 2.04 eV
@@ -166,7 +207,6 @@ def test_g3_measured_polymorph_gap_is_flagged():
     assert el["gap_basis"] == "HEURISTIC", "a different polymorph's gap must not replace this entry's gap"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G4 {OPEN}")
 def test_g4_uncalibrated_heuristics_flag_but_never_reject():
     """G4: carrier-mass, Frohlich and defect-depth heuristics are flags, not gates."""
     flag_modes = {"HEAVY_CARRIER_MASS", "DEEP_SRH_DEFECT"}
@@ -206,7 +246,6 @@ def test_g6_gpu_ml_screen_is_optional_and_tagged():
     assert re.search(r"^ml\s*=", pyproject, re.MULTILINE), "optional dependency group 'ml' missing"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G7 {OPEN}")
 def test_g7_ci_runs_tests_and_auditor():
     """G7: continuous integration runs the test suite and the auditor."""
     wf = ROOT / ".github" / "workflows" / "ci.yml"
@@ -215,7 +254,6 @@ def test_g7_ci_runs_tests_and_auditor():
     assert "pytest" in text and "repo_auditor" in text
 
 
-@pytest.mark.xfail(strict=True, reason=f"G8 {OPEN}")
 def test_g8_v2_pilot_quarantined_as_fixtures():
     """G8 (old T9): the v2 pilot tables are labelled synthetic fixtures."""
     src = (ROOT / "failsmart_matengine" / "physics_calculators.py").read_text(encoding="utf-8")
@@ -224,7 +262,6 @@ def test_g8_v2_pilot_quarantined_as_fixtures():
     assert (ROOT / "tests" / "fixtures" / "v2_pilot").is_dir()
 
 
-@pytest.mark.xfail(strict=True, reason=f"G9 {OPEN}")
 def test_g9_failure_ledger_persists_between_runs():
     """G9 (old T11): the ledger is only reset when the caller asks (a `reset_ledger` flag, default False)."""
     import inspect

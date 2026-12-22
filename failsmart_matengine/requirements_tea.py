@@ -8,7 +8,7 @@ forecasts. Every parameter carries an explicit provenance tag (`ASSUMED` or `COM
 from __future__ import annotations
 
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from failsmart_matengine.schemas import ProvenanceTag
 
@@ -32,6 +32,8 @@ SI_BASELINE_DEG_RATE: float = 0.0045
 TANDEM_DEFAULT_DEG_RATE: float = 0.0050
 DEFAULT_ADDED_MODULE_COST_2L_USD_M2: float = 23.88  # $65.88/m^2 - $42.00/m^2 in original utility model
 
+# ASSUMED defaults for the standalone report only. They describe one ~1.8 eV reference stack and do not
+# depend on the top-cell gap, so a dossier must pass its own computed silicon powers instead.
 # Filtered c-Si contribution in Path 2 (20% ground albedo):
 # At reference sub-gap transmittance T_0 = 0.88, filtered c-Si delivers 14.78%
 # (3.725% from unobstructed rear 20% albedo + 12.5625 * T from transmitted front sub-gap light).
@@ -62,7 +64,7 @@ def compute_lcoe_cents_kwh(
     f_noct: float = NOCT_DERATING_2L,
     deg_rate: float = TANDEM_DEFAULT_DEG_RATE,
 ) -> float:
-    """Discounted 25-year LCOE (cents/kWh) matching `realistic_commercialization._compute_lcoe_11c_cents_kwh`."""
+    """Discounted 25-year LCOE (cents/kWh); the only copy of this formula."""
     p_m2 = 10.0 * equiv_power_mw_cm2
     capex_m2 = module_cost_usd_m2 + bos_area_cost_usd_m2 + POWER_SCALING_BOS_USD_PER_W * p_m2
     om_disc = _discounted_om_usd_m2()
@@ -74,26 +76,30 @@ def compute_optics_only_breakeven_top_pce(
     subgap_transmittance_fraction: float,
     si_baseline_pce_percent: float = SI_MONOFACIAL_REFERENCE_PCE_PCT,
     subgap_si_coeff_percent: float = SI_SUBGAP_CURRENT_FRACTION_COEFF_PCT,
+    filtered_si_pce_percent: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Compute optics-only monofacial break-even top-cell efficiency: `24.5 - 13.1 * T` (%).
 
     Against a 24.5% monofacial silicon baseline, a ~1.8 eV top cell blocks the >1.8 eV half of
     silicon's photocurrent and transmits fraction `T` of sub-gap photons (1.12 <= E < 1.8 eV),
-    leaving `13.1 * T` % from the silicon bottom cell.
+    leaving `13.1 * T` % from the silicon bottom cell. Pass `filtered_si_pce_percent` together with the
+    matching `si_baseline_pce_percent` to use computed silicon powers instead of that ASSUMED line.
     """
     t_clamped = max(0.0, min(1.0, float(subgap_transmittance_fraction)))
-    filtered_si_pce = subgap_si_coeff_percent * t_clamped
+    computed = filtered_si_pce_percent is not None
+    filtered_si_pce = float(filtered_si_pce_percent) if computed else subgap_si_coeff_percent * t_clamped
+    si_tag = (ProvenanceTag.COMPUTED_HERE if computed else ProvenanceTag.ASSUMED).value
     breakeven_top_pce = si_baseline_pce_percent - filtered_si_pce
     return {
-        "formula": "24.5 - 13.1 * T",
+        "formula": "silicon alone - filtered silicon" if computed else "24.5 - 13.1 * T",
         "subgap_transmittance_fraction": round(t_clamped, 4),
         "si_monofacial_baseline_pce_percent": round(si_baseline_pce_percent, 2),
         "filtered_si_bottom_pce_percent": round(filtered_si_pce, 3),
         "breakeven_top_cell_pce_percent": round(breakeven_top_pce, 3),
         "provenance": {
-            "si_monofacial_baseline_pce_percent": ProvenanceTag.ASSUMED.value,
+            "si_monofacial_baseline_pce_percent": si_tag,
             "subgap_transmittance_fraction": ProvenanceTag.ASSUMED.value,
-            "filtered_si_bottom_pce_percent": ProvenanceTag.COMPUTED_HERE.value,
+            "filtered_si_bottom_pce_percent": si_tag,
             "breakeven_top_cell_pce_percent": ProvenanceTag.COMPUTED_HERE.value,
         },
     }
@@ -104,6 +110,8 @@ def compute_lcoe_breakeven_top_pce(
     added_module_cost_usd_m2: float = DEFAULT_ADDED_MODULE_COST_2L_USD_M2,
     case: str = "utility",
     deg_rate: float = TANDEM_DEFAULT_DEG_RATE,
+    filtered_si_equiv_power_mw_cm2: Optional[float] = None,
+    si_baseline_equiv_power_mw_cm2: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Invert the 25-year LCOE equation to solve for break-even top-cell efficiency.
 
@@ -111,10 +119,17 @@ def compute_lcoe_breakeven_top_pce(
     and `deg_rate = 0.0050`:
     - Utility case (`$100/m^2` area BOS): break-even top-cell efficiency = `15.72%` (`~15.7%`).
     - Rooftop case (`$240/m^2` area BOS): break-even top-cell efficiency = `14.02%` (`~14.0%`).
+
+    Those figures use the ASSUMED silicon constants above. A dossier passes both silicon powers from its
+    own optics; giving only one would compare two different silicon cells and raises.
     """
+    if (filtered_si_equiv_power_mw_cm2 is None) != (si_baseline_equiv_power_mw_cm2 is None):
+        raise ValueError("pass both silicon powers or neither")
+    computed = filtered_si_equiv_power_mw_cm2 is not None
+    si_baseline = float(si_baseline_equiv_power_mw_cm2) if computed else PATH0_BIFACIAL_SI_EQUIV_POWER_MW_CM2
     bos_area = UTILITY_BOS_AREA_COST_USD_M2 if case.lower() == "utility" else ROOFTOP_BOS_AREA_COST_USD_M2
     lcoe_si_baseline = compute_lcoe_cents_kwh(
-        equiv_power_mw_cm2=PATH0_BIFACIAL_SI_EQUIV_POWER_MW_CM2,
+        equiv_power_mw_cm2=si_baseline,
         module_cost_usd_m2=PATH0_SI_MODULE_COST_USD_M2,
         bos_area_cost_usd_m2=bos_area,
         f_noct=NOCT_DERATING_2L,
@@ -130,7 +145,11 @@ def compute_lcoe_breakeven_top_pce(
     eta_stack_breakeven = (c_mod_stack + bos_area + om_disc) / max(1e-9, denom)
 
     t_clamped = max(0.0, min(1.0, float(subgap_transmittance_fraction)))
-    eta_si_filtered = SI_REAR_ALBEDO_20PCT_CONTRIB_MW_CM2 + SI_FRONT_SUBGAP_SLOPE_MW_CM2 * t_clamped
+    eta_si_filtered = (
+        float(filtered_si_equiv_power_mw_cm2)
+        if computed
+        else SI_REAR_ALBEDO_20PCT_CONTRIB_MW_CM2 + SI_FRONT_SUBGAP_SLOPE_MW_CM2 * t_clamped
+    )
     eta_top_breakeven = eta_stack_breakeven - eta_si_filtered
 
     return {
@@ -148,6 +167,9 @@ def compute_lcoe_breakeven_top_pce(
             "bos_area_cost_usd_m2": ProvenanceTag.ASSUMED.value,
             "added_module_cost_usd_m2": ProvenanceTag.ASSUMED.value,
             "annual_degradation_rate": ProvenanceTag.ASSUMED.value,
+            "filtered_si_equiv_power_mw_cm2": (
+                ProvenanceTag.COMPUTED_HERE if computed else ProvenanceTag.ASSUMED
+            ).value,
             "baseline_si_lcoe_cents_kwh": ProvenanceTag.COMPUTED_HERE.value,
             "breakeven_top_cell_pce_percent": ProvenanceTag.COMPUTED_HERE.value,
         },

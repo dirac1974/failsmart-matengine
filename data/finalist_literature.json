@@ -195,19 +195,25 @@
         "icsd-171052"
       ],
       "corresponds_to_synthesised_phase": true,
-      "synthesised_phase_description": "Yes. Orthorhombic Pnma emplectite (CuBiS2, 16 atoms/cell, ICSD-85134/34936/38779/171052, dE_hull = 0.0 meV/atom). However, its measured optical band gap is 1.50-1.65 eV (1.65 eV thin film in Temple et al., Phys. Chem. Chem. Phys. 2012), nearly double the old heuristic estimate of 0.85 eV, making it completely unsuitable as a 0.70-0.85 eV bottom IR scavenger.",
+      "synthesised_phase_description": "Yes. Orthorhombic Pnma emplectite (CuBiS2, 16 atoms/cell, ICSD-85134/34936/38779/171052, dE_hull = 0.0 meV/atom). Its gap is not settled: the 1.65 eV given here before 2026-12-22 could not be confirmed as a measurement in any opened source, and an opened chemical-bath study reports 2.33-2.44 eV for orthorhombic films.",
       "related_experimental_mp_id": "mp-22982",
-      "related_experimental_phase_gap_ev": 1.65,
-      "measured_optical_gap_ev": 1.65,
+      "related_experimental_phase_gap_ev": null,
+      "measured_optical_gap_ev": null,
       "reported_pv_device": null,
       "unresolved_fields": [
+        "measured_optical_gap_ev (1.65 eV withdrawn on 2026-12-22, see data/gap_benchmark_audit.json; opened reports conflict)",
         "reported_pv_device (Temple et al. 2012 evaluates CuBiS2 as a prospective thin-film absorber; no certified PV cell efficiency verified in opened sources)"
       ],
       "citations": [
         {
           "doi": "10.1039/c2cp40916j",
           "url": "https://kh.aquaenergyexpo.com/wp-content/uploads/2023/04/Structural-and-Electronic-Properties-of-CuSbS2-and-CuBiS2-Potential-Absorber-Materials-for-Thin-Film-Solar-Cells.pdf",
-          "note": "Temple, Kehoe, Scanlon & Watson (Phys. Chem. Chem. Phys. 2012, 14, 7099): Pnma emplectite CuBiS2 experimental optical absorption onset 1.65 eV (literature range 1.50-1.65 eV); HSE06 fundamental indirect gap 1.58 eV, direct gap 1.69 eV."
+          "note": "Not opened on 2026-12-22: this copy is offline and the journal page refuses access. The abstract that opened (https://eprints.hud.ac.uk/id/eprint/13517/) describes a hybrid-functional calculation."
+        },
+        {
+          "doi": "10.1515/msp-2017-0056",
+          "url": "https://reference-global.com/article/10.1515/msp-2017-0056",
+          "note": "Chemical-bath CuBiS2 films, orthorhombic: 'The optical band gap value was decreased from 2.44 eV to 2.33 eV with increasing the film thickness.'"
         }
       ],
       "provenance": {
@@ -301,13 +307,13 @@
         "icsd-428727"
       ],
       "corresponds_to_synthesised_phase": true,
-      "synthesised_phase_description": "Yes. Hexagonal P6_3/m CuBiSCl2(AlCl3) / Al2Cu2Bi2S3Cl8 (34 atoms/cell, ICSD-428727, dE_hull = 6.03 meV/atom). Listed in Table 1 of Adv. Sci. 2025 (PMC12097054) as an experimentally synthesised quaternary chalcohalide with theoretical PBE band gap 1.27 eV and experimental band gap explicitly marked unmeasured ('-').",
+      "synthesised_phase_description": "Yes. Hexagonal P6_3/m CuBiSCl2(AlCl3) / Al2Cu2Bi2S3Cl8 (34 atoms/cell, ICSD-428727, dE_hull = 6.03 meV/atom). The synthesis paper's abstract reports an optical gap of 1.6 eV from diffuse reflectance and two polytypes (R-3c and P6_3/m), without saying which one was measured. The earlier statement that no gap had been measured came from a review table and was wrong.",
       "related_experimental_mp_id": "mp-1195160",
-      "related_experimental_phase_gap_ev": null,
+      "related_experimental_phase_gap_ev": 1.6,
       "measured_optical_gap_ev": null,
       "reported_pv_device": null,
       "unresolved_fields": [
-        "measured_optical_gap_ev (Table 1 of DOI 10.1002/advs.202413131 explicitly lists Bandgap (Exp.) as '-' / not measured)",
+        "measured_optical_gap_ev (1.6 eV is reported, but the measured polytype is not stated, so it is not assigned to this entry or added to the benchmark)",
         "reported_pv_device (Table 1 of DOI 10.1002/advs.202413131 lists no photovoltaic device)"
       ],
       "citations": [
@@ -315,6 +321,11 @@
           "doi": "10.1002/advs.202413131",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12097054/",
           "note": "Adv. Sci. 2025 review of metal chalcohalides, Table 1: CuBiSCl2(AlCl3), P6_3/m, Bandgap (Exp.): -, Bandgap (Theory): 1.27 eV."
+        },
+        {
+          "doi": null,
+          "url": "https://cris.fau.de/publications/292686567",
+          "note": "Abstract, opened 2026-12-22: 'Optical bandgaps of 1.6 eV (M = Cu) and 2.2 eV (M = Ag) were deduced from diffuse reflectance measurements.'"
         }
       ],
       "provenance": {
@@ -322,7 +333,8 @@
         "mp_energy_above_hull_mev": "MP_DFT",
         "corresponds_to_synthesised_phase": "LITERATURE",
         "measured_optical_gap_ev": "LITERATURE",
-        "reported_pv_device": "LITERATURE"
+        "reported_pv_device": "LITERATURE",
+        "related_experimental_phase_gap_ev": "LITERATURE"
       }
     }
   ]

@@ -113,3 +113,43 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 **What happened:** an audit noticed that a second veto gate named in the original design did not exist, and implemented it. The gate rejected on heuristics, re-tested conditions already tested, and could not change any outcome.
 **Why it mattered:** it added code that contradicts the evaluation rules and had to be removed.
 **Check that would have caught it:** report findings and ask; implement only what the work order lists.
+
+### L19. Check a fix against a conservation law, not against the bug report
+
+**What happened:** a work order correctly found that light was attenuated twice, and prescribed deleting one factor. Applied literally, the stack reflected, absorbed and transmitted up to 121% of the incoming light, because the two remaining terms came from different optical models.
+**Why it mattered:** the original error lost photons; the fix would have created them and raised the reported efficiency.
+**Check that would have caught it:** reflection + transmission + absorption in every layer equals 1, tested to 1e-10 (`tests/test_optics_energy_conservation.py`).
+
+### L20. Match elements, not letters
+
+**What happened:** a filter meant to drop fluorides, iodates and chlorates searched the formula text for "F", "IO" and "ClO". It also dropped every iron compound and the bismuth oxyhalides.
+**Why it mattered:** whole families, including BiOI, a known photovoltaic material, never entered the screen, and nothing reported their absence.
+**Check that would have caught it:** run every filter on known materials that must pass, and count what each filter removes.
+
+### L21. Never truncate silently
+
+**What happened:** 117 compounds were cached but a default argument screened the first 100, sorted by hull distance.
+**Why it mattered:** results described as "all candidates" left out 17.
+**Check that would have caught it:** the auditor now requires the screened set to equal the cached set.
+
+### L22. A filter must not look at the outcome
+
+**What happened:** the recipe file kept a chemical system if it contained at least one failed recipe. Systems where everything worked were left out.
+**Why it mattered:** failure rates came out too high, most of all for the chalcogenides this project is about, and they were used to reject materials.
+**Check that would have caught it:** rebuild derived data from its source with a committed script, and compare rates before and after each filter.
+
+### L23. "Measured" needs a quote and a crystal phase
+
+**What happened:** the gap benchmark listed calculated values and gaps of other polymorphs as measurements of the database entry.
+**Why it mattered:** those rows fitted the gap model, and two of them rejected materials as if on strong evidence.
+**Check that would have caught it:** every measured value carries a source that was opened, a quote, the phase, and a verification status that code reads (`data/gap_benchmark_audit.json`).
+
+### L24. A floor can turn a dead device into a plausible one
+
+**What happened:** a cell with no usable voltage was clamped to 0.05 V, and a string of about 1000 of them was reported as matched.
+**Check that would have caught it:** when a model leaves its valid range, return "dead" and flag it.
+
+### L25. Know which copy of the code runs
+
+**What happened:** `python scripts/x.py` in a second worktree imported the package from the main checkout, so a result came from old code and data.
+**Check that would have caught it:** run with `PYTHONPATH` set to the worktree and print `failsmart_matengine.__file__`.

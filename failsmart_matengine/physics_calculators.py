@@ -767,8 +767,8 @@ _COMPETING_HULL_PHASES_DATA: Dict[str, List[str]] = {
     "CAND-OOD-04": ["Cu2Se", "SnI2", "CuI"],
 }
 
-# Stability ground-truth lookup tables
-_RAW_STABILITY_DATA: Dict[str, Dict[str, Any]] = {
+# Hand-entered values for the synthetic v2 pilot crystals. Not measured, not calculated.
+_SYNTHETIC_FIXTURE_STABILITY_DATA: Dict[str, Dict[str, Any]] = {
     "CAND-A01": {"ehull": 0.0, "ghull": -8.0, "K": 68.4, "G": 34.2, "wmin": 1.62, "std": 0.042, "emig": 0.94},
     "CAND-A02": {"ehull": 14.5, "ghull": -4.2, "K": 54.1, "G": 27.8, "wmin": 1.18, "std": 0.068, "emig": 0.88},
     "CAND-A03": {"ehull": 21.0, "ghull": 6.5, "K": 46.8, "G": 24.5, "wmin": 1.05, "std": 0.079, "emig": 0.74},
@@ -797,8 +797,12 @@ def compute_anderson_debye_temperature(
     g_gpa: float,
     cell_abc: Tuple[float, float, float],
     stoich: Dict[str, int],
+    cell_volume_ang3: Optional[float] = None,
 ) -> float:
     """Compute Debye temperature theta_D (K) via exact Anderson acoustic formula.
+
+    Pass `cell_volume_ang3` for a real lattice. Without it the volume is a*b*c, which is right only
+    when all three angles are 90 degrees.
 
     Follows Section 2.5 of MATHEMATICAL_SPEC_V2.md:
     rho = M_cell / (N_A * V_cell * 10^-30) [kg/m^3]
@@ -811,7 +815,7 @@ def compute_anderson_debye_temperature(
     g_pa = max(g_gpa, 1.0) * 1e9
 
     a, b, c = cell_abc
-    v_cell_m3 = (a * b * c) * 1e-30
+    v_cell_m3 = (a * b * c if cell_volume_ang3 is None else cell_volume_ang3) * 1e-30
     n_atoms = sum(stoich.values())
 
     molar_mass_g = sum(IUPAC_ATOMIC_MASSES.get(el, 50.0) * cnt for el, cnt in stoich.items())
@@ -833,8 +837,8 @@ def compute_stability_metrics(cand_spec: Dict[str, Any]) -> Dict[str, Any]:
     stoich = cand_spec.get("stoich", {})
     cell = cand_spec.get("cell", (5.0, 5.0, 5.0))
 
-    if cid in _RAW_STABILITY_DATA:
-        data = _RAW_STABILITY_DATA[cid]
+    if cid in _SYNTHETIC_FIXTURE_STABILITY_DATA:
+        data = _SYNTHETIC_FIXTURE_STABILITY_DATA[cid]
         competing = _COMPETING_HULL_PHASES_DATA.get(cid, ["Binary-Oxide", "Binary-Chalcogenide"])
         debye_k = compute_anderson_debye_temperature(data["K"], data["G"], cell, stoich)
         return {
@@ -906,7 +910,7 @@ def compute_exact_frohlich_alpha(
     return pref * inv_dielectric * mass_term
 
 
-_RAW_ELECTRONIC_DATA: Dict[str, Dict[str, Any]] = {
+_SYNTHETIC_FIXTURE_ELECTRONIC_DATA: Dict[str, Dict[str, Any]] = {
     "CAND-A01": {
         "pbe": 0.92,
         "mgga_soc": 1.48,
@@ -1196,8 +1200,8 @@ def compute_electronic_defect_metrics(cand_spec: Dict[str, Any]) -> Dict[str, An
     stoich = cand_spec.get("stoich", {})
     layer = cand_spec.get("layer", "TOP_ACTIVE_GLASS_185EV")
 
-    if cid in _RAW_ELECTRONIC_DATA:
-        data = _RAW_ELECTRONIC_DATA[cid]
+    if cid in _SYNTHETIC_FIXTURE_ELECTRONIC_DATA:
+        data = _SYNTHETIC_FIXTURE_ELECTRONIC_DATA[cid]
         gap_nosoc = data["hse_nosoc"]
         gap_dir = data["hse_soc_dir"]
         gap_ind = data["hse_soc_ind"]
@@ -1259,7 +1263,7 @@ def compute_electronic_defect_metrics(cand_spec: Dict[str, Any]) -> Dict[str, An
         def_ev = round(0.05 + 0.10 * o_frac, 2)
 
     # Resolve explicit element symbol for the defect species
-    if cid in _RAW_ELECTRONIC_DATA:
+    if cid in _SYNTHETIC_FIXTURE_ELECTRONIC_DATA:
         first_tok = vac.split()[0]
         cand_el = first_tok.replace("V_", "").split("_")[0]
         if cand_el in stoich:

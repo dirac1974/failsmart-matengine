@@ -1,5 +1,8 @@
 # FailSmart-MatEngine: Expert Scientific Team & Implementation Plan
 
+> [!WARNING]
+> **Superseded numbers.** Counts, efficiencies, costs and test totals in this file come from runs before v0.8 and are not updated. Current results are in the generated block of [`README.md`](../README.md).
+
 > [!IMPORTANT]
 > **This is not the current plan.** The current plan is [`WORK_ORDER.md`](WORK_ORDER.md). This file is the original design target and is kept for history.
 
@@ -271,7 +274,7 @@ The discovery framework expands to ingest **100 candidates** from the cached Mat
    - Suppresses front reflection from $11.90\%$ down to $2.42\%\text{–}3.33\%$, reaching **42.31% Graded-ARC Coherent 4T PCE** (`mp-861911__mp-1223998`, $\text{CER}_{\text{3L}} = 4.340$, $\text{SVI}_{\text{BOS}} = 1.758$) and **41.84% Graded-ARC Coherent 4T PCE** (`mp-861911__mp-22982`, $\text{CER}_{\text{3L}} = 4.303$, $\text{MCIW}_{\text{raw}} = \$0.0002/\Delta\text{W}_{\text{p}}$).
 4. **Phase 9 (`v6.0`) — Lab Synthesis & Supercells (9A) and Real-World Oblique/Thermal/25-Year LCOE (9C):**
    - Generates 10.0 mmol lab batch precursor sheets and 15 Stage 5 defect supercells (including `mp-1195160` `Al2Bi2Cu2S3Cl8`), and evaluates $0^\circ\text{–}60^\circ$ S/P oblique TMM, NOCT 45 °C / Desert 65 °C thermal derating, and 25-year Arrhenius LCOE (**3.180 ¢/kWh**, -35.58% vs. c-Si under the radiative ceiling).
-5. **Phase 10 (`v7.0`) — $2^4=16$ Thickness/ARC Global Optimization (10A), Bifacial-Equivalent Power Density (10B), and SPICE Subcell $J\text{–}V$ String Matching (10C):**
+5. **Phase 10 (`v7.0`) — $2^4=16$ Thickness/ARC Global Optimization (10A), Bifacial-Equivalent Power Density (10B), and Subcell $J\text{–}V$ String Matching (10C):**
    - Evaluates 16-point factorial thickness optimization, 20% and 30% diffuse ground-albedo rear IR harvesting (**46.01 mW/cm²** and **47.88 mW/cm²** radiative bifacial-equivalent power density on `mp-861911__mp-1223998`, **25-Yr Bifacial Radiative LCOE = 3.008 ¢/kWh**), and `"demonstrated"` maturity case integer series-string voltage matching (`58 : 72 : None` and `56 : 72 : None` at $V_{\text{bus}} \approx 38.2\text{ V}$ with ITO strip sheet-resistance loss $\approx 0.12\%\text{–}0.13\% \le 2.0\%$).
 6. **Phase 11 (`v8.0`) — Realistic Synthesis Practicality (`SPS`), Live MP TCO Reactivity, Non-Radiative SRH Maturity Cases & Inverted Techno-Economic Requirements (`requirements_tea.py`):**
    - Evaluates live MP convex-hull stability windows and `InterfacialReactivity` (`TiO2` and `SnO2` inert at `0.00 meV/atom` vs. `-13.16` to `-68.25 meV/atom` exothermic sulfidation on bare `In2O3`/ITO), ranking **`BiSbS3` (`SPS = 94.76`)** and **`Sb2OS2` (`SPS = 94.44`)** as Tier-1 scale-up co-leads.
