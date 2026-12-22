@@ -6,6 +6,7 @@
     python scripts/run_phonon_checks.py sensitivity    # first set again, 15 angstrom (exploratory)
     python scripts/run_phonon_checks.py select-second  # second control set by a fixed rule
     python scripts/run_phonon_checks.py controls-second  # second set, 15 angstrom; decides
+    python scripts/run_phonon_checks.py known-distorted  # does it detect real distortions? (information)
     python scripts/run_phonon_checks.py candidates     # refused unless the second set passed
 
 History. The first set (every entry named in task V3, 13 ids) FAILED the decision rule with the
@@ -240,6 +241,34 @@ def controls_second() -> None:
     print(json.dumps(summary, indent=2))
 
 
+def known_distorted(download_dir: Path) -> None:
+    """Can the check report "unstable" where it should? Two high-symmetry structures whose real
+    crystals distort. The control sets measure false alarms only; this measures misses. It decides
+    nothing and was added after both control sets were run."""
+    import build_positive_controls_cache as public
+
+    cases = {
+        "mp-7073": {
+            "why_unstable": "P6_3/mmc averages over a distortion: the crystal is P6_3cm at room temperature and "
+                            "distorts further on cooling",
+            "source_url": "https://arxiv.org/pdf/2207.11622"},
+        "mp-23041": {
+            "why_unstable": "Pnma is the paraelectric phase; the ferroelectric phase is Pna2_1",
+            "source_url": "https://arxiv.org/pdf/2412.12985",
+            "quote": "The FE distortion can not be reproduced by means of DFT within the standard GGA functional "
+                     "because the structural optimization tends to converge to the PE structure",
+            "consequence": "the potential was trained on that kind of calculation, so a miss here is expected"},
+    }
+    results = {}
+    for rec in public.fetch_public_records(list(cases), download_dir):
+        results[rec["mp_id"]] = {**cases[rec["mp_id"]], **timed(rec)}
+        print(rec["mp_id"], rec["formula_pretty"], results[rec["mp_id"]]["lowest_frequency_thz"], flush=True)
+    write("phonon_known_distorted.json", {
+        **header(), "supercell_rule": phonon_check.supercell_rule(),
+        "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"],
+        "n_cases": len(results), "missed": [k for k, v in results.items() if v["stable"]], "results": results})
+
+
 def convergence() -> None:
     rec = structures("positive_controls_cache.json")[CONVERGENCE_ID]
     variants = {
@@ -304,13 +333,15 @@ def candidates(limit: int, minutes: float) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=["silicon", "controls", "convergence", "sensitivity", "select-second",
-                                     "controls-second", "candidates"])
+                                     "controls-second", "known-distorted", "candidates"])
     ap.add_argument("--limit", type=int, default=1000, help="candidates: how many, smallest cells first")
     ap.add_argument("--minutes", type=float, default=60.0, help="candidates: start no new one after this long")
-    ap.add_argument("--download-dir", type=Path, help="select-second: see build_positive_controls_cache.py")
+    ap.add_argument("--download-dir", type=Path, help="select-second, known-distorted: see build_positive_controls_cache.py")
     args = ap.parse_args()
     if args.what == "candidates":
         candidates(args.limit, args.minutes)
+    elif args.what == "known-distorted":
+        known_distorted(args.download_dir)
     elif args.what == "select-second":
         select_second(args.download_dir)
     else:
