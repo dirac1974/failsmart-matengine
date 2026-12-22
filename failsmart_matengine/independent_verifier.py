@@ -775,6 +775,38 @@ def independently_verify_spring_and_migration_heuristics(
 # 9. Independent Coherent TMM vs Recursive Rouard/Airy 4T Stack (Section 7 - v4.0)
 # =============================================================================
 
+def _absorbed_share_from_amplitudes(
+    eta: List[np.ndarray], phase: List[np.ndarray], layer: int
+) -> np.ndarray:
+    """Absorbed fraction in one layer from forward and backward wave amplitudes.
+
+    The primary code uses the admittance (E, H) method; this uses the two travelling waves,
+    stepped interface by interface from the substrate. Same physics, different formulation.
+    """
+    fwd = np.ones_like(eta[-1], dtype=np.complex128)
+    bwd = np.zeros_like(fwd)
+    share = None
+    for m in range(len(eta) - 2, -1, -1):
+        r = (eta[m] - eta[m + 1]) / (eta[m] + eta[m + 1])
+        t = 2.0 * eta[m] / (eta[m] + eta[m + 1])
+        fwd, bwd = (fwd + r * bwd) / t, (r * fwd + bwd) / t
+        if m == 0:
+            break
+        rear = np.real((fwd + bwd) * np.conj(eta[m] * (fwd - bwd)))
+        fwd, bwd = fwd * np.exp(-1j * phase[m]), bwd * np.exp(1j * phase[m])
+        if m == layer:
+            share = np.real((fwd + bwd) * np.conj(eta[m] * (fwd - bwd))) - rear
+    share = share / (np.real(eta[0]) * np.abs(fwd) ** 2)
+    return np.where(np.imag(phase[layer]) > 0.0, np.maximum(0.0, share), 0.0)
+
+
+def _absorbed_share_normal(
+    n_list: List[np.ndarray], d_list_nm: List[float], wl_nm: np.ndarray, layer: int
+) -> np.ndarray:
+    phase = [2.0 * math.pi * n * d / wl_nm for n, d in zip(n_list, d_list_nm)]
+    return _absorbed_share_from_amplitudes(n_list, phase, layer)
+
+
 def independently_verify_coherent_tmm_4t_stack(
     eg_ind_1: float,
     eg_dir_1: float,
@@ -834,13 +866,10 @@ def independently_verify_coherent_tmm_4t_stack(
 
     r_tmm_1 = np.abs(r_amp) ** 2
     t_tmm_1 = (np.real(n5) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_ito_front = np.exp(-4.0 * math.pi * k_ito * 105.0 / wl_nm)
 
-    # Top cell absorptance and stack transmittance (double-pass Beer-Lambert)
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-    a_tmm_1 = (1.0 - r_tmm_1) * t_ito_front * fabs1
-    t_stack_tmm_1 = t_tmm_1 * (1.0 - fabs1)
+    # Top-cell absorptance and transmittance from the same coherent field solution
+    a_tmm_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=3)
+    t_stack_tmm_1 = t_tmm_1
 
     # Check photon conservation identically: A + T + R <= 1.0
     conservation_holds = bool(np.all(a_tmm_1 + t_stack_tmm_1 + r_tmm_1 <= 1.0 + 1e-12))
@@ -1024,13 +1053,10 @@ def independently_verify_graded_arc_and_techno_economics(
 
     r_arc_1 = np.abs(r_amp) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * 48.0) / wl_nm)
 
-    # Top cell absorptance and stack transmittance (double-pass Beer-Lambert)
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-    a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-    t_stack_arc_1 = t_arc_1 * (1.0 - fabs1)
+    # Top-cell absorptance and transmittance from the same coherent field solution
+    a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+    t_stack_arc_1 = t_arc_1
 
     # Verify photon conservation identically: A + T + R <= 1.0
     conservation_holds = bool(np.all(a_arc_1 + t_stack_arc_1 + r_arc_1 <= 1.0 + 1e-12))
@@ -1362,13 +1388,13 @@ def _compute_rouard_airy_7medium_oblique_sp(
         + (np.real(eta_p_list[6]) / np.real(eta_p_list[0])) * (np.abs(t_p) ** 2)
     )
 
-    cos2_real = np.maximum(0.25, np.real(cos_list[2]))
-    cos3_real = np.maximum(0.25, np.real(cos_list[3]))
-    t_win_front = np.exp(
-        -4.0 * math.pi * ((k_ito * 80.0 / cos2_real) + (k_tio2 * 48.0 / cos3_real)) / wl_nm
+    phase = [2.0 * math.pi * n_list[m] * d_list_nm[m] * cos_list[m] / wl_nm for m in range(7)]
+    a_unpol = 0.5 * (
+        _absorbed_share_from_amplitudes(eta_s_list, phase, layer=4)
+        + _absorbed_share_from_amplitudes(eta_p_list, phase, layer=4)
     )
 
-    return r_unpol, t_unpol, t_win_front
+    return r_unpol, t_unpol, a_unpol
 
 
 def independently_verify_phase9c_oblique_thermal_lcoe(
@@ -1386,11 +1412,6 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
 ) -> Dict[str, Any]:
     """Blinded independent verification of Phase 9C oblique-incidence S/P TMM, operating temp, and 25-year Arrhenius LCOE."""
     wl_nm = LAMBDA_GRID_NM
-    alpha1 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_1) ** 2) + 2.8e7 * np.sqrt(
-        np.maximum(0.0, ENERGY_GRID_EV - eg_dir_1)
-    )
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
 
     d_si_m = 160.0e-6
     alpha_si = 1.1e5 * (np.maximum(0.0, ENERGY_GRID_EV - 1.12) ** 2) + 1.5e7 * np.sqrt(
@@ -1420,7 +1441,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
     pce_2l_0deg: float = 0.0
 
     for theta_deg in (0, 30, 45, 60):
-        r_unpol, t_unpol, t_win_front = _compute_rouard_airy_7medium_oblique_sp(
+        r_unpol, t_unpol, a_arc_1 = _compute_rouard_airy_7medium_oblique_sp(
             e_grid=ENERGY_GRID_EV,
             eg_ind_1=eg_ind_1,
             eg_dir_1=eg_dir_1,
@@ -1438,8 +1459,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         )
         r_front_by_angle[theta_deg] = mean_refl_pct
 
-        a_arc_1 = (1.0 - r_unpol) * t_win_front * fabs1
-        t_stack_arc_1 = t_unpol * (1.0 - fabs1)
+        t_stack_arc_1 = t_unpol
 
         cell1 = _solve_pv_cell_energy_quadrature(
             absorptance_e=a_arc_1,
@@ -1749,12 +1769,8 @@ def independently_verify_phase10_bifacial_and_string_dossier(
 
                 r_arc_1 = np.abs(r_amp) ** 2
                 t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-                t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * float(d_tio2)) / wl_nm)
-
-                d1_m = float(d_top) * 1.0e-9
-                fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-                a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-                t_stack_1 = t_arc_1 * (1.0 - fabs1)
+                a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+                t_stack_1 = t_arc_1
 
                 if not bool(np.max(a_arc_1 + t_stack_1 + r_arc_1) <= 1.0 + 1e-9):
                     photon_conservation_holds = False
@@ -2233,14 +2249,8 @@ def _compute_rouard_airy_top_and_bot_p11(
 
     r_arc_1 = np.abs(r_amp) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_win_front = np.exp(
-        -4.0 * math.pi * (k_ito * 80.0 + k_tio2 * float(opt_tio2_nm)) / wl_nm
-    )
-
-    d1_m = float(opt_top_nm) * 1.0e-9
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-    a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-    t_stack_1 = t_arc_1 * (1.0 - fabs1)
+    a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+    t_stack_1 = t_arc_1
 
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)

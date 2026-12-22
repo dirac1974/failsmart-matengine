@@ -431,7 +431,7 @@ def evaluate_phase11b_realistic_commercialization(
     def _build_stack_optics(
         egi1: float, egd1: float, egi3: float, egd3: float
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        r_arc1, t_arc1, t_win1, alpha1 = compute_abeles_7medium_custom_tmm(
+        _, t_stack1, a_arc1, _ = compute_abeles_7medium_custom_tmm(
             wl_nm=_AM15G_WL_NM,
             e_ev=_AM15G_E_EV,
             eg_ind_1=egi1,
@@ -441,10 +441,6 @@ def evaluate_phase11b_realistic_commercialization(
             d_tio2_nm=opt_tio2,
             d_top_nm=opt_top,
         )
-        # Double-pass Beer-Lambert absorption for thin films (no 4*eps_inf enhancement)
-        fabs1 = 1.0 - np.exp(-2.0 * alpha1 * (opt_top * 1.0e-9))
-        a_arc1 = (1.0 - r_arc1) * t_win1 * fabs1
-        t_stack1 = t_arc1 * (1.0 - fabs1)
 
         n3 = math.sqrt(eps_inf_3)
         r_int23 = 0.20 * (((n3 - 1.72) / (n3 + 1.72)) ** 2)

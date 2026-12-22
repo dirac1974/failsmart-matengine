@@ -23,6 +23,7 @@ import numpy as np
 from pymatgen.core import Structure
 from pymatgen.io.cif import CifParser
 
+from .coherent_optics import layer_absorptance, normal_incidence_layer_absorptance
 from .kinetics_and_optics import (
     _AM15G_E_EV,
     _AM15G_PHI_SUN,
@@ -331,9 +332,9 @@ def compute_abeles_2x2_tmm_reflectance_transmittance(
     d_list_nm = [0.0, 98.0, 105.0, float(d_top_nm), 85.0, 0.0]
 
     r_tmm_1, t_tmm_1 = compute_general_abeles_tmm_reflectance_transmittance(n_list, d_list_nm, wl_nm)
-    t_ito_front = np.exp(-4.0 * math.pi * k_ito * 105.0 / wl_nm)
+    a_top = normal_incidence_layer_absorptance(n_list, d_list_nm, wl_nm, layer=3)
 
-    return r_tmm_1, t_tmm_1, t_ito_front, alpha1
+    return r_tmm_1, t_tmm_1, a_top, alpha1
 
 
 def evaluate_coherent_abeles_tmm_4t_stack(
@@ -363,7 +364,6 @@ def evaluate_coherent_abeles_tmm_4t_stack(
     eg_dir_1 = float(e_top["gap_est_direct_ev"])
     eps_inf_1 = float(e_top["eps_inf"])
     d1_nm = float(o_top["film_thickness_nm"])
-    d1_m = d1_nm * 1.0e-9
 
     eg_ind_3 = float(e_bot["gap_est_indirect_ev"])
     eg_dir_3 = float(e_bot["gap_est_direct_ev"])
@@ -371,7 +371,7 @@ def evaluate_coherent_abeles_tmm_4t_stack(
     d3_nm = float(o_bot["film_thickness_nm"])
     d3_m = d3_nm * 1.0e-9
 
-    r_tmm_1, t_tmm_1, t_ito_front, alpha1 = compute_abeles_2x2_tmm_reflectance_transmittance(
+    r_tmm_1, t_tmm_1, a_tmm_1, _ = compute_abeles_2x2_tmm_reflectance_transmittance(
         wl_nm=_AM15G_WL_NM,
         e_ev=_AM15G_E_EV,
         eg_ind_1=eg_ind_1,
@@ -380,10 +380,8 @@ def evaluate_coherent_abeles_tmm_4t_stack(
         d_top_nm=d1_nm,
     )
 
-    # Double-pass Beer-Lambert absorption for thin films (no 4*eps_inf enhancement)
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-    a_tmm_1 = (1.0 - r_tmm_1) * t_ito_front * fabs1
-    t_stack_tmm_1 = t_tmm_1 * (1.0 - fabs1)
+    # Absorption and transmission come from the same coherent field solution, so R + A + T <= 1
+    t_stack_tmm_1 = t_tmm_1
 
     _, _, _, eta_top_tmm = _solve_cell_iv(a_tmm_1, _AM15G_PHI_SUN, eg_dir_1, eg_ind_1)
 
@@ -559,9 +557,9 @@ def compute_abeles_7medium_graded_arc_tmm(
 
     r_arc_1 = np.abs(r_tot) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_tot) ** 2)
-    t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * 48.0) / wl_nm)
+    a_top = normal_incidence_layer_absorptance(n_list, d_list_nm, wl_nm, layer=4)
 
-    return r_arc_1, t_arc_1, t_win_front, alpha1
+    return r_arc_1, t_arc_1, a_top, alpha1
 
 
 def compute_techno_economic_fom_suite(
@@ -655,7 +653,6 @@ def evaluate_graded_arc_and_techno_economics_4t_stack(
     eg_dir_1 = float(e_top["gap_est_direct_ev"])
     eps_inf_1 = float(e_top["eps_inf"])
     d1_nm = float(o_top["film_thickness_nm"])
-    d1_m = d1_nm * 1.0e-9
 
     eg_ind_3 = float(e_bot["gap_est_indirect_ev"])
     eg_dir_3 = float(e_bot["gap_est_direct_ev"])
@@ -663,7 +660,7 @@ def evaluate_graded_arc_and_techno_economics_4t_stack(
     d3_nm = float(o_bot["film_thickness_nm"])
     d3_m = d3_nm * 1.0e-9
 
-    r_arc_1, t_arc_1, t_win_front, alpha1 = compute_abeles_7medium_graded_arc_tmm(
+    r_arc_1, t_arc_1, a_arc_1, _ = compute_abeles_7medium_graded_arc_tmm(
         wl_nm=_AM15G_WL_NM,
         e_ev=_AM15G_E_EV,
         eg_ind_1=eg_ind_1,
@@ -672,10 +669,8 @@ def evaluate_graded_arc_and_techno_economics_4t_stack(
         d_top_nm=d1_nm,
     )
 
-    # Double-pass Beer-Lambert absorption for thin films (no 4*eps_inf enhancement)
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-    a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-    t_stack_arc_1 = t_arc_1 * (1.0 - fabs1)
+    # Absorption and transmission come from the same coherent field solution, so R + A + T <= 1
+    t_stack_arc_1 = t_arc_1
 
     _, _, _, eta_top_arc = _solve_cell_iv(a_arc_1, _AM15G_PHI_SUN, eg_dir_1, eg_ind_1)
 
@@ -1072,12 +1067,13 @@ def compute_abeles_7medium_oblique_sp_tmm(
     r_unpol = 0.5 * (r_s + r_p)
     t_unpol = 0.5 * (t_s + t_p)
 
-    # Effective path length through ITO (80 nm) and TiO2 (48 nm)
-    path_ito = 80.0 / np.maximum(0.25, np.real(cos_list[2]))
-    path_tio2 = 48.0 / np.maximum(0.25, np.real(cos_list[3]))
-    t_win_front = np.exp(-4.0 * math.pi * (k_ito * path_ito + k_tio2 * path_tio2) / wl_nm)
+    phase = [2.0 * math.pi * n_list[m] * d_list_nm[m] * cos_list[m] / wl_nm for m in range(7)]
+    a_top = 0.5 * (
+        layer_absorptance([n_list[m] * cos_list[m] for m in range(7)], phase, layer=4)
+        + layer_absorptance([n_list[m] / cos_list[m] for m in range(7)], phase, layer=4)
+    )
 
-    return r_unpol, t_unpol, t_win_front, alpha1
+    return r_unpol, t_unpol, a_top, alpha1
 
 
 def evaluate_phase9c_real_world_lcoe_stress_test(
@@ -1106,7 +1102,6 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
     eg_dir_1 = float(e_top["gap_est_direct_ev"])
     eps_inf_1 = float(e_top["eps_inf"])
     d1_nm = float(o_top["film_thickness_nm"])
-    d1_m = d1_nm * 1.0e-9
 
     eg_ind_3 = float(e_bot["gap_est_indirect_ev"])
     eg_dir_3 = float(e_bot["gap_est_direct_ev"])
@@ -1134,7 +1129,7 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
     a_arc_3 = (1.0 - r_int_23) * fabs3
 
     for ang in angles:
-        r_u, t_u, t_win, alpha1 = compute_abeles_7medium_oblique_sp_tmm(
+        r_u, t_u, a_arc_1, _ = compute_abeles_7medium_oblique_sp_tmm(
             wl_nm=_AM15G_WL_NM,
             e_ev=_AM15G_E_EV,
             eg_ind_1=eg_ind_1,
@@ -1150,9 +1145,7 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
         )
         r_by_angle[ang] = round(mean_r, 2)
 
-        fabs1 = 1.0 - np.exp(-2.0 * alpha1 * d1_m)
-        a_arc_1 = (1.0 - r_u) * t_win * fabs1
-        t_stack_1 = t_u * (1.0 - fabs1)
+        t_stack_1 = t_u
 
         _, _, _, eta_top = _solve_cell_iv(a_arc_1, _AM15G_PHI_SUN, eg_dir_1, eg_ind_1)
         phi2 = _AM15G_PHI_SUN * t_stack_1
@@ -1192,7 +1185,7 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
     e_mig_lim = min(float(at_top["emig_heuristic_ev"]), float(at_bot["emig_heuristic_ev"]))
     kb_t_318 = (KB_J * 318.15) / E_CHARGE
     r_deg = 0.0035 + 0.0010 * math.exp(-max(0.0, e_mig_lim - 0.65) / kb_t_318)
-    yr25_ret_pct = ((1.0 - r_deg) ** 24) * 100.0
+    yr25_ret_pct = ((1.0 - r_deg) ** 25) * 100.0
 
     raw_top = float(s_top["active_layer_cost_usd_m2"])
     raw_bot = float(s_bot["active_layer_cost_usd_m2"])
@@ -1356,9 +1349,9 @@ def compute_abeles_7medium_custom_tmm(
 
     r_arc_1 = np.abs(r_tot) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_tot) ** 2)
-    t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * float(d_tio2_nm)) / wl_nm)
+    a_top = normal_incidence_layer_absorptance(n_list, d_list_nm, wl_nm, layer=4)
 
-    return r_arc_1, t_arc_1, t_win_front, alpha1
+    return r_arc_1, t_arc_1, a_top, alpha1
 
 
 def _apply_maturity_operating_point(
@@ -1460,7 +1453,7 @@ def evaluate_phase10_bifacial_and_string_dossier(
     for d_mgf2 in mgf2_grid:
         for d_tio2 in tio2_grid:
             for d_top in top_grid:
-                r_arc_1, t_arc_1, t_win, alpha1 = compute_abeles_7medium_custom_tmm(
+                r_arc_1, t_arc_1, a_arc_1, _ = compute_abeles_7medium_custom_tmm(
                     wl_nm=_AM15G_WL_NM,
                     e_ev=_AM15G_E_EV,
                     eg_ind_1=eg_ind_1,
@@ -1470,9 +1463,7 @@ def evaluate_phase10_bifacial_and_string_dossier(
                     d_tio2_nm=d_tio2,
                     d_top_nm=d_top,
                 )
-                fabs1 = 1.0 - np.exp(-2.0 * alpha1 * (d_top * 1.0e-9))
-                a_arc_1 = (1.0 - r_arc_1) * t_win * fabs1
-                t_stack_1 = t_arc_1 * (1.0 - fabs1)
+                t_stack_1 = t_arc_1
                 if float(np.max(a_arc_1 + t_stack_1 + r_arc_1)) > 1.0 + 1.0e-9:
                     photon_ok_all = False
 
@@ -1493,7 +1484,7 @@ def evaluate_phase10_bifacial_and_string_dossier(
                         best_tuple = (d_mgf2, d_tio2, d_top, d_bot)
 
     opt_mgf2, opt_tio2, opt_top, opt_bot = best_tuple
-    r_arc_1, t_arc_1, t_win, alpha1 = compute_abeles_7medium_custom_tmm(
+    r_arc_1, t_arc_1, a_arc_1, _ = compute_abeles_7medium_custom_tmm(
         wl_nm=_AM15G_WL_NM,
         e_ev=_AM15G_E_EV,
         eg_ind_1=eg_ind_1,
@@ -1503,9 +1494,7 @@ def evaluate_phase10_bifacial_and_string_dossier(
         d_tio2_nm=opt_tio2,
         d_top_nm=opt_top,
     )
-    fabs1 = 1.0 - np.exp(-2.0 * alpha1 * (opt_top * 1.0e-9))
-    a_arc_1 = (1.0 - r_arc_1) * t_win * fabs1
-    t_stack_1 = t_arc_1 * (1.0 - fabs1)
+    t_stack_1 = t_arc_1
 
     mask_above = (_AM15G_E_EV >= eg_ind_1) & (_AM15G_E_EV <= 3.50)
     flux_above = float(np.trapezoid(_AM15G_PHI_SUN[mask_above], _AM15G_WL_NM[mask_above]))

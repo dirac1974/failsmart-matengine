@@ -7,8 +7,9 @@ scorer that steers future campaigns away from documented failure basins.
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 import numpy as np
 
 
@@ -24,10 +25,17 @@ class ContrastiveFailureLedger:
         self._init_schema()
         self._seed_historical_archetypes()
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        """Open, commit and always close. `with sqlite3.connect(...)` alone never closes the
+        file, which leaks a handle per call and locks the database on Windows."""
         conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def _init_schema(self) -> None:
         with self._connect() as conn:

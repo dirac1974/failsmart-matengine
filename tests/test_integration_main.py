@@ -116,7 +116,6 @@ def _summary():
     return json.loads((ROOT / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))
 
 
-@pytest.mark.xfail(strict=True, reason=f"M2 {OPEN_M}")
 def test_m2_year_25_retention_uses_25_years():
     source = (PKG / "atomistic_and_tmm.py").read_text(encoding="utf-8")
     assert "** 24)" not in source
@@ -139,7 +138,6 @@ def test_m3_electronegativity_table_covers_halides_with_sourced_values():
     assert "10.1021/ic00277a030" in source
 
 
-@pytest.mark.xfail(strict=True, reason=f"M4 {OPEN_M}")
 def test_m4_transmitted_light_is_not_attenuated_twice():
     pattern = re.compile(r"=\s*t_\w+\s*\*\s*\(1\.0\s*-\s*fabs1\)")
     for name in ("atomistic_and_tmm.py", "independent_verifier.py"):
