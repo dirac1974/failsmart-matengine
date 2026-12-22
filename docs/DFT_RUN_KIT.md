@@ -9,24 +9,41 @@ Ask before any run longer than an hour, and before every run on someone else's c
 
 All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 7.6). Gaps in eV:
 
-| Control | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
-|---|---|---|---|---|---|
-| Silicon | 0.44 | 1.27 | 1.15 | 1.12 | +0.03 |
-| ZnS | 1.94 | 3.32 | 3.31 | 3.60 | -0.29 |
-| CdTe | refused | 1.74 | none | 1.50 |  |
-| BiOBr | 1.76 | 2.98 | 2.55 | 2.70 | -0.15 |
-| BiOI | 1.09 | 2.06 | 1.66 | 1.80 | -0.14 |
-| AgGaS2 | 1.26 | 2.54 | 2.53 | 2.65 | -0.12 |
-| AgBiS2 (ordered model) | 0.17 | 1.02 | 0.78 | 0.98 | -0.20 |
+| Control | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
+|---|---|---|---|---|---|---|
+| Silicon | 0.57 | 0.44 | 1.27 | 1.15 | 1.12 | +0.03 |
+| ZnS | 1.95 | 1.94 | 3.32 | 3.31 | 3.60 | -0.29 |
+| CdTe | 0.65 | refused | 1.74 | none | 1.50 |  |
+| BiOBr | 2.19 | 1.76 | 2.98 | 2.55 | 2.70 | -0.15 |
+| BiOI | 1.50 | 1.09 | 2.06 | 1.66 | 1.80 | -0.14 |
+| AgGaS2 | 1.27 | 1.26 | 2.54 | 2.53 | 2.65 | -0.12 |
+| Sb2S3 | 1.23 | not run | not run | none | 1.70 |  |
+| SnS | 0.97 | 0.77 | 1.39 | 1.19 | 1.28 | -0.09 |
 
-- The error bar from the 5 benchmark controls is **0.19 eV**. The calibrated estimate has 0.44 eV and the assumed value was 0.25 eV.
-- All 5 benchmark gaps come out too low, by 0.18 eV on average. The kit does not correct for this.
-- None of these controls contains copper, tin or antimony. The error bar may be too small for such candidates.
-- CdTe has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Compounds with cadmium need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
+- The error bar from the 5 benchmark controls is **0.17 eV**, against 0.43 eV for the calibrated estimate and 0.25 eV assumed before.
+- All 5 benchmark gaps come out too low; the mean error is -0.16 eV. The kit does not correct for this.
+- 5 controls is a small set, and none contains copper or antimony. The error bar may be too small for such candidates.
+- The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
 
-The inputs and outputs are in `data/dft_control_runs.zip`, the collected numbers in `data/dft_results.json`. A test checks that the second follows from the first.
+What failed or is incomplete:
 
-Time on those machines, whole cell at the kit's default meshes:
+- **CdTe** has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Cadmium compounds need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
+- **Sb2S3** (20 atoms) was run only at PBEsol without SOC, in 23 minutes. Its hybrid run needs a bigger computer.
+- **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
+- **AgGaS2** stopped with the same error at first and finished after the fix.
+
+Two candidates from the queue were also run. They are not in `data/dft_results.json`, because adding them changes the pipeline's outputs, which must be regenerated in the same commit:
+
+| Candidate | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap |
+|---|---|---|---|---|
+| SnSSe `mp-1218912` (predicted ordered structure) | 0.91 | 0.77 | 1.64 | 1.50 |
+| AgBiS2 `mp-29678` (ordered R-3m model, not the cubic phase of the films) | 0.41 | 0.17 | 1.03 | 0.80 |
+
+For AgBiS2 the spin-orbit gap comes from an 8 x 8 x 8 mesh. The default 14 x 14 x 14 mesh did not finish in 49 minutes.
+
+The inputs and outputs of the runs in both tables are in `data/dft_control_runs.zip`, the collected control numbers in `data/dft_results.json`. A test checks that the second follows from the first.
+
+Time on those machines:
 
 | Cell | Atoms | PBEsol with SOC, both steps | Hybrid |
 |---|---|---|---|
@@ -34,11 +51,9 @@ Time on those machines, whole cell at the kit's default meshes:
 | SnSSe | 3 | 9 min | 2 min |
 | BiOBr | 6 | 12 min | 11 min |
 | AgGaS2 | 8 | 46 min | 29 min |
+| AgBiS2 | 4 | over 49 min | 39 min |
 
-Cost grows steeply with cell size. AgBiSCl2 (10 atoms) was estimated at over an hour for the hybrid step and was not finished.
-Sb2S3 (20 atoms) was run only at PBEsol without spin-orbit, one step, in 23 minutes: 1.23 eV against 1.70 eV measured. That is a semilocal gap, not a result for the material. Its hybrid run needs a bigger computer.
-
-The smallest candidate in the queue, SnSSe (`mp-1218912`, a predicted ordered structure), was also run: 1.50 eV. It is not in `data/dft_results.json`, because adding it changes the pipeline's outputs, which must be regenerated in the same commit. Its files are in the same zip.
+The `benchmark` command was also run there: silicon took 2 seconds, and Sb2S3 did not finish in its 5-minute limit.
 
 ## How a gap is made
 
@@ -148,7 +163,7 @@ python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbeso
 
 ## Limits
 
-- Structures are not relaxed. Controls that are not in the pipeline's cache use experimental structures from the Crystallography Open Database; the others use Materials Project geometries.
+- Structures are not relaxed. The controls use experimental structures from the Crystallography Open Database, the candidates use Materials Project geometries. The error bar does not include that difference.
 - Meshes and cutoffs are defaults. Converge them for a material before trusting differences below about 0.1 eV.
 - Optical gaps are measured at room temperature and include exciton effects; the calculation has neither.
 - Pseudopotentials are the PseudoDojo v0.4 standard sets. Source, SHA-256 and MD5 are in `data/dft_pseudopotentials.json`. The files are downloaded, not redistributed: the pages opened on 2026-12-22 state no licence for them.
