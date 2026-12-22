@@ -15,6 +15,7 @@ import pytest
 from failsmart_matengine import dft_slice as dft
 from failsmart_matengine import gap_model
 
+REAL_PARSER = dft.parse_pw_output
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "qe" / "si_pbesol_bands.out"
 
@@ -81,7 +82,7 @@ def test_semilocal_gap_never_reaches_the_pipeline(tmp_path, monkeypatch):
 
 def _fake(monkeypatch, gaps):
     """Replace the parser: file name -> invented gap, composition taken from the id's structure."""
-    base = dft.parse_pw_output(FIXTURE)
+    base = REAL_PARSER(FIXTURE)
 
     def fake(path):
         entry, kind = Path(path).stem.split("__")
