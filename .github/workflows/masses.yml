@@ -1,0 +1,78 @@
+# Band edges and carrier masses of Ba2SnSe4 (mp-1192595) with pw.x, scalar-relativistic PBEsol.
+# One self-consistent job, then four band jobs that reuse its charge density. Every job stops within 55 minutes.
+name: masses
+on:
+  push:
+    branches: [wip/dft]
+    paths: [".github/qe/masses.py", ".github/workflows/masses.yml"]
+permissions:
+  contents: read
+env:
+  ID: mp-1192595
+  OMPI_MCA_pml: ob1
+  OMPI_MCA_btl: self,sm
+  OMP_NUM_THREADS: "1"
+jobs:
+  scf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pw.x
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
+      - run: |
+          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+          PYTHONPATH=. python .github/qe/masses.py "$ID" work
+      - name: Self-consistent run
+        if: github.job == 'scf'
+        run: |
+          cd work; export ESPRESSO_PSEUDO=~/pseudo_archives/pbesol_sr
+          timeout 2700 mpirun --oversubscribe -np 4 pw.x -nk 4 -in scf.in > scf.out; rc=$?
+          grep -E "^!|WALL|convergence has|highest occ" scf.out | tail; free -g | head -2
+          mkdir -p keep/tmp_pbesol_nosoc/pbesol_nosoc.save; cp scf.in scf.out keep/
+          cp tmp_pbesol_nosoc/pbesol_nosoc.save/{charge-density*,data-file-schema.xml} keep/tmp_pbesol_nosoc/pbesol_nosoc.save/
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always() && github.job == 'scf'
+        with: {name: scf, path: work/keep, retention-days: 30}
+  bands:
+    needs: scf
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [edges_gamma, edges_mesh0, edges_mesh1, edges_mesh2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pw.x
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
+      - run: |
+          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+          PYTHONPATH=. python .github/qe/masses.py "$ID" work
+      - uses: actions/download-artifact@v4
+        with: {name: scf, path: work}
+      - name: Band run
+        run: |
+          cd work; export ESPRESSO_PSEUDO=~/pseudo_archives/pbesol_sr
+          timeout 2700 mpirun --oversubscribe -np 4 pw.x -nk 4 -in ${{ matrix.part }}.in > ${{ matrix.part }}.out; rc=$?
+          grep -E "WALL|highest occ" ${{ matrix.part }}.out | tail -4
+          mkdir keep; cp ${{ matrix.part }}.in ${{ matrix.part }}.out keep/
+          cp tmp_pbesol_nosoc/pbesol_nosoc.save/data-file-schema.xml keep/${{ matrix.part }}.xml
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.part }}", path: work/keep, retention-days: 30}
