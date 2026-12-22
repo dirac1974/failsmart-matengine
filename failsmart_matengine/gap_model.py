@@ -47,9 +47,8 @@ WINDOWS: Dict[str, Tuple[float, float]] = {
 # Error bars (eV, one standard deviation) by basis.
 # ASSUMED: spread between reported optical gaps of the same compound (method, temperature, film vs crystal).
 SIGMA_LITERATURE_EV = 0.10
-# ASSUMED until the DFT controls are run: typical hybrid-functional error for these chemistries.
-# `dft_slice collect` replaces it with the error measured on the control compounds.
-SIGMA_DFT_DEFAULT_EV = 0.25
+# LITERATURE: RMSE of one-shot screened-hybrid gaps against 116 measured gaps (Kim et al., Sci. Data 7, 387, 2020). Replaced by the run kit's own controls once they exist.
+SIGMA_DFT_DEFAULT_EV = 0.36
 
 
 # ----------------------------------------------------------------------------
