@@ -1,7 +1,7 @@
 ! FailSmart-MatEngine Neutral Vacancy Supercell QE Deck (2x2x1)
 ! Candidate: mp-28711 (Sb2OS2) | Removed Species: S | Label: V_S (shallow donor, ns2 antibonding) at frac=(0.38451, 0.23882, 0.08571)
 ! Supercell sites (with neutral vacancy): 79 (host=80) | d_perp_min = 10.252 A
-! Point-Charge Image Estimate: E_pc(|q|=1) = 0.1177 eV, E_pc(|q|=2) = 0.4708 eV
+! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0589 eV, E_pc(|q|=2) = 0.2354 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 3.2365 g at T = 375.0 C
 &CONTROL
   calculation = 'relax',

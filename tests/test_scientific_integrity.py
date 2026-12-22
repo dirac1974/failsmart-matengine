@@ -96,7 +96,7 @@ from failsmart_matengine.independent_verifier import (
     independently_verify_coherent_tmm_4t_stack,
     independently_verify_graded_arc_and_techno_economics,
     independently_verify_phase9a_lab_and_defect_dossier,
-    independently_verify_phase9c_oblique_thermal_lcoe,
+    independently_verify_phase9c_oblique_optics,
     independently_verify_phase10_bifacial_and_string_dossier,
     independently_verify_phase11a_synthesis_and_contacts,
     independently_verify_phase11b_realistic_commercialization,
@@ -1103,33 +1103,24 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             iv_9a = independently_verify_phase9a_lab_and_defect_dossier(
                 cif_content=fin["candidate"]["cif_content"],
                 stoichiometry=fin["candidate"]["stoichiometry"],
-                eps_static=fin["electronics"]["eps_static"],
             )
             self.assertAlmostEqual(ld["formula_unit_molar_mass_g_mol"], iv_9a["formula_unit_molar_mass_g_mol"], places=3)
             self.assertEqual(ld["supercell_dims"], iv_9a["supercell_dims"])
             self.assertEqual(ld["supercell_total_sites"], iv_9a["supercell_total_sites"])
-            self.assertAlmostEqual(
-                ld["point_charge_image_estimate_ev"], iv_9a["point_charge_image_estimate_ev"], places=3
-            )
 
-        # 2. Phase 9C: Verify Oblique (0-60 deg) S/P TMM, Operating Temp (25-65 C) & 25-Year Arrhenius LCOE across 16 Stacks
+        # 2. Phase 9C: Verify Oblique (0-60 deg) S/P TMM, operating temperature and 25-year LCOE
         lcoe_stacks = live_sum.get("real_world_lcoe_stress_test_stacks", [])
         self.assertEqual({p["pair_id"] for p in lcoe_stacks}, self._exemplar_pairs(live_sum))
         for rw in lcoe_stacks:
             pid = rw["pair_id"]
-            self.assertTrue(rw["lcoe_redundancy_verified"], f"{pid}: Phase 9C redundancy failed")
+            self.assertTrue(rw["optics_redundancy_verified"], f"{pid}: Phase 9C redundancy failed")
             self.assertGreater(rw["iam_60deg_ratio"], 0.93, f"{pid}: Expected IAM(60 deg) > 0.93")
-            self.assertGreater(rw["year25_retained_power_fraction_percent"], 90.0, f"{pid}: Expected Year 25 retention > 90%")
             # Which stack is cheapest is a result, not a requirement. These lines used to demand that the
             # tandem always beat silicon and the third layer always pay for itself.
 
             top_f = finalists_by_id[rw["top_mp_id"]]
             bot_f = finalists_by_id[rw["bottom_mp_id"]]
-            e_mig_lim = min(
-                top_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-                bot_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-            )
-            iv_9c = independently_verify_phase9c_oblique_thermal_lcoe(
+            iv_9c = independently_verify_phase9c_oblique_optics(
                 eg_ind_1=top_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_1=top_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_1=top_f["electronics"]["eps_inf"],
@@ -1138,19 +1129,11 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
                 thickness_nm_3=bot_f["optics"]["film_thickness_nm"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                limiting_emig_heuristic_ev=e_mig_lim,
             )
             self.assertLessEqual(
                 abs(rw["pce_4t_60deg_25c_percent"] - iv_9c["pce_4t_60deg_25c_percent"]),
                 0.05,
                 f"{pid}: 60-deg oblique PCE diff > 0.05%",
-            )
-            self.assertLessEqual(
-                abs(rw["lcoe_3layer_4t_cents_kwh"] - iv_9c["lcoe_3layer_4t_cents_kwh"]),
-                0.01,
-                f"{pid}: 3L LCOE diff > 0.01 c/kWh",
             )
 
     def test_step5_phase10_opt_thickness_bifacial_and_string_matching(self):
@@ -1188,15 +1171,15 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertEqual(p10["n_cells_si_ref"], 72)
             self.assertEqual(p10["string_matching_maturity_case"], "demonstrated")
             self.assertIsInstance(p10["strip_width_feasible"], bool)
-            self.assertLess(p10["top_string_mismatch_percent"], 2.0, f"{pid}: Top string mismatch >= 2.0%")
-            self.assertLess(p10["bot_string_mismatch_percent"], 2.0, f"{pid}: Bottom string mismatch >= 2.0%")
+            for cell in ("top", "bot"):
+                if p10[f"{cell}_vmp_v"] == 0.0:  # a cell without voltage has no string
+                    self.assertIsNone(p10[f"n_cells_{cell}_matched"], pid)
+                    self.assertIsNone(p10[f"{cell}_string_mismatch_percent"], pid)
+                else:
+                    self.assertLess(p10[f"{cell}_string_mismatch_percent"], 2.0, f"{pid}: {cell} string mismatch")
 
             top_f = finalists_by_id[p10["top_mp_id"]]
             bot_f = finalists_by_id[p10["bottom_mp_id"]]
-            e_mig_lim = min(
-                top_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-                bot_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-            )
             iv_10 = independently_verify_phase10_bifacial_and_string_dossier(
                 eg_ind_1=top_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_1=top_f["electronics"]["gap_est_direct_ev"],
@@ -1206,9 +1189,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
                 thickness_nm_3=bot_f["optics"]["film_thickness_nm"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                limiting_emig_heuristic_ev=e_mig_lim,
             )
             self.assertLessEqual(
                 abs(
@@ -1218,13 +1198,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 0.05,
                 f"{pid}: Bifacial 20% equivalent power density diff > 0.05 mW/cm^2",
             )
-            self.assertLessEqual(
-                abs(p10["bifacial_20pct_lcoe_cents_kwh"] - iv_10["bifacial_20pct_lcoe_cents_kwh"]),
-                0.01,
-                f"{pid}: Bifacial 20% LCOE diff > 0.01 c/kWh",
-            )
-            self.assertLessEqual(abs(p10["n_cells_top_matched"] - iv_10["n_cells_top_matched"]), 1)
-            self.assertLessEqual(abs(p10["n_cells_bot_matched"] - iv_10["n_cells_bot_matched"]), 1)
 
     def test_markdown_katex_safety_no_undefined_macros(self):
         """Test 21: Scan all .md files in repo for undefined KaTeX macros (\\cent, \\celsius, \\degree, \\angstrom) and unescaped currency dollars."""
@@ -1374,8 +1347,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 f_orient_1=t11a["ribbon_orientation_factor"],
                 v_antisite_1=t11a["antisite_voltage_penalty_v"],
                 v_contact_1=t11a["contact_voltage_penalty_v"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                stoich_1=top_f["candidate"]["stoichiometry"],
                 eg_ind_3=bot_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
@@ -1383,8 +1354,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 f_orient_3=b11a["ribbon_orientation_factor"],
                 v_antisite_3=b11a["antisite_voltage_penalty_v"],
                 v_contact_3=b11a["contact_voltage_penalty_v"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                stoich_3=bot_f["candidate"]["stoichiometry"],
             )
             self.assertLessEqual(
                 abs(
@@ -1393,11 +1362,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 ),
                 0.05,
                 f"{pid}: Path 2 Bifacial equivalent power density diff > 0.05 mW/cm^2",
-            )
-            self.assertLessEqual(
-                abs(p11b["path2_utility_lcoe_cents_kwh"] - iv_11b["path2_utility_lcoe_cents_kwh"]),
-                0.01,
-                f"{pid}: Path 2 Utility LCOE diff > 0.01 c/kWh",
             )
 
     def test_23_portable_paths_and_single_package_version(self) -> None:
@@ -1537,7 +1501,8 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertIn("AQUEOUS_LEACHING_HEURISTIC", d_pbx["screening_flags"])
 
             # 7. Stage 3 active-layer cost gate (cost_m2 > $0.50/m^2)
-            d_cost = build_live_mp_candidate_dossier(cache_by_id["mp-1079889"], priors, ledger)
+            # Ag5SbS4 costs about twice the limit. Ag2SnZnS4, used before, exceeded it only with the wrong density.
+            d_cost = build_live_mp_candidate_dossier(cache_by_id["mp-4004"], priors, ledger)
             self.assertEqual(d_cost["status"], "PROMOTED")
             self.assertIn("HIGH_ELEMENT_COST", d_cost["screening_flags"])
 

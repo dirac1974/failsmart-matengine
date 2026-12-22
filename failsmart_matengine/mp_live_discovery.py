@@ -745,7 +745,9 @@ def build_live_mp_candidate_dossier(
 
     cell_abc = tuple(float(x) for x in parsed_struct.lattice.abc)
     unit_cell_stoich = {el.symbol: int(round(cnt)) for el, cnt in parsed_struct.composition.items()}
-    debye_k = compute_anderson_debye_temperature(k_gpa, g_gpa, cell_abc, unit_cell_stoich)
+    debye_k = compute_anderson_debye_temperature(
+        k_gpa, g_gpa, cell_abc, unit_cell_stoich, cell_volume_ang3=float(parsed_struct.volume)
+    )
     wmin_thz = round(float(np.clip(0.55 + 0.0032 * debye_k - 0.008 * ehull_mev, 0.35, 2.40)), 2)
     emig_ev = _evaluate_structure_ion_migration_barrier(parsed_struct, stoich)
 
@@ -866,8 +868,8 @@ def build_live_mp_candidate_dossier(
         sinks = comp_phases[:2]
 
     thickness_nm = 260.0 if target_layer == "TOP_ACTIVE_GLASS_185EV" else 340.0
-    cost_m2 = compute_active_layer_cost_usd_m2(stoich, thickness_nm)
-    vap_pa = compute_antoine_vapor_pressure_pa(formula, temp_c)
+    cost_m2 = compute_active_layer_cost_usd_m2(stoich, thickness_nm, float(parsed_struct.density))
+    vap_pa = compute_antoine_vapor_pressure_pa(stoich, temp_c)
     pbx_mol = compute_pourbaix_max_dissolution(formula, stoich)
     synth_score, _, _ = ledger.score_contrastive_risk(emb)
 
@@ -1247,6 +1249,7 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
                 if r["path1_3l_bif20_equivalent_power_density_mw_cm2"] is None
                 else f"{r['path1_3l_bif20_equivalent_power_density_mw_cm2']:.2f} mW/cm2 (${r['path1_module_cost_usd_m2']:.2f}/m2, {r['path1_utility_lcoe_cents_kwh']:.3f} c)"
             ),
+            "flags": ", ".join(r["device_flags"]) or "-",
             "sha": r["sha256_digest"][:8],
         }
         for r in summary["phase11b_realistic_commercialization_dossiers"][:10]
@@ -1370,8 +1373,8 @@ function switchTab(tab, btn) {{
   btn.classList.add('active');
   const c = document.getElementById('table-container');
   if (tab === 'P11B') {{
-    let h = '<table><thead><tr><th>Stack</th><th>Radiative (Mono / Bif20)</th><th>2L Mono Tiers</th><th>Path 2 (2L)</th><th>Path 2 LCOE (Util / Roof)</th><th>Path 1 (3L)</th><th>Digest</th></tr></thead><tbody>';
-    P11B.forEach(r => {{ h += `<tr><td><strong>${{r.stack}}</strong><br/><span class="mono">${{r.ids}}</span></td><td class="mono">${{r.rad}}</td><td class="mono">${{r.mono_tiers}}</td><td class="mono">${{r.p2}}</td><td class="mono">${{r.p2_lcoe}}</td><td class="mono">${{r.p1}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
+    let h = '<table><thead><tr><th>Stack</th><th>Radiative (Mono / Bif20)</th><th>2L Mono Tiers</th><th>Path 2 (2L)</th><th>Path 2 utility LCOE</th><th>Top cell needed to match silicon</th><th>Cannot be built as modelled</th><th>Digest</th></tr></thead><tbody>';
+    P11B.forEach(r => {{ h += `<tr><td><strong>${{r.stack}}</strong><br/><span class="mono">${{r.ids}}</span></td><td class="mono">${{r.rad}}</td><td class="mono">${{r.mono_tiers}}</td><td class="mono">${{r.p2}}</td><td class="mono">${{r.p2_lcoe}}</td><td class="mono">${{r.p1}}</td><td class="mono">${{r.flags}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
     c.innerHTML = h + '</tbody></table>';
   }} else if (tab === 'P11A') {{
     let h = '<table><thead><tr><th>Formula (MP ID)</th><th>Layer</th><th>SPS (/100)</th><th>MP Hull</th><th>Window (Anion / Cation)</th><th>TCO Rxn SnO2 / In2O3 / TiO2 (meV/at)</th><th>ETL &amp; CBO</th><th>Penalties (Contact / Antisite)</th><th>Digest</th></tr></thead><tbody>';
@@ -1576,13 +1579,16 @@ def run_live_mp_discovery_campaign(
             graded_model = evaluate_graded_arc_and_techno_economics_4t_stack(tf, bf, tmm_model)
             graded_arc_te_stacks.append(graded_model.model_dump())
 
-            # Phase 9C (v6.0): Oblique-Incidence (0-60 deg) S/P TMM, Operating Temp (25-65 C) & 25-Year Arrhenius LCOE
+            # Phase 9C (v6.0): Oblique-Incidence (0-60 deg) S/P TMM, Operating Temp (25-65 C) & 25-Year LCOE
             lcoe_model = evaluate_phase9c_real_world_lcoe_stress_test(tf, bf, graded_model)
             real_world_lcoe_stacks.append(lcoe_model.model_dump())
 
-            # Phase 10 (v7.0): 2^4=16 Thickness/ARC Optimization, Bifacial Albedo Harvesting & SPICE String Matching
+            # Phase 10 (v7.0): 2^4=16 Thickness/ARC Optimization, Bifacial Albedo Harvesting & String Matching
             p10_model = evaluate_phase10_bifacial_and_string_dossier(tf, bf, graded_model.pair_id)
             phase10_bifacial_string_stacks.append(p10_model.model_dump())
+            # No efficiency or cost of this stack may be read without the reasons it cannot be built
+            for stacks in (cross_pairs, coherent_tmm_stacks, graded_arc_te_stacks, real_world_lcoe_stacks):
+                stacks[-1]["device_flags"] = list(p10_model.device_flags)
 
             # Phase 11B/11C (v8.0): Realistic Non-Radiative SRH Device Physics & 4-Path Commercialization Techno-Economics
             top_11a = phase11a_models[tf["candidate"]["candidate_id"]]

@@ -109,7 +109,7 @@ A further 68 compounds are parked (critical elements, far from the hull, or larg
 |---|---|
 | DEEP_DEFECT_HEURISTIC | 1 |
 | HEAVY_CARRIER_MASS_HEURISTIC | 13 |
-| HIGH_ELEMENT_COST | 16 |
+| HIGH_ELEMENT_COST | 11 |
 | HIGH_TEMPERATURE_ROUTE_EXPECTED | 34 |
 | ION_MIGRATION_HEURISTIC | 5 |
 | LOW_DIMENSIONAL_ORIENTATION_REQUIRED | 13 |

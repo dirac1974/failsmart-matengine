@@ -797,8 +797,12 @@ def compute_anderson_debye_temperature(
     g_gpa: float,
     cell_abc: Tuple[float, float, float],
     stoich: Dict[str, int],
+    cell_volume_ang3: Optional[float] = None,
 ) -> float:
     """Compute Debye temperature theta_D (K) via exact Anderson acoustic formula.
+
+    Pass `cell_volume_ang3` for a real lattice. Without it the volume is a*b*c, which is right only
+    when all three angles are 90 degrees.
 
     Follows Section 2.5 of MATHEMATICAL_SPEC_V2.md:
     rho = M_cell / (N_A * V_cell * 10^-30) [kg/m^3]
@@ -811,7 +815,7 @@ def compute_anderson_debye_temperature(
     g_pa = max(g_gpa, 1.0) * 1e9
 
     a, b, c = cell_abc
-    v_cell_m3 = (a * b * c) * 1e-30
+    v_cell_m3 = (a * b * c if cell_volume_ang3 is None else cell_volume_ang3) * 1e-30
     n_atoms = sum(stoich.values())
 
     molar_mass_g = sum(IUPAC_ATOMIC_MASSES.get(el, 50.0) * cnt for el, cnt in stoich.items())
