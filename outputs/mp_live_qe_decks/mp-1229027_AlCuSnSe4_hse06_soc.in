@@ -1,5 +1,5 @@
 ! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
-! Candidate: mp-1229027 (AlCuSnSe4) | Target: TOP_ACTIVE_GLASS_185EV
+! Candidate: mp-1229027 (AlCuSnSe4) | Target: BOTTOM_IR_075EV
 ! Space Group: I-4 (#82) | nat = 7
 &CONTROL
   calculation = 'scf',

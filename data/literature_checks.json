@@ -528,7 +528,7 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The benchmark row for this entry gives 1.65 eV. Its source_url returned an \"Account Suspended\" page today, so that value was not re-read and is not repeated here."
+      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page."
     },
     "mp-1191223": {
       "formula": "Sb4SnS7",

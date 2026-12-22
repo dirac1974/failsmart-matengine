@@ -1,7 +1,7 @@
 ! FailSmart-MatEngine Neutral Vacancy Supercell QE Deck (2x2x2)
 ! Candidate: mp-1228961 (AlCuSnS4) | Removed Species: Cu | Label: V_Cu (shallow acceptor, ns2-screened) at frac=(0.18991, 0.31491, 0.37500)
 ! Supercell sites (with neutral vacancy): 111 (host=112) | d_perp_min = 10.284 A
-! Point-Charge Image Estimate: E_pc(|q|=1) = 0.1084 eV, E_pc(|q|=2) = 0.4338 eV
+! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0542 eV, E_pc(|q|=2) = 0.2169 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 3.3750 g at T = 375.0 C
 &CONTROL
   calculation = 'relax',

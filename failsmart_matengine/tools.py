@@ -181,7 +181,7 @@ def stage2_evaluate_stability(cand: CandidateMaterial) -> StabilityReport:
             "bulk_modulus_gpa": base_tag,
             "shear_modulus_gpa": base_tag,
             "omega_min_heuristic_thz": base_tag,
-            "debye_temperature_k": ProvenanceTag.COMPUTED_HERE,
+            "debye_temperature_k": ProvenanceTag.HEURISTIC,
             "ion_migration_barrier_ev": base_tag,
         },
     )

@@ -46,11 +46,11 @@ Update this table in every pull request.
 | V2 | The funnel rejects only on strong evidence | done 2026-12-22 | G4, F2 merged |
 | V3 | Positive controls | todo | V2; **HUMAN GATE** (Materials Project key) |
 | V6 | Queue ordered by expected results per unit cost | done 2026-12-22 | F1 merged |
-| V4 | Top window: analysis, then owner decision | todo | V2; **HUMAN GATE** (decision) |
-| V5 | Published hybrid-functional gaps, tested before use | todo | network access to figshare |
+| V4 | Top window: analysis, then owner decision | brief written, waiting for the owner | V2; **HUMAN GATE** (decision) |
+| V5 | Published hybrid-functional gaps, tested before use | done 2026-12-22: tested, not adopted | network access to figshare |
 | V7 | Temperature: fix the label, report the deficit formula | done 2026-12-22 | |
-| V8 | Benchmark the band-edge estimate | todo | |
-| V9 | Mitigations as sourced records | todo | F4 merged |
+| V8 | Benchmark the band-edge estimate | done 2026-12-22: estimate no better than the mean | |
+| V9 | Mitigations as sourced records | done 2026-12-22 | F4 merged |
 | V10 | Phonon check, known phases first | todo | G6 merged; **HUMAN GATE** before runs on another person's computer |
 
 ---

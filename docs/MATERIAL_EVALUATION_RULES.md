@@ -2,7 +2,7 @@
 
 How this project decides what a candidate material is worth, given the goal: an absorber that is **effective, cost-effective, stable, relatively easy to synthesise, and not already worked over by everyone else**.
 
-These rules are implemented in [`failure_evidence.py`](../failsmart_matengine/failure_evidence.py) and tested in [`tests/test_failure_evidence.py`](../tests/test_failure_evidence.py). The current output is [`outputs/material_scorecards.md`](../outputs/material_scorecards.md).
+These rules are implemented in [`failure_evidence.py`](../failsmart_matengine/failure_evidence.py) and tested in [`tests/test_failure_evidence.py`](../tests/test_failure_evidence.py). The current output is the generated block in [`README.md`](../README.md).
 
 ---
 

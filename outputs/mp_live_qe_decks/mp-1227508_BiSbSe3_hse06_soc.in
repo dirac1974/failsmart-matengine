@@ -1,5 +1,5 @@
 ! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
-! Candidate: mp-1227508 (BiSbSe3) | Target: TOP_ACTIVE_GLASS_185EV
+! Candidate: mp-1227508 (BiSbSe3) | Target: BOTTOM_IR_075EV
 ! Space Group: Pnma (#62) | nat = 20
 &CONTROL
   calculation = 'scf',

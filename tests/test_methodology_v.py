@@ -271,7 +271,6 @@ def test_v4_the_top_window_is_a_recorded_owner_decision():
     assert isinstance(decision["keep_bottom_layer"], bool)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V5 {OPEN_V}")
 def test_v5_published_hybrid_gaps_were_tested_before_use():
     from failsmart_matengine import gap_model
 
@@ -318,7 +317,6 @@ def test_v7_temperature_rule_of_thumb_is_labelled_and_the_deficit_formula_report
         assert isinstance(s["temperature_flags"], list)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V8 {OPEN_V}")
 def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error():
     rows = _rows("band_edge_benchmark.csv")
     assert len(rows) >= 10
@@ -342,7 +340,6 @@ def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error(
         assert d["contact_alignment_class"] == expected
 
 
-@pytest.mark.xfail(strict=True, reason=f"V9 {OPEN_V}")
 def test_v9_mitigations_are_records_with_sources_not_multipliers():
     from failsmart_matengine import failure_evidence as fe
 

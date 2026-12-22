@@ -192,8 +192,8 @@ class TestExternalPhysicsTruth(unittest.TestCase):
             struct = Structure.from_dict(cache_by_id[mp_id]["structure_dict"])
             self.assertEqual(compute_covalent_dimensionality_from_structure(struct), "3D")
 
-    def test_09_gap_estimate_on_five_t4_benchmark_materials_within_error_bar(self) -> None:
-        """Gap estimate on 5 experimental pnictogen chalcogenide/chalcohalide absorbers lies within the T4 LOOCV MAE (0.37 eV)."""
+    def test_09_gap_estimate_on_t4_benchmark_materials_within_error_bar(self) -> None:
+        """Gap estimate on 4 experimental pnictogen chalcogenide/chalcohalide absorbers lies within the T4 LOOCV MAE (0.37 eV)."""
         csv_path = _REPO_ROOT / "data" / "gap_benchmark.csv"
         with open(csv_path, "r", encoding="utf-8") as f:
             rows_by_formula = {r["formula"]: r for r in csv.DictReader(f) if r["mp_status"] == "matched"}
@@ -201,7 +201,9 @@ class TestExternalPhysicsTruth(unittest.TestCase):
         cache_path = _REPO_ROOT / "data" / "mp_live_candidates_cache.json"
         cache_by_id = {c["mp_id"]: c for c in json.loads(cache_path.read_text(encoding="utf-8"))}
 
-        target_benchmarks = ("CuSbS2", "CuSbSe2", "AgBiS2", "SbSI", "Sb2S2O")
+        # AgBiS2 (mp-29678) left this list on 2026-12-22: its 0.98 eV was measured on the cubic phase,
+        # not on this R-3m entry (data/gap_benchmark_audit.json).
+        target_benchmarks = ("CuSbS2", "CuSbSe2", "SbSI", "Sb2S2O")
         t4_error_bar_ev = 0.37
 
         for formula in target_benchmarks:

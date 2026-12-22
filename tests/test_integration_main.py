@@ -126,7 +126,6 @@ def test_m2_year_25_retention_uses_25_years():
         assert abs(s["year25_retained_power_fraction_percent"] - (1.0 - rate) ** 25 * 100.0) <= 0.02
 
 
-@pytest.mark.xfail(strict=True, reason=f"M3 {OPEN_M}")
 def test_m3_electronegativity_table_covers_halides_with_sourced_values():
     from failsmart_matengine.realistic_commercialization import MULLIKEN_CHI_EV
 

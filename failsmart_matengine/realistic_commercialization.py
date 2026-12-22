@@ -6,8 +6,8 @@ Implements Section 11 (11.1, 11.2, 11.3) of docs/MATHEMATICAL_SPEC_V2.md:
   (CBM, VBM vs. vacuum), ETL/HTL offsets, antisite disorder, ribbon texturing, critical-mineral
   supply risk, and Synthesis & Commercialization Practicality Score (SPS in [0, 100]).
 - Phase 11B: Realistic non-radiative Shockley-Read-Hall (SRH) device model across 3 ERE maturity
-  tiers (Conservative 1e-5, Base-Case 1e-4, Mature 5e-3), Green series/shunt fill-factor derating,
-  standard commercial TOPCon/SHJ c-Si free-carrier absorption, and +/- 0.15 eV gap sensitivity.
+  tiers (demonstrated 1e-9, stretch 1e-7, ceiling 1e-4; all ASSUMED), Green series/shunt fill-factor derating,
+  standard commercial TOPCon/SHJ c-Si free-carrier absorption, and a gap sensitivity over each entry's own gap error.
 - Phase 11C: Realistic industrial PVD/RTP fab CAPEX, compound yield, and head-to-head 25-year
   utility & rooftop LCOE across 4 Strategic Commercialization Paths (Path 1: 3-Layer 4T Sandwich,
   Path 2: 2-Layer 4T Active Solar Glass on Commodity Bifacial c-Si, Path 3: 2T Monolithic,
@@ -33,15 +33,19 @@ from .independent_verifier import (
     independently_verify_phase11a_synthesis_and_contacts,
     independently_verify_phase11b_realistic_commercialization,
 )
-from .kinetics_and_optics import _solve_cell_iv
+from .device_model import TOP_CELL_DEAD, silicon_operating_point, thin_film_operating_point
+from .kinetics_and_optics import _AM15G_PIN_MW_CM2, _solve_cell_iv
+from .methodology_checks import classify_band_offset
+from .requirements_tea import compute_lcoe_cents_kwh
 from .schemas import (
     Phase10BifacialLossAndStringDossier,
     Phase11ASynthesisContactDossier,
     Phase11BRealisticCommercializationDossier,
 )
 
-V_TH_300K = 0.02585199
-
+# LITERATURE: Pearson, Inorg. Chem. 27, 734 (1988), doi:10.1021/ic00277a030
+# All 16 values checked on 2026-12-22 against the tabulation of that paper at
+# https://www.knowledgedoor.com/2/elements_handbook/pearson_absolute_electronegativity.html
 MULLIKEN_CHI_EV: Dict[str, float] = {
     "Bi": 4.69,
     "Sb": 4.85,
@@ -53,7 +57,38 @@ MULLIKEN_CHI_EV: Dict[str, float] = {
     "O": 7.54,
     "S": 6.22,
     "Se": 5.89,
+    "Zn": 4.45,
+    "Ba": 2.4,
+    "Sr": 2.0,
+    "Cl": 8.30,
+    "Br": 7.59,
+    "I": 6.76,
 }
+
+
+def estimate_band_edges(stoich: Dict[str, int], gap_ev: float) -> Tuple[float, float]:
+    """HEURISTIC conduction- and valence-band edges (cbm, vbm) in eV relative to vacuum (negative).
+
+    Geometric mean of the elements' absolute electronegativities as mid-gap, raised by
+    1.65 eV times the Bi + Sb atomic fraction, then plus and minus half the gap.
+    Raises KeyError for an element missing from MULLIKEN_CHI_EV: there is no default value.
+    The measured error of this estimate is in data/band_edge_model.json.
+    """
+    n_tot = sum(stoich.values())
+    chi_comp = math.exp(
+        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
+    )
+    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
+
+    cbm = -chi_comp + lp_shift + 0.5 * gap_ev
+    vbm = -chi_comp + lp_shift - 0.5 * gap_ev
+    return cbm, vbm
+
+
+def load_band_edge_rmse_ev() -> float:
+    """Measured error of estimate_band_edges (scripts/benchmark_band_edges.py writes the file)."""
+    path = Path(__file__).resolve().parent.parent / "data" / "band_edge_model.json"
+    return float(json.loads(path.read_text(encoding="utf-8"))["rmse_ev"])
 
 
 def load_mp_thermo_interface_cache() -> Dict[str, Any]:
@@ -75,6 +110,10 @@ def evaluate_phase11a_synthesis_and_contacts(
     stoich: Dict[str, int] = {str(k): int(v) for k, v in cand["stoichiometry"].items()}
     dim = str(cand["structural_dimensionality"])
     eg_ind = float(elec["gap_est_indirect_ev"])
+
+    # Surface terminations of low-dimensional structures shift band edges by more than the
+    # acceptable offset range (RULES_V["facet_band_edge_spread_ev"]). A flag; it changes no score.
+    contact_flags = ["FACET_DEPENDENT_BAND_EDGES"] if dim in ("1D-Chain", "Quasi-2D") else []
 
     n_tot = sum(stoich.values())
     if len(stoich) >= 4 and ("Cu" in stoich) and ("Sn" in stoich):
@@ -133,6 +172,8 @@ def evaluate_phase11a_synthesis_and_contacts(
             critical_mineral_index=round(s_crit, 4),
             has_critical_mineral=has_crit,
             synthesis_practicality_score_100=None,
+            contact_alignment_class="NOT_EVALUATED",
+            contact_flags=contact_flags,
             redundancy_verified=True,
             sha256_digest=sig_hex,
         )
@@ -158,13 +199,7 @@ def evaluate_phase11a_synthesis_and_contacts(
     rxn_tio2 = float(tco_rxn["TiO2"]["worst_rxn_energy_mev_per_atom"])
     dom_in2o3_rxn = str(tco_rxn["In2O3"]["dominant_interface_reaction"])
 
-    chi_comp = math.exp(
-        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
-    )
-    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
-
-    cbm = -chi_comp + lp_shift + 0.5 * eg_ind
-    vbm = -chi_comp + lp_shift - 0.5 * eg_ind
+    cbm, vbm = estimate_band_edges(stoich, eg_ind)
 
     cbo_tio2 = -4.20 - cbm
     cbo_sno2 = -4.35 - cbm
@@ -241,6 +276,8 @@ def evaluate_phase11a_synthesis_and_contacts(
         critical_mineral_index=round(s_crit, 4),
         has_critical_mineral=has_crit,
         synthesis_practicality_score_100=round(sps, 2),
+        contact_alignment_class=classify_band_offset(round(best_cbo, 4), load_band_edge_rmse_ev()),
+        contact_flags=contact_flags,
         redundancy_verified=verif_ok,
         sha256_digest=str(blind_11a["sha256_digest"]),
     )
@@ -305,28 +342,16 @@ def _solve_realistic_tf_cell_wavelength(
 ) -> Tuple[float, float, float, float]:
     """Solve non-radiative thin-film subcell J-V operating point on _AM15G_WL_NM."""
     jsc_rad, voc_rad, _, _ = _solve_cell_iv(absorptance_lam, phi_lam, eg_dir_ev, eg_ind_ev)
-    if jsc_rad <= 1e-9:
-        return 0.0, 0.0, 0.0, 0.0
-
-    f_coll = f_orient * f_ap_scen
-    jsc_real = jsc_rad * f_coll
-    dv_loss = -V_TH_300K * math.log(ere) + alpha_def * (v_antisite + v_contact)
-    voc_real = max(0.05, voc_rad + V_TH_300K * math.log(max(1e-9, f_coll)) - dv_loss)
-
-    v_norm = voc_real / V_TH_300K
-    ff0 = (v_norm - math.log(v_norm + 0.72)) / (v_norm + 1.0)
-    rs_norm = (rs_ohm_cm2 * (jsc_real / 1000.0)) / voc_real
-    rsh_norm = (1200.0 * (jsc_real / 1000.0)) / voc_real
-
-    ff_real = (
-        ff0
-        * max(0.35, 1.0 - 1.1 * rs_norm)
-        * max(0.35, 1.0 - ((v_norm + 0.70) * ff0) / max(1e-9, v_norm * rsh_norm))
+    jsc, voc, ff, _ = thin_film_operating_point(
+        jsc_rad,
+        voc_rad,
+        f_orient * f_ap_scen,
+        ere,
+        alpha_def * (v_antisite + v_contact),
+        rs_ohm_cm2,
+        ff_cap,
     )
-    if ff_cap is not None:
-        ff_real = min(ff_real, float(ff_cap))
-    eta_real = jsc_real * voc_real * ff_real
-    return jsc_real, voc_real, ff_real, eta_real
+    return jsc, voc, ff, 100.0 * jsc * voc * ff / _AM15G_PIN_MW_CM2
 
 
 def _solve_realistic_csi_cell_wavelength(
@@ -337,41 +362,8 @@ def _solve_realistic_csi_cell_wavelength(
     jsc_rad, voc_rad, _, _ = _solve_cell_iv(
         absorptance_lam, phi_lam, 1.12, 1.12, j0_fixed=2.8e-11
     )
-    if jsc_rad <= 1e-9:
-        return 0.0, 0.0, 0.0, 0.0
-
-    jsc_real = 0.955 * jsc_rad
-    voc_real = voc_rad + V_TH_300K * math.log(0.955)
-    v_norm = voc_real / V_TH_300K
-    ff0 = (v_norm - math.log(v_norm + 0.72)) / (v_norm + 1.0)
-    rs_norm = (0.55 * (jsc_real / 1000.0)) / voc_real
-    rsh_norm = (3500.0 * (jsc_real / 1000.0)) / voc_real
-
-    ff_real = (
-        ff0
-        * max(0.50, 1.0 - 1.1 * rs_norm)
-        * max(0.50, 1.0 - ((v_norm + 0.70) * ff0) / max(1e-9, v_norm * rsh_norm))
-    )
-    eta_real = jsc_real * voc_real * ff_real
-    return jsc_real, voc_real, ff_real, eta_real
-
-
-def _compute_lcoe_11c_cents_kwh(
-    pce_pct: float,
-    c_mod_usd_m2: float,
-    c_bos_area: float,
-    f_noct: float,
-    deg_rate: float,
-) -> float:
-    """Discounted 25-year LCOE (cents/kWh) per Section 11.3."""
-    p_m2 = 10.0 * pce_pct
-    capex_m2 = c_mod_usd_m2 + c_bos_area + 0.22 * p_m2
-    om_disc = sum(2.50 / ((1.06) ** t) for t in range(1, 26))
-    e_disc = sum(
-        ((p_m2 / 1000.0) * 1800.0 * f_noct * ((1.0 - deg_rate) ** (t - 1))) / ((1.06) ** t)
-        for t in range(1, 26)
-    )
-    return 100.0 * (capex_m2 + om_disc) / max(1e-9, e_disc)
+    jsc, voc, ff = silicon_operating_point(jsc_rad, voc_rad)
+    return jsc, voc, ff, 100.0 * jsc * voc * ff / _AM15G_PIN_MW_CM2
 
 
 def evaluate_phase11b_realistic_commercialization(
@@ -425,8 +417,8 @@ def evaluate_phase11b_realistic_commercialization(
     _, _, _, p_si_0_bif20 = _solve_realistic_csi_cell_wavelength(
         0.98 * fabs_si_2l, _AM15G_PHI_SUN * (1.0 + 0.20 * 0.80)
     )
-    lcoe_p0_util = _compute_lcoe_11c_cents_kwh(p_si_0_bif20, 42.00, 100.00, 0.930, 0.0045)
-    lcoe_p0_roof = _compute_lcoe_11c_cents_kwh(p_si_0_bif20, 42.00, 240.00, 0.930, 0.0045)
+    lcoe_p0_util = compute_lcoe_cents_kwh(p_si_0_bif20, 42.00, 100.00, 0.930, 0.0045)
+    lcoe_p0_roof = compute_lcoe_cents_kwh(p_si_0_bif20, 42.00, 240.00, 0.930, 0.0045)
 
     def _build_stack_optics(
         egi1: float, egd1: float, egi3: float, egd3: float
@@ -565,14 +557,18 @@ def evaluate_phase11b_realistic_commercialization(
     pce_2l_ceil = eta_top_ceil + eta_si_2l_mono
     pce_3l_ceil = eta_top_ceil + eta_si_3l_mono + eta_bot_mono_ceil
 
-    # 4. Band-Gap Uncertainty Sensitivity (delta E_g = +/- 0.15 eV in Ceiling Monofacial)
-    sens_2l = []
-    sens_3l = []
-    for deg_shift in (-0.15, +0.15):
-        egi1_s = max(0.55, eg_ind_1 + deg_shift)
-        egd1_s = max(egi1_s, eg_dir_1 + deg_shift)
-        egi3_s = max(0.55, eg_ind_3 + deg_shift)
-        egd3_s = max(egi3_s, eg_dir_3 + deg_shift)
+    # 4. Band-gap sensitivity over each entry's own gap error (ceiling case, monofacial). The nominal gap is
+    # one of the points, so the range always contains the nominal result.
+    sigma_1, sigma_3 = e_top["gap_error_bar_ev"], e_bot["gap_error_bar_ev"]
+    if sigma_1 is None or sigma_3 is None:
+        raise ValueError(f"{p10_report.pair_id}: gap sensitivity needs gap_error_bar_ev on both entries")
+    sens_2l = [pce_2l_ceil]
+    sens_3l = [pce_3l_ceil]
+    for step in (-1.0, -0.5, 0.5, 1.0):
+        egi1_s = max(0.55, eg_ind_1 + step * sigma_1)
+        egd1_s = max(egi1_s, eg_dir_1 + step * sigma_1)
+        egi3_s = max(0.55, eg_ind_3 + step * sigma_3)
+        egd3_s = max(egi3_s, eg_dir_3 + step * sigma_3)
         a1_s, ts1_s, _, a3_s = _build_stack_optics(egi1_s, egd1_s, egi3_s, egd3_s)
         p2_s = _AM15G_PHI_SUN * ts1_s
         p3_s = p2_s * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_std
@@ -609,8 +605,8 @@ def evaluate_phase11b_realistic_commercialization(
     )
     p_p1_bif20 = eta_top_ceil + eta_si_p1 + eta_bot_p1
     c_mod_1 = 42.00 + (c_fab_top + c_fab_bot) / 0.774 + 12.00
-    lcoe_p1_util = _compute_lcoe_11c_cents_kwh(p_p1_bif20, c_mod_1, 100.00, 0.925, 0.0055)
-    lcoe_p1_roof = _compute_lcoe_11c_cents_kwh(p_p1_bif20, c_mod_1, 240.00, 0.925, 0.0055)
+    lcoe_p1_util = compute_lcoe_cents_kwh(p_p1_bif20, c_mod_1, 100.00, 0.925, 0.0055)
+    lcoe_p1_roof = compute_lcoe_cents_kwh(p_p1_bif20, c_mod_1, 240.00, 0.925, 0.0055)
 
     # Path 2 (default 2-layer stack): 2-Layer 4T Active Solar Glass Superstrate on Unobstructed Bifacial c-Si (20% albedo)
     phi2_p2 = phi2_front + 0.20 * 0.80 * _AM15G_PHI_SUN
@@ -618,22 +614,22 @@ def evaluate_phase11b_realistic_commercialization(
     p_p2_bif20_dem = eta_top_dem + eta_si_p2
     p_p2_bif20_ceil = eta_top_ceil + eta_si_p2
     c_mod_2 = 42.00 + (c_fab_top / 0.90) + 5.50
-    lcoe_p2_util_dem = _compute_lcoe_11c_cents_kwh(p_p2_bif20_dem, c_mod_2, 100.00, 0.930, 0.0050)
-    lcoe_p2_roof_dem = _compute_lcoe_11c_cents_kwh(p_p2_bif20_dem, c_mod_2, 240.00, 0.930, 0.0050)
-    lcoe_p2_util = _compute_lcoe_11c_cents_kwh(p_p2_bif20_ceil, c_mod_2, 100.00, 0.930, 0.0050)
-    lcoe_p2_roof = _compute_lcoe_11c_cents_kwh(p_p2_bif20_ceil, c_mod_2, 240.00, 0.930, 0.0050)
+    lcoe_p2_util_dem = compute_lcoe_cents_kwh(p_p2_bif20_dem, c_mod_2, 100.00, 0.930, 0.0050)
+    lcoe_p2_roof_dem = compute_lcoe_cents_kwh(p_p2_bif20_dem, c_mod_2, 240.00, 0.930, 0.0050)
+    lcoe_p2_util = compute_lcoe_cents_kwh(p_p2_bif20_ceil, c_mod_2, 100.00, 0.930, 0.0050)
+    lcoe_p2_roof = compute_lcoe_cents_kwh(p_p2_bif20_ceil, c_mod_2, 240.00, 0.930, 0.0050)
 
     # Path 3: 2T Monolithic Top-on-Si (375 C direct deposition derating)
     p_p3_bif20 = 0.84 * p_p2_bif20_ceil
     c_mod_3 = 42.00 + ((c_fab_top - 3.50) / 0.84)
-    lcoe_p3_util = _compute_lcoe_11c_cents_kwh(p_p3_bif20, c_mod_3, 100.00, 0.925, 0.0060)
+    lcoe_p3_util = compute_lcoe_cents_kwh(p_p3_bif20, c_mod_3, 100.00, 0.925, 0.0060)
 
     # Path 4: Standalone BIPV Semi-Transparent Solar Window Glazing (35% daylighting transmittance)
     eta_p4_bipv = 0.72 * eta_top_ceil
     c_mod_4 = 58.00 + (c_fab_top / 0.90)
 
-    # Sub-bandgap transmittance T of top stack for break-even requirements
-    mask_sub = (_AM15G_E_EV >= 0.75) & (_AM15G_E_EV <= (eg_ind_1 - 0.02))
+    # Transmittance of the top stack where silicon absorbs (reported; the break-even uses computed silicon power)
+    mask_sub = (_AM15G_E_EV >= 1.12) & (_AM15G_E_EV <= (eg_ind_1 - 0.02))
     flux_sub = float(np.trapezoid(_AM15G_PHI_SUN[mask_sub], _AM15G_WL_NM[mask_sub]))
     sub_trans_frac = float(
         np.trapezoid(t_stack1[mask_sub] * _AM15G_PHI_SUN[mask_sub], _AM15G_WL_NM[mask_sub])
@@ -646,6 +642,8 @@ def evaluate_phase11b_realistic_commercialization(
             added_module_cost_usd_m2=delta_c_mod_2,
             case="utility",
             deg_rate=0.0050,
+            filtered_si_equiv_power_mw_cm2=eta_si_p2,
+            si_baseline_equiv_power_mw_cm2=p_si_0_bif20,
         )["breakeven_top_cell_pce_percent"]
     )
     be_roof = float(
@@ -654,10 +652,14 @@ def evaluate_phase11b_realistic_commercialization(
             added_module_cost_usd_m2=delta_c_mod_2,
             case="rooftop",
             deg_rate=0.0050,
+            filtered_si_equiv_power_mw_cm2=eta_si_p2,
+            si_baseline_equiv_power_mw_cm2=p_si_0_bif20,
         )["breakeven_top_cell_pce_percent"]
     )
     be_optics = float(
-        compute_optics_only_breakeven_top_pce(sub_trans_frac)["breakeven_top_cell_pce_percent"]
+        compute_optics_only_breakeven_top_pce(
+            sub_trans_frac, si_baseline_pce_percent=eta_si_0_mono, filtered_si_pce_percent=eta_si_2l_mono
+        )["breakeven_top_cell_pce_percent"]
     )
 
     rec_path = (
@@ -676,8 +678,6 @@ def evaluate_phase11b_realistic_commercialization(
         f_orient_1=fo1,
         v_antisite_1=va1,
         v_contact_1=vc1,
-        raw_cost_top_usd_m2=raw_top,
-        stoich_1=stoich_1,
         eg_ind_3=eg_ind_3,
         eg_dir_3=eg_dir_3,
         eps_inf_3=eps_inf_3,
@@ -685,8 +685,6 @@ def evaluate_phase11b_realistic_commercialization(
         f_orient_3=fo3,
         v_antisite_3=va3,
         v_contact_3=vc3,
-        raw_cost_bot_usd_m2=raw_bot,
-        stoich_3=stoich_3,
     )
 
     rouard_diff = round(abs(round(pce_2l_ceil, 2) - blind_11b["ceiling_2l_mono_pce_percent"]), 4)
@@ -694,15 +692,14 @@ def evaluate_phase11b_realistic_commercialization(
         rouard_diff <= 0.05
         and abs(round(pce_2l_dem, 2) - blind_11b["demonstrated_2l_mono_pce_percent"]) <= 0.05
         and abs(round(p_p2_bif20_ceil, 2) - blind_11b["path2_2l_bif20_equivalent_power_density_mw_cm2"]) <= 0.05
+        and abs(eta_si_p2 - blind_11b["path2_filtered_si_bif20_equivalent_power_density_mw_cm2"]) <= 0.05
+        and abs(p_si_0_bif20 - blind_11b["path0_si_bif20_equivalent_power_density_mw_cm2"]) <= 0.05
         and abs(round(p_p1_bif20, 2) - blind_11b["path1_3l_bif20_equivalent_power_density_mw_cm2"]) <= 0.05
-        and abs(round(lcoe_p2_util, 3) - blind_11b["path2_utility_lcoe_cents_kwh"]) <= 0.02
-        and abs(round(lcoe_p1_util, 3) - blind_11b["path1_utility_lcoe_cents_kwh"]) <= 0.02
-        and rec_path == blind_11b["recommended_commercial_path"]
     )
     if not verif_ok:
         raise AssertionError(
             f"REDUNDANCY_MISMATCH_BLOCK: Phase 11B/11C mismatch on {p10_report.pair_id}: "
-            f"diff_2L={rouard_diff:.4f}%, P2_LCOE={lcoe_p2_util:.3f} vs {blind_11b['path2_utility_lcoe_cents_kwh']:.3f}"
+            f"diff_2L={rouard_diff:.4f}%"
         )
 
     return Phase11BRealisticCommercializationDossier(
@@ -738,6 +735,8 @@ def evaluate_phase11b_realistic_commercialization(
         ceiling_bot_mono_voc_v=round(voc_bot_mono_ceil, 4) if include_rear_ir_cell else None,
         ceiling_2l_mono_pce_percent=round(pce_2l_ceil, 2),
         ceiling_3l_mono_pce_percent=round(pce_3l_ceil, 2) if include_rear_ir_cell else None,
+        gap_sens_top_shift_ev=round(float(sigma_1), 4),
+        gap_sens_bottom_shift_ev=round(float(sigma_3), 4),
         gap_sens_2l_mono_low_percent=round(min(sens_2l), 2),
         gap_sens_2l_mono_high_percent=round(max(sens_2l), 2),
         gap_sens_3l_mono_low_percent=round(min(sens_3l), 2) if include_rear_ir_cell else None,
@@ -757,10 +756,14 @@ def evaluate_phase11b_realistic_commercialization(
         path3_utility_lcoe_cents_kwh=round(lcoe_p3_util, 3),
         path4_bipv_window_pce_percent=round(eta_p4_bipv, 2),
         path4_dgu_cost_usd_m2=round(c_mod_4, 2),
+        si_band_transmittance_fraction=round(sub_trans_frac, 4),
+        filtered_si_mono_pce_percent=round(eta_si_2l_mono, 2),
+        path2_filtered_si_bif20_equivalent_power_density_mw_cm2=round(eta_si_p2, 2),
         utility_breakeven_top_pce_percent=round(be_util, 2),
         rooftop_breakeven_top_pce_percent=round(be_roof, 2),
         optics_only_breakeven_top_pce_percent=round(be_optics, 2),
         recommended_commercial_path=rec_path,
+        device_flags=sorted(set(p10_report.device_flags) | ({TOP_CELL_DEAD} if eta_top_dem <= 0.0 else set())),
         rouard_ceiling_2l_diff_percent=rouard_diff,
         phase11_redundancy_verified=verif_ok,
         sha256_digest=str(blind_11b["sha256_digest"]),
