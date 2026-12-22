@@ -4,7 +4,7 @@
 
 **Question from the owner:** are "failed experiments" being used as an extra input when ranking prospective materials, and what benefit should we expect?
 
-**Related files:** [`MATERIAL_EVALUATION_RULES.md`](MATERIAL_EVALUATION_RULES.md) (the rules), [`../failsmart_matengine/failure_evidence.py`](../failsmart_matengine/failure_evidence.py) (the code), [`../tests/test_failure_evidence.py`](../tests/test_failure_evidence.py) (the tests), [`../outputs/material_scorecards.md`](../outputs/material_scorecards.md) (current cards).
+**Related files:** [`MATERIAL_EVALUATION_RULES.md`](MATERIAL_EVALUATION_RULES.md) (the rules), [`../failsmart_matengine/failure_evidence.py`](../failsmart_matengine/failure_evidence.py) (the code), [`../tests/test_failure_evidence.py`](../tests/test_failure_evidence.py) (the tests), the README results block (current cards).
 
 ---
 
