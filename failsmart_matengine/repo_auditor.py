@@ -31,7 +31,6 @@ class RepoConsistencyAuditor:
         self.live_summary_json_path = self.root / "outputs" / "live_mp_discovery_summary.json"
         self.live_db_path = self.root / "data" / "mp_live_failure_memory.db"
         self.priors_json_path = self.root / "data" / "negative_synthesis_priors.json"
-        self.mp_live_qe_dir = self.root / "outputs" / "mp_live_qe_decks"
 
         # Documentation Paths
         self.readme_path = self.root / "README.md"
@@ -300,101 +299,6 @@ class RepoConsistencyAuditor:
 
         self.log(f"   [OK] negative_synthesis_priors.json verified: 80,806 LBNL recipes (18,869 impure), 1,035 A-Lab reactions (892 stalled), {len(chemsys_priors)} chemsys.")
 
-    def audit_mp_live_qe_decks(self) -> None:
-        """Audit Quantum ESPRESSO decks and CIF files for the shortlisted compounds."""
-        self.log(f"-> Auditing live MP Quantum ESPRESSO decks in {self.mp_live_qe_dir} ...")
-        assert self.mp_live_qe_dir.exists(), f"Missing {self.mp_live_qe_dir}"
-
-        deck_files = sorted(os.listdir(self.mp_live_qe_dir))
-
-        finalists_by_id = {f["candidate"]["candidate_id"]: f for f in self.live_summary_data["finalists"]}
-        assert len(deck_files) == 2 * len(finalists_by_id), "one input deck and one CIF per finalist, nothing else"
-
-        for cid, fin in finalists_by_id.items():
-            cand = fin["candidate"]
-            formula = cand["formula_reduced"]
-            expected_nat = cand["nsites_unit_cell"]
-            expected_ntyp = len(cand["elements"])
-
-            cif_file = self.mp_live_qe_dir / f"{cid}_{formula}.cif"
-            in_file = self.mp_live_qe_dir / f"{cid}_{formula}_hse06_soc.in"  # HSE06+SOC not run
-
-            assert cif_file.exists(), f"Missing live MP CIF deck: {cif_file}"
-            assert in_file.exists(), f"Missing live MP QE input deck: {in_file}"
-
-            cif_text = cif_file.read_text(encoding="utf-8")
-            assert f"data_{formula}" in cif_text, f"CIF header missing formula {formula} in {cif_file}"
-
-            in_text = in_file.read_text(encoding="utf-8")
-            assert f"Candidate: {cid} ({formula})" in in_text, f"Candidate header missing in {in_file}"
-            assert f"prefix = '{formula.lower()}'" in in_text, f"Prefix mismatch in {in_file}"
-            assert f"nat = {expected_nat}" in in_text, f"nat != {expected_nat} in {in_file}"
-            assert f"ntyp = {expected_ntyp}" in in_text, f"ntyp != {expected_ntyp} in {in_file}"
-            assert cand["space_group_symbol"] in in_text, f"Space group {cand['space_group_symbol']} missing in {in_file}"
-            assert "CELL_PARAMETERS (angstrom)" in in_text, f"Missing CELL_PARAMETERS in {in_file}"
-            assert "ATOMIC_POSITIONS (crystal)" in in_text, f"Missing ATOMIC_POSITIONS in {in_file}"
-
-            # Parse cell matrix and check non-singular determinant
-            cell_rows = []
-            atom_positions = []
-            lines = in_text.splitlines()
-            i = 0
-            while i < len(lines):
-                line = lines[i].strip()
-                if line.startswith("CELL_PARAMETERS (angstrom)"):
-                    i += 1
-                    for _ in range(3):
-                        cell_rows.append([float(x) for x in lines[i].strip().split()])
-                        i += 1
-                    continue
-                elif line.startswith("ATOMIC_POSITIONS (crystal)"):
-                    i += 1
-                    while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("K_POINTS", "&")):
-                        parts = lines[i].strip().split()
-                        if len(parts) >= 4:
-                            atom_positions.append(parts)
-                        i += 1
-                    continue
-                i += 1
-
-            assert len(cell_rows) == 3, f"{in_file}: CELL_PARAMETERS did not parse 3 rows"
-            import numpy as np
-
-            det_cell = float(np.linalg.det(cell_rows))
-            assert abs(det_cell) > 50.0, f"{in_file}: CELL_PARAMETERS det {det_cell} <= 50.0"
-            assert len(atom_positions) == expected_nat, f"{in_file}: atom positions {len(atom_positions)} != nat {expected_nat}"
-
-            # Check atomic species
-            in_species = False
-            species_found = []
-            for line in lines:
-                if "ATOMIC_SPECIES" in line:
-                    in_species = True
-                    continue
-                if in_species:
-                    if line.startswith("CELL_PARAMETERS") or line.strip() == "":
-                        in_species = False
-                    else:
-                        parts = line.split()
-                        if len(parts) >= 2:
-                            elem = parts[0]
-                            mass = float(parts[1])
-                            species_found.append((elem, mass))
-                            assert abs(mass - 1.0) > 1e-2, (
-                                f"Dummy mass 1.000 found for {elem} in {in_file}: mass={mass}"
-                            )
-                            assert mass > 14.0, f"Unphysical mass for {elem} in {in_file}: {mass}"
-
-            assert len(species_found) == expected_ntyp, (
-                f"Expected {expected_ntyp} species in {in_file}, found {len(species_found)}"
-            )
-
-        self.log("   [OK] All shortlisted compounds possess valid, synchronized CIF & Quantum ESPRESSO decks with IUPAC atomic masses.")
-
-    # =========================================================================
-    # Documentation Consistency Checks
-    # =========================================================================
-
     def audit_readme_markdown(self) -> None:
         """The README results block must equal a fresh render of the pipeline summary."""
         from .report_blocks import readme_block, render_results_block
@@ -481,7 +385,6 @@ class RepoConsistencyAuditor:
             # v3.0 - v8.0 Checks
             self.load_live_mp_summary_json()
             self.audit_negative_synthesis_priors()
-            self.audit_mp_live_qe_decks()
 
             # Documentation & KaTeX Safety Checks
             self.audit_readme_markdown()

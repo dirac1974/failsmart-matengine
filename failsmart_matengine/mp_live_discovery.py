@@ -1486,10 +1486,6 @@ def run_live_mp_discovery_campaign(
     """Execute the Open-World Live Materials Project + LBNL 80k Impurity & A-Lab Precursor Genome Discovery Campaign."""
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
-    mp_qe_dir = out_path / "mp_live_qe_decks"
-    mp_qe_dir.mkdir(parents=True, exist_ok=True)
-    for old_f in mp_qe_dir.glob("*"):
-        old_f.unlink()
 
     neg_priors = load_negative_synthesis_priors()
     raw_mp_records = fetch_live_mp_semiconductors(refresh=refresh_mp_cache, max_candidates=max_candidates)
@@ -1511,8 +1507,6 @@ def run_live_mp_discovery_campaign(
     all_dossiers: List[Dict[str, Any]] = []
     finalists: List[Dict[str, Any]] = []
     failure_mode_breakdown: Dict[str, int] = {}
-
-    from .orchestrator import generate_qe_hybrid_soc_input
 
     for rec in raw_mp_records:
         dossier = build_live_mp_candidate_dossier(rec, neg_priors, ledger)
@@ -1540,10 +1534,6 @@ def run_live_mp_discovery_campaign(
                 funnel_counts["bottom_ir_scavenger_finalists"] += 1
             finalists.append(dossier)
 
-            # Write Quantum ESPRESSO hybrid+SOC input deck (HSE06+SOC not run) & CIF for each finalist
-            qe_in = generate_qe_hybrid_soc_input(c)
-            (mp_qe_dir / f"{c['candidate_id']}_{c['formula_reduced']}_hse06_soc.in").write_text(qe_in, encoding="utf-8")  # HSE06+SOC not run
-            (mp_qe_dir / f"{c['candidate_id']}_{c['formula_reduced']}.cif").write_text(c["cif_content"], encoding="utf-8")
         else:
             fmode = dossier.get("primary_failure_mode") or "REJECTED"
             failure_mode_breakdown[fmode] = failure_mode_breakdown.get(fmode, 0) + 1

@@ -95,7 +95,7 @@
     "HIGH_TEMPERATURE_ROUTE_EXPECTED": 34,
     "ION_MIGRATION_HEURISTIC": 5,
     "LOW_DIMENSIONAL_ORIENTATION_REQUIRED": 13,
-    "LOW_MODELLED_ABSORPTION": 8,
+    "LOW_MODELLED_ABSORPTION": 9,
     "LOW_WINDOW_PROBABILITY": 25,
     "SOFT_LATTICE": 6
   },
@@ -590,26 +590,6 @@
         "queue_priority": 0.010444
       },
       {
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "gap_ev": 1.65,
-        "gap_sigma_ev": 0.43,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
-        "mp_pbe_gap_ev": 0.91,
-        "window_probability": 0.1654,
-        "is_experimentally_known": false,
-        "e_above_hull_mev": 14.59,
-        "nsites": 3,
-        "measured_polymorph_mp_id": null,
-        "measured_polymorph_gap_ev": null,
-        "screening_flags": [],
-        "queue_class": "CALCULATE_NEXT",
-        "relative_cost": 0.09,
-        "queue_priority": 1.837778
-      },
-      {
         "candidate_id": "mp-17691",
         "formula_reduced": "Cu3SbS3",
         "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -653,6 +633,25 @@
         "queue_class": "CALCULATE_FIRST",
         "relative_cost": 12.96,
         "queue_priority": 0.012762
+      },
+      {
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "target_layer": "BOTTOM_IR_075EV",
+        "gap_ev": 0.8,
+        "gap_sigma_ev": 0.36,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+        "mp_pbe_gap_ev": 0.49,
+        "window_probability": 0.1646,
+        "is_experimentally_known": true,
+        "e_above_hull_mev": 18.92,
+        "nsites": 4,
+        "measured_polymorph_mp_id": null,
+        "measured_polymorph_gap_ev": null,
+        "screening_flags": [
+          "HIGH_ELEMENT_COST"
+        ]
       },
       {
         "candidate_id": "mp-1105202",
@@ -990,6 +989,25 @@
         "queue_class": "PARK",
         "relative_cost": 0.64,
         "queue_priority": 0.218906
+      },
+      {
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "gap_ev": 1.5,
+        "gap_sigma_ev": 0.36,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+        "mp_pbe_gap_ev": 0.91,
+        "window_probability": 0.1381,
+        "is_experimentally_known": false,
+        "e_above_hull_mev": 14.59,
+        "nsites": 3,
+        "measured_polymorph_mp_id": null,
+        "measured_polymorph_gap_ev": null,
+        "screening_flags": [
+          "LOW_MODELLED_ABSORPTION"
+        ]
       },
       {
         "candidate_id": "mp-1095595",
@@ -1579,28 +1597,6 @@
         "queue_class": "PARK",
         "relative_cost": 1.44,
         "queue_priority": 0.07375
-      },
-      {
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "target_layer": "BOTTOM_IR_075EV",
-        "gap_ev": 1.09,
-        "gap_sigma_ev": 0.43,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
-        "mp_pbe_gap_ev": 0.49,
-        "window_probability": 0.1062,
-        "is_experimentally_known": true,
-        "e_above_hull_mev": 18.92,
-        "nsites": 4,
-        "measured_polymorph_mp_id": null,
-        "measured_polymorph_gap_ev": null,
-        "screening_flags": [
-          "HIGH_ELEMENT_COST"
-        ],
-        "queue_class": "PARK",
-        "relative_cost": 0.16,
-        "queue_priority": 0.66375
       },
       {
         "candidate_id": "mp-1203584",
@@ -2509,7 +2505,6 @@
       "mp-1194265",
       "mp-29573",
       "mp-541832",
-      "mp-1218912",
       "mp-866818",
       "mp-861911",
       "mp-1229027",
@@ -2519,7 +2514,6 @@
       "mp-1227486",
       "mp-1208730",
       "mp-1227508",
-      "mp-29678",
       "mp-8231",
       "mp-1228963",
       "mp-1223842",
@@ -16108,616 +16102,6 @@
           "embedding_128d": "HEURISTIC",
           "dft_pbe_band_gap_ev": "MP_DFT"
         },
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "crystal_family": "Quasi-2D Lone-Pair Multinary Chalcogenide (P3m1)",
-        "space_group_symbol": "P3m1",
-        "space_group_number": 156,
-        "nsites_unit_cell": 3,
-        "elements": [
-          "Sn",
-          "S",
-          "Se"
-        ],
-        "stoichiometry": {
-          "Sn": 1,
-          "S": 1,
-          "Se": 1
-        },
-        "oxidation_states": {
-          "Sn": 4,
-          "Se": -2,
-          "S": -2
-        },
-        "pauling_electronegativity_diff": 0.62,
-        "structural_dimensionality": "Quasi-2D",
-        "tolerance_factor": 0.99,
-        "bond_valence_sum_deviation": 0.2353,
-        "tier2_elements_present": [
-          "Se"
-        ],
-        "cif_content": "# generated using failsmart-matengine from live Materials Project DFT structure (mp-1218912)\n# generated using pymatgen\ndata_SnSSe\n_symmetry_space_group_name_H-M   'P 1'\n_cell_length_a   3.76020271\n_cell_length_b   3.76020271\n_cell_length_c   6.36402501\n_cell_angle_alpha   90.00000000\n_cell_angle_beta   90.00000000\n_cell_angle_gamma   119.99999877\n_symmetry_Int_Tables_number   1\n_chemical_formula_structural   SnSeS\n_chemical_formula_sum   'Sn1 Se1 S1'\n_cell_volume   77.92647492\n_cell_formula_units_Z   1\nloop_\n _symmetry_equiv_pos_site_id\n _symmetry_equiv_pos_as_xyz\n  1  'x, y, z'\nloop_\n _atom_site_type_symbol\n _atom_site_label\n _atom_site_symmetry_multiplicity\n _atom_site_fract_x\n _atom_site_fract_y\n _atom_site_fract_z\n _atom_site_occupancy\n  Sn  Sn0  1  0.33333300  0.66666700  0.00764606  1.0\n  Se  Se1  1  -0.00000000  0.00000000  0.75771040  1.0\n  S  S2  1  0.66666700  0.33333300  0.23464454  1.0\n",
-        "embedding_128d": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.05079,
-          0.0,
-          0.0,
-          0.0,
-          0.038584,
-          0.0,
-          0.050199,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.057626,
-          0.0,
-          0.0,
-          0.0,
-          0.036956,
-          0.0,
-          0.06201,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.068901,
-          0.028708,
-          0.033072,
-          0.103351,
-          0.122126,
-          0.014751,
-          0.101284,
-          0.133322,
-          0.137801,
-          0.028842,
-          0.097563,
-          0.163708,
-          0.071948,
-          0.033274,
-          0.030122,
-          0.111534,
-          0.194678,
-          0.202288,
-          0.15028,
-          0.053981,
-          -0.058227,
-          -0.153274,
-          -0.203149,
-          -0.193151,
-          -0.126228,
-          -0.022103,
-          0.088536,
-          0.173082,
-          0.206617,
-          0.179258,
-          0.099068,
-          -0.010319,
-          0.035633,
-          -0.117444,
-          -0.203022,
-          -0.171919,
-          -0.04201,
-          0.112043,
-          0.201702,
-          0.175439,
-          0.048347,
-          -0.106531,
-          -0.200184,
-          -0.178786,
-          -0.054636,
-          0.100915,
-          0.198467,
-          0.181956,
-          0.10197,
-          0.104868,
-          0.064041,
-          -0.007558,
-          -0.081974,
-          -0.128231,
-          -0.126211,
-          -0.075927,
-          0.002242,
-          0.076518,
-          0.11774,
-          0.111915,
-          0.065552,
-          0.001543,
-          -0.052157,
-          -0.075442,
-          -0.064405,
-          -0.031377,
-          0.002876,
-          0.02053,
-          0.015743,
-          -0.003173,
-          -0.019339,
-          -0.017531,
-          0.006495,
-          0.042623,
-          0.07095,
-          0.072134,
-          0.038292,
-          -0.021288,
-          -0.082896,
-          -0.118699
-        ],
-        "mp_id": "mp-1218912",
-        "dft_pbe_band_gap_ev": 0.913,
-        "dft_is_gap_direct": false,
-        "is_experimentally_known": false,
-        "data_source": "LIVE_MP_API"
-      },
-      "stage_reached": 5,
-      "status": "PROMOTED",
-      "primary_failure_mode": null,
-      "reason": null,
-      "stability": {
-        "provenance": {
-          "e_above_hull_0k_mev": "MP_DFT",
-          "g_above_hull_synth_mev": "HEURISTIC",
-          "bulk_modulus_gpa": "HEURISTIC",
-          "shear_modulus_gpa": "HEURISTIC",
-          "omega_min_heuristic_thz": "HEURISTIC",
-          "debye_temperature_k": "HEURISTIC",
-          "ion_migration_barrier_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "e_above_hull_0k_mev": 14.59,
-        "g_above_hull_synth_mev": null,
-        "competing_hull_phases": [
-          "SnO",
-          "SO3",
-          "SnS",
-          "SnS2"
-        ],
-        "bulk_modulus_gpa": 37.2,
-        "shear_modulus_gpa": 19.0,
-        "born_elastic_stable": true,
-        "omega_min_heuristic_thz": 1.14,
-        "debye_temperature_k": 220.7,
-        "dynamically_stable": null,
-        "ion_migration_barrier_ev": 1.18,
-        "ion_migration_stable": true,
-        "passed_stage2": true,
-        "failure_reason": null
-      },
-      "synthesis": {
-        "provenance": {
-          "min_synthesis_temp_c": "HEURISTIC",
-          "rxn_driving_force_mev_atom": "HEURISTIC",
-          "impurity_sink_risk_score": "LITERATURE",
-          "halide_volatility_pressure_pa": "HEURISTIC",
-          "pourbaix_max_dissolution_mol_l": "HEURISTIC",
-          "active_layer_cost_usd_m2": "COMPUTED_HERE",
-          "contrastive_synthesizability_score": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "recommended_route": "Low-T Solution / Halide-Assisted Anneal (375 C)",
-        "precursors": [
-          "Sn-Precursor",
-          "S-Precursor",
-          "Se-Precursor"
-        ],
-        "min_synthesis_temp_c": 375.0,
-        "rxn_driving_force_mev_atom": -133.33,
-        "competing_impurity_sinks": [
-          "SnO",
-          "SO3",
-          "SnS",
-          "SnS2"
-        ],
-        "impurity_sink_risk_score": 0.2222,
-        "halide_volatility_pressure_pa": 82.88,
-        "pourbaix_max_dissolution_mol_l": 3.5e-07,
-        "pourbaix_stable_ph4_to_9": true,
-        "active_layer_cost_usd_m2": 0.0296,
-        "contrastive_synthesizability_score": 0.896,
-        "synthesis_evidence": {
-          "chemical_system": "S-Se-Sn",
-          "recipes": 9,
-          "impure_recipes": 2,
-          "raw_impurity_rate": 0.2222,
-          "estimated_impurity_rate": 0.2389,
-          "estimate_basis": "own recipes shrunk toward related systems",
-          "interval_90": [
-            0.0813,
-            0.4401
-          ],
-          "prior_rate": 0.2112,
-          "prior_basis": "related chemical systems",
-          "prior_recipes": 322,
-          "median_reported_temp_c": 540.0,
-          "likely_impurity_phases": [
-            "Se",
-            "SnO",
-            "SO3"
-          ],
-          "evidence_grade": "moderate",
-          "flags": [
-            "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
-          ],
-          "caveat": "published solid-state powder recipes, mostly far above 500 C; weak proxy for thin-film growth"
-        },
-        "passed_stage3": true,
-        "failure_reason": null
-      },
-      "gate_a": {
-        "provenance": {
-          "anion_mixing_enthalpy_mev": "ASSUMED",
-          "tco_interface_rxn_energy_mev": "ASSUMED"
-        },
-        "candidate_id": "mp-1218912",
-        "gate_stage": "GATE_A_PRE_DFT",
-        "anion_mixing_enthalpy_mev": null,
-        "photo_segregation_risk": "NOT_EVALUATED",
-        "tco_interface_rxn_energy_mev": null,
-        "tco_compatible": null,
-        "polaron_dimensionality_flag": false,
-        "epistemic_uncertainty_flag": false,
-        "decision": "PROMOTE",
-        "critique_summary": "PROMOTE: Quasi-2D framework (P3m1) passes topological connectivity check (anion mixing and TCO reaction not evaluated at Gate A).",
-        "primary_failure_mode": null
-      },
-      "electronics": {
-        "provenance": {
-          "pbe_gap_ev": "MP_DFT",
-          "gap_est_mgga_soc_ev": "HEURISTIC",
-          "gap_est_nosoc_ev": "HEURISTIC",
-          "gap_est_direct_ev": "HEURISTIC",
-          "gap_est_indirect_ev": "HEURISTIC",
-          "gap_error_bar_ev": "COMPUTED_HERE",
-          "window_probability": "COMPUTED_HERE",
-          "gap_heuristic_ev": "HEURISTIC",
-          "measured_polymorph_gap_ev": "LITERATURE",
-          "soc_splitting_ev": "HEURISTIC",
-          "electron_eff_mass_m0": "HEURISTIC",
-          "hole_eff_mass_m0": "HEURISTIC",
-          "eps_inf": "HEURISTIC",
-          "eps_static": "HEURISTIC",
-          "lo_phonon_freq_thz": "HEURISTIC",
-          "frohlich_alpha": "HEURISTIC",
-          "polaron_trapping_mev": "HEURISTIC",
-          "deepest_defect_level_from_band_edge_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "pbe_gap_ev": 0.91,
-        "gap_est_mgga_soc_ev": 1.28,
-        "gap_est_nosoc_ev": 1.85,
-        "gap_est_direct_ev": 1.69,
-        "gap_est_indirect_ev": 1.65,
-        "gap_error_bar_ev": 0.43,
-        "window_probability": 0.1654,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
-        "gap_heuristic_ev": 1.65,
-        "measured_polymorph_mp_id": null,
-        "measured_polymorph_gap_ev": null,
-        "heuristic_flags": [],
-        "soc_splitting_ev": 0.16,
-        "electron_eff_mass_m0": 0.32,
-        "hole_eff_mass_m0": 0.46,
-        "eps_inf": 10.56,
-        "eps_static": 29.92,
-        "lo_phonon_freq_thz": 1.296,
-        "frohlich_alpha": 2.0938,
-        "polaron_trapping_mev": 11.6,
-        "dominant_vacancy_element": "S",
-        "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
-        "deepest_defect_level_from_band_edge_ev": 0.07,
-        "srh_recombination_safe": true,
-        "passed_stage4_and_5": true,
-        "failure_reason": null
-      },
-      "optics": {
-        "provenance": {
-          "film_thickness_nm": "ASSUMED",
-          "refractive_index_n": "HEURISTIC",
-          "path_length_factor": "HEURISTIC",
-          "dipole_forbidden_penalty_ev": "HEURISTIC",
-          "shockley_queisser_limit_percent": "HEURISTIC",
-          "standalone_slme_percent": "HEURISTIC",
-          "sub_bandgap_transmittance_percent": "HEURISTIC",
-          "tco_parasitic_loss_percent": "HEURISTIC",
-          "top_cell_jsc_ma_cm2": "HEURISTIC",
-          "top_cell_voc_v": "HEURISTIC",
-          "top_cell_eff_percent": "HEURISTIC",
-          "si_middle_cell_eff_percent": "HEURISTIC",
-          "bottom_ir_cell_eff_percent": "HEURISTIC",
-          "tandem_2layer_si_eff_percent": "HEURISTIC",
-          "tandem_4t_std_si_fca_eff_percent": "HEURISTIC",
-          "tandem_4t_total_eff_percent": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "film_thickness_nm": 260.0,
-        "refractive_index_n": 3.25,
-        "path_length_factor": 2.0,
-        "dipole_forbidden_penalty_ev": 0.04,
-        "shockley_queisser_limit_percent": 29.94,
-        "standalone_slme_percent": 27.47,
-        "sub_bandgap_transmittance_percent": 84.99,
-        "tco_parasitic_loss_percent": 9.7,
-        "top_cell_jsc_ma_cm2": 22.03,
-        "top_cell_voc_v": 1.374,
-        "top_cell_eff_percent": 27.47,
-        "si_middle_cell_eff_percent": 10.0,
-        "bottom_ir_cell_eff_percent": 4.24,
-        "tandem_2layer_si_eff_percent": 38.39,
-        "tandem_4t_std_si_fca_eff_percent": 40.51,
-        "tandem_4t_total_eff_percent": 41.71,
-        "passed_optical_gate": false,
-        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Top SLME=27.47% (<20.0%) or sub-gap transmittance=84.99% (<85.0%)"
-      },
-      "optical_flag_applies": false,
-      "screening_flags": [],
-      "redundancy_verification": {
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "stage_verified": 5,
-        "passed_all_redundancy_checks": true,
-        "checks": {
-          "formula_reduced_sync": {
-            "formula_reduced": "SnSSe",
-            "parsed_formula": {
-              "Sn": 1,
-              "S": 1,
-              "Se": 1
-            },
-            "reduced_stoichiometry": {
-              "Sn": 1,
-              "S": 1,
-              "Se": 1
-            },
-            "passed": true
-          },
-          "charge_neutrality": {
-            "stoichiometry": {
-              "Sn": 1,
-              "S": 1,
-              "Se": 1
-            },
-            "oxidation_states": {
-              "Sn": 4,
-              "Se": -2,
-              "S": -2
-            },
-            "sum_oxidation_states": 0,
-            "passed": true
-          },
-          "cif_geometry": {
-            "natoms": 3,
-            "expected_natoms": 3,
-            "min_distance_ang": 2.608,
-            "valid_distance": true,
-            "bvs_gii": 0.2353,
-            "valid_geometry": true,
-            "passed": true
-          },
-          "bond_valence_sum": {
-            "stated_bvs_gii": 0.2353,
-            "calculated_bvs_gii": 0.2353,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "anderson_debye_temperature": {
-            "debye_temperature_k": 220.7,
-            "passed": true
-          },
-          "ion_migration_gate": {
-            "ion_migration_barrier_ev": 1.18,
-            "ion_migration_stable": true,
-            "expected_stable": true,
-            "passed": true
-          },
-          "soc_splitting": {
-            "stated_soc_ev": 0.16,
-            "expected_soc_ev": 0.16,
-            "passed": true
-          },
-          "frohlich_alpha": {
-            "stated_frohlich_alpha": 2.0938,
-            "exact_frohlich_alpha": 2.0938,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "polaron_trapping": {
-            "stated_polaron_trapping_mev": 11.6,
-            "exact_polaron_trapping_mev": 11.6,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "slme_quadrature": {
-            "stated_trapezoidal_slme_percent": 27.47,
-            "simpson_energy_slme_percent": 27.47,
-            "abs_difference_percent": 0.0,
-            "passed": true
-          },
-          "thermodynamic_sq_ceiling": {
-            "stated_slme_percent": 27.47,
-            "shockley_queisser_limit_percent": 29.93,
-            "passed": true
-          },
-          "sequential_4t_quadrature": {
-            "stated_tandem_4t_total_eff_percent": 41.71,
-            "simpson_tandem_4t_total_eff_percent": 41.71,
-            "abs_difference_percent": 0.0,
-            "passed": true
-          }
-        },
-        "mismatches": [],
-        "sha256_digest": "8714deb85dacd0e94246673b7afced4d7323e6cf87f3a49da93169bc52937b9a"
-      },
-      "spring_and_migration_heuristics": {
-        "provenance": {
-          "nsites_unit_cell": "MP_DFT",
-          "dynamical_matrix_dim": "COMPUTED_HERE",
-          "spring_model_gamma_freq_thz": "HEURISTIC",
-          "shortest_hop_distance_ang": "COMPUTED_HERE",
-          "bottleneck_clearance_ang": "COMPUTED_HERE",
-          "emig_heuristic_ev": "HEURISTIC",
-          "room_temp_diffusivity_cm2_s": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "nsites_unit_cell": 3,
-        "dynamical_matrix_dim": 9,
-        "spring_model_gamma_freq_thz": [
-          14.7996,
-          21.8928
-        ],
-        "migrating_species": "S",
-        "shortest_hop_distance_ang": 3.7602,
-        "bottleneck_clearance_ang": 1.807,
-        "emig_heuristic_ev": 1.1547,
-        "room_temp_diffusivity_cm2_s": 9.422e-24,
-        "dynamically_stable": null,
-        "emig_gate_passed": true,
-        "redundancy_verified": true,
-        "sha256_digest": "50c8d5b2c072f805aa2dd9cfc7f637dc33faba1f4dac0eb3f950462dd10b5b1a"
-      },
-      "lab_synthesis_and_defect_dossier": {
-        "provenance": {
-          "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
-          "target_batch_mmol": "ASSUMED",
-          "target_product_mass_g": "COMPUTED_HERE",
-          "reagent_masses_g": "COMPUTED_HERE",
-          "volatile_overpressure_masses_g": "ASSUMED",
-          "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
-          "synthesis_temperature_c": "HEURISTIC",
-          "dwell_time_hours": "HEURISTIC",
-          "supercell_dims": "COMPUTED_HERE",
-          "supercell_total_sites": "COMPUTED_HERE",
-          "supercell_min_image_dist_ang": "COMPUTED_HERE",
-          "point_charge_image_estimate_ev": "HEURISTIC",
-          "point_charge_image_estimate_q2_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "formula_unit_molar_mass_g_mol": 229.735,
-        "target_batch_mmol": 10.0,
-        "target_product_mass_g": 2.29735,
-        "reagent_masses_g": {
-          "Sn_stoich_source": 1.1871,
-          "S_stoich_source": 0.32065,
-          "Se_stoich_source": 0.7896
-        },
-        "volatile_overpressure_masses_g": {
-          "S_5pct_overpressure": 0.336682,
-          "Se_5pct_overpressure": 0.82908
-        },
-        "elemental_mass_conservation_diff_g": 0.0,
-        "synthesis_temperature_c": 375.0,
-        "dwell_time_hours": 11.0,
-        "supercell_dims": [
-          4,
-          4,
-          2
-        ],
-        "supercell_total_sites": 96,
-        "supercell_min_image_dist_ang": 12.728,
-        "dominant_vacancy_element": "S",
-        "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
-        "point_charge_image_estimate_ev": 0.0503,
-        "point_charge_image_estimate_q2_ev": 0.2014,
-        "neutral_vacancy_deck_filename": "mp-1218912_SnSSe_neutral_vacancy_4x4x2.in",
-        "redundancy_verified": true,
-        "sha256_digest": "01d57214c301c70ab94c98b21afb1a6f6e96d7eee4fc45304ffcc8ed1e233719"
-      },
-      "phase11a_synthesis_contact_dossier": {
-        "provenance": {
-          "mp_gga_hull_mev_per_atom": "MP_DFT",
-          "anion_chempot_window_ev": "MP_DFT",
-          "min_cation_chempot_window_ev": "MP_DFT",
-          "rxn_sno2_mev_per_atom": "MP_DFT",
-          "rxn_in2o3_mev_per_atom": "MP_DFT",
-          "rxn_tio2_mev_per_atom": "MP_DFT",
-          "cbm_vs_vacuum_ev": "HEURISTIC",
-          "vbm_vs_vacuum_ev": "HEURISTIC",
-          "cbo_vs_tio2_ev": "HEURISTIC",
-          "cbo_vs_sno2_ev": "HEURISTIC",
-          "vbo_vs_niox_ev": "HEURISTIC",
-          "best_cbo_ev": "HEURISTIC",
-          "contact_voltage_penalty_v": "HEURISTIC",
-          "antisite_voltage_penalty_v": "HEURISTIC",
-          "ribbon_orientation_factor": "HEURISTIC",
-          "critical_mineral_index": "HEURISTIC",
-          "synthesis_practicality_score_100": "HEURISTIC"
-        },
-        "candidate_id": "mp-1218912",
-        "formula_reduced": "SnSSe",
-        "target_layer": "TOP_ACTIVE_GLASS_185EV",
-        "structural_dimensionality": "Quasi-2D",
-        "mp_gga_hull_mev_per_atom": null,
-        "hull_decomposition_phases": [],
-        "anion_chempot_window_ev": null,
-        "min_cation_chempot_window_ev": null,
-        "rxn_sno2_mev_per_atom": null,
-        "rxn_in2o3_mev_per_atom": null,
-        "rxn_tio2_mev_per_atom": null,
-        "dominant_in2o3_reaction": "not evaluated",
-        "cbm_vs_vacuum_ev": null,
-        "vbm_vs_vacuum_ev": null,
-        "cbo_vs_tio2_ev": null,
-        "cbo_vs_sno2_ev": null,
-        "vbo_vs_niox_ev": null,
-        "recommended_etl_barrier": "not evaluated",
-        "best_cbo_ev": null,
-        "contact_voltage_penalty_v": null,
-        "antisite_voltage_penalty_v": 0.015,
-        "ribbon_orientation_factor": 0.88,
-        "critical_mineral_index": 0.0,
-        "has_critical_mineral": false,
-        "synthesis_practicality_score_100": null,
-        "contact_alignment_class": "NOT_EVALUATED",
-        "contact_flags": [
-          "FACET_DEPENDENT_BAND_EDGES"
-        ],
-        "redundancy_verified": true,
-        "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
-      }
-    },
-    {
-      "candidate": {
-        "provenance": {
-          "space_group_number": "COMPUTED_HERE",
-          "nsites_unit_cell": "COMPUTED_HERE",
-          "stoichiometry": "COMPUTED_HERE",
-          "oxidation_states": "HEURISTIC",
-          "pauling_electronegativity_diff": "COMPUTED_HERE",
-          "tolerance_factor": "HEURISTIC",
-          "bond_valence_sum_deviation": "COMPUTED_HERE",
-          "embedding_128d": "HEURISTIC",
-          "dft_pbe_band_gap_ev": "MP_DFT"
-        },
         "candidate_id": "mp-17691",
         "formula_reduced": "Cu3SbS3",
         "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -17922,6 +17306,611 @@
         ],
         "redundancy_verified": true,
         "sha256_digest": "844964226629ce9e9d0a5a411f53f740a9cebfcfb0afc7661aa2892df373963c"
+      }
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "space_group_number": "COMPUTED_HERE",
+          "nsites_unit_cell": "COMPUTED_HERE",
+          "stoichiometry": "COMPUTED_HERE",
+          "oxidation_states": "HEURISTIC",
+          "pauling_electronegativity_diff": "COMPUTED_HERE",
+          "tolerance_factor": "HEURISTIC",
+          "bond_valence_sum_deviation": "COMPUTED_HERE",
+          "embedding_128d": "HEURISTIC",
+          "dft_pbe_band_gap_ev": "MP_DFT"
+        },
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "target_layer": "BOTTOM_IR_075EV",
+        "crystal_family": "3D Lone-Pair Multinary Chalcogenide (R-3m)",
+        "space_group_symbol": "R-3m",
+        "space_group_number": 166,
+        "nsites_unit_cell": 4,
+        "elements": [
+          "Ag",
+          "Bi",
+          "S"
+        ],
+        "stoichiometry": {
+          "Ag": 1,
+          "Bi": 1,
+          "S": 2
+        },
+        "oxidation_states": {
+          "Ag": 1,
+          "S": -2,
+          "Bi": 3
+        },
+        "pauling_electronegativity_diff": 0.65,
+        "structural_dimensionality": "3D",
+        "tolerance_factor": 0.99,
+        "bond_valence_sum_deviation": 0.3711,
+        "tier2_elements_present": [
+          "Ag"
+        ],
+        "cif_content": "# generated using failsmart-matengine from live Materials Project DFT structure (mp-29678)\n# generated using pymatgen\ndata_AgBiS2\n_symmetry_space_group_name_H-M   'P 1'\n_cell_length_a   4.04974481\n_cell_length_b   4.04974481\n_cell_length_c   6.78526100\n_cell_angle_alpha   72.63712951\n_cell_angle_beta   72.63712951\n_cell_angle_gamma   59.99998680\n_symmetry_Int_Tables_number   1\n_chemical_formula_structural   AgBiS2\n_chemical_formula_sum   'Ag1 Bi1 S2'\n_cell_volume   90.46991530\n_cell_formula_units_Z   1\nloop_\n _symmetry_equiv_pos_site_id\n _symmetry_equiv_pos_as_xyz\n  1  'x, y, z'\nloop_\n _atom_site_type_symbol\n _atom_site_label\n _atom_site_symmetry_multiplicity\n _atom_site_fract_x\n _atom_site_fract_y\n _atom_site_fract_z\n _atom_site_occupancy\n  Ag  Ag0  1  0.50000000  0.50000000  0.50000000  1.0\n  Bi  Bi1  1  0.00000000  0.00000000  0.00000000  1.0\n  S  S2  1  0.75259300  0.75259300  0.74222100  1.0\n  S  S3  1  0.24740700  0.24740700  0.25777900  1.0\n",
+        "embedding_128d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.027859,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.074484,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.029158,
+          0.026409,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.084509,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.023653,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.081846,
+          0.055794,
+          0.032334,
+          0.167733,
+          0.115064,
+          0.015367,
+          0.097507,
+          0.130347,
+          0.118423,
+          0.030507,
+          0.08326,
+          0.148737,
+          0.087488,
+          0.066684,
+          0.02945,
+          0.191965,
+          0.201678,
+          0.151699,
+          0.012856,
+          -0.133518,
+          -0.201678,
+          -0.151699,
+          -0.012856,
+          0.133518,
+          0.201678,
+          0.151699,
+          0.012856,
+          -0.133518,
+          -0.201678,
+          -0.151699,
+          -0.012856,
+          0.133518,
+          0.028851,
+          -0.119759,
+          -0.19954,
+          -0.164641,
+          -0.035119,
+          0.114587,
+          0.198437,
+          0.168241,
+          0.041353,
+          -0.109301,
+          -0.197138,
+          -0.171674,
+          -0.047546,
+          0.103908,
+          0.195644,
+          0.174939,
+          0.100644,
+          0.100783,
+          0.055039,
+          -0.020199,
+          -0.092746,
+          -0.129677,
+          -0.11336,
+          -0.050324,
+          0.031645,
+          0.096778,
+          0.118289,
+          0.090545,
+          0.030499,
+          -0.031948,
+          -0.069351,
+          -0.069803,
+          -0.04113,
+          -0.004536,
+          0.018324,
+          0.017487,
+          -0.000595,
+          -0.018121,
+          -0.01765,
+          0.006394,
+          0.043177,
+          0.070703,
+          0.06821,
+          0.028901,
+          -0.034233,
+          -0.093203,
+          -0.118445,
+          -0.094107
+        ],
+        "mp_id": "mp-29678",
+        "dft_pbe_band_gap_ev": 0.491,
+        "dft_is_gap_direct": false,
+        "is_experimentally_known": true,
+        "data_source": "LIVE_MP_API"
+      },
+      "stage_reached": 5,
+      "status": "PROMOTED",
+      "primary_failure_mode": null,
+      "reason": null,
+      "stability": {
+        "provenance": {
+          "e_above_hull_0k_mev": "MP_DFT",
+          "g_above_hull_synth_mev": "HEURISTIC",
+          "bulk_modulus_gpa": "MP_DFT",
+          "shear_modulus_gpa": "MP_DFT",
+          "omega_min_heuristic_thz": "HEURISTIC",
+          "debye_temperature_k": "HEURISTIC",
+          "ion_migration_barrier_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "e_above_hull_0k_mev": 18.92,
+        "g_above_hull_synth_mev": null,
+        "competing_hull_phases": [
+          "Bi2S3",
+          "BiS2",
+          "Ag2S"
+        ],
+        "bulk_modulus_gpa": 61.7,
+        "shear_modulus_gpa": 14.3,
+        "born_elastic_stable": true,
+        "omega_min_heuristic_thz": 0.94,
+        "debye_temperature_k": 170.2,
+        "dynamically_stable": null,
+        "ion_migration_barrier_ev": 0.98,
+        "ion_migration_stable": true,
+        "passed_stage2": true,
+        "failure_reason": null
+      },
+      "synthesis": {
+        "provenance": {
+          "min_synthesis_temp_c": "HEURISTIC",
+          "rxn_driving_force_mev_atom": "HEURISTIC",
+          "impurity_sink_risk_score": "LITERATURE",
+          "halide_volatility_pressure_pa": "HEURISTIC",
+          "pourbaix_max_dissolution_mol_l": "HEURISTIC",
+          "active_layer_cost_usd_m2": "COMPUTED_HERE",
+          "contrastive_synthesizability_score": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "recommended_route": "Low-T Solution / Halide-Assisted Anneal (375 C)",
+        "precursors": [
+          "Ag-Precursor",
+          "Bi-Precursor",
+          "S-Precursor"
+        ],
+        "min_synthesis_temp_c": 375.0,
+        "rxn_driving_force_mev_atom": -129.86,
+        "competing_impurity_sinks": [
+          "Bi2S3",
+          "BiS2",
+          "Ag2S"
+        ],
+        "impurity_sink_risk_score": 0.2857,
+        "halide_volatility_pressure_pa": 82.88,
+        "pourbaix_max_dissolution_mol_l": 8e-08,
+        "pourbaix_stable_ph4_to_9": true,
+        "active_layer_cost_usd_m2": 0.6813,
+        "contrastive_synthesizability_score": 0.763,
+        "synthesis_evidence": {
+          "chemical_system": "Ag-Bi-S",
+          "recipes": 7,
+          "impure_recipes": 2,
+          "raw_impurity_rate": 0.2857,
+          "estimated_impurity_rate": 0.3141,
+          "estimate_basis": "own recipes shrunk toward related systems",
+          "interval_90": [
+            0.1213,
+            0.5434
+          ],
+          "prior_rate": 0.3172,
+          "prior_basis": "related chemical systems",
+          "prior_recipes": 145,
+          "median_reported_temp_c": 649.9,
+          "likely_impurity_phases": [
+            "Bi2S3"
+          ],
+          "evidence_grade": "moderate",
+          "flags": [
+            "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
+          ],
+          "caveat": "published solid-state powder recipes, mostly far above 500 C; weak proxy for thin-film growth"
+        },
+        "passed_stage3": true,
+        "failure_reason": null
+      },
+      "gate_a": {
+        "provenance": {
+          "anion_mixing_enthalpy_mev": "ASSUMED",
+          "tco_interface_rxn_energy_mev": "ASSUMED"
+        },
+        "candidate_id": "mp-29678",
+        "gate_stage": "GATE_A_PRE_DFT",
+        "anion_mixing_enthalpy_mev": null,
+        "photo_segregation_risk": "NOT_EVALUATED",
+        "tco_interface_rxn_energy_mev": null,
+        "tco_compatible": null,
+        "polaron_dimensionality_flag": false,
+        "epistemic_uncertainty_flag": false,
+        "decision": "PROMOTE",
+        "critique_summary": "PROMOTE: 3D framework (R-3m) passes topological connectivity check (anion mixing and TCO reaction not evaluated at Gate A).",
+        "primary_failure_mode": null
+      },
+      "electronics": {
+        "provenance": {
+          "pbe_gap_ev": "MP_DFT",
+          "gap_est_mgga_soc_ev": "HEURISTIC",
+          "gap_est_nosoc_ev": "HEURISTIC",
+          "gap_est_direct_ev": "HEURISTIC",
+          "gap_est_indirect_ev": "COMPUTED_HERE",
+          "gap_error_bar_ev": "COMPUTED_HERE",
+          "window_probability": "COMPUTED_HERE",
+          "gap_heuristic_ev": "HEURISTIC",
+          "measured_polymorph_gap_ev": "LITERATURE",
+          "soc_splitting_ev": "HEURISTIC",
+          "electron_eff_mass_m0": "HEURISTIC",
+          "hole_eff_mass_m0": "HEURISTIC",
+          "eps_inf": "HEURISTIC",
+          "eps_static": "HEURISTIC",
+          "lo_phonon_freq_thz": "HEURISTIC",
+          "frohlich_alpha": "HEURISTIC",
+          "polaron_trapping_mev": "HEURISTIC",
+          "deepest_defect_level_from_band_edge_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "pbe_gap_ev": 0.49,
+        "gap_est_mgga_soc_ev": 0.65,
+        "gap_est_nosoc_ev": 1.05,
+        "gap_est_direct_ev": 0.84,
+        "gap_est_indirect_ev": 0.8,
+        "gap_error_bar_ev": 0.36,
+        "window_probability": 0.1646,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+        "gap_heuristic_ev": 1.09,
+        "measured_polymorph_mp_id": null,
+        "measured_polymorph_gap_ev": null,
+        "heuristic_flags": [],
+        "soc_splitting_ev": 0.21,
+        "electron_eff_mass_m0": 0.22,
+        "hole_eff_mass_m0": 0.3,
+        "eps_inf": 11.47,
+        "eps_static": 31.97,
+        "lo_phonon_freq_thz": 1.1621,
+        "frohlich_alpha": 1.6292,
+        "polaron_trapping_mev": 8.03,
+        "dominant_vacancy_element": "S",
+        "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
+        "deepest_defect_level_from_band_edge_ev": 0.07,
+        "srh_recombination_safe": true,
+        "passed_stage4_and_5": true,
+        "failure_reason": null
+      },
+      "optics": {
+        "provenance": {
+          "film_thickness_nm": "ASSUMED",
+          "refractive_index_n": "HEURISTIC",
+          "path_length_factor": "HEURISTIC",
+          "dipole_forbidden_penalty_ev": "HEURISTIC",
+          "shockley_queisser_limit_percent": "HEURISTIC",
+          "standalone_slme_percent": "HEURISTIC",
+          "sub_bandgap_transmittance_percent": "HEURISTIC",
+          "tco_parasitic_loss_percent": "HEURISTIC",
+          "top_cell_jsc_ma_cm2": "HEURISTIC",
+          "top_cell_voc_v": "HEURISTIC",
+          "top_cell_eff_percent": "HEURISTIC",
+          "si_middle_cell_eff_percent": "HEURISTIC",
+          "bottom_ir_cell_eff_percent": "HEURISTIC",
+          "tandem_2layer_si_eff_percent": "HEURISTIC",
+          "tandem_4t_std_si_fca_eff_percent": "HEURISTIC",
+          "tandem_4t_total_eff_percent": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "target_layer": "BOTTOM_IR_075EV",
+        "film_thickness_nm": 340.0,
+        "refractive_index_n": 3.387,
+        "path_length_factor": 2.0,
+        "dipole_forbidden_penalty_ev": 0.04,
+        "shockley_queisser_limit_percent": 25.95,
+        "standalone_slme_percent": 24.48,
+        "sub_bandgap_transmittance_percent": 82.83,
+        "tco_parasitic_loss_percent": 11.74,
+        "top_cell_jsc_ma_cm2": 16.89,
+        "top_cell_voc_v": 1.552,
+        "top_cell_eff_percent": 24.0,
+        "si_middle_cell_eff_percent": 13.36,
+        "bottom_ir_cell_eff_percent": 4.06,
+        "tandem_2layer_si_eff_percent": 38.31,
+        "tandem_4t_std_si_fca_eff_percent": 40.35,
+        "tandem_4t_total_eff_percent": 41.42,
+        "passed_optical_gate": true,
+        "failure_reason": null
+      },
+      "optical_flag_applies": true,
+      "screening_flags": [
+        "HIGH_ELEMENT_COST"
+      ],
+      "redundancy_verification": {
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "stage_verified": 5,
+        "passed_all_redundancy_checks": true,
+        "checks": {
+          "formula_reduced_sync": {
+            "formula_reduced": "AgBiS2",
+            "parsed_formula": {
+              "Ag": 1,
+              "Bi": 1,
+              "S": 2
+            },
+            "reduced_stoichiometry": {
+              "Ag": 1,
+              "Bi": 1,
+              "S": 2
+            },
+            "passed": true
+          },
+          "charge_neutrality": {
+            "stoichiometry": {
+              "Ag": 1,
+              "Bi": 1,
+              "S": 2
+            },
+            "oxidation_states": {
+              "Ag": 1,
+              "S": -2,
+              "Bi": 3
+            },
+            "sum_oxidation_states": 0,
+            "passed": true
+          },
+          "cif_geometry": {
+            "natoms": 4,
+            "expected_natoms": 4,
+            "min_distance_ang": 2.801,
+            "valid_distance": true,
+            "bvs_gii": 0.3711,
+            "valid_geometry": true,
+            "passed": true
+          },
+          "bond_valence_sum": {
+            "stated_bvs_gii": 0.3711,
+            "calculated_bvs_gii": 0.3711,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "anderson_debye_temperature": {
+            "debye_temperature_k": 170.2,
+            "passed": true
+          },
+          "ion_migration_gate": {
+            "ion_migration_barrier_ev": 0.98,
+            "ion_migration_stable": true,
+            "expected_stable": true,
+            "passed": true
+          },
+          "soc_splitting": {
+            "stated_soc_ev": 0.21,
+            "expected_soc_ev": 0.21,
+            "passed": true
+          },
+          "frohlich_alpha": {
+            "stated_frohlich_alpha": 1.6292,
+            "exact_frohlich_alpha": 1.6292,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "polaron_trapping": {
+            "stated_polaron_trapping_mev": 8.03,
+            "exact_polaron_trapping_mev": 8.03,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "slme_quadrature": {
+            "stated_trapezoidal_slme_percent": 24.48,
+            "simpson_energy_slme_percent": 24.48,
+            "abs_difference_percent": 0.0,
+            "passed": true
+          },
+          "thermodynamic_sq_ceiling": {
+            "stated_slme_percent": 24.48,
+            "shockley_queisser_limit_percent": 25.95,
+            "passed": true
+          },
+          "sequential_4t_quadrature": {
+            "stated_tandem_4t_total_eff_percent": 41.42,
+            "simpson_tandem_4t_total_eff_percent": 41.41,
+            "abs_difference_percent": 0.01,
+            "passed": true
+          }
+        },
+        "mismatches": [],
+        "sha256_digest": "c1bdb09e9bcba573d9f15782ef51b41f7dc4a26c3a88d26a37d46e4e95751768"
+      },
+      "spring_and_migration_heuristics": {
+        "provenance": {
+          "nsites_unit_cell": "MP_DFT",
+          "dynamical_matrix_dim": "COMPUTED_HERE",
+          "spring_model_gamma_freq_thz": "HEURISTIC",
+          "shortest_hop_distance_ang": "COMPUTED_HERE",
+          "bottleneck_clearance_ang": "COMPUTED_HERE",
+          "emig_heuristic_ev": "HEURISTIC",
+          "room_temp_diffusivity_cm2_s": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "target_layer": "BOTTOM_IR_075EV",
+        "nsites_unit_cell": 4,
+        "dynamical_matrix_dim": 12,
+        "spring_model_gamma_freq_thz": [
+          9.5613,
+          20.9019
+        ],
+        "migrating_species": "Ag",
+        "shortest_hop_distance_ang": 4.0497,
+        "bottleneck_clearance_ang": 1.9358,
+        "emig_heuristic_ev": 1.1134,
+        "room_temp_diffusivity_cm2_s": 5.4e-23,
+        "dynamically_stable": null,
+        "emig_gate_passed": true,
+        "redundancy_verified": true,
+        "sha256_digest": "3c39e21317e87ad413dbed9288f8d36335cda1543769adf929d208c47cec0e7d"
+      },
+      "lab_synthesis_and_defect_dossier": {
+        "provenance": {
+          "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
+          "target_batch_mmol": "ASSUMED",
+          "target_product_mass_g": "COMPUTED_HERE",
+          "reagent_masses_g": "COMPUTED_HERE",
+          "volatile_overpressure_masses_g": "ASSUMED",
+          "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
+          "synthesis_temperature_c": "HEURISTIC",
+          "dwell_time_hours": "HEURISTIC",
+          "supercell_dims": "COMPUTED_HERE",
+          "supercell_total_sites": "COMPUTED_HERE",
+          "supercell_min_image_dist_ang": "COMPUTED_HERE",
+          "point_charge_image_estimate_ev": "HEURISTIC",
+          "point_charge_image_estimate_q2_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "target_layer": "BOTTOM_IR_075EV",
+        "formula_unit_molar_mass_g_mol": 380.9786,
+        "target_batch_mmol": 10.0,
+        "target_product_mass_g": 3.80979,
+        "reagent_masses_g": {
+          "Ag_stoich_source": 1.078682,
+          "Bi_stoich_source": 2.089804,
+          "S_stoich_source": 0.6413
+        },
+        "volatile_overpressure_masses_g": {
+          "S_5pct_overpressure": 0.673365
+        },
+        "elemental_mass_conservation_diff_g": 0.0,
+        "synthesis_temperature_c": 375.0,
+        "dwell_time_hours": 11.0,
+        "supercell_dims": [
+          3,
+          3,
+          2
+        ],
+        "supercell_total_sites": 72,
+        "supercell_min_image_dist_ang": 10.349,
+        "dominant_vacancy_element": "S",
+        "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
+        "point_charge_image_estimate_ev": 0.0543,
+        "point_charge_image_estimate_q2_ev": 0.2172,
+        "neutral_vacancy_deck_filename": "mp-29678_AgBiS2_neutral_vacancy_3x3x2.in",
+        "redundancy_verified": true,
+        "sha256_digest": "c55a8632e61739bc4a5f73cc12158baeb186be7a747922862d124c727fbb5558"
+      },
+      "phase11a_synthesis_contact_dossier": {
+        "provenance": {
+          "mp_gga_hull_mev_per_atom": "MP_DFT",
+          "anion_chempot_window_ev": "MP_DFT",
+          "min_cation_chempot_window_ev": "MP_DFT",
+          "rxn_sno2_mev_per_atom": "MP_DFT",
+          "rxn_in2o3_mev_per_atom": "MP_DFT",
+          "rxn_tio2_mev_per_atom": "MP_DFT",
+          "cbm_vs_vacuum_ev": "HEURISTIC",
+          "vbm_vs_vacuum_ev": "HEURISTIC",
+          "cbo_vs_tio2_ev": "HEURISTIC",
+          "cbo_vs_sno2_ev": "HEURISTIC",
+          "vbo_vs_niox_ev": "HEURISTIC",
+          "best_cbo_ev": "HEURISTIC",
+          "contact_voltage_penalty_v": "HEURISTIC",
+          "antisite_voltage_penalty_v": "HEURISTIC",
+          "ribbon_orientation_factor": "HEURISTIC",
+          "critical_mineral_index": "HEURISTIC",
+          "synthesis_practicality_score_100": "HEURISTIC"
+        },
+        "candidate_id": "mp-29678",
+        "formula_reduced": "AgBiS2",
+        "target_layer": "BOTTOM_IR_075EV",
+        "structural_dimensionality": "3D",
+        "mp_gga_hull_mev_per_atom": null,
+        "hull_decomposition_phases": [],
+        "anion_chempot_window_ev": null,
+        "min_cation_chempot_window_ev": null,
+        "rxn_sno2_mev_per_atom": null,
+        "rxn_in2o3_mev_per_atom": null,
+        "rxn_tio2_mev_per_atom": null,
+        "dominant_in2o3_reaction": "not evaluated",
+        "cbm_vs_vacuum_ev": null,
+        "vbm_vs_vacuum_ev": null,
+        "cbo_vs_tio2_ev": null,
+        "cbo_vs_sno2_ev": null,
+        "vbo_vs_niox_ev": null,
+        "recommended_etl_barrier": "not evaluated",
+        "best_cbo_ev": null,
+        "contact_voltage_penalty_v": null,
+        "antisite_voltage_penalty_v": 0.045,
+        "ribbon_orientation_factor": 0.95,
+        "critical_mineral_index": 0.1375,
+        "has_critical_mineral": true,
+        "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
+        "redundancy_verified": true,
+        "sha256_digest": "bda0638893a2b6310517580af23a0c4ea39cbf41b5ca4397abcd5916136c2d28"
       }
     },
     {
@@ -27667,6 +27656,618 @@
         ],
         "redundancy_verified": true,
         "sha256_digest": "d9c085802c6e030aa2fef33f76a765eb1f36a04b3b6ff330abcbd2bb4a21c807"
+      }
+    },
+    {
+      "candidate": {
+        "provenance": {
+          "space_group_number": "COMPUTED_HERE",
+          "nsites_unit_cell": "COMPUTED_HERE",
+          "stoichiometry": "COMPUTED_HERE",
+          "oxidation_states": "HEURISTIC",
+          "pauling_electronegativity_diff": "COMPUTED_HERE",
+          "tolerance_factor": "HEURISTIC",
+          "bond_valence_sum_deviation": "COMPUTED_HERE",
+          "embedding_128d": "HEURISTIC",
+          "dft_pbe_band_gap_ev": "MP_DFT"
+        },
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "crystal_family": "Quasi-2D Lone-Pair Multinary Chalcogenide (P3m1)",
+        "space_group_symbol": "P3m1",
+        "space_group_number": 156,
+        "nsites_unit_cell": 3,
+        "elements": [
+          "Sn",
+          "S",
+          "Se"
+        ],
+        "stoichiometry": {
+          "Sn": 1,
+          "S": 1,
+          "Se": 1
+        },
+        "oxidation_states": {
+          "Sn": 4,
+          "Se": -2,
+          "S": -2
+        },
+        "pauling_electronegativity_diff": 0.62,
+        "structural_dimensionality": "Quasi-2D",
+        "tolerance_factor": 0.99,
+        "bond_valence_sum_deviation": 0.2353,
+        "tier2_elements_present": [
+          "Se"
+        ],
+        "cif_content": "# generated using failsmart-matengine from live Materials Project DFT structure (mp-1218912)\n# generated using pymatgen\ndata_SnSSe\n_symmetry_space_group_name_H-M   'P 1'\n_cell_length_a   3.76020271\n_cell_length_b   3.76020271\n_cell_length_c   6.36402501\n_cell_angle_alpha   90.00000000\n_cell_angle_beta   90.00000000\n_cell_angle_gamma   119.99999877\n_symmetry_Int_Tables_number   1\n_chemical_formula_structural   SnSeS\n_chemical_formula_sum   'Sn1 Se1 S1'\n_cell_volume   77.92647492\n_cell_formula_units_Z   1\nloop_\n _symmetry_equiv_pos_site_id\n _symmetry_equiv_pos_as_xyz\n  1  'x, y, z'\nloop_\n _atom_site_type_symbol\n _atom_site_label\n _atom_site_symmetry_multiplicity\n _atom_site_fract_x\n _atom_site_fract_y\n _atom_site_fract_z\n _atom_site_occupancy\n  Sn  Sn0  1  0.33333300  0.66666700  0.00764606  1.0\n  Se  Se1  1  -0.00000000  0.00000000  0.75771040  1.0\n  S  S2  1  0.66666700  0.33333300  0.23464454  1.0\n",
+        "embedding_128d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05079,
+          0.0,
+          0.0,
+          0.0,
+          0.038584,
+          0.0,
+          0.050199,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.057626,
+          0.0,
+          0.0,
+          0.0,
+          0.036956,
+          0.0,
+          0.06201,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.068901,
+          0.028708,
+          0.033072,
+          0.103351,
+          0.122126,
+          0.014751,
+          0.101284,
+          0.133322,
+          0.137801,
+          0.028842,
+          0.097563,
+          0.163708,
+          0.071948,
+          0.033274,
+          0.030122,
+          0.111534,
+          0.194678,
+          0.202288,
+          0.15028,
+          0.053981,
+          -0.058227,
+          -0.153274,
+          -0.203149,
+          -0.193151,
+          -0.126228,
+          -0.022103,
+          0.088536,
+          0.173082,
+          0.206617,
+          0.179258,
+          0.099068,
+          -0.010319,
+          0.035633,
+          -0.117444,
+          -0.203022,
+          -0.171919,
+          -0.04201,
+          0.112043,
+          0.201702,
+          0.175439,
+          0.048347,
+          -0.106531,
+          -0.200184,
+          -0.178786,
+          -0.054636,
+          0.100915,
+          0.198467,
+          0.181956,
+          0.10197,
+          0.104868,
+          0.064041,
+          -0.007558,
+          -0.081974,
+          -0.128231,
+          -0.126211,
+          -0.075927,
+          0.002242,
+          0.076518,
+          0.11774,
+          0.111915,
+          0.065552,
+          0.001543,
+          -0.052157,
+          -0.075442,
+          -0.064405,
+          -0.031377,
+          0.002876,
+          0.02053,
+          0.015743,
+          -0.003173,
+          -0.019339,
+          -0.017531,
+          0.006495,
+          0.042623,
+          0.07095,
+          0.072134,
+          0.038292,
+          -0.021288,
+          -0.082896,
+          -0.118699
+        ],
+        "mp_id": "mp-1218912",
+        "dft_pbe_band_gap_ev": 0.913,
+        "dft_is_gap_direct": false,
+        "is_experimentally_known": false,
+        "data_source": "LIVE_MP_API"
+      },
+      "stage_reached": 5,
+      "status": "PROMOTED",
+      "primary_failure_mode": null,
+      "reason": null,
+      "stability": {
+        "provenance": {
+          "e_above_hull_0k_mev": "MP_DFT",
+          "g_above_hull_synth_mev": "HEURISTIC",
+          "bulk_modulus_gpa": "HEURISTIC",
+          "shear_modulus_gpa": "HEURISTIC",
+          "omega_min_heuristic_thz": "HEURISTIC",
+          "debye_temperature_k": "HEURISTIC",
+          "ion_migration_barrier_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "e_above_hull_0k_mev": 14.59,
+        "g_above_hull_synth_mev": null,
+        "competing_hull_phases": [
+          "SnO",
+          "SO3",
+          "SnS",
+          "SnS2"
+        ],
+        "bulk_modulus_gpa": 37.2,
+        "shear_modulus_gpa": 19.0,
+        "born_elastic_stable": true,
+        "omega_min_heuristic_thz": 1.14,
+        "debye_temperature_k": 220.7,
+        "dynamically_stable": null,
+        "ion_migration_barrier_ev": 1.18,
+        "ion_migration_stable": true,
+        "passed_stage2": true,
+        "failure_reason": null
+      },
+      "synthesis": {
+        "provenance": {
+          "min_synthesis_temp_c": "HEURISTIC",
+          "rxn_driving_force_mev_atom": "HEURISTIC",
+          "impurity_sink_risk_score": "LITERATURE",
+          "halide_volatility_pressure_pa": "HEURISTIC",
+          "pourbaix_max_dissolution_mol_l": "HEURISTIC",
+          "active_layer_cost_usd_m2": "COMPUTED_HERE",
+          "contrastive_synthesizability_score": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "recommended_route": "Low-T Solution / Halide-Assisted Anneal (375 C)",
+        "precursors": [
+          "Sn-Precursor",
+          "S-Precursor",
+          "Se-Precursor"
+        ],
+        "min_synthesis_temp_c": 375.0,
+        "rxn_driving_force_mev_atom": -133.33,
+        "competing_impurity_sinks": [
+          "SnO",
+          "SO3",
+          "SnS",
+          "SnS2"
+        ],
+        "impurity_sink_risk_score": 0.2222,
+        "halide_volatility_pressure_pa": 82.88,
+        "pourbaix_max_dissolution_mol_l": 3.5e-07,
+        "pourbaix_stable_ph4_to_9": true,
+        "active_layer_cost_usd_m2": 0.0296,
+        "contrastive_synthesizability_score": 0.896,
+        "synthesis_evidence": {
+          "chemical_system": "S-Se-Sn",
+          "recipes": 9,
+          "impure_recipes": 2,
+          "raw_impurity_rate": 0.2222,
+          "estimated_impurity_rate": 0.2389,
+          "estimate_basis": "own recipes shrunk toward related systems",
+          "interval_90": [
+            0.0813,
+            0.4401
+          ],
+          "prior_rate": 0.2112,
+          "prior_basis": "related chemical systems",
+          "prior_recipes": 322,
+          "median_reported_temp_c": 540.0,
+          "likely_impurity_phases": [
+            "Se",
+            "SnO",
+            "SO3"
+          ],
+          "evidence_grade": "moderate",
+          "flags": [
+            "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
+          ],
+          "caveat": "published solid-state powder recipes, mostly far above 500 C; weak proxy for thin-film growth"
+        },
+        "passed_stage3": true,
+        "failure_reason": null
+      },
+      "gate_a": {
+        "provenance": {
+          "anion_mixing_enthalpy_mev": "ASSUMED",
+          "tco_interface_rxn_energy_mev": "ASSUMED"
+        },
+        "candidate_id": "mp-1218912",
+        "gate_stage": "GATE_A_PRE_DFT",
+        "anion_mixing_enthalpy_mev": null,
+        "photo_segregation_risk": "NOT_EVALUATED",
+        "tco_interface_rxn_energy_mev": null,
+        "tco_compatible": null,
+        "polaron_dimensionality_flag": false,
+        "epistemic_uncertainty_flag": false,
+        "decision": "PROMOTE",
+        "critique_summary": "PROMOTE: Quasi-2D framework (P3m1) passes topological connectivity check (anion mixing and TCO reaction not evaluated at Gate A).",
+        "primary_failure_mode": null
+      },
+      "electronics": {
+        "provenance": {
+          "pbe_gap_ev": "MP_DFT",
+          "gap_est_mgga_soc_ev": "HEURISTIC",
+          "gap_est_nosoc_ev": "HEURISTIC",
+          "gap_est_direct_ev": "HEURISTIC",
+          "gap_est_indirect_ev": "COMPUTED_HERE",
+          "gap_error_bar_ev": "COMPUTED_HERE",
+          "window_probability": "COMPUTED_HERE",
+          "gap_heuristic_ev": "HEURISTIC",
+          "measured_polymorph_gap_ev": "LITERATURE",
+          "soc_splitting_ev": "HEURISTIC",
+          "electron_eff_mass_m0": "HEURISTIC",
+          "hole_eff_mass_m0": "HEURISTIC",
+          "eps_inf": "HEURISTIC",
+          "eps_static": "HEURISTIC",
+          "lo_phonon_freq_thz": "HEURISTIC",
+          "frohlich_alpha": "HEURISTIC",
+          "polaron_trapping_mev": "HEURISTIC",
+          "deepest_defect_level_from_band_edge_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "pbe_gap_ev": 0.91,
+        "gap_est_mgga_soc_ev": 1.21,
+        "gap_est_nosoc_ev": 1.7,
+        "gap_est_direct_ev": 1.54,
+        "gap_est_indirect_ev": 1.5,
+        "gap_error_bar_ev": 0.36,
+        "window_probability": 0.1381,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+        "gap_heuristic_ev": 1.65,
+        "measured_polymorph_mp_id": null,
+        "measured_polymorph_gap_ev": null,
+        "heuristic_flags": [],
+        "soc_splitting_ev": 0.16,
+        "electron_eff_mass_m0": 0.3,
+        "hole_eff_mass_m0": 0.43,
+        "eps_inf": 10.56,
+        "eps_static": 29.92,
+        "lo_phonon_freq_thz": 1.296,
+        "frohlich_alpha": 2.0244,
+        "polaron_trapping_mev": 11.2,
+        "dominant_vacancy_element": "S",
+        "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
+        "deepest_defect_level_from_band_edge_ev": 0.07,
+        "srh_recombination_safe": true,
+        "passed_stage4_and_5": true,
+        "failure_reason": null
+      },
+      "optics": {
+        "provenance": {
+          "film_thickness_nm": "ASSUMED",
+          "refractive_index_n": "HEURISTIC",
+          "path_length_factor": "HEURISTIC",
+          "dipole_forbidden_penalty_ev": "HEURISTIC",
+          "shockley_queisser_limit_percent": "HEURISTIC",
+          "standalone_slme_percent": "HEURISTIC",
+          "sub_bandgap_transmittance_percent": "HEURISTIC",
+          "tco_parasitic_loss_percent": "HEURISTIC",
+          "top_cell_jsc_ma_cm2": "HEURISTIC",
+          "top_cell_voc_v": "HEURISTIC",
+          "top_cell_eff_percent": "HEURISTIC",
+          "si_middle_cell_eff_percent": "HEURISTIC",
+          "bottom_ir_cell_eff_percent": "HEURISTIC",
+          "tandem_2layer_si_eff_percent": "HEURISTIC",
+          "tandem_4t_std_si_fca_eff_percent": "HEURISTIC",
+          "tandem_4t_total_eff_percent": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "film_thickness_nm": 260.0,
+        "refractive_index_n": 3.25,
+        "path_length_factor": 2.0,
+        "dipole_forbidden_penalty_ev": 0.04,
+        "shockley_queisser_limit_percent": 32.08,
+        "standalone_slme_percent": 29.69,
+        "sub_bandgap_transmittance_percent": 84.43,
+        "tco_parasitic_loss_percent": 10.3,
+        "top_cell_jsc_ma_cm2": 26.75,
+        "top_cell_voc_v": 1.234,
+        "top_cell_eff_percent": 29.69,
+        "si_middle_cell_eff_percent": 7.16,
+        "bottom_ir_cell_eff_percent": 4.22,
+        "tandem_2layer_si_eff_percent": 37.73,
+        "tandem_4t_std_si_fca_eff_percent": 39.86,
+        "tandem_4t_total_eff_percent": 41.07,
+        "passed_optical_gate": false,
+        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Top SLME=29.69% (<20.0%) or sub-gap transmittance=84.43% (<85.0%)"
+      },
+      "optical_flag_applies": true,
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "redundancy_verification": {
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "stage_verified": 5,
+        "passed_all_redundancy_checks": true,
+        "checks": {
+          "formula_reduced_sync": {
+            "formula_reduced": "SnSSe",
+            "parsed_formula": {
+              "Sn": 1,
+              "S": 1,
+              "Se": 1
+            },
+            "reduced_stoichiometry": {
+              "Sn": 1,
+              "S": 1,
+              "Se": 1
+            },
+            "passed": true
+          },
+          "charge_neutrality": {
+            "stoichiometry": {
+              "Sn": 1,
+              "S": 1,
+              "Se": 1
+            },
+            "oxidation_states": {
+              "Sn": 4,
+              "Se": -2,
+              "S": -2
+            },
+            "sum_oxidation_states": 0,
+            "passed": true
+          },
+          "cif_geometry": {
+            "natoms": 3,
+            "expected_natoms": 3,
+            "min_distance_ang": 2.608,
+            "valid_distance": true,
+            "bvs_gii": 0.2353,
+            "valid_geometry": true,
+            "passed": true
+          },
+          "bond_valence_sum": {
+            "stated_bvs_gii": 0.2353,
+            "calculated_bvs_gii": 0.2353,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "anderson_debye_temperature": {
+            "debye_temperature_k": 220.7,
+            "passed": true
+          },
+          "ion_migration_gate": {
+            "ion_migration_barrier_ev": 1.18,
+            "ion_migration_stable": true,
+            "expected_stable": true,
+            "passed": true
+          },
+          "soc_splitting": {
+            "stated_soc_ev": 0.16,
+            "expected_soc_ev": 0.16,
+            "passed": true
+          },
+          "frohlich_alpha": {
+            "stated_frohlich_alpha": 2.0244,
+            "exact_frohlich_alpha": 2.0244,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "polaron_trapping": {
+            "stated_polaron_trapping_mev": 11.2,
+            "exact_polaron_trapping_mev": 11.2,
+            "abs_difference": 0.0,
+            "passed": true
+          },
+          "slme_quadrature": {
+            "stated_trapezoidal_slme_percent": 29.69,
+            "simpson_energy_slme_percent": 29.69,
+            "abs_difference_percent": 0.0,
+            "passed": true
+          },
+          "thermodynamic_sq_ceiling": {
+            "stated_slme_percent": 29.69,
+            "shockley_queisser_limit_percent": 32.08,
+            "passed": true
+          },
+          "sequential_4t_quadrature": {
+            "stated_tandem_4t_total_eff_percent": 41.07,
+            "simpson_tandem_4t_total_eff_percent": 41.07,
+            "abs_difference_percent": 0.0,
+            "passed": true
+          }
+        },
+        "mismatches": [],
+        "sha256_digest": "06cb43dfdedd389aa837e9a9dbfc1ff280c393fb4d4a343ba94a0382e19de5d9"
+      },
+      "spring_and_migration_heuristics": {
+        "provenance": {
+          "nsites_unit_cell": "MP_DFT",
+          "dynamical_matrix_dim": "COMPUTED_HERE",
+          "spring_model_gamma_freq_thz": "HEURISTIC",
+          "shortest_hop_distance_ang": "COMPUTED_HERE",
+          "bottleneck_clearance_ang": "COMPUTED_HERE",
+          "emig_heuristic_ev": "HEURISTIC",
+          "room_temp_diffusivity_cm2_s": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "nsites_unit_cell": 3,
+        "dynamical_matrix_dim": 9,
+        "spring_model_gamma_freq_thz": [
+          14.7996,
+          21.8928
+        ],
+        "migrating_species": "S",
+        "shortest_hop_distance_ang": 3.7602,
+        "bottleneck_clearance_ang": 1.807,
+        "emig_heuristic_ev": 1.1547,
+        "room_temp_diffusivity_cm2_s": 9.422e-24,
+        "dynamically_stable": null,
+        "emig_gate_passed": true,
+        "redundancy_verified": true,
+        "sha256_digest": "50c8d5b2c072f805aa2dd9cfc7f637dc33faba1f4dac0eb3f950462dd10b5b1a"
+      },
+      "lab_synthesis_and_defect_dossier": {
+        "provenance": {
+          "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
+          "target_batch_mmol": "ASSUMED",
+          "target_product_mass_g": "COMPUTED_HERE",
+          "reagent_masses_g": "COMPUTED_HERE",
+          "volatile_overpressure_masses_g": "ASSUMED",
+          "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
+          "synthesis_temperature_c": "HEURISTIC",
+          "dwell_time_hours": "HEURISTIC",
+          "supercell_dims": "COMPUTED_HERE",
+          "supercell_total_sites": "COMPUTED_HERE",
+          "supercell_min_image_dist_ang": "COMPUTED_HERE",
+          "point_charge_image_estimate_ev": "HEURISTIC",
+          "point_charge_image_estimate_q2_ev": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "formula_unit_molar_mass_g_mol": 229.735,
+        "target_batch_mmol": 10.0,
+        "target_product_mass_g": 2.29735,
+        "reagent_masses_g": {
+          "Sn_stoich_source": 1.1871,
+          "S_stoich_source": 0.32065,
+          "Se_stoich_source": 0.7896
+        },
+        "volatile_overpressure_masses_g": {
+          "S_5pct_overpressure": 0.336682,
+          "Se_5pct_overpressure": 0.82908
+        },
+        "elemental_mass_conservation_diff_g": 0.0,
+        "synthesis_temperature_c": 375.0,
+        "dwell_time_hours": 11.0,
+        "supercell_dims": [
+          4,
+          4,
+          2
+        ],
+        "supercell_total_sites": 96,
+        "supercell_min_image_dist_ang": 12.728,
+        "dominant_vacancy_element": "S",
+        "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
+        "point_charge_image_estimate_ev": 0.0503,
+        "point_charge_image_estimate_q2_ev": 0.2014,
+        "neutral_vacancy_deck_filename": "mp-1218912_SnSSe_neutral_vacancy_4x4x2.in",
+        "redundancy_verified": true,
+        "sha256_digest": "01d57214c301c70ab94c98b21afb1a6f6e96d7eee4fc45304ffcc8ed1e233719"
+      },
+      "phase11a_synthesis_contact_dossier": {
+        "provenance": {
+          "mp_gga_hull_mev_per_atom": "MP_DFT",
+          "anion_chempot_window_ev": "MP_DFT",
+          "min_cation_chempot_window_ev": "MP_DFT",
+          "rxn_sno2_mev_per_atom": "MP_DFT",
+          "rxn_in2o3_mev_per_atom": "MP_DFT",
+          "rxn_tio2_mev_per_atom": "MP_DFT",
+          "cbm_vs_vacuum_ev": "HEURISTIC",
+          "vbm_vs_vacuum_ev": "HEURISTIC",
+          "cbo_vs_tio2_ev": "HEURISTIC",
+          "cbo_vs_sno2_ev": "HEURISTIC",
+          "vbo_vs_niox_ev": "HEURISTIC",
+          "best_cbo_ev": "HEURISTIC",
+          "contact_voltage_penalty_v": "HEURISTIC",
+          "antisite_voltage_penalty_v": "HEURISTIC",
+          "ribbon_orientation_factor": "HEURISTIC",
+          "critical_mineral_index": "HEURISTIC",
+          "synthesis_practicality_score_100": "HEURISTIC"
+        },
+        "candidate_id": "mp-1218912",
+        "formula_reduced": "SnSSe",
+        "target_layer": "TOP_ACTIVE_GLASS_185EV",
+        "structural_dimensionality": "Quasi-2D",
+        "mp_gga_hull_mev_per_atom": null,
+        "hull_decomposition_phases": [],
+        "anion_chempot_window_ev": null,
+        "min_cation_chempot_window_ev": null,
+        "rxn_sno2_mev_per_atom": null,
+        "rxn_in2o3_mev_per_atom": null,
+        "rxn_tio2_mev_per_atom": null,
+        "dominant_in2o3_reaction": "not evaluated",
+        "cbm_vs_vacuum_ev": null,
+        "vbm_vs_vacuum_ev": null,
+        "cbo_vs_tio2_ev": null,
+        "cbo_vs_sno2_ev": null,
+        "vbo_vs_niox_ev": null,
+        "recommended_etl_barrier": "not evaluated",
+        "best_cbo_ev": null,
+        "contact_voltage_penalty_v": null,
+        "antisite_voltage_penalty_v": 0.015,
+        "ribbon_orientation_factor": 0.88,
+        "critical_mineral_index": 0.0,
+        "has_critical_mineral": false,
+        "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
+        "redundancy_verified": true,
+        "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
       }
     },
     {
@@ -44720,611 +45321,6 @@
         ],
         "redundancy_verified": true,
         "sha256_digest": "8ad5d54e0545de75da6a570b6e0d803ada2d01276e874c502a614d6afd95d894"
-      }
-    },
-    {
-      "candidate": {
-        "provenance": {
-          "space_group_number": "COMPUTED_HERE",
-          "nsites_unit_cell": "COMPUTED_HERE",
-          "stoichiometry": "COMPUTED_HERE",
-          "oxidation_states": "HEURISTIC",
-          "pauling_electronegativity_diff": "COMPUTED_HERE",
-          "tolerance_factor": "HEURISTIC",
-          "bond_valence_sum_deviation": "COMPUTED_HERE",
-          "embedding_128d": "HEURISTIC",
-          "dft_pbe_band_gap_ev": "MP_DFT"
-        },
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "target_layer": "BOTTOM_IR_075EV",
-        "crystal_family": "3D Lone-Pair Multinary Chalcogenide (R-3m)",
-        "space_group_symbol": "R-3m",
-        "space_group_number": 166,
-        "nsites_unit_cell": 4,
-        "elements": [
-          "Ag",
-          "Bi",
-          "S"
-        ],
-        "stoichiometry": {
-          "Ag": 1,
-          "Bi": 1,
-          "S": 2
-        },
-        "oxidation_states": {
-          "Ag": 1,
-          "S": -2,
-          "Bi": 3
-        },
-        "pauling_electronegativity_diff": 0.65,
-        "structural_dimensionality": "3D",
-        "tolerance_factor": 0.99,
-        "bond_valence_sum_deviation": 0.3711,
-        "tier2_elements_present": [
-          "Ag"
-        ],
-        "cif_content": "# generated using failsmart-matengine from live Materials Project DFT structure (mp-29678)\n# generated using pymatgen\ndata_AgBiS2\n_symmetry_space_group_name_H-M   'P 1'\n_cell_length_a   4.04974481\n_cell_length_b   4.04974481\n_cell_length_c   6.78526100\n_cell_angle_alpha   72.63712951\n_cell_angle_beta   72.63712951\n_cell_angle_gamma   59.99998680\n_symmetry_Int_Tables_number   1\n_chemical_formula_structural   AgBiS2\n_chemical_formula_sum   'Ag1 Bi1 S2'\n_cell_volume   90.46991530\n_cell_formula_units_Z   1\nloop_\n _symmetry_equiv_pos_site_id\n _symmetry_equiv_pos_as_xyz\n  1  'x, y, z'\nloop_\n _atom_site_type_symbol\n _atom_site_label\n _atom_site_symmetry_multiplicity\n _atom_site_fract_x\n _atom_site_fract_y\n _atom_site_fract_z\n _atom_site_occupancy\n  Ag  Ag0  1  0.50000000  0.50000000  0.50000000  1.0\n  Bi  Bi1  1  0.00000000  0.00000000  0.00000000  1.0\n  S  S2  1  0.75259300  0.75259300  0.74222100  1.0\n  S  S3  1  0.24740700  0.24740700  0.25777900  1.0\n",
-        "embedding_128d": [
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.027859,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.074484,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.029158,
-          0.026409,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.084509,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.023653,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.081846,
-          0.055794,
-          0.032334,
-          0.167733,
-          0.115064,
-          0.015367,
-          0.097507,
-          0.130347,
-          0.118423,
-          0.030507,
-          0.08326,
-          0.148737,
-          0.087488,
-          0.066684,
-          0.02945,
-          0.191965,
-          0.201678,
-          0.151699,
-          0.012856,
-          -0.133518,
-          -0.201678,
-          -0.151699,
-          -0.012856,
-          0.133518,
-          0.201678,
-          0.151699,
-          0.012856,
-          -0.133518,
-          -0.201678,
-          -0.151699,
-          -0.012856,
-          0.133518,
-          0.028851,
-          -0.119759,
-          -0.19954,
-          -0.164641,
-          -0.035119,
-          0.114587,
-          0.198437,
-          0.168241,
-          0.041353,
-          -0.109301,
-          -0.197138,
-          -0.171674,
-          -0.047546,
-          0.103908,
-          0.195644,
-          0.174939,
-          0.100644,
-          0.100783,
-          0.055039,
-          -0.020199,
-          -0.092746,
-          -0.129677,
-          -0.11336,
-          -0.050324,
-          0.031645,
-          0.096778,
-          0.118289,
-          0.090545,
-          0.030499,
-          -0.031948,
-          -0.069351,
-          -0.069803,
-          -0.04113,
-          -0.004536,
-          0.018324,
-          0.017487,
-          -0.000595,
-          -0.018121,
-          -0.01765,
-          0.006394,
-          0.043177,
-          0.070703,
-          0.06821,
-          0.028901,
-          -0.034233,
-          -0.093203,
-          -0.118445,
-          -0.094107
-        ],
-        "mp_id": "mp-29678",
-        "dft_pbe_band_gap_ev": 0.491,
-        "dft_is_gap_direct": false,
-        "is_experimentally_known": true,
-        "data_source": "LIVE_MP_API"
-      },
-      "stage_reached": 5,
-      "status": "PROMOTED",
-      "primary_failure_mode": null,
-      "reason": null,
-      "stability": {
-        "provenance": {
-          "e_above_hull_0k_mev": "MP_DFT",
-          "g_above_hull_synth_mev": "HEURISTIC",
-          "bulk_modulus_gpa": "MP_DFT",
-          "shear_modulus_gpa": "MP_DFT",
-          "omega_min_heuristic_thz": "HEURISTIC",
-          "debye_temperature_k": "HEURISTIC",
-          "ion_migration_barrier_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "e_above_hull_0k_mev": 18.92,
-        "g_above_hull_synth_mev": null,
-        "competing_hull_phases": [
-          "Bi2S3",
-          "BiS2",
-          "Ag2S"
-        ],
-        "bulk_modulus_gpa": 61.7,
-        "shear_modulus_gpa": 14.3,
-        "born_elastic_stable": true,
-        "omega_min_heuristic_thz": 0.94,
-        "debye_temperature_k": 170.2,
-        "dynamically_stable": null,
-        "ion_migration_barrier_ev": 0.98,
-        "ion_migration_stable": true,
-        "passed_stage2": true,
-        "failure_reason": null
-      },
-      "synthesis": {
-        "provenance": {
-          "min_synthesis_temp_c": "HEURISTIC",
-          "rxn_driving_force_mev_atom": "HEURISTIC",
-          "impurity_sink_risk_score": "LITERATURE",
-          "halide_volatility_pressure_pa": "HEURISTIC",
-          "pourbaix_max_dissolution_mol_l": "HEURISTIC",
-          "active_layer_cost_usd_m2": "COMPUTED_HERE",
-          "contrastive_synthesizability_score": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "recommended_route": "Low-T Solution / Halide-Assisted Anneal (375 C)",
-        "precursors": [
-          "Ag-Precursor",
-          "Bi-Precursor",
-          "S-Precursor"
-        ],
-        "min_synthesis_temp_c": 375.0,
-        "rxn_driving_force_mev_atom": -129.86,
-        "competing_impurity_sinks": [
-          "Bi2S3",
-          "BiS2",
-          "Ag2S"
-        ],
-        "impurity_sink_risk_score": 0.2857,
-        "halide_volatility_pressure_pa": 82.88,
-        "pourbaix_max_dissolution_mol_l": 8e-08,
-        "pourbaix_stable_ph4_to_9": true,
-        "active_layer_cost_usd_m2": 0.6813,
-        "contrastive_synthesizability_score": 0.763,
-        "synthesis_evidence": {
-          "chemical_system": "Ag-Bi-S",
-          "recipes": 7,
-          "impure_recipes": 2,
-          "raw_impurity_rate": 0.2857,
-          "estimated_impurity_rate": 0.3141,
-          "estimate_basis": "own recipes shrunk toward related systems",
-          "interval_90": [
-            0.1213,
-            0.5434
-          ],
-          "prior_rate": 0.3172,
-          "prior_basis": "related chemical systems",
-          "prior_recipes": 145,
-          "median_reported_temp_c": 649.9,
-          "likely_impurity_phases": [
-            "Bi2S3"
-          ],
-          "evidence_grade": "moderate",
-          "flags": [
-            "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
-          ],
-          "caveat": "published solid-state powder recipes, mostly far above 500 C; weak proxy for thin-film growth"
-        },
-        "passed_stage3": true,
-        "failure_reason": null
-      },
-      "gate_a": {
-        "provenance": {
-          "anion_mixing_enthalpy_mev": "ASSUMED",
-          "tco_interface_rxn_energy_mev": "ASSUMED"
-        },
-        "candidate_id": "mp-29678",
-        "gate_stage": "GATE_A_PRE_DFT",
-        "anion_mixing_enthalpy_mev": null,
-        "photo_segregation_risk": "NOT_EVALUATED",
-        "tco_interface_rxn_energy_mev": null,
-        "tco_compatible": null,
-        "polaron_dimensionality_flag": false,
-        "epistemic_uncertainty_flag": false,
-        "decision": "PROMOTE",
-        "critique_summary": "PROMOTE: 3D framework (R-3m) passes topological connectivity check (anion mixing and TCO reaction not evaluated at Gate A).",
-        "primary_failure_mode": null
-      },
-      "electronics": {
-        "provenance": {
-          "pbe_gap_ev": "MP_DFT",
-          "gap_est_mgga_soc_ev": "HEURISTIC",
-          "gap_est_nosoc_ev": "HEURISTIC",
-          "gap_est_direct_ev": "HEURISTIC",
-          "gap_est_indirect_ev": "HEURISTIC",
-          "gap_error_bar_ev": "COMPUTED_HERE",
-          "window_probability": "COMPUTED_HERE",
-          "gap_heuristic_ev": "HEURISTIC",
-          "measured_polymorph_gap_ev": "LITERATURE",
-          "soc_splitting_ev": "HEURISTIC",
-          "electron_eff_mass_m0": "HEURISTIC",
-          "hole_eff_mass_m0": "HEURISTIC",
-          "eps_inf": "HEURISTIC",
-          "eps_static": "HEURISTIC",
-          "lo_phonon_freq_thz": "HEURISTIC",
-          "frohlich_alpha": "HEURISTIC",
-          "polaron_trapping_mev": "HEURISTIC",
-          "deepest_defect_level_from_band_edge_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "pbe_gap_ev": 0.49,
-        "gap_est_mgga_soc_ev": 0.79,
-        "gap_est_nosoc_ev": 1.34,
-        "gap_est_direct_ev": 1.13,
-        "gap_est_indirect_ev": 1.09,
-        "gap_error_bar_ev": 0.43,
-        "window_probability": 0.1062,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
-        "gap_heuristic_ev": 1.09,
-        "measured_polymorph_mp_id": null,
-        "measured_polymorph_gap_ev": null,
-        "heuristic_flags": [],
-        "soc_splitting_ev": 0.21,
-        "electron_eff_mass_m0": 0.24,
-        "hole_eff_mass_m0": 0.33,
-        "eps_inf": 11.47,
-        "eps_static": 31.97,
-        "lo_phonon_freq_thz": 1.1621,
-        "frohlich_alpha": 1.7087,
-        "polaron_trapping_mev": 8.44,
-        "dominant_vacancy_element": "S",
-        "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
-        "deepest_defect_level_from_band_edge_ev": 0.07,
-        "srh_recombination_safe": true,
-        "passed_stage4_and_5": true,
-        "failure_reason": null
-      },
-      "optics": {
-        "provenance": {
-          "film_thickness_nm": "ASSUMED",
-          "refractive_index_n": "HEURISTIC",
-          "path_length_factor": "HEURISTIC",
-          "dipole_forbidden_penalty_ev": "HEURISTIC",
-          "shockley_queisser_limit_percent": "HEURISTIC",
-          "standalone_slme_percent": "HEURISTIC",
-          "sub_bandgap_transmittance_percent": "HEURISTIC",
-          "tco_parasitic_loss_percent": "HEURISTIC",
-          "top_cell_jsc_ma_cm2": "HEURISTIC",
-          "top_cell_voc_v": "HEURISTIC",
-          "top_cell_eff_percent": "HEURISTIC",
-          "si_middle_cell_eff_percent": "HEURISTIC",
-          "bottom_ir_cell_eff_percent": "HEURISTIC",
-          "tandem_2layer_si_eff_percent": "HEURISTIC",
-          "tandem_4t_std_si_fca_eff_percent": "HEURISTIC",
-          "tandem_4t_total_eff_percent": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "target_layer": "BOTTOM_IR_075EV",
-        "film_thickness_nm": 340.0,
-        "refractive_index_n": 3.387,
-        "path_length_factor": 2.0,
-        "dipole_forbidden_penalty_ev": 0.04,
-        "shockley_queisser_limit_percent": 32.6,
-        "standalone_slme_percent": 31.11,
-        "sub_bandgap_transmittance_percent": 85.32,
-        "tco_parasitic_loss_percent": 9.09,
-        "top_cell_jsc_ma_cm2": 16.89,
-        "top_cell_voc_v": 1.552,
-        "top_cell_eff_percent": 24.0,
-        "si_middle_cell_eff_percent": 13.36,
-        "bottom_ir_cell_eff_percent": 1.7,
-        "tandem_2layer_si_eff_percent": 38.31,
-        "tandem_4t_std_si_fca_eff_percent": 38.71,
-        "tandem_4t_total_eff_percent": 39.06,
-        "passed_optical_gate": false,
-        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Standalone SLME=31.11% (<18.0%) or filtered bottom IR efficiency=1.70% (<3.5%)"
-      },
-      "optical_flag_applies": false,
-      "screening_flags": [
-        "HIGH_ELEMENT_COST"
-      ],
-      "redundancy_verification": {
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "stage_verified": 5,
-        "passed_all_redundancy_checks": true,
-        "checks": {
-          "formula_reduced_sync": {
-            "formula_reduced": "AgBiS2",
-            "parsed_formula": {
-              "Ag": 1,
-              "Bi": 1,
-              "S": 2
-            },
-            "reduced_stoichiometry": {
-              "Ag": 1,
-              "Bi": 1,
-              "S": 2
-            },
-            "passed": true
-          },
-          "charge_neutrality": {
-            "stoichiometry": {
-              "Ag": 1,
-              "Bi": 1,
-              "S": 2
-            },
-            "oxidation_states": {
-              "Ag": 1,
-              "S": -2,
-              "Bi": 3
-            },
-            "sum_oxidation_states": 0,
-            "passed": true
-          },
-          "cif_geometry": {
-            "natoms": 4,
-            "expected_natoms": 4,
-            "min_distance_ang": 2.801,
-            "valid_distance": true,
-            "bvs_gii": 0.3711,
-            "valid_geometry": true,
-            "passed": true
-          },
-          "bond_valence_sum": {
-            "stated_bvs_gii": 0.3711,
-            "calculated_bvs_gii": 0.3711,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "anderson_debye_temperature": {
-            "debye_temperature_k": 170.2,
-            "passed": true
-          },
-          "ion_migration_gate": {
-            "ion_migration_barrier_ev": 0.98,
-            "ion_migration_stable": true,
-            "expected_stable": true,
-            "passed": true
-          },
-          "soc_splitting": {
-            "stated_soc_ev": 0.21,
-            "expected_soc_ev": 0.21,
-            "passed": true
-          },
-          "frohlich_alpha": {
-            "stated_frohlich_alpha": 1.7087,
-            "exact_frohlich_alpha": 1.7087,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "polaron_trapping": {
-            "stated_polaron_trapping_mev": 8.44,
-            "exact_polaron_trapping_mev": 8.44,
-            "abs_difference": 0.0,
-            "passed": true
-          },
-          "slme_quadrature": {
-            "stated_trapezoidal_slme_percent": 31.11,
-            "simpson_energy_slme_percent": 31.11,
-            "abs_difference_percent": 0.0,
-            "passed": true
-          },
-          "thermodynamic_sq_ceiling": {
-            "stated_slme_percent": 31.11,
-            "shockley_queisser_limit_percent": 32.6,
-            "passed": true
-          },
-          "sequential_4t_quadrature": {
-            "stated_tandem_4t_total_eff_percent": 39.06,
-            "simpson_tandem_4t_total_eff_percent": 39.05,
-            "abs_difference_percent": 0.01,
-            "passed": true
-          }
-        },
-        "mismatches": [],
-        "sha256_digest": "a7e521b6ec3fd46b8ad19a2acffcd51c741baec704e3fd11c1a0a4824a8cce62"
-      },
-      "spring_and_migration_heuristics": {
-        "provenance": {
-          "nsites_unit_cell": "MP_DFT",
-          "dynamical_matrix_dim": "COMPUTED_HERE",
-          "spring_model_gamma_freq_thz": "HEURISTIC",
-          "shortest_hop_distance_ang": "COMPUTED_HERE",
-          "bottleneck_clearance_ang": "COMPUTED_HERE",
-          "emig_heuristic_ev": "HEURISTIC",
-          "room_temp_diffusivity_cm2_s": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "target_layer": "BOTTOM_IR_075EV",
-        "nsites_unit_cell": 4,
-        "dynamical_matrix_dim": 12,
-        "spring_model_gamma_freq_thz": [
-          9.5613,
-          20.9019
-        ],
-        "migrating_species": "Ag",
-        "shortest_hop_distance_ang": 4.0497,
-        "bottleneck_clearance_ang": 1.9358,
-        "emig_heuristic_ev": 1.1134,
-        "room_temp_diffusivity_cm2_s": 5.4e-23,
-        "dynamically_stable": null,
-        "emig_gate_passed": true,
-        "redundancy_verified": true,
-        "sha256_digest": "3c39e21317e87ad413dbed9288f8d36335cda1543769adf929d208c47cec0e7d"
-      },
-      "lab_synthesis_and_defect_dossier": {
-        "provenance": {
-          "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
-          "target_batch_mmol": "ASSUMED",
-          "target_product_mass_g": "COMPUTED_HERE",
-          "reagent_masses_g": "COMPUTED_HERE",
-          "volatile_overpressure_masses_g": "ASSUMED",
-          "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
-          "synthesis_temperature_c": "HEURISTIC",
-          "dwell_time_hours": "HEURISTIC",
-          "supercell_dims": "COMPUTED_HERE",
-          "supercell_total_sites": "COMPUTED_HERE",
-          "supercell_min_image_dist_ang": "COMPUTED_HERE",
-          "point_charge_image_estimate_ev": "HEURISTIC",
-          "point_charge_image_estimate_q2_ev": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "target_layer": "BOTTOM_IR_075EV",
-        "formula_unit_molar_mass_g_mol": 380.9786,
-        "target_batch_mmol": 10.0,
-        "target_product_mass_g": 3.80979,
-        "reagent_masses_g": {
-          "Ag_stoich_source": 1.078682,
-          "Bi_stoich_source": 2.089804,
-          "S_stoich_source": 0.6413
-        },
-        "volatile_overpressure_masses_g": {
-          "S_5pct_overpressure": 0.673365
-        },
-        "elemental_mass_conservation_diff_g": 0.0,
-        "synthesis_temperature_c": 375.0,
-        "dwell_time_hours": 11.0,
-        "supercell_dims": [
-          3,
-          3,
-          2
-        ],
-        "supercell_total_sites": 72,
-        "supercell_min_image_dist_ang": 10.349,
-        "dominant_vacancy_element": "S",
-        "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
-        "point_charge_image_estimate_ev": 0.0543,
-        "point_charge_image_estimate_q2_ev": 0.2172,
-        "neutral_vacancy_deck_filename": "mp-29678_AgBiS2_neutral_vacancy_3x3x2.in",
-        "redundancy_verified": true,
-        "sha256_digest": "c55a8632e61739bc4a5f73cc12158baeb186be7a747922862d124c727fbb5558"
-      },
-      "phase11a_synthesis_contact_dossier": {
-        "provenance": {
-          "mp_gga_hull_mev_per_atom": "MP_DFT",
-          "anion_chempot_window_ev": "MP_DFT",
-          "min_cation_chempot_window_ev": "MP_DFT",
-          "rxn_sno2_mev_per_atom": "MP_DFT",
-          "rxn_in2o3_mev_per_atom": "MP_DFT",
-          "rxn_tio2_mev_per_atom": "MP_DFT",
-          "cbm_vs_vacuum_ev": "HEURISTIC",
-          "vbm_vs_vacuum_ev": "HEURISTIC",
-          "cbo_vs_tio2_ev": "HEURISTIC",
-          "cbo_vs_sno2_ev": "HEURISTIC",
-          "vbo_vs_niox_ev": "HEURISTIC",
-          "best_cbo_ev": "HEURISTIC",
-          "contact_voltage_penalty_v": "HEURISTIC",
-          "antisite_voltage_penalty_v": "HEURISTIC",
-          "ribbon_orientation_factor": "HEURISTIC",
-          "critical_mineral_index": "HEURISTIC",
-          "synthesis_practicality_score_100": "HEURISTIC"
-        },
-        "candidate_id": "mp-29678",
-        "formula_reduced": "AgBiS2",
-        "target_layer": "BOTTOM_IR_075EV",
-        "structural_dimensionality": "3D",
-        "mp_gga_hull_mev_per_atom": null,
-        "hull_decomposition_phases": [],
-        "anion_chempot_window_ev": null,
-        "min_cation_chempot_window_ev": null,
-        "rxn_sno2_mev_per_atom": null,
-        "rxn_in2o3_mev_per_atom": null,
-        "rxn_tio2_mev_per_atom": null,
-        "dominant_in2o3_reaction": "not evaluated",
-        "cbm_vs_vacuum_ev": null,
-        "vbm_vs_vacuum_ev": null,
-        "cbo_vs_tio2_ev": null,
-        "cbo_vs_sno2_ev": null,
-        "vbo_vs_niox_ev": null,
-        "recommended_etl_barrier": "not evaluated",
-        "best_cbo_ev": null,
-        "contact_voltage_penalty_v": null,
-        "antisite_voltage_penalty_v": 0.045,
-        "ribbon_orientation_factor": 0.95,
-        "critical_mineral_index": 0.1375,
-        "has_critical_mineral": true,
-        "synthesis_practicality_score_100": null,
-        "contact_alignment_class": "NOT_EVALUATED",
-        "contact_flags": [],
-        "redundancy_verified": true,
-        "sha256_digest": "bda0638893a2b6310517580af23a0c4ea39cbf41b5ca4397abcd5916136c2d28"
       }
     },
     {
@@ -70346,35 +70342,6 @@
         "emig_heuristic_ev": "HEURISTIC",
         "room_temp_diffusivity_cm2_s": "HEURISTIC"
       },
-      "candidate_id": "mp-1218912",
-      "formula_reduced": "SnSSe",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "nsites_unit_cell": 3,
-      "dynamical_matrix_dim": 9,
-      "spring_model_gamma_freq_thz": [
-        14.7996,
-        21.8928
-      ],
-      "migrating_species": "S",
-      "shortest_hop_distance_ang": 3.7602,
-      "bottleneck_clearance_ang": 1.807,
-      "emig_heuristic_ev": 1.1547,
-      "room_temp_diffusivity_cm2_s": 9.422e-24,
-      "dynamically_stable": null,
-      "emig_gate_passed": true,
-      "redundancy_verified": true,
-      "sha256_digest": "50c8d5b2c072f805aa2dd9cfc7f637dc33faba1f4dac0eb3f950462dd10b5b1a"
-    },
-    {
-      "provenance": {
-        "nsites_unit_cell": "MP_DFT",
-        "dynamical_matrix_dim": "COMPUTED_HERE",
-        "spring_model_gamma_freq_thz": "HEURISTIC",
-        "shortest_hop_distance_ang": "COMPUTED_HERE",
-        "bottleneck_clearance_ang": "COMPUTED_HERE",
-        "emig_heuristic_ev": "HEURISTIC",
-        "room_temp_diffusivity_cm2_s": "HEURISTIC"
-      },
       "candidate_id": "mp-17691",
       "formula_reduced": "Cu3SbS3",
       "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -70422,6 +70389,35 @@
       "emig_gate_passed": true,
       "redundancy_verified": true,
       "sha256_digest": "e388fc7c476dd8cca6b9baaaeadd39752d95e833f72691605d2536caa12d4b54"
+    },
+    {
+      "provenance": {
+        "nsites_unit_cell": "MP_DFT",
+        "dynamical_matrix_dim": "COMPUTED_HERE",
+        "spring_model_gamma_freq_thz": "HEURISTIC",
+        "shortest_hop_distance_ang": "COMPUTED_HERE",
+        "bottleneck_clearance_ang": "COMPUTED_HERE",
+        "emig_heuristic_ev": "HEURISTIC",
+        "room_temp_diffusivity_cm2_s": "HEURISTIC"
+      },
+      "candidate_id": "mp-29678",
+      "formula_reduced": "AgBiS2",
+      "target_layer": "BOTTOM_IR_075EV",
+      "nsites_unit_cell": 4,
+      "dynamical_matrix_dim": 12,
+      "spring_model_gamma_freq_thz": [
+        9.5613,
+        20.9019
+      ],
+      "migrating_species": "Ag",
+      "shortest_hop_distance_ang": 4.0497,
+      "bottleneck_clearance_ang": 1.9358,
+      "emig_heuristic_ev": 1.1134,
+      "room_temp_diffusivity_cm2_s": 5.4e-23,
+      "dynamically_stable": null,
+      "emig_gate_passed": true,
+      "redundancy_verified": true,
+      "sha256_digest": "3c39e21317e87ad413dbed9288f8d36335cda1543769adf929d208c47cec0e7d"
     },
     {
       "provenance": {
@@ -70886,6 +70882,35 @@
       "emig_gate_passed": true,
       "redundancy_verified": true,
       "sha256_digest": "45d30e9501da54a0aebc52753ec49e824866efb4469143c01a5baedcfb72dad3"
+    },
+    {
+      "provenance": {
+        "nsites_unit_cell": "MP_DFT",
+        "dynamical_matrix_dim": "COMPUTED_HERE",
+        "spring_model_gamma_freq_thz": "HEURISTIC",
+        "shortest_hop_distance_ang": "COMPUTED_HERE",
+        "bottleneck_clearance_ang": "COMPUTED_HERE",
+        "emig_heuristic_ev": "HEURISTIC",
+        "room_temp_diffusivity_cm2_s": "HEURISTIC"
+      },
+      "candidate_id": "mp-1218912",
+      "formula_reduced": "SnSSe",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "nsites_unit_cell": 3,
+      "dynamical_matrix_dim": 9,
+      "spring_model_gamma_freq_thz": [
+        14.7996,
+        21.8928
+      ],
+      "migrating_species": "S",
+      "shortest_hop_distance_ang": 3.7602,
+      "bottleneck_clearance_ang": 1.807,
+      "emig_heuristic_ev": 1.1547,
+      "room_temp_diffusivity_cm2_s": 9.422e-24,
+      "dynamically_stable": null,
+      "emig_gate_passed": true,
+      "redundancy_verified": true,
+      "sha256_digest": "50c8d5b2c072f805aa2dd9cfc7f637dc33faba1f4dac0eb3f950462dd10b5b1a"
     },
     {
       "provenance": {
@@ -71698,35 +71723,6 @@
       "emig_gate_passed": true,
       "redundancy_verified": true,
       "sha256_digest": "5d2995db9f8b684a17b26a3990dede1fd588d5f6a95d947eb1c0614a7d034342"
-    },
-    {
-      "provenance": {
-        "nsites_unit_cell": "MP_DFT",
-        "dynamical_matrix_dim": "COMPUTED_HERE",
-        "spring_model_gamma_freq_thz": "HEURISTIC",
-        "shortest_hop_distance_ang": "COMPUTED_HERE",
-        "bottleneck_clearance_ang": "COMPUTED_HERE",
-        "emig_heuristic_ev": "HEURISTIC",
-        "room_temp_diffusivity_cm2_s": "HEURISTIC"
-      },
-      "candidate_id": "mp-29678",
-      "formula_reduced": "AgBiS2",
-      "target_layer": "BOTTOM_IR_075EV",
-      "nsites_unit_cell": 4,
-      "dynamical_matrix_dim": 12,
-      "spring_model_gamma_freq_thz": [
-        9.5613,
-        20.9019
-      ],
-      "migrating_species": "Ag",
-      "shortest_hop_distance_ang": 4.0497,
-      "bottleneck_clearance_ang": 1.9358,
-      "emig_heuristic_ev": 1.1134,
-      "room_temp_diffusivity_cm2_s": 5.4e-23,
-      "dynamically_stable": null,
-      "emig_gate_passed": true,
-      "redundancy_verified": true,
-      "sha256_digest": "3c39e21317e87ad413dbed9288f8d36335cda1543769adf929d208c47cec0e7d"
     },
     {
       "provenance": {
@@ -73975,55 +73971,6 @@
         "point_charge_image_estimate_ev": "HEURISTIC",
         "point_charge_image_estimate_q2_ev": "HEURISTIC"
       },
-      "candidate_id": "mp-1218912",
-      "formula_reduced": "SnSSe",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "formula_unit_molar_mass_g_mol": 229.735,
-      "target_batch_mmol": 10.0,
-      "target_product_mass_g": 2.29735,
-      "reagent_masses_g": {
-        "Sn_stoich_source": 1.1871,
-        "S_stoich_source": 0.32065,
-        "Se_stoich_source": 0.7896
-      },
-      "volatile_overpressure_masses_g": {
-        "S_5pct_overpressure": 0.336682,
-        "Se_5pct_overpressure": 0.82908
-      },
-      "elemental_mass_conservation_diff_g": 0.0,
-      "synthesis_temperature_c": 375.0,
-      "dwell_time_hours": 11.0,
-      "supercell_dims": [
-        4,
-        4,
-        2
-      ],
-      "supercell_total_sites": 96,
-      "supercell_min_image_dist_ang": 12.728,
-      "dominant_vacancy_element": "S",
-      "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
-      "point_charge_image_estimate_ev": 0.0503,
-      "point_charge_image_estimate_q2_ev": 0.2014,
-      "neutral_vacancy_deck_filename": "mp-1218912_SnSSe_neutral_vacancy_4x4x2.in",
-      "redundancy_verified": true,
-      "sha256_digest": "01d57214c301c70ab94c98b21afb1a6f6e96d7eee4fc45304ffcc8ed1e233719"
-    },
-    {
-      "provenance": {
-        "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
-        "target_batch_mmol": "ASSUMED",
-        "target_product_mass_g": "COMPUTED_HERE",
-        "reagent_masses_g": "COMPUTED_HERE",
-        "volatile_overpressure_masses_g": "ASSUMED",
-        "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
-        "synthesis_temperature_c": "HEURISTIC",
-        "dwell_time_hours": "HEURISTIC",
-        "supercell_dims": "COMPUTED_HERE",
-        "supercell_total_sites": "COMPUTED_HERE",
-        "supercell_min_image_dist_ang": "COMPUTED_HERE",
-        "point_charge_image_estimate_ev": "HEURISTIC",
-        "point_charge_image_estimate_q2_ev": "HEURISTIC"
-      },
       "candidate_id": "mp-17691",
       "formula_reduced": "Cu3SbS3",
       "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -74103,6 +74050,54 @@
       "neutral_vacancy_deck_filename": "mp-17835_Sb2Sn2S5_neutral_vacancy_3x1x1.in",
       "redundancy_verified": true,
       "sha256_digest": "37a3345f5c44577b899620e0eb68917b6aed64fa2bfd650dc4314073a9868393"
+    },
+    {
+      "provenance": {
+        "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
+        "target_batch_mmol": "ASSUMED",
+        "target_product_mass_g": "COMPUTED_HERE",
+        "reagent_masses_g": "COMPUTED_HERE",
+        "volatile_overpressure_masses_g": "ASSUMED",
+        "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
+        "synthesis_temperature_c": "HEURISTIC",
+        "dwell_time_hours": "HEURISTIC",
+        "supercell_dims": "COMPUTED_HERE",
+        "supercell_total_sites": "COMPUTED_HERE",
+        "supercell_min_image_dist_ang": "COMPUTED_HERE",
+        "point_charge_image_estimate_ev": "HEURISTIC",
+        "point_charge_image_estimate_q2_ev": "HEURISTIC"
+      },
+      "candidate_id": "mp-29678",
+      "formula_reduced": "AgBiS2",
+      "target_layer": "BOTTOM_IR_075EV",
+      "formula_unit_molar_mass_g_mol": 380.9786,
+      "target_batch_mmol": 10.0,
+      "target_product_mass_g": 3.80979,
+      "reagent_masses_g": {
+        "Ag_stoich_source": 1.078682,
+        "Bi_stoich_source": 2.089804,
+        "S_stoich_source": 0.6413
+      },
+      "volatile_overpressure_masses_g": {
+        "S_5pct_overpressure": 0.673365
+      },
+      "elemental_mass_conservation_diff_g": 0.0,
+      "synthesis_temperature_c": 375.0,
+      "dwell_time_hours": 11.0,
+      "supercell_dims": [
+        3,
+        3,
+        2
+      ],
+      "supercell_total_sites": 72,
+      "supercell_min_image_dist_ang": 10.349,
+      "dominant_vacancy_element": "S",
+      "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
+      "point_charge_image_estimate_ev": 0.0543,
+      "point_charge_image_estimate_q2_ev": 0.2172,
+      "neutral_vacancy_deck_filename": "mp-29678_AgBiS2_neutral_vacancy_3x3x2.in",
+      "redundancy_verified": true,
+      "sha256_digest": "c55a8632e61739bc4a5f73cc12158baeb186be7a747922862d124c727fbb5558"
     },
     {
       "provenance": {
@@ -74884,6 +74879,55 @@
       "neutral_vacancy_deck_filename": "mp-559521_Bi2InS4Cl_neutral_vacancy_3x2x2.in",
       "redundancy_verified": true,
       "sha256_digest": "6ab00c82d7c9fb4449f90d6e4145a614749199235dc6af68abddd1b1b2200283"
+    },
+    {
+      "provenance": {
+        "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
+        "target_batch_mmol": "ASSUMED",
+        "target_product_mass_g": "COMPUTED_HERE",
+        "reagent_masses_g": "COMPUTED_HERE",
+        "volatile_overpressure_masses_g": "ASSUMED",
+        "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
+        "synthesis_temperature_c": "HEURISTIC",
+        "dwell_time_hours": "HEURISTIC",
+        "supercell_dims": "COMPUTED_HERE",
+        "supercell_total_sites": "COMPUTED_HERE",
+        "supercell_min_image_dist_ang": "COMPUTED_HERE",
+        "point_charge_image_estimate_ev": "HEURISTIC",
+        "point_charge_image_estimate_q2_ev": "HEURISTIC"
+      },
+      "candidate_id": "mp-1218912",
+      "formula_reduced": "SnSSe",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "formula_unit_molar_mass_g_mol": 229.735,
+      "target_batch_mmol": 10.0,
+      "target_product_mass_g": 2.29735,
+      "reagent_masses_g": {
+        "Sn_stoich_source": 1.1871,
+        "S_stoich_source": 0.32065,
+        "Se_stoich_source": 0.7896
+      },
+      "volatile_overpressure_masses_g": {
+        "S_5pct_overpressure": 0.336682,
+        "Se_5pct_overpressure": 0.82908
+      },
+      "elemental_mass_conservation_diff_g": 0.0,
+      "synthesis_temperature_c": 375.0,
+      "dwell_time_hours": 11.0,
+      "supercell_dims": [
+        4,
+        4,
+        2
+      ],
+      "supercell_total_sites": 96,
+      "supercell_min_image_dist_ang": 12.728,
+      "dominant_vacancy_element": "S",
+      "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
+      "point_charge_image_estimate_ev": 0.0503,
+      "point_charge_image_estimate_q2_ev": 0.2014,
+      "neutral_vacancy_deck_filename": "mp-1218912_SnSSe_neutral_vacancy_4x4x2.in",
+      "redundancy_verified": true,
+      "sha256_digest": "01d57214c301c70ab94c98b21afb1a6f6e96d7eee4fc45304ffcc8ed1e233719"
     },
     {
       "provenance": {
@@ -76248,54 +76292,6 @@
       "neutral_vacancy_deck_filename": "mp-1172905_AgBiS2_neutral_vacancy_3x3x1.in",
       "redundancy_verified": true,
       "sha256_digest": "2796cb5ab8046b8b2513a3e57a9c8c505ffdd9ca556213b3475bf491bfbeca53"
-    },
-    {
-      "provenance": {
-        "formula_unit_molar_mass_g_mol": "COMPUTED_HERE",
-        "target_batch_mmol": "ASSUMED",
-        "target_product_mass_g": "COMPUTED_HERE",
-        "reagent_masses_g": "COMPUTED_HERE",
-        "volatile_overpressure_masses_g": "ASSUMED",
-        "elemental_mass_conservation_diff_g": "COMPUTED_HERE",
-        "synthesis_temperature_c": "HEURISTIC",
-        "dwell_time_hours": "HEURISTIC",
-        "supercell_dims": "COMPUTED_HERE",
-        "supercell_total_sites": "COMPUTED_HERE",
-        "supercell_min_image_dist_ang": "COMPUTED_HERE",
-        "point_charge_image_estimate_ev": "HEURISTIC",
-        "point_charge_image_estimate_q2_ev": "HEURISTIC"
-      },
-      "candidate_id": "mp-29678",
-      "formula_reduced": "AgBiS2",
-      "target_layer": "BOTTOM_IR_075EV",
-      "formula_unit_molar_mass_g_mol": 380.9786,
-      "target_batch_mmol": 10.0,
-      "target_product_mass_g": 3.80979,
-      "reagent_masses_g": {
-        "Ag_stoich_source": 1.078682,
-        "Bi_stoich_source": 2.089804,
-        "S_stoich_source": 0.6413
-      },
-      "volatile_overpressure_masses_g": {
-        "S_5pct_overpressure": 0.673365
-      },
-      "elemental_mass_conservation_diff_g": 0.0,
-      "synthesis_temperature_c": 375.0,
-      "dwell_time_hours": 11.0,
-      "supercell_dims": [
-        3,
-        3,
-        2
-      ],
-      "supercell_total_sites": 72,
-      "supercell_min_image_dist_ang": 10.349,
-      "dominant_vacancy_element": "S",
-      "dominant_vacancy_species": "V_S (shallow donor, ns2 antibonding)",
-      "point_charge_image_estimate_ev": 0.0543,
-      "point_charge_image_estimate_q2_ev": 0.2172,
-      "neutral_vacancy_deck_filename": "mp-29678_AgBiS2_neutral_vacancy_3x3x2.in",
-      "redundancy_verified": true,
-      "sha256_digest": "c55a8632e61739bc4a5f73cc12158baeb186be7a747922862d124c727fbb5558"
     },
     {
       "provenance": {
@@ -79774,58 +79770,6 @@
         "critical_mineral_index": "HEURISTIC",
         "synthesis_practicality_score_100": "HEURISTIC"
       },
-      "candidate_id": "mp-1218912",
-      "formula_reduced": "SnSSe",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "structural_dimensionality": "Quasi-2D",
-      "mp_gga_hull_mev_per_atom": null,
-      "hull_decomposition_phases": [],
-      "anion_chempot_window_ev": null,
-      "min_cation_chempot_window_ev": null,
-      "rxn_sno2_mev_per_atom": null,
-      "rxn_in2o3_mev_per_atom": null,
-      "rxn_tio2_mev_per_atom": null,
-      "dominant_in2o3_reaction": "not evaluated",
-      "cbm_vs_vacuum_ev": null,
-      "vbm_vs_vacuum_ev": null,
-      "cbo_vs_tio2_ev": null,
-      "cbo_vs_sno2_ev": null,
-      "vbo_vs_niox_ev": null,
-      "recommended_etl_barrier": "not evaluated",
-      "best_cbo_ev": null,
-      "contact_voltage_penalty_v": null,
-      "antisite_voltage_penalty_v": 0.015,
-      "ribbon_orientation_factor": 0.88,
-      "critical_mineral_index": 0.0,
-      "has_critical_mineral": false,
-      "synthesis_practicality_score_100": null,
-      "contact_alignment_class": "NOT_EVALUATED",
-      "contact_flags": [
-        "FACET_DEPENDENT_BAND_EDGES"
-      ],
-      "redundancy_verified": true,
-      "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
-    },
-    {
-      "provenance": {
-        "mp_gga_hull_mev_per_atom": "MP_DFT",
-        "anion_chempot_window_ev": "MP_DFT",
-        "min_cation_chempot_window_ev": "MP_DFT",
-        "rxn_sno2_mev_per_atom": "MP_DFT",
-        "rxn_in2o3_mev_per_atom": "MP_DFT",
-        "rxn_tio2_mev_per_atom": "MP_DFT",
-        "cbm_vs_vacuum_ev": "HEURISTIC",
-        "vbm_vs_vacuum_ev": "HEURISTIC",
-        "cbo_vs_tio2_ev": "HEURISTIC",
-        "cbo_vs_sno2_ev": "HEURISTIC",
-        "vbo_vs_niox_ev": "HEURISTIC",
-        "best_cbo_ev": "HEURISTIC",
-        "contact_voltage_penalty_v": "HEURISTIC",
-        "antisite_voltage_penalty_v": "HEURISTIC",
-        "ribbon_orientation_factor": "HEURISTIC",
-        "critical_mineral_index": "HEURISTIC",
-        "synthesis_practicality_score_100": "HEURISTIC"
-      },
       "candidate_id": "mp-17691",
       "formula_reduced": "Cu3SbS3",
       "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -79907,6 +79851,56 @@
       ],
       "redundancy_verified": true,
       "sha256_digest": "844964226629ce9e9d0a5a411f53f740a9cebfcfb0afc7661aa2892df373963c"
+    },
+    {
+      "provenance": {
+        "mp_gga_hull_mev_per_atom": "MP_DFT",
+        "anion_chempot_window_ev": "MP_DFT",
+        "min_cation_chempot_window_ev": "MP_DFT",
+        "rxn_sno2_mev_per_atom": "MP_DFT",
+        "rxn_in2o3_mev_per_atom": "MP_DFT",
+        "rxn_tio2_mev_per_atom": "MP_DFT",
+        "cbm_vs_vacuum_ev": "HEURISTIC",
+        "vbm_vs_vacuum_ev": "HEURISTIC",
+        "cbo_vs_tio2_ev": "HEURISTIC",
+        "cbo_vs_sno2_ev": "HEURISTIC",
+        "vbo_vs_niox_ev": "HEURISTIC",
+        "best_cbo_ev": "HEURISTIC",
+        "contact_voltage_penalty_v": "HEURISTIC",
+        "antisite_voltage_penalty_v": "HEURISTIC",
+        "ribbon_orientation_factor": "HEURISTIC",
+        "critical_mineral_index": "HEURISTIC",
+        "synthesis_practicality_score_100": "HEURISTIC"
+      },
+      "candidate_id": "mp-29678",
+      "formula_reduced": "AgBiS2",
+      "target_layer": "BOTTOM_IR_075EV",
+      "structural_dimensionality": "3D",
+      "mp_gga_hull_mev_per_atom": null,
+      "hull_decomposition_phases": [],
+      "anion_chempot_window_ev": null,
+      "min_cation_chempot_window_ev": null,
+      "rxn_sno2_mev_per_atom": null,
+      "rxn_in2o3_mev_per_atom": null,
+      "rxn_tio2_mev_per_atom": null,
+      "dominant_in2o3_reaction": "not evaluated",
+      "cbm_vs_vacuum_ev": null,
+      "vbm_vs_vacuum_ev": null,
+      "cbo_vs_tio2_ev": null,
+      "cbo_vs_sno2_ev": null,
+      "vbo_vs_niox_ev": null,
+      "recommended_etl_barrier": "not evaluated",
+      "best_cbo_ev": null,
+      "contact_voltage_penalty_v": null,
+      "antisite_voltage_penalty_v": 0.045,
+      "ribbon_orientation_factor": 0.95,
+      "critical_mineral_index": 0.1375,
+      "has_critical_mineral": true,
+      "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
+      "redundancy_verified": true,
+      "sha256_digest": "bda0638893a2b6310517580af23a0c4ea39cbf41b5ca4397abcd5916136c2d28"
     },
     {
       "provenance": {
@@ -80621,6 +80615,58 @@
       ],
       "redundancy_verified": true,
       "sha256_digest": "d9c085802c6e030aa2fef33f76a765eb1f36a04b3b6ff330abcbd2bb4a21c807"
+    },
+    {
+      "provenance": {
+        "mp_gga_hull_mev_per_atom": "MP_DFT",
+        "anion_chempot_window_ev": "MP_DFT",
+        "min_cation_chempot_window_ev": "MP_DFT",
+        "rxn_sno2_mev_per_atom": "MP_DFT",
+        "rxn_in2o3_mev_per_atom": "MP_DFT",
+        "rxn_tio2_mev_per_atom": "MP_DFT",
+        "cbm_vs_vacuum_ev": "HEURISTIC",
+        "vbm_vs_vacuum_ev": "HEURISTIC",
+        "cbo_vs_tio2_ev": "HEURISTIC",
+        "cbo_vs_sno2_ev": "HEURISTIC",
+        "vbo_vs_niox_ev": "HEURISTIC",
+        "best_cbo_ev": "HEURISTIC",
+        "contact_voltage_penalty_v": "HEURISTIC",
+        "antisite_voltage_penalty_v": "HEURISTIC",
+        "ribbon_orientation_factor": "HEURISTIC",
+        "critical_mineral_index": "HEURISTIC",
+        "synthesis_practicality_score_100": "HEURISTIC"
+      },
+      "candidate_id": "mp-1218912",
+      "formula_reduced": "SnSSe",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "structural_dimensionality": "Quasi-2D",
+      "mp_gga_hull_mev_per_atom": null,
+      "hull_decomposition_phases": [],
+      "anion_chempot_window_ev": null,
+      "min_cation_chempot_window_ev": null,
+      "rxn_sno2_mev_per_atom": null,
+      "rxn_in2o3_mev_per_atom": null,
+      "rxn_tio2_mev_per_atom": null,
+      "dominant_in2o3_reaction": "not evaluated",
+      "cbm_vs_vacuum_ev": null,
+      "vbm_vs_vacuum_ev": null,
+      "cbo_vs_tio2_ev": null,
+      "cbo_vs_sno2_ev": null,
+      "vbo_vs_niox_ev": null,
+      "recommended_etl_barrier": "not evaluated",
+      "best_cbo_ev": null,
+      "contact_voltage_penalty_v": null,
+      "antisite_voltage_penalty_v": 0.015,
+      "ribbon_orientation_factor": 0.88,
+      "critical_mineral_index": 0.0,
+      "has_critical_mineral": false,
+      "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
+      "redundancy_verified": true,
+      "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
     },
     {
       "provenance": {
@@ -81847,56 +81893,6 @@
       ],
       "redundancy_verified": true,
       "sha256_digest": "8ad5d54e0545de75da6a570b6e0d803ada2d01276e874c502a614d6afd95d894"
-    },
-    {
-      "provenance": {
-        "mp_gga_hull_mev_per_atom": "MP_DFT",
-        "anion_chempot_window_ev": "MP_DFT",
-        "min_cation_chempot_window_ev": "MP_DFT",
-        "rxn_sno2_mev_per_atom": "MP_DFT",
-        "rxn_in2o3_mev_per_atom": "MP_DFT",
-        "rxn_tio2_mev_per_atom": "MP_DFT",
-        "cbm_vs_vacuum_ev": "HEURISTIC",
-        "vbm_vs_vacuum_ev": "HEURISTIC",
-        "cbo_vs_tio2_ev": "HEURISTIC",
-        "cbo_vs_sno2_ev": "HEURISTIC",
-        "vbo_vs_niox_ev": "HEURISTIC",
-        "best_cbo_ev": "HEURISTIC",
-        "contact_voltage_penalty_v": "HEURISTIC",
-        "antisite_voltage_penalty_v": "HEURISTIC",
-        "ribbon_orientation_factor": "HEURISTIC",
-        "critical_mineral_index": "HEURISTIC",
-        "synthesis_practicality_score_100": "HEURISTIC"
-      },
-      "candidate_id": "mp-29678",
-      "formula_reduced": "AgBiS2",
-      "target_layer": "BOTTOM_IR_075EV",
-      "structural_dimensionality": "3D",
-      "mp_gga_hull_mev_per_atom": null,
-      "hull_decomposition_phases": [],
-      "anion_chempot_window_ev": null,
-      "min_cation_chempot_window_ev": null,
-      "rxn_sno2_mev_per_atom": null,
-      "rxn_in2o3_mev_per_atom": null,
-      "rxn_tio2_mev_per_atom": null,
-      "dominant_in2o3_reaction": "not evaluated",
-      "cbm_vs_vacuum_ev": null,
-      "vbm_vs_vacuum_ev": null,
-      "cbo_vs_tio2_ev": null,
-      "cbo_vs_sno2_ev": null,
-      "vbo_vs_niox_ev": null,
-      "recommended_etl_barrier": "not evaluated",
-      "best_cbo_ev": null,
-      "contact_voltage_penalty_v": null,
-      "antisite_voltage_penalty_v": 0.045,
-      "ribbon_orientation_factor": 0.95,
-      "critical_mineral_index": 0.1375,
-      "has_critical_mineral": true,
-      "synthesis_practicality_score_100": null,
-      "contact_alignment_class": "NOT_EVALUATED",
-      "contact_flags": [],
-      "redundancy_verified": true,
-      "sha256_digest": "bda0638893a2b6310517580af23a0c4ea39cbf41b5ca4397abcd5916136c2d28"
     },
     {
       "provenance": {
@@ -144097,7 +144093,7 @@
           "gap_est_mgga_soc_ev": "HEURISTIC",
           "gap_est_nosoc_ev": "HEURISTIC",
           "gap_est_direct_ev": "HEURISTIC",
-          "gap_est_indirect_ev": "HEURISTIC",
+          "gap_est_indirect_ev": "COMPUTED_HERE",
           "gap_error_bar_ev": "COMPUTED_HERE",
           "window_probability": "COMPUTED_HERE",
           "gap_heuristic_ev": "HEURISTIC",
@@ -144114,26 +144110,26 @@
         },
         "candidate_id": "mp-1218912",
         "pbe_gap_ev": 0.91,
-        "gap_est_mgga_soc_ev": 1.28,
-        "gap_est_nosoc_ev": 1.85,
-        "gap_est_direct_ev": 1.69,
-        "gap_est_indirect_ev": 1.65,
-        "gap_error_bar_ev": 0.43,
-        "window_probability": 0.1654,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
+        "gap_est_mgga_soc_ev": 1.21,
+        "gap_est_nosoc_ev": 1.7,
+        "gap_est_direct_ev": 1.54,
+        "gap_est_indirect_ev": 1.5,
+        "gap_error_bar_ev": 0.36,
+        "window_probability": 0.1381,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "gap_heuristic_ev": 1.65,
         "measured_polymorph_mp_id": null,
         "measured_polymorph_gap_ev": null,
         "heuristic_flags": [],
         "soc_splitting_ev": 0.16,
-        "electron_eff_mass_m0": 0.32,
-        "hole_eff_mass_m0": 0.46,
+        "electron_eff_mass_m0": 0.3,
+        "hole_eff_mass_m0": 0.43,
         "eps_inf": 10.56,
         "eps_static": 29.92,
         "lo_phonon_freq_thz": 1.296,
-        "frohlich_alpha": 2.0938,
-        "polaron_trapping_mev": 11.6,
+        "frohlich_alpha": 2.0244,
+        "polaron_trapping_mev": 11.2,
         "dominant_vacancy_element": "S",
         "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
         "deepest_defect_level_from_band_edge_ev": 0.07,
@@ -144166,23 +144162,25 @@
         "refractive_index_n": 3.25,
         "path_length_factor": 2.0,
         "dipole_forbidden_penalty_ev": 0.04,
-        "shockley_queisser_limit_percent": 29.94,
-        "standalone_slme_percent": 27.47,
-        "sub_bandgap_transmittance_percent": 84.99,
-        "tco_parasitic_loss_percent": 9.7,
-        "top_cell_jsc_ma_cm2": 22.03,
-        "top_cell_voc_v": 1.374,
-        "top_cell_eff_percent": 27.47,
-        "si_middle_cell_eff_percent": 10.0,
-        "bottom_ir_cell_eff_percent": 4.24,
-        "tandem_2layer_si_eff_percent": 38.39,
-        "tandem_4t_std_si_fca_eff_percent": 40.51,
-        "tandem_4t_total_eff_percent": 41.71,
+        "shockley_queisser_limit_percent": 32.08,
+        "standalone_slme_percent": 29.69,
+        "sub_bandgap_transmittance_percent": 84.43,
+        "tco_parasitic_loss_percent": 10.3,
+        "top_cell_jsc_ma_cm2": 26.75,
+        "top_cell_voc_v": 1.234,
+        "top_cell_eff_percent": 29.69,
+        "si_middle_cell_eff_percent": 7.16,
+        "bottom_ir_cell_eff_percent": 4.22,
+        "tandem_2layer_si_eff_percent": 37.73,
+        "tandem_4t_std_si_fca_eff_percent": 39.86,
+        "tandem_4t_total_eff_percent": 41.07,
         "passed_optical_gate": false,
-        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Top SLME=27.47% (<20.0%) or sub-gap transmittance=84.99% (<85.0%)"
+        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Top SLME=29.69% (<20.0%) or sub-gap transmittance=84.43% (<85.0%)"
       },
-      "optical_flag_applies": false,
-      "screening_flags": [],
+      "optical_flag_applies": true,
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
       "redundancy_verification": {
         "candidate_id": "mp-1218912",
         "formula_reduced": "SnSSe",
@@ -144248,37 +144246,37 @@
             "passed": true
           },
           "frohlich_alpha": {
-            "stated_frohlich_alpha": 2.0938,
-            "exact_frohlich_alpha": 2.0938,
+            "stated_frohlich_alpha": 2.0244,
+            "exact_frohlich_alpha": 2.0244,
             "abs_difference": 0.0,
             "passed": true
           },
           "polaron_trapping": {
-            "stated_polaron_trapping_mev": 11.6,
-            "exact_polaron_trapping_mev": 11.6,
+            "stated_polaron_trapping_mev": 11.2,
+            "exact_polaron_trapping_mev": 11.2,
             "abs_difference": 0.0,
             "passed": true
           },
           "slme_quadrature": {
-            "stated_trapezoidal_slme_percent": 27.47,
-            "simpson_energy_slme_percent": 27.47,
+            "stated_trapezoidal_slme_percent": 29.69,
+            "simpson_energy_slme_percent": 29.69,
             "abs_difference_percent": 0.0,
             "passed": true
           },
           "thermodynamic_sq_ceiling": {
-            "stated_slme_percent": 27.47,
-            "shockley_queisser_limit_percent": 29.93,
+            "stated_slme_percent": 29.69,
+            "shockley_queisser_limit_percent": 32.08,
             "passed": true
           },
           "sequential_4t_quadrature": {
-            "stated_tandem_4t_total_eff_percent": 41.71,
-            "simpson_tandem_4t_total_eff_percent": 41.71,
+            "stated_tandem_4t_total_eff_percent": 41.07,
+            "simpson_tandem_4t_total_eff_percent": 41.07,
             "abs_difference_percent": 0.0,
             "passed": true
           }
         },
         "mismatches": [],
-        "sha256_digest": "8714deb85dacd0e94246673b7afced4d7323e6cf87f3a49da93169bc52937b9a"
+        "sha256_digest": "06cb43dfdedd389aa837e9a9dbfc1ff280c393fb4d4a343ba94a0382e19de5d9"
       },
       "spring_and_migration_heuristics": {
         "provenance": {
@@ -150042,7 +150040,7 @@
           "gap_est_mgga_soc_ev": "HEURISTIC",
           "gap_est_nosoc_ev": "HEURISTIC",
           "gap_est_direct_ev": "HEURISTIC",
-          "gap_est_indirect_ev": "HEURISTIC",
+          "gap_est_indirect_ev": "COMPUTED_HERE",
           "gap_error_bar_ev": "COMPUTED_HERE",
           "window_probability": "COMPUTED_HERE",
           "gap_heuristic_ev": "HEURISTIC",
@@ -150059,26 +150057,26 @@
         },
         "candidate_id": "mp-29678",
         "pbe_gap_ev": 0.49,
-        "gap_est_mgga_soc_ev": 0.79,
-        "gap_est_nosoc_ev": 1.34,
-        "gap_est_direct_ev": 1.13,
-        "gap_est_indirect_ev": 1.09,
-        "gap_error_bar_ev": 0.43,
-        "window_probability": 0.1062,
-        "gap_basis": "HEURISTIC",
-        "gap_source": "data/gap_model.json",
+        "gap_est_mgga_soc_ev": 0.65,
+        "gap_est_nosoc_ev": 1.05,
+        "gap_est_direct_ev": 0.84,
+        "gap_est_indirect_ev": 0.8,
+        "gap_error_bar_ev": 0.36,
+        "window_probability": 0.1646,
+        "gap_basis": "COMPUTED_HERE",
+        "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "gap_heuristic_ev": 1.09,
         "measured_polymorph_mp_id": null,
         "measured_polymorph_gap_ev": null,
         "heuristic_flags": [],
         "soc_splitting_ev": 0.21,
-        "electron_eff_mass_m0": 0.24,
-        "hole_eff_mass_m0": 0.33,
+        "electron_eff_mass_m0": 0.22,
+        "hole_eff_mass_m0": 0.3,
         "eps_inf": 11.47,
         "eps_static": 31.97,
         "lo_phonon_freq_thz": 1.1621,
-        "frohlich_alpha": 1.7087,
-        "polaron_trapping_mev": 8.44,
+        "frohlich_alpha": 1.6292,
+        "polaron_trapping_mev": 8.03,
         "dominant_vacancy_element": "S",
         "dominant_vacancy_defect": "V_S (shallow donor, ns2 antibonding)",
         "deepest_defect_level_from_band_edge_ev": 0.07,
@@ -150111,22 +150109,22 @@
         "refractive_index_n": 3.387,
         "path_length_factor": 2.0,
         "dipole_forbidden_penalty_ev": 0.04,
-        "shockley_queisser_limit_percent": 32.6,
-        "standalone_slme_percent": 31.11,
-        "sub_bandgap_transmittance_percent": 85.32,
-        "tco_parasitic_loss_percent": 9.09,
+        "shockley_queisser_limit_percent": 25.95,
+        "standalone_slme_percent": 24.48,
+        "sub_bandgap_transmittance_percent": 82.83,
+        "tco_parasitic_loss_percent": 11.74,
         "top_cell_jsc_ma_cm2": 16.89,
         "top_cell_voc_v": 1.552,
         "top_cell_eff_percent": 24.0,
         "si_middle_cell_eff_percent": 13.36,
-        "bottom_ir_cell_eff_percent": 1.7,
+        "bottom_ir_cell_eff_percent": 4.06,
         "tandem_2layer_si_eff_percent": 38.31,
-        "tandem_4t_std_si_fca_eff_percent": 38.71,
-        "tandem_4t_total_eff_percent": 39.06,
-        "passed_optical_gate": false,
-        "failure_reason": "LOW_OPTICAL_EFFICIENCY: Standalone SLME=31.11% (<18.0%) or filtered bottom IR efficiency=1.70% (<3.5%)"
+        "tandem_4t_std_si_fca_eff_percent": 40.35,
+        "tandem_4t_total_eff_percent": 41.42,
+        "passed_optical_gate": true,
+        "failure_reason": null
       },
-      "optical_flag_applies": false,
+      "optical_flag_applies": true,
       "screening_flags": [
         "HIGH_ELEMENT_COST"
       ],
@@ -150195,37 +150193,37 @@
             "passed": true
           },
           "frohlich_alpha": {
-            "stated_frohlich_alpha": 1.7087,
-            "exact_frohlich_alpha": 1.7087,
+            "stated_frohlich_alpha": 1.6292,
+            "exact_frohlich_alpha": 1.6292,
             "abs_difference": 0.0,
             "passed": true
           },
           "polaron_trapping": {
-            "stated_polaron_trapping_mev": 8.44,
-            "exact_polaron_trapping_mev": 8.44,
+            "stated_polaron_trapping_mev": 8.03,
+            "exact_polaron_trapping_mev": 8.03,
             "abs_difference": 0.0,
             "passed": true
           },
           "slme_quadrature": {
-            "stated_trapezoidal_slme_percent": 31.11,
-            "simpson_energy_slme_percent": 31.11,
+            "stated_trapezoidal_slme_percent": 24.48,
+            "simpson_energy_slme_percent": 24.48,
             "abs_difference_percent": 0.0,
             "passed": true
           },
           "thermodynamic_sq_ceiling": {
-            "stated_slme_percent": 31.11,
-            "shockley_queisser_limit_percent": 32.6,
+            "stated_slme_percent": 24.48,
+            "shockley_queisser_limit_percent": 25.95,
             "passed": true
           },
           "sequential_4t_quadrature": {
-            "stated_tandem_4t_total_eff_percent": 39.06,
-            "simpson_tandem_4t_total_eff_percent": 39.05,
+            "stated_tandem_4t_total_eff_percent": 41.42,
+            "simpson_tandem_4t_total_eff_percent": 41.41,
             "abs_difference_percent": 0.01,
             "passed": true
           }
         },
         "mismatches": [],
-        "sha256_digest": "a7e521b6ec3fd46b8ad19a2acffcd51c741baec704e3fd11c1a0a4824a8cce62"
+        "sha256_digest": "c1bdb09e9bcba573d9f15782ef51b41f7dc4a26c3a88d26a37d46e4e95751768"
       },
       "spring_and_migration_heuristics": {
         "provenance": {
@@ -163796,69 +163794,6 @@
       ]
     },
     {
-      "candidate_id": "mp-1218912",
-      "formula_reduced": "SnSSe",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "queue_class": "CALCULATE_NEXT",
-      "queue_reason": "never synthesised, but no critical elements, near the hull and a small cell",
-      "nsites": 3,
-      "effective": {
-        "tier": "T1_HEURISTIC",
-        "gap_ev": 1.65,
-        "gap_sigma_ev": 0.43,
-        "window_probability": 0.1654,
-        "best_analog_efficiency_percent": 4.8,
-        "lowest_analog_theoretical_limit_percent": null,
-        "flags": [
-          "ANALOG_DEEP_ANION_VACANCY",
-          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
-          "GAP_IS_AN_ESTIMATE"
-        ]
-      },
-      "cost": {
-        "tier": "T4_COMPUTED_HERE",
-        "active_layer_cost_usd_m2": 0.0296,
-        "critical_elements": [],
-        "flags": []
-      },
-      "stable": {
-        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
-        "e_above_hull_mev": 14.59,
-        "hull_band": "near",
-        "flags": []
-      },
-      "synthesizable": {
-        "tier": "T2_ANALOGY",
-        "experimentally_known_phase": false,
-        "recipes_in_system": 9,
-        "estimated_impurity_rate": 0.2389,
-        "estimate_basis": "own recipes shrunk toward related systems",
-        "interval_90": [
-          0.0813,
-          0.4401
-        ],
-        "likely_impurity_phases": [
-          "Se",
-          "SnO",
-          "SO3"
-        ],
-        "evidence_grade": "moderate",
-        "flags": [
-          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT",
-          "NEVER_SYNTHESISED"
-        ]
-      },
-      "analog_family": "TIN_CHALCOGENIDE",
-      "analog_records": [
-        "DF20",
-        "DF21"
-      ],
-      "known_mitigations": [
-        "DF38",
-        "DF39"
-      ]
-    },
-    {
       "candidate_id": "mp-861911",
       "formula_reduced": "Sb2OS2",
       "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -163979,6 +163914,69 @@
       "analog_family": null,
       "analog_records": [],
       "known_mitigations": []
+    },
+    {
+      "candidate_id": "mp-1218912",
+      "formula_reduced": "SnSSe",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "queue_class": "CALCULATE_NEXT",
+      "queue_reason": "never synthesised, but no critical elements, near the hull and a small cell",
+      "nsites": 3,
+      "effective": {
+        "tier": "T4_COMPUTED_HERE",
+        "gap_ev": 1.5,
+        "gap_sigma_ev": 0.36,
+        "window_probability": 0.1381,
+        "best_analog_efficiency_percent": 4.8,
+        "lowest_analog_theoretical_limit_percent": null,
+        "flags": [
+          "ANALOG_DEEP_ANION_VACANCY",
+          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
+          "LOW_MODELLED_ABSORPTION"
+        ]
+      },
+      "cost": {
+        "tier": "T4_COMPUTED_HERE",
+        "active_layer_cost_usd_m2": 0.0296,
+        "critical_elements": [],
+        "flags": []
+      },
+      "stable": {
+        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
+        "e_above_hull_mev": 14.59,
+        "hull_band": "near",
+        "flags": []
+      },
+      "synthesizable": {
+        "tier": "T2_ANALOGY",
+        "experimentally_known_phase": false,
+        "recipes_in_system": 9,
+        "estimated_impurity_rate": 0.2389,
+        "estimate_basis": "own recipes shrunk toward related systems",
+        "interval_90": [
+          0.0813,
+          0.4401
+        ],
+        "likely_impurity_phases": [
+          "Se",
+          "SnO",
+          "SO3"
+        ],
+        "evidence_grade": "moderate",
+        "flags": [
+          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT",
+          "NEVER_SYNTHESISED"
+        ]
+      },
+      "analog_family": "TIN_CHALCOGENIDE",
+      "analog_records": [
+        "DF20",
+        "DF21"
+      ],
+      "known_mitigations": [
+        "DF38",
+        "DF39"
+      ]
     },
     {
       "candidate_id": "mp-1225738",
@@ -165036,6 +165034,80 @@
       "analog_family": null,
       "analog_records": [],
       "known_mitigations": []
+    },
+    {
+      "candidate_id": "mp-29678",
+      "formula_reduced": "AgBiS2",
+      "target_layer": "BOTTOM_IR_075EV",
+      "queue_class": "PARK",
+      "queue_reason": "critical elements Ag",
+      "nsites": 4,
+      "effective": {
+        "tier": "T4_COMPUTED_HERE",
+        "gap_ev": 0.8,
+        "gap_sigma_ev": 0.36,
+        "window_probability": 0.1646,
+        "best_analog_efficiency_percent": 11.22,
+        "lowest_analog_theoretical_limit_percent": null,
+        "flags": [
+          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
+          "ANALOG_SHORT_DIFFUSION_LENGTH",
+          "ANALOG_THERMAL_DECOMPOSITION",
+          "ANALOG_UNRESOLVED_LOW_CURRENT"
+        ]
+      },
+      "cost": {
+        "tier": "T4_COMPUTED_HERE",
+        "active_layer_cost_usd_m2": 0.6813,
+        "critical_elements": [
+          "Ag"
+        ],
+        "flags": [
+          "CRITICAL_ELEMENTS",
+          "HIGH_ELEMENT_COST"
+        ]
+      },
+      "stable": {
+        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
+        "e_above_hull_mev": 18.92,
+        "hull_band": "near",
+        "flags": [
+          "ANALOG_THERMAL_DECOMPOSITION"
+        ]
+      },
+      "synthesizable": {
+        "tier": "T5_MEASURED",
+        "experimentally_known_phase": true,
+        "recipes_in_system": 7,
+        "estimated_impurity_rate": 0.3141,
+        "estimate_basis": "own recipes shrunk toward related systems",
+        "interval_90": [
+          0.1213,
+          0.5434
+        ],
+        "likely_impurity_phases": [
+          "Bi2S3"
+        ],
+        "evidence_grade": "moderate",
+        "flags": [
+          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
+        ]
+      },
+      "analog_family": "COINAGE_PNICTOGEN_CHALCOGENIDE",
+      "analog_records": [
+        "DF06",
+        "DF07",
+        "DF08",
+        "DF09",
+        "DF27",
+        "DF28",
+        "DF29"
+      ],
+      "known_mitigations": [
+        "DF44",
+        "DF45",
+        "DF46"
+      ]
     },
     {
       "candidate_id": "mp-1105202",
@@ -166900,81 +166972,6 @@
           "AgBiSe2"
         ],
         "evidence_grade": "weak",
-        "flags": [
-          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
-        ]
-      },
-      "analog_family": "COINAGE_PNICTOGEN_CHALCOGENIDE",
-      "analog_records": [
-        "DF06",
-        "DF07",
-        "DF08",
-        "DF09",
-        "DF27",
-        "DF28",
-        "DF29"
-      ],
-      "known_mitigations": [
-        "DF44",
-        "DF45",
-        "DF46"
-      ]
-    },
-    {
-      "candidate_id": "mp-29678",
-      "formula_reduced": "AgBiS2",
-      "target_layer": "BOTTOM_IR_075EV",
-      "queue_class": "PARK",
-      "queue_reason": "critical elements Ag",
-      "nsites": 4,
-      "effective": {
-        "tier": "T1_HEURISTIC",
-        "gap_ev": 1.09,
-        "gap_sigma_ev": 0.43,
-        "window_probability": 0.1062,
-        "best_analog_efficiency_percent": 11.22,
-        "lowest_analog_theoretical_limit_percent": null,
-        "flags": [
-          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
-          "ANALOG_SHORT_DIFFUSION_LENGTH",
-          "ANALOG_THERMAL_DECOMPOSITION",
-          "ANALOG_UNRESOLVED_LOW_CURRENT",
-          "GAP_IS_AN_ESTIMATE"
-        ]
-      },
-      "cost": {
-        "tier": "T4_COMPUTED_HERE",
-        "active_layer_cost_usd_m2": 0.6813,
-        "critical_elements": [
-          "Ag"
-        ],
-        "flags": [
-          "CRITICAL_ELEMENTS",
-          "HIGH_ELEMENT_COST"
-        ]
-      },
-      "stable": {
-        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
-        "e_above_hull_mev": 18.92,
-        "hull_band": "near",
-        "flags": [
-          "ANALOG_THERMAL_DECOMPOSITION"
-        ]
-      },
-      "synthesizable": {
-        "tier": "T5_MEASURED",
-        "experimentally_known_phase": true,
-        "recipes_in_system": 7,
-        "estimated_impurity_rate": 0.3141,
-        "estimate_basis": "own recipes shrunk toward related systems",
-        "interval_90": [
-          0.1213,
-          0.5434
-        ],
-        "likely_impurity_phases": [
-          "Bi2S3"
-        ],
-        "evidence_grade": "moderate",
         "flags": [
           "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
         ]

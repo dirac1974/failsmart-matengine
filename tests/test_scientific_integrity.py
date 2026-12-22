@@ -837,81 +837,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 f"iv={iv['tandem_4t_low_fca_total_eff_percent']}%, diff={diff_eff:.4f}% > 0.05%",
             )
 
-    def test_live_mp_finalist_qe_hybrid_soc_decks(self):
-        """Test 15: Verify all 15 promoted live MP finalists have runnable .in/.cif files (HSE06+SOC not run) with non-placeholder IUPAC masses and det(cell) > 50."""
-        live_decks_dir = os.path.join(self.repo_root, "outputs", "mp_live_qe_decks")
-        self.assertTrue(os.path.exists(live_decks_dir), f"Directory {live_decks_dir} does not exist")
-
-        deck_files = sorted(glob.glob(os.path.join(live_decks_dir, "*_hse06_soc.in")))  # HSE06+SOC not run
-        with open(os.path.join(self.repo_root, "outputs", "live_mp_discovery_summary.json"), "r", encoding="utf-8") as f:
-            n_finalists = json.load(f)["funnel_counts"]["stage4_5_prescreen_finalists"]
-        self.assertEqual(len(deck_files), n_finalists, "one input deck per shortlisted compound")
-
-        for dpath in deck_files:
-            cif_path = dpath.replace("_hse06_soc.in", ".cif")  # HSE06+SOC not run
-            self.assertTrue(os.path.exists(cif_path), f"Matching CIF file not found for deck {dpath}")
-
-            with open(dpath, "r", encoding="utf-8") as f:
-                deck_text = f.read()
-
-            species_masses = {}
-            cell_rows = []
-            atom_positions = []
-            lines = deck_text.splitlines()
-            i = 0
-            nat_in_header = None
-
-            while i < len(lines):
-                line = lines[i].strip()
-                if "nat" in line and "=" in line:
-                    m_nat = re.search(r"\bnat\s*=\s*(\d+)", line)
-                    if m_nat:
-                        nat_in_header = int(m_nat.group(1))
-                if line.startswith("ATOMIC_SPECIES"):
-                    i += 1
-                    while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("CELL_PARAMETERS", "ATOMIC_POSITIONS", "K_POINTS", "&")):
-                        parts = lines[i].strip().split()
-                        if len(parts) >= 2:
-                            sym = parts[0]
-                            mass = float(parts[1])
-                            species_masses[sym] = mass
-                            self.assertGreater(mass, 14.0, f"{dpath}: Atomic mass for {sym} ({mass}) is unphysically low")
-                            self.assertNotEqual(mass, 1.000, f"{dpath}: Atomic mass for {sym} is dummy placeholder 1.000!")
-                        i += 1
-                    continue
-                elif line.startswith("CELL_PARAMETERS (angstrom)"):
-                    i += 1
-                    for _ in range(3):
-                        cell_rows.append([float(x) for x in lines[i].strip().split()])
-                        i += 1
-                    continue
-                elif line.startswith("ATOMIC_POSITIONS (crystal)"):
-                    i += 1
-                    while i < len(lines) and lines[i].strip() and not lines[i].strip().startswith(("K_POINTS", "&")):
-                        parts = lines[i].strip().split()
-                        if len(parts) >= 4:
-                            atom_positions.append(parts)
-                        i += 1
-                    continue
-                i += 1
-
-            self.assertEqual(len(cell_rows), 3, f"{dpath}: CELL_PARAMETERS did not parse 3 rows")
-            det_cell = float(np.linalg.det(cell_rows))
-            self.assertGreater(abs(det_cell), 50.0, f"{dpath}: CELL_PARAMETERS determinant {det_cell} <= 50.0")
-
-            cif_struct = CifParser(cif_path).parse_structures(primitive=False)[0]
-            self.assertEqual(
-                len(atom_positions),
-                len(cif_struct),
-                f"{dpath}: Deck nat ({len(atom_positions)}) != CIF nat ({len(cif_struct)})",
-            )
-            if nat_in_header is not None:
-                self.assertEqual(
-                    nat_in_header,
-                    len(atom_positions),
-                    f"{dpath}: Header nat ({nat_in_header}) != parsed positions ({len(atom_positions)})",
-                )
-
     def test_step1_pair_spring_matrix_and_ion_migration_heuristic(self):
         """Test 16: Verify pair-spring Gamma frequencies & closed-form migration heuristic across all 15 finalists (DFT phonons and NEB not run).
 
@@ -1611,7 +1536,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         root = Path(self.repo_root)
         deck_dirs = [
             root / "tests" / "fixtures" / "v2_pilot" / "qe_hse06_soc_decks",  # HSE06+SOC not run
-            root / "outputs" / "mp_live_qe_decks",
             root / "outputs" / "mp_live_neutral_vacancy_decks",
         ]
         self.assertFalse((root / "outputs" / "mp_live_doped_supercell_decks").exists())  # doped not run
@@ -1624,7 +1548,12 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             all_decks.extend(decks)
 
         n_fin = len(json.loads((root / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))["finalists"])
-        self.assertEqual(len(all_decks), 5 + 2 * n_fin, "5 pilot fixtures plus a hybrid and a vacancy deck per finalist")
+        self.assertEqual(len(all_decks), 5 + n_fin, "5 pilot fixtures plus a vacancy deck per finalist")
+
+        self.assertFalse((root / "outputs" / "mp_live_qe_decks").exists(), "use dft_slice.prepare")
+        for deck_path in decks:  # the live ones: only files the run kit really knows
+            for name in re.findall(r"(\S+)\.upf", deck_path.read_text(encoding="utf-8")):
+                self.assertRegex(name, r"^[A-Z][a-z]?$")
 
         for deck_path in all_decks:
             txt = deck_path.read_text(encoding="utf-8")

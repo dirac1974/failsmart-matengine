@@ -922,11 +922,12 @@ def evaluate_phase9a_lab_synthesis_and_defect_supercell(
         f"! Supercell sites (with neutral vacancy): {len(super_struct)} (host={n_super}) | d_perp_min = {min_img_dist:.3f} A",
         f"! Point-Charge Image Estimate: E_pc(|q|=1) = {pc_q1:.4f} eV, E_pc(|q|=2) = {pc_q2:.4f} eV",
         f"! Lab Synthesis Batch (10.0 mmol): Target Mass = {target_mass_g:.4f} g at T = {synth['min_synthesis_temp_c']:.1f} C",
+        "! Not run. Scalar-relativistic PseudoDojo files as used by dft_slice (docs/DFT_RUN_KIT.md); cutoff not converged.",
         "&CONTROL",
         "  calculation = 'relax',",
         f"  prefix = '{deck_prefix}',",
         "  outdir = './out_defect/',",
-        "  pseudo_dir = './pseudo_oncv_fr/',",
+        "  pseudo_dir = './pseudo_sr/',",
         "  tprnfor = .true.,",
         "/",
         "&SYSTEM",
@@ -934,8 +935,10 @@ def evaluate_phase9a_lab_synthesis_and_defect_supercell(
         f"  nat = {len(super_struct)},",
         f"  ntyp = {len(present_species)},",
         "  ecutwfc = 65.0,",
-        "  noncolin = .true.,",
-        "  lspinorb = .true.,",
+        # A vacancy can leave an odd number of electrons, which fixed occupations refuse
+        "  occupations = 'smearing',",
+        "  smearing = 'gaussian',",
+        "  degauss = 0.005,",
         "/",
         "&ELECTRONS",
         "  conv_thr = 1.0d-7,",
@@ -943,7 +946,7 @@ def evaluate_phase9a_lab_synthesis_and_defect_supercell(
         "ATOMIC_SPECIES",
     ]
     for el in present_species:
-        lines.append(f"  {el:<3s}  {IUPAC_ATOMIC_MASSES[el]:10.4f}  {el}_ONCV_PBE_FR-1.2.upf")
+        lines.append(f"  {el:<3s}  {IUPAC_ATOMIC_MASSES[el]:10.4f}  {el}.upf")
     lines.append("CELL_PARAMETERS (angstrom)")
     for vec in super_struct.lattice.matrix:
         lines.append(f"  {vec[0]:14.8f}  {vec[1]:14.8f}  {vec[2]:14.8f}")

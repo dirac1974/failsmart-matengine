@@ -57,7 +57,9 @@ The calibrated ranking is **not shown to beat random order for a chemistry it wa
 | mp-23324 | BiSBr | top | 1.71 +/- 0.10 | LITERATURE | 0.34 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | mp-23514 | BiSI | top | 1.67 +/- 0.10 | LITERATURE | 0.21 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-28711 | Sb2OS2 | top | 2.04 +/- 0.10 | LITERATURE | 0.18 | yes | SOFT_LATTICE |
+| mp-29678 | AgBiS2 | bottom | 0.80 +/- 0.36 | COMPUTED_HERE | 0.16 | yes | HIGH_ELEMENT_COST |
 | mp-23041 | SbSI | top | 2.05 +/- 0.10 | LITERATURE | 0.16 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_MODELLED_ABSORPTION, SOFT_LATTICE |
+| mp-1218912 | SnSSe | top | 1.50 +/- 0.36 | COMPUTED_HERE | 0.14 | no | LOW_MODELLED_ABSORPTION |
 
 **Calculation queue** (estimated gaps; ordered by class, then chance of being in the window per unit of computing cost)
 
@@ -90,18 +92,17 @@ This is a list of what to calculate next, not a list of predicted absorbers.
 | 23 | mp-1194265 | Mg2SnSe4 | top | CALCULATE_FIRST | 2.65 +/- 0.43 | 0.03 | 7.84 | 0.0043 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 24 | mp-29573 | Sb4S5Cl2 | top | CALCULATE_FIRST | 2.78 +/- 0.43 | 0.02 | 19.36 | 0.0010 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
 | 25 | mp-541832 | Ba2SnS4 | top | CALCULATE_FIRST | 3.00 +/- 0.43 | 0.01 | 7.84 | 0.0007 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
-| 26 | mp-1218912 | SnSSe | top | CALCULATE_NEXT | 1.65 +/- 0.43 | 0.17 | 0.09 | 1.8378 | no | - | - |
-| 27 | mp-866818 | Ca2SnS4 | top | CALCULATE_NEXT | 2.13 +/- 0.43 | 0.15 | 0.49 | 0.3047 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 28 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.11 +/- 0.43 | 0.15 | 1.00 | 0.1537 | no | 2.04 eV (other phase, mp-28711) | - |
-| 29 | mp-1229027 | AlCuSnSe4 | bottom | CALCULATE_NEXT | 1.26 +/- 0.43 | 0.07 | 0.49 | 0.1506 | no | 1.87 eV (phase not stated) | - |
-| 30 | mp-1218960 | Sn2SSe | top | CALCULATE_NEXT | 1.34 +/- 0.43 | 0.09 | 0.64 | 0.1441 | no | - | - |
-| 31 | mp-1228961 | AlCuSnS4 | top | CALCULATE_NEXT | 1.76 +/- 0.43 | 0.18 | 1.96 | 0.0918 | no | 1.42 eV (other phase) | - |
-| 32 | mp-1225738 | Bi5CuS8 | bottom | CALCULATE_NEXT | 0.63 +/- 0.43 | 0.13 | 1.96 | 0.0668 | no | - | - |
-| 33 | mp-1227486 | BiSbS3 | top | CALCULATE_NEXT | 1.93 +/- 0.43 | 0.18 | 4.00 | 0.0452 | no | 1.22 eV (phase not stated) | - |
-| 34 | mp-1208730 | Sn2Sr3S7 | top | CALCULATE_NEXT | 1.79 +/- 0.43 | 0.18 | 5.76 | 0.0316 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 35 | mp-1227508 | BiSbSe3 | bottom | CALCULATE_NEXT | 1.23 +/- 0.43 | 0.08 | 4.00 | 0.0199 | no | - | - |
+| 26 | mp-866818 | Ca2SnS4 | top | CALCULATE_NEXT | 2.13 +/- 0.43 | 0.15 | 0.49 | 0.3047 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 27 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.11 +/- 0.43 | 0.15 | 1.00 | 0.1537 | no | 2.04 eV (other phase, mp-28711) | - |
+| 28 | mp-1229027 | AlCuSnSe4 | bottom | CALCULATE_NEXT | 1.26 +/- 0.43 | 0.07 | 0.49 | 0.1506 | no | 1.87 eV (phase not stated) | - |
+| 29 | mp-1218960 | Sn2SSe | top | CALCULATE_NEXT | 1.34 +/- 0.43 | 0.09 | 0.64 | 0.1441 | no | - | - |
+| 30 | mp-1228961 | AlCuSnS4 | top | CALCULATE_NEXT | 1.76 +/- 0.43 | 0.18 | 1.96 | 0.0918 | no | 1.42 eV (other phase) | - |
+| 31 | mp-1225738 | Bi5CuS8 | bottom | CALCULATE_NEXT | 0.63 +/- 0.43 | 0.13 | 1.96 | 0.0668 | no | - | - |
+| 32 | mp-1227486 | BiSbS3 | top | CALCULATE_NEXT | 1.93 +/- 0.43 | 0.18 | 4.00 | 0.0452 | no | 1.22 eV (phase not stated) | - |
+| 33 | mp-1208730 | Sn2Sr3S7 | top | CALCULATE_NEXT | 1.79 +/- 0.43 | 0.18 | 5.76 | 0.0316 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 34 | mp-1227508 | BiSbSe3 | bottom | CALCULATE_NEXT | 1.23 +/- 0.43 | 0.08 | 4.00 | 0.0199 | no | - | - |
 
-A further 70 compounds are parked (critical elements, far from the hull, or large cells).
+A further 69 compounds are parked (critical elements, far from the hull, or large cells).
 
 **Excluded by a measured or computed gap**
 
@@ -125,7 +126,7 @@ A further 70 compounds are parked (critical elements, far from the hull, or larg
 | HIGH_TEMPERATURE_ROUTE_EXPECTED | 34 |
 | ION_MIGRATION_HEURISTIC | 5 |
 | LOW_DIMENSIONAL_ORIENTATION_REQUIRED | 13 |
-| LOW_MODELLED_ABSORPTION | 8 |
+| LOW_MODELLED_ABSORPTION | 9 |
 | LOW_WINDOW_PROBABILITY | 25 |
 | SOFT_LATTICE | 6 |
 <!-- END GENERATED RESULTS -->

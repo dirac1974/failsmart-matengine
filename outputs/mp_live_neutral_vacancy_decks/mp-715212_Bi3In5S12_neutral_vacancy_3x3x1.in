@@ -3,11 +3,12 @@
 ! Supercell sites (with neutral vacancy): 359 (host=360) | d_perp_min = 11.684 A
 ! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0386 eV, E_pc(|q|=2) = 0.1546 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 15.8581 g at T = 375.0 C
+! Not run. Scalar-relativistic PseudoDojo files as used by dft_slice (docs/DFT_RUN_KIT.md); cutoff not converged.
 &CONTROL
   calculation = 'relax',
   prefix = 'bi3in5s12_v_s',
   outdir = './out_defect/',
-  pseudo_dir = './pseudo_oncv_fr/',
+  pseudo_dir = './pseudo_sr/',
   tprnfor = .true.,
 /
 &SYSTEM
@@ -15,16 +16,17 @@
   nat = 359,
   ntyp = 3,
   ecutwfc = 65.0,
-  noncolin = .true.,
-  lspinorb = .true.,
+  occupations = 'smearing',
+  smearing = 'gaussian',
+  degauss = 0.005,
 /
 &ELECTRONS
   conv_thr = 1.0d-7,
 /
 ATOMIC_SPECIES
-  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
-  In     114.8180  In_ONCV_PBE_FR-1.2.upf
-  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+  Bi     208.9804  Bi.upf
+  In     114.8180  In.upf
+  S       32.0650  S.upf
 CELL_PARAMETERS (angstrom)
      50.61613846      0.00000000      0.50624126
      49.24913965     11.68399403      0.50624126

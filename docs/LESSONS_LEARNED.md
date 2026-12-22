@@ -158,3 +158,8 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 
 **What happened:** a phonon check passed its control test on stable compounds, yet did not see a distortion that is known to exist, and flagged known and theoretical phases at about the same rate.
 **Check that would have caught it:** include controls that must fail, test numerical convergence before fixing the pass rule, and compare flag rates between groups with known answers.
+
+### L27. An input file nobody has run is not "runnable"
+
+**What happened:** the project shipped input decks for every finalist, and a test checked their format. The first attempt to run one failed on four separate faults.
+**Check that would have caught it:** run one deck end to end, on silicon if nothing else, before generating a hundred.

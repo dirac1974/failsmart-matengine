@@ -55,6 +55,9 @@ SERVED_VERIFICATIONS = ("CONFIRMED", "SECOND_HAND")
 SIGMA_LITERATURE_EV = 0.10
 # LITERATURE: RMSE of one-shot screened-hybrid gaps against 116 measured gaps (Kim et al., Sci. Data 7, 387, 2020). Replaced by the run kit's own controls once they exist.
 SIGMA_DFT_DEFAULT_EV = 0.36
+# With few controls the kit's own error is not known well: for the first five (RMSE 0.17 eV) the 95% upper
+# limit is 0.36 eV. Until this many controls exist the published error is the minimum.
+MIN_CONTROLS_TO_TRUST_KIT_SIGMA = 10
 
 
 # ----------------------------------------------------------------------------
@@ -219,8 +222,10 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     if not DFT_RESULTS_JSON.exists():
         return {}
     data = json.loads(DFT_RESULTS_JSON.read_text(encoding="utf-8"))
+    trusted = data.get("sigma", {}).get("n_controls", 0) >= MIN_CONTROLS_TO_TRUST_KIT_SIGMA
+    floor = 0.0 if trusted else SIGMA_DFT_DEFAULT_EV
     return {
-        k: v for k, v in data.get("results", {}).items()
+        k: {**v, "sigma_ev": max(floor, v.get("sigma_ev") or SIGMA_DFT_DEFAULT_EV)} for k, v in data.get("results", {}).items()
         if v.get("best_gap_ev") is not None
         and v.get("usable_as_candidate_gap") is True
         and v.get("gap_level") == "HYBRID_PLUS_SOC_SHIFT"
@@ -280,7 +285,7 @@ def resolve_gap(mp_id: str, pbe_gap_ev: float, stoich: Dict[str, float], eps_inf
     if dft:
         out.update(
             gap_ev=round(float(dft["best_gap_ev"]), 2),
-            sigma_ev=float(dft.get("sigma_ev") or SIGMA_DFT_DEFAULT_EV),
+            sigma_ev=float(dft["sigma_ev"]),
             basis="COMPUTED_HERE",
             source=str(dft.get("method", "dft_slice")),
         )
