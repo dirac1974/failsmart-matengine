@@ -63,27 +63,27 @@ The calibrated ranking is **not shown to beat random order for a chemistry it wa
 
 This is a list of what to calculate next, not a list of predicted absorbers.
 
-| Rank | ID | Formula | Layer | Class | Gap (eV) | P(window) | Relative cost | Priority | Made before | Other polymorph, measured | Flags |
+| Rank | ID | Formula | Layer | Class | Gap (eV) | P(window) | Relative cost | Priority | Made before | Measured gap in the literature, not used | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | mp-973217 | SbSI | top | CALCULATE_FIRST | 2.00 +/- 0.43 | 0.17 | 1.44 | 0.1203 | yes | 2.05 eV (mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
-| 2 | mp-27891 | Bi2O2S | bottom | CALCULATE_FIRST | 1.10 +/- 0.43 | 0.10 | 1.00 | 0.1044 | yes | - | - |
-| 3 | mp-1095595 | SbSI | top | CALCULATE_FIRST | 2.18 +/- 0.43 | 0.14 | 1.44 | 0.0956 | yes | 2.05 eV (mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
-| 4 | mp-23318 | BiSCl | top | CALCULATE_FIRST | 2.38 +/- 0.43 | 0.09 | 1.44 | 0.0606 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 1 | mp-973217 | SbSI | top | CALCULATE_FIRST | 2.00 +/- 0.43 | 0.17 | 1.44 | 0.1203 | yes | 2.05 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
+| 2 | mp-27891 | Bi2O2S | bottom | CALCULATE_FIRST | 1.10 +/- 0.43 | 0.10 | 1.00 | 0.1044 | yes | 1.50 eV (same phase) | - |
+| 3 | mp-1095595 | SbSI | top | CALCULATE_FIRST | 2.18 +/- 0.43 | 0.14 | 1.44 | 0.0956 | yes | 2.05 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 4 | mp-23318 | BiSCl | top | CALCULATE_FIRST | 2.38 +/- 0.43 | 0.09 | 1.44 | 0.0606 | yes | 2.08 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | 5 | mp-1205419 | SnSrS3 | top | CALCULATE_FIRST | 1.85 +/- 0.43 | 0.18 | 4.00 | 0.0460 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 6 | mp-22982 | BiCuS2 | bottom | CALCULATE_FIRST | 1.06 +/- 0.43 | 0.11 | 2.56 | 0.0435 | yes | - | - |
-| 7 | mp-17324 | SnZrS3 | top | CALCULATE_FIRST | 2.01 +/- 0.43 | 0.17 | 4.00 | 0.0430 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 7 | mp-17324 | SnZrS3 | top | CALCULATE_FIRST | 2.01 +/- 0.43 | 0.17 | 4.00 | 0.0430 | yes | 1.15 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | 8 | mp-1103194 | SbSBr | top | CALCULATE_FIRST | 2.50 +/- 0.43 | 0.06 | 1.44 | 0.0416 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
 | 9 | mp-22971 | SbSBr | top | CALCULATE_FIRST | 2.50 +/- 0.43 | 0.06 | 1.44 | 0.0416 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY, SOFT_LATTICE |
-| 10 | mp-12364 | BaCu2SnSe4 | bottom | CALCULATE_FIRST | 1.21 +/- 0.43 | 0.08 | 2.56 | 0.0326 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 10 | mp-12364 | BaCu2SnSe4 | bottom | CALCULATE_FIRST | 1.21 +/- 0.43 | 0.08 | 2.56 | 0.0326 | yes | 1.72 eV (phase not stated) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 11 | mp-1183370 | BaSnS3 | top | CALCULATE_FIRST | 2.22 +/- 0.43 | 0.13 | 4.00 | 0.0319 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 12 | mp-1191223 | Sb4SnS7 | top | CALCULATE_FIRST | 1.59 +/- 0.43 | 0.15 | 5.76 | 0.0267 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 12 | mp-1191223 | Sb4SnS7 | top | CALCULATE_FIRST | 1.59 +/- 0.43 | 0.15 | 5.76 | 0.0267 | yes | 1.45 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | 13 | mp-540644 | Sn4SI6 | top | CALCULATE_FIRST | 1.48 +/- 0.43 | 0.13 | 4.84 | 0.0264 | yes | - | - |
-| 14 | mp-16988 | Cu2SnSrS4 | top | CALCULATE_FIRST | 1.46 +/- 0.43 | 0.12 | 5.76 | 0.0213 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 15 | mp-17322 | Cu2SnSrS4 | top | CALCULATE_FIRST | 1.46 +/- 0.43 | 0.12 | 5.76 | 0.0213 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 16 | mp-17691 | Cu3SbS3 | top | CALCULATE_FIRST | 2.05 +/- 0.43 | 0.17 | 7.84 | 0.0211 | yes | - | ION_MIGRATION_HEURISTIC |
-| 17 | mp-17954 | BaCu2SnS4 | top | CALCULATE_FIRST | 1.44 +/- 0.43 | 0.12 | 5.76 | 0.0204 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 18 | mp-17835 | Sb2Sn2S5 | top | CALCULATE_FIRST | 1.65 +/- 0.43 | 0.17 | 12.96 | 0.0128 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
-| 19 | mp-1195160 | Al2Bi2Cu2S3Cl8 | top | CALCULATE_FIRST | 2.15 +/- 0.43 | 0.14 | 11.56 | 0.0125 | yes | - | - |
+| 14 | mp-16988 | Cu2SnSrS4 | top | CALCULATE_FIRST | 1.46 +/- 0.43 | 0.12 | 5.76 | 0.0213 | yes | 1.98 eV (phase not stated) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 15 | mp-17322 | Cu2SnSrS4 | top | CALCULATE_FIRST | 1.46 +/- 0.43 | 0.12 | 5.76 | 0.0213 | yes | 1.98 eV (phase not stated) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 16 | mp-17691 | Cu3SbS3 | top | CALCULATE_FIRST | 2.05 +/- 0.43 | 0.17 | 7.84 | 0.0211 | yes | 1.70 eV (other phase) | ION_MIGRATION_HEURISTIC |
+| 17 | mp-17954 | BaCu2SnS4 | top | CALCULATE_FIRST | 1.44 +/- 0.43 | 0.12 | 5.76 | 0.0204 | yes | 2.01 eV (phase not stated) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 18 | mp-17835 | Sb2Sn2S5 | top | CALCULATE_FIRST | 1.65 +/- 0.43 | 0.17 | 12.96 | 0.0128 | yes | 1.50 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 19 | mp-1195160 | Al2Bi2Cu2S3Cl8 | top | CALCULATE_FIRST | 2.15 +/- 0.43 | 0.14 | 11.56 | 0.0125 | yes | 1.60 eV (phase not stated) | - |
 | 20 | mp-27802 | BaSn2S3 | top | CALCULATE_FIRST | 2.24 +/- 0.43 | 0.12 | 12.96 | 0.0095 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 21 | mp-28397 | Bi6Sr4Se13 | bottom | CALCULATE_FIRST | 0.72 +/- 0.43 | 0.14 | 21.16 | 0.0065 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 22 | mp-29284 | Ca2Sb2S5 | top | CALCULATE_FIRST | 2.49 +/- 0.43 | 0.06 | 12.96 | 0.0048 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
@@ -92,12 +92,12 @@ This is a list of what to calculate next, not a list of predicted absorbers.
 | 25 | mp-541832 | Ba2SnS4 | top | CALCULATE_FIRST | 3.00 +/- 0.43 | 0.01 | 7.84 | 0.0007 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 26 | mp-1218912 | SnSSe | top | CALCULATE_NEXT | 1.65 +/- 0.43 | 0.17 | 0.09 | 1.8378 | no | - | - |
 | 27 | mp-866818 | Ca2SnS4 | top | CALCULATE_NEXT | 2.13 +/- 0.43 | 0.15 | 0.49 | 0.3047 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 28 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.11 +/- 0.43 | 0.15 | 1.00 | 0.1537 | no | 2.04 eV (mp-28711) | - |
-| 29 | mp-1229027 | AlCuSnSe4 | bottom | CALCULATE_NEXT | 1.26 +/- 0.43 | 0.07 | 0.49 | 0.1506 | no | - | - |
+| 28 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.11 +/- 0.43 | 0.15 | 1.00 | 0.1537 | no | 2.04 eV (other phase, mp-28711) | - |
+| 29 | mp-1229027 | AlCuSnSe4 | bottom | CALCULATE_NEXT | 1.26 +/- 0.43 | 0.07 | 0.49 | 0.1506 | no | 1.87 eV (phase not stated) | - |
 | 30 | mp-1218960 | Sn2SSe | top | CALCULATE_NEXT | 1.34 +/- 0.43 | 0.09 | 0.64 | 0.1441 | no | - | - |
-| 31 | mp-1228961 | AlCuSnS4 | top | CALCULATE_NEXT | 1.76 +/- 0.43 | 0.18 | 1.96 | 0.0918 | no | - | - |
+| 31 | mp-1228961 | AlCuSnS4 | top | CALCULATE_NEXT | 1.76 +/- 0.43 | 0.18 | 1.96 | 0.0918 | no | 1.42 eV (other phase) | - |
 | 32 | mp-1225738 | Bi5CuS8 | bottom | CALCULATE_NEXT | 0.63 +/- 0.43 | 0.13 | 1.96 | 0.0668 | no | - | - |
-| 33 | mp-1227486 | BiSbS3 | top | CALCULATE_NEXT | 1.93 +/- 0.43 | 0.18 | 4.00 | 0.0452 | no | - | - |
+| 33 | mp-1227486 | BiSbS3 | top | CALCULATE_NEXT | 1.93 +/- 0.43 | 0.18 | 4.00 | 0.0452 | no | 1.22 eV (phase not stated) | - |
 | 34 | mp-1208730 | Sn2Sr3S7 | top | CALCULATE_NEXT | 1.79 +/- 0.43 | 0.18 | 5.76 | 0.0316 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 35 | mp-1227508 | BiSbSe3 | bottom | CALCULATE_NEXT | 1.23 +/- 0.43 | 0.08 | 4.00 | 0.0199 | no | - | - |
 

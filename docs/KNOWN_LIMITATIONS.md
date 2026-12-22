@@ -26,3 +26,12 @@ example pairs after the screen.
 - **The second code path (`independent_verifier.py`) tests optics and integration only.** The loss chain, LCOE,
   string matching and image-charge energy have one copy each, tested in `tests/test_device_and_cost_physics.py`.
   Material constants are the same on both sides, so agreement says nothing about them.
+
+## Duplicates and doubtful entries in the queue
+
+Found by the literature check of 2026-12-22 (`data/literature_checks.json`); not corrected in the ranking.
+
+- mp-16988 and mp-17322 are mirror images of one Cu2SrSnS4 structure and are counted twice.
+- mp-1208730 (Sr3Sn2S7) is a predicted structure; a 2026 synthesis found another one.
+- The Cu3SbS3 entry is the form stable below -9 C. The measured 1.7 eV belongs to the room-temperature form.
+- BiSI is used at 1.67 eV, from a film that was 87% BiSI. A phase-pure film gave 1.57 eV.

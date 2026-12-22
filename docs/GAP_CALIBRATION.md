@@ -2,6 +2,8 @@
 
 **Provenance notice:** This document reports the empirical calibration of the repository's closed-form PBE-to-fundamental band-gap heuristic (`_estimate_gap_from_mp_pbe` in [`mp_live_discovery.py`](../failsmart_matengine/mp_live_discovery.py)) against **50 Materials Project semiconductors** with opened primary/review experimental optical band-gap sources (`data/gap_benchmark.csv`), together with the literature audit of all promoted Materials Project finalists (`data/finalist_literature.json`). Every reported quantity carries an explicit provenance tag (`MP_DFT`, `LITERATURE`, `COMPUTED_HERE`, `HEURISTIC`, or `ASSUMED`).
 
+**Later the same day** five measured compounds were added (49 rows). Current coefficients and errors are in `data/gap_model.json` and the README; the tables below stop at 44 rows.
+
 **Audit of 2026-12-22 (read this first).** Every benchmark row was checked against opened pages; verdicts, quotes and other reported values are in `data/gap_benchmark_audit.json`. Six Materials Project rows were removed: `AgBiSCl2` (the `1.27` eV was a calculated gap of another compound), `AgBiS2`, `Ag3SI`, `Ag3SBr` and `Pb2SbS2I3` (measured on another phase), and `CuBiS2` (`1.65` eV unverified and contradicted). `ZnSe` was corrected from `2.82` to `2.70` eV. The benchmark now has 44 Materials Project rows plus `BiCuOS`. Sections 1 to 5 and 6.4 describe the earlier 50-row set and are kept as history; Section 6.1 is current. Only rows marked `CONFIRMED` or `SECOND_HAND` in the column `verification` are served as measured gaps.
 
 ---
