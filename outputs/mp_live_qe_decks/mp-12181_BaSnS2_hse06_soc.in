@@ -1,0 +1,57 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-12181 (BaSnS2) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: P2_1/c (#14) | nat = 16
+&CONTROL
+  calculation = 'scf',
+  prefix = 'basns2',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 16,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Ba     137.3270  Ba_ONCV_PBE_FR-1.2.upf
+  Sn     118.7100  Sn_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      6.16379800      0.00000000      0.00000000
+     -0.70196548      6.29719283      0.00000000
+      0.00000000      0.00000000     12.32491665
+ATOMIC_POSITIONS (crystal)
+  Ba     0.93624959    0.23916793    0.88064159
+  Ba     0.06375041    0.26083207    0.38064159
+  Ba     0.06375041    0.76083207    0.11935841
+  Ba     0.93624959    0.73916793    0.61935841
+  Sn     0.45608637    0.70284187    0.86758521
+  Sn     0.54391363    0.29715813    0.13241479
+  Sn     0.54391363    0.79715813    0.36758521
+  Sn     0.45608637    0.20284187    0.63241479
+  S      0.42434401    0.10627300    0.83656087
+  S      0.57565599    0.39372700    0.33656087
+  S      0.57565599    0.89372700    0.16343913
+  S      0.42434401    0.60627300    0.66343913
+  S      0.86903481    0.23302308    0.62474603
+  S      0.86903481    0.73302308    0.87525397
+  S      0.13096519    0.76697692    0.37525397
+  S      0.13096519    0.26697692    0.12474603
+K_POINTS automatic
+  4 4 2 0 0 0

@@ -7,8 +7,9 @@ scorer that steers future campaigns away from documented failure basins.
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 import numpy as np
 
 
@@ -24,10 +25,17 @@ class ContrastiveFailureLedger:
         self._init_schema()
         self._seed_historical_archetypes()
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        """Open, commit and always close. `with sqlite3.connect(...)` alone never closes the
+        file, which leaks a handle per call and locks the database on Windows."""
         conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            with conn:
+                yield conn
+        finally:
+            conn.close()
 
     def _init_schema(self) -> None:
         with self._connect() as conn:
@@ -396,7 +404,12 @@ class ContrastiveFailureLedger:
             conn.commit()
 
     def score_contrastive_risk(self, query_embedding: List[float]) -> Tuple[float, Optional[str], float]:
-        """Compute contrastive synthesizability score and nearest failure mode in composition-embedding space."""
+        """Similarity to the seeded literature failures in composition-embedding space.
+
+        Only the literature seeds are compared. The ledger now persists between runs, so scoring
+        against this pipeline's own earlier rejections would make each run depend on the last and
+        feed its own guesses back as evidence. The score is information; no gate uses it.
+        """
         q = np.array(query_embedding, dtype=np.float64)
         q_norm = np.linalg.norm(q)
         if q_norm < 1e-9:
@@ -405,7 +418,8 @@ class ContrastiveFailureLedger:
 
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT formula_reduced, status, primary_failure_mode, composition_embedding FROM material_evaluations"
+                "SELECT formula_reduced, status, primary_failure_mode, composition_embedding "
+                "FROM material_evaluations WHERE candidate_id LIKE 'LIT-%'"
             ).fetchall()
 
         max_fail_sim = 0.0

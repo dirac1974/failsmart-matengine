@@ -1,6 +1,9 @@
 # Scientific Integrity, Automated Test Suite & Provenance Audit Report (v2.0)
 
 > [!WARNING]
+> **Superseded numbers.** Counts, efficiencies, costs and test totals in this file come from runs before v0.8 and are not updated. Current results are in the generated block of [`README.md`](../README.md).
+
+> [!WARNING]
 > **Read first (independent audit, 2026-11):** the tests pin the repository's own outputs and documentation strings. They do not compare any band gap, hull energy, phonon or barrier with experiment or DFT. See [`INDEPENDENT_AUDIT_2026-11.md`](INDEPENDENT_AUDIT_2026-11.md) and [`REMEDIATION_TASKS.md`](REMEDIATION_TASKS.md).
 
 **Author:** `qa_test_audit_engineer` (Zero-Trust Mathematical & Redundancy Reviewer #2)  

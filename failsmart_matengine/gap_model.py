@@ -47,9 +47,8 @@ WINDOWS: Dict[str, Tuple[float, float]] = {
 # Error bars (eV, one standard deviation) by basis.
 # ASSUMED: spread between reported optical gaps of the same compound (method, temperature, film vs crystal).
 SIGMA_LITERATURE_EV = 0.10
-# ASSUMED until the DFT controls are run: typical hybrid-functional error for these chemistries.
-# `dft_slice collect` replaces it with the error measured on the control compounds.
-SIGMA_DFT_DEFAULT_EV = 0.25
+# LITERATURE: RMSE of one-shot screened-hybrid gaps against 116 measured gaps (Kim et al., Sci. Data 7, 387, 2020). Replaced by the run kit's own controls once they exist.
+SIGMA_DFT_DEFAULT_EV = 0.36
 
 
 # ----------------------------------------------------------------------------
@@ -212,8 +211,32 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     return {k: v for k, v in data.get("results", {}).items() if v.get("best_gap_ev") is not None}
 
 
+@lru_cache(maxsize=1)
+def measured_polymorph_table() -> Dict[str, Tuple[str, float]]:
+    """Measured gaps keyed by reduced formula, so a different polymorph can be flagged.
+
+    With several measured polymorphs the first by id is shown: one is enough to say that this
+    composition has been measured.
+    """
+    from pymatgen.core import Composition
+
+    table: Dict[str, Tuple[str, float]] = {}
+    for mp_id, row in sorted(measured_gap_table().items()):
+        table.setdefault(Composition(row["formula"]).reduced_formula, (mp_id, round(float(row["gap_ev"]), 2)))
+    return table
+
+
+def measured_polymorph(mp_id: str, stoich: Dict[str, float]) -> Optional[Tuple[str, float]]:
+    """(id, measured gap) of another polymorph of this composition, or None."""
+    from pymatgen.core import Composition
+
+    hit = measured_polymorph_table().get(Composition(stoich).reduced_formula)
+    return hit if hit and hit[0] != mp_id else None
+
+
 def clear_caches() -> None:
     load_model.cache_clear()
+    measured_polymorph_table.cache_clear()
     measured_gap_table.cache_clear()
     dft_gap_table.cache_clear()
 
@@ -232,6 +255,10 @@ def resolve_gap(mp_id: str, pbe_gap_ev: float, stoich: Dict[str, float], eps_inf
             source=measured["doi"] or measured["url"],
         )
         return out
+
+    polymorph = measured_polymorph(mp_id, stoich)
+    if polymorph:
+        out.update(measured_polymorph_mp_id=polymorph[0], measured_polymorph_gap_ev=polymorph[1])
 
     dft = dft_gap_table().get(mp_id)
     if dft:

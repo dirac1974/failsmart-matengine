@@ -1,0 +1,66 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: CAND-B04 (Cu2BiSe2I) | Target: BOTTOM_IR_075EV
+! Space Group: Pnma (#62) | nat = 24
+&CONTROL
+  calculation = 'scf',
+  prefix = 'cu2bise2i',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 24,
+  ntyp = 4,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 1, nqx2 = 2, nqx3 = 1,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Cu      63.5460  Cu_ONCV_PBE_FR-1.2.upf
+  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
+  Se      78.9600  Se_ONCV_PBE_FR-1.2.upf
+  I      126.9045  I_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      8.93244448      0.00000000      0.00000000
+      0.00000000     10.18094386      0.00000000
+      0.00000000      0.00000000      9.54893931
+ATOMIC_POSITIONS (crystal)
+  Cu     0.26902054    0.25000000    0.88139597
+  Cu     0.23097946    0.75000000    0.38139597
+  Cu     0.73097946    0.75000000    0.11860403
+  Cu     0.76902054    0.25000000    0.61860403
+  Cu     0.00000000    0.00000000    0.50000000
+  Cu     0.50000000    0.00000000    0.00000000
+  Cu     0.00000000    0.50000000    0.50000000
+  Cu     0.50000000    0.50000000    0.00000000
+  Bi     0.00000000    0.00000000    0.00000000
+  Bi     0.50000000    0.00000000    0.50000000
+  Bi     0.00000000    0.50000000    0.00000000
+  Bi     0.50000000    0.50000000    0.50000000
+  Se     0.74034947    0.05467357    0.16077639
+  Se     0.75965053    0.94532643    0.66077639
+  Se     0.25965053    0.55467357    0.83922361
+  Se     0.24034947    0.44532643    0.33922361
+  Se     0.25965053    0.94532643    0.83922361
+  Se     0.24034947    0.05467357    0.33922361
+  Se     0.74034947    0.44532643    0.16077639
+  Se     0.75965053    0.55467357    0.66077639
+  I      0.67440027    0.25000000    0.24658058
+  I      0.82559973    0.75000000    0.74658058
+  I      0.32559973    0.75000000    0.75341942
+  I      0.17440027    0.25000000    0.25341942
+K_POINTS automatic
+  3 2 3 0 0 0

@@ -1,0 +1,65 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-1227862 (BaSn2S3) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: Pm (#6) | nat = 24
+&CONTROL
+  calculation = 'scf',
+  prefix = 'basn2s3',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 24,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Ba     137.3270  Ba_ONCV_PBE_FR-1.2.upf
+  Sn     118.7100  Sn_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      4.27357500      0.00000000      0.00000000
+      0.00000000     13.15491631     -0.13985954
+      0.00000000      0.00000000     11.98474844
+ATOMIC_POSITIONS (crystal)
+  Ba     0.25000000    0.14646200    0.60823900
+  Ba     0.25000000    0.47703900    0.61413400
+  Ba     0.25000000    0.80908600    0.60995200
+  Ba     0.25000000    0.02357300    0.09523300
+  Sn     0.25000000    0.36624600    0.12511100
+  Sn     0.25000000    0.70046700    0.12158800
+  Sn     0.75000000    0.21083100    0.35696700
+  Sn     0.75000000    0.53961000    0.35887500
+  Sn     0.75000000    0.87153200    0.36721000
+  Sn     0.75000000    0.29546700    0.87188500
+  Sn     0.75000000    0.62495700    0.87311900
+  Sn     0.75000000    0.96173700    0.86205100
+  S      0.25000000    0.16488400    0.87369300
+  S      0.25000000    0.49713300    0.87573100
+  S      0.25000000    0.83597400    0.87848800
+  S      0.25000000    0.99575900    0.36899800
+  S      0.25000000    0.34229100    0.35797100
+  S      0.25000000    0.67038000    0.34835800
+  S      0.75000000    0.18956100    0.15303700
+  S      0.75000000    0.50392000    0.15327600
+  S      0.75000000    0.83740500    0.15651600
+  S      0.75000000    0.97837900    0.65477100
+  S      0.75000000    0.31172100    0.65703800
+  S      0.75000000    0.64558700    0.65775500
+K_POINTS automatic
+  6 2 2 0 0 0

@@ -17,7 +17,7 @@ Author: optics_kinetics_engineer (Primary Retrosynthesis, Pourbaix & Multilayer 
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 import numpy as np
 import pvlib
 
@@ -536,7 +536,7 @@ def compute_4t_tandem_optics_wavelength_grid(
         "target_layer": target_layer,
         "film_thickness_nm": round(float(thickness_nm), 2),
         "refractive_index_n": round(n, 3),
-        "yablonovitch_4n2_factor": round(path_length_factor, 3),
+        "path_length_factor": round(path_length_factor, 3),
         "dipole_forbidden_penalty_ev": round(dipole_penalty_ev, 4),
         "shockley_queisser_limit_percent": round(sq_limit_percent, 2),
         "standalone_slme_percent": round(slme_percent, 2),
@@ -558,8 +558,13 @@ def compute_4t_tandem_optics_wavelength_grid(
 # ==============================================================================
 # 6. Chemical Thermodynamics, Pourbaix Speciation & Active Layer Cost
 # ==============================================================================
-def compute_active_layer_cost_usd_m2(stoichiometry: Dict[str, int], thickness_nm: float) -> float:
-    """Compute raw elemental material cost ($/m^2) assuming film density ~ 5.8 g/cm^3."""
+ASSUMED_FILM_DENSITY_G_CM3 = 5.8
+
+
+def compute_active_layer_cost_usd_m2(
+    stoichiometry: Dict[str, int], thickness_nm: float, density_g_cm3: float = ASSUMED_FILM_DENSITY_G_CM3
+) -> float:
+    """Raw elemental material cost (USD/m^2). Pass the crystal density when the structure is known."""
     tot_mass = sum(ATOMIC_MASSES.get(el, 50.0) * cnt for el, cnt in stoichiometry.items())
     if tot_mass <= 1e-9:
         return 0.05
@@ -567,18 +572,21 @@ def compute_active_layer_cost_usd_m2(stoichiometry: Dict[str, int], thickness_nm
         (ATOMIC_MASSES.get(el, 50.0) * cnt / tot_mass) * ELEMENT_COST_USD_KG.get(el, 20.0)
         for el, cnt in stoichiometry.items()
     )
-    mass_kg_m2 = (thickness_nm * 1e-9) * 5800.0
+    mass_kg_m2 = (thickness_nm * 1e-9) * density_g_cm3 * 1000.0
     return round(float(mass_kg_m2 * weighted_cost_kg), 4)
 
 
-def compute_antoine_vapor_pressure_pa(formula: str, temp_c: float) -> float:
-    """Estimate halide / chalcohalide equilibrium vapor pressure via Antoine-type relation."""
+def compute_antoine_vapor_pressure_pa(elements: Iterable[str], temp_c: float) -> float:
+    """Elements are matched as symbols, so indium is not read as iodine.
+
+    Estimate halide / chalcohalide equilibrium vapor pressure via Antoine-type relation."""
+    elements = set(elements)
     temp_k = temp_c + 273.15
-    if "I" in formula:
+    if "I" in elements:
         a, b, c = 10.2, 3850.0, -25.0
-    elif "Br" in formula:
+    elif "Br" in elements:
         a, b, c = 10.5, 3600.0, -20.0
-    elif "Cl" in formula:
+    elif "Cl" in elements:
         a, b, c = 9.8, 3400.0, -30.0
     else:
         a, b, c = 8.5, 4200.0, -10.0
@@ -676,7 +684,7 @@ def compute_synthesis_and_speciation(cand_spec: Dict[str, Any], embedding_score:
 
         t_k = temp_c + 273.15
         dg_mev = dh_mev - (t_k * ds_mev_k)
-        vap_pa = compute_antoine_vapor_pressure_pa(formula, temp_c)
+        vap_pa = compute_antoine_vapor_pressure_pa(elements, temp_c)
         pbx_mol = compute_pourbaix_max_dissolution(formula, stoich)
 
         # Dynamic precursor formulation

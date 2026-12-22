@@ -92,7 +92,10 @@ def test_every_device_record_has_a_source_and_a_known_family():
     with open(ROOT / "data" / "device_failure_records.csv", newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) >= 9
-    families = {"PNICTOGEN_CHALCOGENIDE", "PNICTOGEN_CHALCOHALIDE", "COINAGE_PNICTOGEN_CHALCOGENIDE"}
+    families = {
+        "PNICTOGEN_CHALCOGENIDE", "PNICTOGEN_CHALCOHALIDE", "COINAGE_PNICTOGEN_CHALCOGENIDE",
+        "TIN_CHALCOGENIDE", "TIN_CHALCOHALIDE", "COINAGE_TIN_CHALCOGENIDE", "BISMUTH_OXYHALIDE",
+    }
     for r in rows:
         assert r["source_url"].startswith("https://"), r["record_id"]
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["opened_on"]), r["record_id"]
@@ -108,7 +111,13 @@ def test_every_device_record_has_a_source_and_a_known_family():
         (["Sb", "O", "S"], "PNICTOGEN_CHALCOGENIDE"),
         (["Bi", "Cu", "S"], "COINAGE_PNICTOGEN_CHALCOGENIDE"),
         (["Ag", "Bi", "S", "Cl"], "PNICTOGEN_CHALCOHALIDE"),
-        (["Al", "Cu", "Sn", "S"], None),
+        (["Al", "Cu", "Sn", "S"], "COINAGE_TIN_CHALCOGENIDE"),
+        (["Sn", "S", "Se"], "TIN_CHALCOGENIDE"),
+        (["Sn", "S", "I"], "TIN_CHALCOHALIDE"),
+        (["Sn", "Sb", "S", "I"], "TIN_CHALCOHALIDE"),
+        (["Bi", "O", "I"], "BISMUTH_OXYHALIDE"),
+        (["Ba", "Sn", "S"], None),
+        (["Ba", "Zr", "S"], None),
     ],
 )
 def test_material_family_assignment(elements, family):
@@ -120,7 +129,22 @@ def test_analog_evidence_is_labelled_as_analogy_and_only_flags():
     assert "analogy" in ev["basis"]
     assert ev["lowest_analog_theoretical_limit_percent"] == 16
     assert all(f.startswith("ANALOG_") for f in ev["flags"])
-    assert fe.analog_device_evidence(["Al", "Cu", "Sn", "S"])["records"] == []
+    assert fe.analog_device_evidence(["Ba", "Zr", "S"])["records"] == []
+
+
+def test_mitigations_are_listed_but_change_no_flag_efficiency_or_limit():
+    records = {r["record_id"]: r for r in fe.device_records()}
+    for elements in (["Sb", "S"], ["Ag", "Bi", "S"], ["Cu", "Sn", "S"], ["Sn", "S"]):
+        ev = fe.analog_device_evidence(elements)
+        assert ev["known_mitigations"]
+        assert all(records[i]["finding_type"] == "mitigation" for i in ev["known_mitigations"])
+        assert not set(ev["known_mitigations"]) & set(ev["records"])
+        assert set(ev["analog_mechanisms"]) == {records[i]["mechanism_class"] for i in ev["records"]}
+
+
+def test_every_family_that_can_be_assigned_has_device_records():
+    for elements in (["Sn", "S"], ["Sn", "S", "I"], ["Cu", "Sn", "S"], ["Bi", "O", "I"], ["Bi", "S", "I"]):
+        assert fe.analog_device_evidence(elements)["records"], elements
 
 
 # ---------------------------------------------------------------- scorecards and rules
@@ -164,14 +188,6 @@ def test_scorecards_are_ordered_by_class_then_window_probability():
     assert keys == sorted(keys)
 
 
-def test_committed_scorecards_match_the_summary_they_were_generated_from():
-    """If the summary has changed since generation, regenerate; this test then checks equality."""
-    committed = json.loads((ROOT / "outputs" / "material_scorecards.json").read_text(encoding="utf-8"))
-    if committed["summary_sha256"] != fe.summary_digest():
-        pytest.skip("summary changed: run `python -m failsmart_matengine.failure_evidence scorecards`")
-    assert committed["scorecards"] == fe.build_scorecards(_summary())
-
-
 def test_rules_guide_documents_every_threshold_and_tier():
     guide = (ROOT / "docs" / "MATERIAL_EVALUATION_RULES.md").read_text(encoding="utf-8")
     for tier in fe.TIERS:
@@ -189,7 +205,6 @@ def test_rules_guide_documents_every_threshold_and_tier():
 OPEN_F = "open task, see docs/FAILURE_DATA_PLAN.md section 5"
 
 
-@pytest.mark.xfail(strict=True, reason=f"F1 {OPEN_F}")
 def test_f1_scorecards_are_part_of_the_pipeline_summary():
     summary = _summary()
     assert "scorecards" in summary
@@ -197,7 +212,6 @@ def test_f1_scorecards_are_part_of_the_pipeline_summary():
     assert not (ROOT / "outputs" / "material_scorecards.json").exists()
 
 
-@pytest.mark.xfail(strict=True, reason=f"F2 {OPEN_F}")
 def test_f2_recipe_statistics_never_reject_a_candidate():
     summary = _summary()
     for rec in summary["all_mp_records"]:
@@ -206,7 +220,6 @@ def test_f2_recipe_statistics_never_reject_a_candidate():
     assert len(with_evidence) >= 40
 
 
-@pytest.mark.xfail(strict=True, reason=f"F3 {OPEN_F}")
 def test_f3_recipe_totals_match_their_header():
     raw = json.loads((ROOT / "data" / "negative_synthesis_priors.json").read_text(encoding="utf-8"))
     rows = sum(int(v.get("pure_count") or 0) + int(v.get("impure_count") or 0) for v in raw["chemsys_impurity_priors"].values())
@@ -215,6 +228,8 @@ def test_f3_recipe_totals_match_their_header():
     assert any((ROOT / "scripts").glob("build_negative_synthesis_priors*")), "commit the script that builds the file"
 
 
+# Reopened 2026-12-22: the 46 records cover the queue of 30, but task V2 widened the queue to alkaline-earth
+# and zirconium tin sulfides, for which no device record is on file.
 @pytest.mark.xfail(strict=True, reason=f"F4 {OPEN_F}")
 def test_f4_device_table_covers_the_shortlist_families():
     assert len(fe.device_records()) >= 30

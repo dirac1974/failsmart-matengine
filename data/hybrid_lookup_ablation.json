@@ -1,0 +1,314 @@
+{
+  "source": "Kim et al., Sci. Data 7, 387 (2020), doi:10.6084/m9.figshare.12839240",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode), from the DataCite record that figshare registered for doi:10.6084/m9.figshare.12839240.v7; the figshare API returned an empty licence field",
+  "downloaded_on": "2026-12-22",
+  "source_file_md5": "c54c47eb1a27e2db46aafd74da275421",
+  "n_overlap": 42,
+  "rmse_published_hybrid_ev": 0.4743,
+  "rmse_calibrated_estimate_ev": 0.4372,
+  "bias_published_hybrid_ev": 0.1107,
+  "mean_improvement_ev": 0.0054,
+  "improvement_interval_95_ev": [
+    -0.0899,
+    0.097
+  ],
+  "adopted": false,
+  "decision_rule": "n_overlap >= 15 and lower end of improvement_interval_95_ev > 0",
+  "provenance": "COMPUTED_HERE on LITERATURE values (published hybrid gaps, measured gaps)",
+  "compounds": [
+    {
+      "mp_id": "mp-2809",
+      "formula": "Sb2S3",
+      "measured_ev": 1.7,
+      "published_hybrid_ev": 1.8727,
+      "calibrated_loo_ev": 2.216
+    },
+    {
+      "mp_id": "mp-2160",
+      "formula": "Sb2Se3",
+      "measured_ev": 1.18,
+      "published_hybrid_ev": 1.0359,
+      "calibrated_loo_ev": 1.327
+    },
+    {
+      "mp_id": "mp-22856",
+      "formula": "Bi2S3",
+      "measured_ev": 1.32,
+      "published_hybrid_ev": 1.9508,
+      "calibrated_loo_ev": 1.682
+    },
+    {
+      "mp_id": "mp-2231",
+      "formula": "SnS",
+      "measured_ev": 1.28,
+      "published_hybrid_ev": 1.2491,
+      "calibrated_loo_ev": 1.774
+    },
+    {
+      "mp_id": "mp-4468",
+      "formula": "CuSbS2",
+      "measured_ev": 1.52,
+      "published_hybrid_ev": 1.6276,
+      "calibrated_loo_ev": 1.733
+    },
+    {
+      "mp_id": "mp-20331",
+      "formula": "CuSbSe2",
+      "measured_ev": 1.1,
+      "published_hybrid_ev": 1.2327,
+      "calibrated_loo_ev": 1.211
+    },
+    {
+      "mp_id": "mp-22982",
+      "formula": "CuBiS2",
+      "measured_ev": 1.65,
+      "published_hybrid_ev": 1.2862,
+      "calibrated_loo_ev": 1.073
+    },
+    {
+      "mp_id": "mp-4840",
+      "formula": "CuGaSe2",
+      "measured_ev": 1.66,
+      "published_hybrid_ev": 1.0768,
+      "calibrated_loo_ev": 0.878
+    },
+    {
+      "mp_id": "mp-1079541",
+      "formula": "Cu2ZnSnS4",
+      "measured_ev": 1.5,
+      "published_hybrid_ev": 1.2447,
+      "calibrated_loo_ev": 1.158
+    },
+    {
+      "mp_id": "mp-1078918",
+      "formula": "Cu2ZnSnSe4",
+      "measured_ev": 1.0,
+      "published_hybrid_ev": 0.6489,
+      "calibrated_loo_ev": 0.774
+    },
+    {
+      "mp_id": "mp-406",
+      "formula": "CdTe",
+      "measured_ev": 1.5,
+      "published_hybrid_ev": 1.6325,
+      "calibrated_loo_ev": 1.113
+    },
+    {
+      "mp_id": "mp-23514",
+      "formula": "BiSI",
+      "measured_ev": 1.67,
+      "published_hybrid_ev": 2.5501,
+      "calibrated_loo_ev": 1.923
+    },
+    {
+      "mp_id": "mp-23041",
+      "formula": "SbSI",
+      "measured_ev": 2.05,
+      "published_hybrid_ev": 2.2489,
+      "calibrated_loo_ev": 2.179
+    },
+    {
+      "mp_id": "mp-22939",
+      "formula": "BiOCl",
+      "measured_ev": 3.3,
+      "published_hybrid_ev": 3.5454,
+      "calibrated_loo_ev": 3.007
+    },
+    {
+      "mp_id": "mp-540771",
+      "formula": "BaZrS3",
+      "measured_ev": 1.78,
+      "published_hybrid_ev": 1.8437,
+      "calibrated_loo_ev": 2.167
+    },
+    {
+      "mp_id": "mp-23116",
+      "formula": "BiCuSeO",
+      "measured_ev": 0.8,
+      "published_hybrid_ev": 1.1467,
+      "calibrated_loo_ev": 0.776
+    },
+    {
+      "mp_id": "mp-23072",
+      "formula": "BiOBr",
+      "measured_ev": 2.7,
+      "published_hybrid_ev": 3.0897,
+      "calibrated_loo_ev": 2.515
+    },
+    {
+      "mp_id": "mp-23020",
+      "formula": "BiSeI",
+      "measured_ev": 1.29,
+      "published_hybrid_ev": 2.1945,
+      "calibrated_loo_ev": 1.414
+    },
+    {
+      "mp_id": "mp-23324",
+      "formula": "BiSBr",
+      "measured_ev": 1.71,
+      "published_hybrid_ev": 2.6544,
+      "calibrated_loo_ev": 2.274
+    },
+    {
+      "mp_id": "mp-22996",
+      "formula": "SbSeI",
+      "measured_ev": 1.74,
+      "published_hybrid_ev": 1.986,
+      "calibrated_loo_ev": 1.73
+    },
+    {
+      "mp_id": "mp-22965",
+      "formula": "BiTeI",
+      "measured_ev": 0.33,
+      "published_hybrid_ev": 1.7388,
+      "calibrated_loo_ev": 0.964
+    },
+    {
+      "mp_id": "mp-22995",
+      "formula": "Ag3SI",
+      "measured_ev": 0.88,
+      "published_hybrid_ev": 1.5183,
+      "calibrated_loo_ev": 1.458
+    },
+    {
+      "mp_id": "mp-1105645",
+      "formula": "Ag3SBr",
+      "measured_ev": 0.97,
+      "published_hybrid_ev": 1.0051,
+      "calibrated_loo_ev": 1.344
+    },
+    {
+      "mp_id": "mp-578882",
+      "formula": "Pb2SbS2I3",
+      "measured_ev": 2.19,
+      "published_hybrid_ev": 2.4838,
+      "calibrated_loo_ev": 1.788
+    },
+    {
+      "mp_id": "mp-561134",
+      "formula": "Sn2SbS2I3",
+      "measured_ev": 1.5,
+      "published_hybrid_ev": 1.1484,
+      "calibrated_loo_ev": 1.076
+    },
+    {
+      "mp_id": "mp-554238",
+      "formula": "CuBiSCl2",
+      "measured_ev": 1.44,
+      "published_hybrid_ev": 1.6343,
+      "calibrated_loo_ev": 1.368
+    },
+    {
+      "mp_id": "mp-556094",
+      "formula": "AgBiSCl2",
+      "measured_ev": 1.27,
+      "published_hybrid_ev": 1.9951,
+      "calibrated_loo_ev": 1.817
+    },
+    {
+      "mp_id": "mp-2242",
+      "formula": "GeS",
+      "measured_ev": 1.6,
+      "published_hybrid_ev": 1.7653,
+      "calibrated_loo_ev": 2.424
+    },
+    {
+      "mp_id": "mp-541837",
+      "formula": "Bi2Se3",
+      "measured_ev": 0.3,
+      "published_hybrid_ev": 0.2329,
+      "calibrated_loo_ev": 0.507
+    },
+    {
+      "mp_id": "mp-22736",
+      "formula": "CuInS2",
+      "measured_ev": 1.55,
+      "published_hybrid_ev": 1.2221,
+      "calibrated_loo_ev": 1.132
+    },
+    {
+      "mp_id": "mp-19833",
+      "formula": "AgInS2",
+      "measured_ev": 1.87,
+      "published_hybrid_ev": 1.2639,
+      "calibrated_loo_ev": 1.515
+    },
+    {
+      "mp_id": "mp-20554",
+      "formula": "AgInSe2",
+      "measured_ev": 1.24,
+      "published_hybrid_ev": 0.738,
+      "calibrated_loo_ev": 0.844
+    },
+    {
+      "mp_id": "mp-5342",
+      "formula": "AgGaS2",
+      "measured_ev": 2.65,
+      "published_hybrid_ev": 1.9858,
+      "calibrated_loo_ev": 2.097
+    },
+    {
+      "mp_id": "mp-5518",
+      "formula": "AgGaSe2",
+      "measured_ev": 1.8,
+      "published_hybrid_ev": 1.2369,
+      "calibrated_loo_ev": 1.089
+    },
+    {
+      "mp_id": "mp-3647",
+      "formula": "LiGaS2",
+      "measured_ev": 3.7,
+      "published_hybrid_ev": 4.0754,
+      "calibrated_loo_ev": 4.13
+    },
+    {
+      "mp_id": "mp-1190399",
+      "formula": "Na2ZnGe2S6",
+      "measured_ev": 3.2,
+      "published_hybrid_ev": 3.2726,
+      "calibrated_loo_ev": 3.458
+    },
+    {
+      "mp_id": "mp-1190388",
+      "formula": "Na2Ga2GeS6",
+      "measured_ev": 3.1,
+      "published_hybrid_ev": 3.7018,
+      "calibrated_loo_ev": 3.803
+    },
+    {
+      "mp_id": "mp-1190",
+      "formula": "ZnSe",
+      "measured_ev": 2.82,
+      "published_hybrid_ev": 2.5352,
+      "calibrated_loo_ev": 2.013
+    },
+    {
+      "mp_id": "mp-2176",
+      "formula": "ZnTe",
+      "measured_ev": 2.25,
+      "published_hybrid_ev": 2.1923,
+      "calibrated_loo_ev": 1.6
+    },
+    {
+      "mp_id": "mp-21276",
+      "formula": "PbS",
+      "measured_ev": 0.41,
+      "published_hybrid_ev": 0.4749,
+      "calibrated_loo_ev": 0.556
+    },
+    {
+      "mp_id": "mp-2201",
+      "formula": "PbSe",
+      "measured_ev": 0.28,
+      "published_hybrid_ev": 0.0,
+      "calibrated_loo_ev": 0.204
+    },
+    {
+      "mp_id": "mp-19717",
+      "formula": "PbTe",
+      "measured_ev": 0.31,
+      "published_hybrid_ev": 0.4211,
+      "calibrated_loo_ev": 0.257
+    }
+  ]
+}

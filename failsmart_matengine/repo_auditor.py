@@ -1,12 +1,10 @@
-"""Repository Consistency & Documentation Gatekeeper Audit Engine (v3.0).
+"""Repository consistency auditor: `python -m failsmart_matengine.repo_auditor`.
 
-Parses outputs/pilot_campaign_summary.json, outputs/live_mp_discovery_summary.json,
-data/failure_memory.db, data/negative_synthesis_priors.json, outputs/qe_hse06_soc_decks/ (HSE06+SOC not run),
-outputs/mp_live_qe_decks/, README.md, docs/MEMORY_AND_FAILURE_LEDGER.md,
-docs/VERIFICATION_AND_TEST_REPORT.md, and docs/PLAN.md.
+Checks that committed files agree with each other: the pipeline summary with its own parts, its
+input decks and the README results block; the synthetic v2 pilot with its database; Markdown with
+the rendering rules. Numbers from a run of the live funnel are never pinned here (lesson L8).
 
-Asserts that all candidate formulas, funnel counts, physical metrics, negative synthesis priors,
-and finalist numbers match across all files with 100% bit-for-bit consistency and zero discrepancy.
+A pass means the files are consistent. It says nothing about whether the physics is right.
 """
 
 import json
@@ -19,15 +17,15 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 class RepoConsistencyAuditor:
-    """Zero-discrepancy repository auditor v3.0."""
+    """Consistency checks between committed files."""
 
     def __init__(self, repo_root: Optional[Path] = None):
         self.root = repo_root or Path(__file__).resolve().parent.parent
 
         # v2.0 Artifact Paths
-        self.summary_json_path = self.root / "outputs" / "pilot_campaign_summary.json"
+        self.summary_json_path = self.root / "tests" / "fixtures" / "v2_pilot" / "pilot_campaign_summary.json"
         self.db_path = self.root / "data" / "failure_memory.db"
-        self.qe_dir = self.root / "outputs" / "qe_hse06_soc_decks"  # HSE06+SOC not run
+        self.qe_dir = self.root / "tests" / "fixtures" / "v2_pilot" / "qe_hse06_soc_decks"  # HSE06+SOC not run
 
         # v3.0 Artifact Paths
         self.live_summary_json_path = self.root / "outputs" / "live_mp_discovery_summary.json"
@@ -37,9 +35,6 @@ class RepoConsistencyAuditor:
 
         # Documentation Paths
         self.readme_path = self.root / "README.md"
-        self.ledger_doc_path = self.root / "docs" / "MEMORY_AND_FAILURE_LEDGER.md"
-        self.verif_report_path = self.root / "docs" / "VERIFICATION_AND_TEST_REPORT.md"
-        self.plan_doc_path = self.root / "docs" / "PLAN.md"
 
         self.summary_data: Dict[str, Any] = {}
         self.live_summary_data: Dict[str, Any] = {}
@@ -47,34 +42,6 @@ class RepoConsistencyAuditor:
         self.db_records: Dict[str, Dict[str, Any]] = {}
         self.audit_log: List[str] = []
 
-        self.expected_live_mp_finalists: Dict[str, str] = {
-            "mp-861911": "Sb2OS2",
-            "mp-1227486": "BiSbS3",
-            "mp-1195160": "Al2Bi2Cu2S3Cl8",
-            "mp-1078776": "BiInS3",
-            "mp-715212": "Bi3In5S12",
-            "mp-1206068": "Bi2InS4Br",
-            "mp-1228963": "AgAlSnSe4",
-            "mp-1223998": "Bi3InSe6",
-            "mp-1224129": "CuInSnSe4",
-            "mp-1224922": "CuGaSnSe4",
-            "mp-22982": "BiCuS2",
-            "mp-23474": "AgBi3S5",
-            "mp-1224102": "CuInSnS4",
-            "mp-20331": "CuSbSe2",
-            "mp-1229027": "AlCuSnSe4",
-        }
-        self.core_live_mp_finalists: Dict[str, str] = {
-            "mp-861911": "Sb2OS2",
-            "mp-1227486": "BiSbS3",
-            "mp-1195160": "Al2Bi2Cu2S3Cl8",
-            "mp-1078776": "BiInS3",
-            "mp-1223998": "Bi3InSe6",
-            "mp-1224129": "CuInSnSe4",
-            "mp-1224922": "CuGaSnSe4",
-            "mp-22982": "BiCuS2",
-            "mp-23474": "AgBi3S5",
-        }
 
     def log(self, message: str) -> None:
         self.audit_log.append(message)
@@ -99,8 +66,8 @@ class RepoConsistencyAuditor:
         counts = self.summary_data["funnel_counts"]
         assert counts["stage1_generated"] == 20, f"Expected stage1_generated == 20, got {counts['stage1_generated']}"
         assert (
-            counts["stage2_dynamically_and_ion_stable"] == 17
-        ), f"Expected stage2 == 17, got {counts.get('stage2_dynamically_and_ion_stable')}"
+            counts["stage2_hull_stable"] == 17
+        ), f"Expected stage2 == 17, got {counts.get('stage2_hull_stable')}"
         assert counts["stage3_manufacturable"] == 12, f"Expected stage3 == 12, got {counts['stage3_manufacturable']}"
         assert (
             counts["gate_a_promoted_to_dft"] == 8
@@ -249,140 +216,67 @@ class RepoConsistencyAuditor:
         assert "cross_layer_4t_tandem_pairs" in self.live_summary_data
         assert "all_mp_records" in self.live_summary_data
 
-        counts = self.live_summary_data["funnel_counts"]
-        assert counts["stage1_live_mp_ingested"] == 100, f"Expected 100 ingested, got {counts.get('stage1_live_mp_ingested')}"
-        assert counts["stage2_dynamically_and_ion_stable"] == 91, f"Expected 91 Stage 2, got {counts.get('stage2_dynamically_and_ion_stable')}"
-        assert counts["stage3_manufacturable_lbnl_alab_screened"] == 47, f"Expected 47 Stage 3, got {counts.get('stage3_manufacturable_lbnl_alab_screened')}"
-        assert counts["gate_a_promoted_to_dft"] == 40, f"Expected 40 Gate A, got {counts.get('gate_a_promoted_to_dft')}"
-        assert counts["stage4_5_prescreen_finalists"] == 15, f"Expected 15 finalists, got {counts.get('stage4_5_prescreen_finalists')}"
-        assert counts["top_active_glass_finalists"] == 7, f"Expected 7 Top Active Glass, got {counts.get('top_active_glass_finalists')}"
-        assert counts["bottom_ir_scavenger_finalists"] == 8, f"Expected 8 Bottom IR Scavengers, got {counts.get('bottom_ir_scavenger_finalists')}"
-        assert counts["redundancy_verifications_passed"] == 100, f"Expected 100 redundancy passed, got {counts.get('redundancy_verifications_passed')}"
+        s = self.live_summary_data
+        counts, records, finalists = s["funnel_counts"], s["all_mp_records"], s["finalists"]
 
-        finalists = self.live_summary_data["finalists"]
-        assert len(finalists) == 15, f"Expected 15 finalists, got {len(finalists)}"
+        # Funnel counts restate the records
+        by_id = {r["candidate"]["candidate_id"]: r for r in records}
+        fin_ids = [f["candidate"]["candidate_id"] for f in finalists]
+        promoted = {cid for cid, r in by_id.items() if r["status"] == "PROMOTED"}
+        assert len(by_id) == len(records) == counts["stage1_live_mp_ingested"], "record count"
+        cached = json.loads((self.root / "data" / "mp_live_candidates_cache.json").read_text(encoding="utf-8"))
+        assert set(by_id) == {str(r["mp_id"]) for r in cached}, "every cached compound must be screened"
+        assert len(set(fin_ids)) == len(fin_ids) and set(fin_ids) == promoted, "finalists are the promoted records"
+        n_fin = counts["stage4_5_prescreen_finalists"]
+        n_top, n_bot = counts["top_active_glass_finalists"], counts["bottom_ir_scavenger_finalists"]
+        assert len(finalists) == n_fin and n_top + n_bot == n_fin, "finalist counts"
+        assert counts["redundancy_verifications_passed"] == len(records)
+        assert sum(s["failure_mode_breakdown"].values()) == len(records) - n_fin
 
-        fin_dict = {f["candidate"]["candidate_id"]: f["candidate"]["formula_reduced"] for f in finalists}
-        for exp_id, exp_formula in self.expected_live_mp_finalists.items():
-            assert exp_id in fin_dict, f"Missing live MP finalist {exp_id} in {self.live_summary_json_path}"
-            assert fin_dict[exp_id] == exp_formula, f"Formula mismatch for {exp_id}: got {fin_dict[exp_id]} vs {exp_formula}"
+        # Shortlist rows restate the records; queue, scorecards and shortlist cover the same compounds
+        shortlist = s["ranked_shortlist"]
+        rows = {r["candidate_id"]: r for r in shortlist["not_excluded"]}
+        assert set(rows) == promoted, "shortlist rows are the promoted records"
+        for cid, row in rows.items():
+            elec = by_id[cid]["electronics"]
+            assert row["gap_ev"] == elec["gap_est_indirect_ev"], f"{cid}: gap"
+            assert row["window_probability"] == elec["window_probability"], f"{cid}: window probability"
+            assert row["screening_flags"] == by_id[cid]["screening_flags"], f"{cid}: flags"
+        queue = shortlist["dft_queue"]
+        assert len(set(queue)) == len(queue)
+        assert set(queue) == {cid for cid, r in rows.items() if r["gap_basis"] == "HEURISTIC"}, "queue membership"
+        assert {c["candidate_id"] for c in s["scorecards"]} == promoted, "one scorecard per shortlist entry"
 
-        pairs = self.live_summary_data["cross_layer_4t_tandem_pairs"]
-        assert len(pairs) == 56, f"Expected 56 cross-layer 4T pairs, got {len(pairs)}"
+        # Only strong evidence rejects
+        from .methodology_checks import gate_audit
 
-        # Check top pair and cost-optimal pair
-        pair_dict = {p["pair_id"]: p for p in pairs}
-        assert "mp-861911__mp-1223998" in pair_dict
-        top_pair = pair_dict["mp-861911__mp-1223998"]
-        assert abs(top_pair["tandem_4t_low_fca_total_eff_percent"] - 42.32) < 1e-2, (
-            f"Expected 42.32% for top pair, got {top_pair['tandem_4t_low_fca_total_eff_percent']}"
-        )
+        audit = gate_audit(s)
+        assert audit["rejected_on_weak_evidence"] == 0 and not audit["unregistered_modes"], str(audit["gates"])
 
-        assert "mp-861911__mp-22982" in pair_dict
-        cheap_pair = pair_dict["mp-861911__mp-22982"]
-        assert abs(cheap_pair["tandem_4t_low_fca_total_eff_percent"] - 41.81) < 1e-2, (
-            f"Expected 41.81% for cheap pair, got {cheap_pair['tandem_4t_low_fca_total_eff_percent']}"
-        )
-        assert abs(cheap_pair["combined_active_cost_usd_m2"] - 0.0394) < 1e-4, (
-            f"Expected $0.0394/m2 for cheap pair, got {cheap_pair['combined_active_cost_usd_m2']}"
-        )
+        for r in records:
+            cid = r["candidate"]["candidate_id"]
+            assert r["redundancy_verification"]["passed_all_redundancy_checks"] is True, cid
+            named = r["stability"]["competing_hull_phases"] + (r.get("synthesis") or {}).get("competing_impurity_sinks", [])
+            assert not any("unknown" in p.lower() for p in named), f"{cid}: unnamed competing phase"
 
-        # Check 100/100 redundancy verifications and zero 'unknown' tokens in competing phases/sinks
-        all_recs = self.live_summary_data["all_mp_records"]
-        assert len(all_recs) == 100, f"Expected 100 all_mp_records, got {len(all_recs)}"
-        for r in all_recs:
-            assert r["redundancy_verification"]["passed_all_redundancy_checks"] is True, (
-                f"Candidate {r['candidate']['candidate_id']} failed redundancy check"
-            )
-            hull_phases = r.get("stability", {}).get("competing_hull_phases", [])
-            imp_sinks = r.get("synthesis", {}).get("competing_impurity_sinks", [])
-            for p_tok in hull_phases + imp_sinks:
-                assert "unknown" not in p_tok.lower(), f"Candidate {r['candidate']['candidate_id']} has 'unknown' token: {p_tok}"
-
-        # v4.0 Step 1 & Step 2 Checks
         from . import __version__
-        assert self.live_summary_data.get("version") == __version__, (
-            f"Expected live_mp_discovery_summary.json version == {__version__}, got {self.live_summary_data.get('version')}"
-        )
-        spring_reports = self.live_summary_data.get("spring_and_migration_reports", [])
-        assert len(spring_reports) == 15, f"Expected 15 spring_and_migration_reports, got {len(spring_reports)}"
-        for pr in spring_reports:
-            assert pr["dynamically_stable"] is None
-            assert pr["emig_gate_passed"] is True
-            assert pr["redundancy_verified"] is True
-            assert pr["emig_heuristic_ev"] >= 0.90
+        assert s.get("version") == __version__, f"summary version {s.get('version')} != {__version__}"
 
-        tmm_stacks = self.live_summary_data.get("coherent_tmm_4t_stacks", [])
-        assert len(tmm_stacks) == 56, f"Expected 56 coherent_tmm_4t_stacks, got {len(tmm_stacks)}"
-        for ts in tmm_stacks:
-            assert ts["photon_conservation_verified"] is True
-            assert ts["rouard_airy_redundancy_diff_percent"] <= 0.05
+        # Per-finalist reports, and device models on the same set of exemplar pairs
+        for key in ("spring_and_migration_reports", "lab_synthesis_and_defect_dossiers", "phase11a_synthesis_contact_dossiers"):
+            assert {r["candidate_id"] for r in s[key]} == promoted, key
+        k = s["device_model_exemplars_per_layer"]
+        pairs = {p["pair_id"] for p in s["cross_layer_4t_tandem_pairs"]}
+        assert len(pairs) == min(n_top, k) * min(n_bot, k), "exemplar pair count"
+        for key in ("coherent_tmm_4t_stacks", "graded_arc_techno_economic_stacks",
+                    "real_world_lcoe_stress_test_stacks", "phase10_bifacial_and_string_dossiers"):
+            assert {p["pair_id"] for p in s[key]} == pairs, key
+        p11b = s["phase11b_realistic_commercialization_dossiers"]
+        assert {p["pair_id"] for p in p11b} <= pairs
+        for p in p11b:
+            assert p["demonstrated_2l_mono_pce_percent"] < p["ceiling_2l_mono_pce_percent"] < p["radiative_2l_mono_pce_percent"]
 
-        graded_stacks = self.live_summary_data.get("graded_arc_techno_economic_stacks", [])
-        assert len(graded_stacks) == 56, f"Expected 56 graded_arc_techno_economic_stacks, got {len(graded_stacks)}"
-        for gs in graded_stacks:
-            assert gs["photon_conservation_verified"] is True
-            assert gs["techno_economic_redundancy_verified"] is True
-            assert gs["rouard_airy_redundancy_diff_percent"] <= 0.05
-            assert gs["graded_arc_front_reflectance_percent"] <= 4.0
-
-        # v6.0 Phase 9A and 9C Checks
-        assert self.live_summary_data.get("v6_phase9_lab_and_lcoe_enabled") is True
-        assert "contrastive_classifier_audit" not in self.live_summary_data
-        lab_dossiers = self.live_summary_data.get("lab_synthesis_and_defect_dossiers", [])
-        assert len(lab_dossiers) == 15, f"Expected 15 lab_synthesis_and_defect_dossiers, got {len(lab_dossiers)}"
-        for ld in lab_dossiers:
-            assert ld["redundancy_verified"] is True
-            assert ld["elemental_mass_conservation_diff_g"] <= 1e-6
-            assert ld["supercell_min_image_dist_ang"] >= 10.0
-
-        lcoe_stacks = self.live_summary_data.get("real_world_lcoe_stress_test_stacks", [])
-        assert len(lcoe_stacks) == 56, f"Expected 56 real_world_lcoe_stress_test_stacks, got {len(lcoe_stacks)}"
-        for rw in lcoe_stacks:
-            assert rw["lcoe_redundancy_verified"] is True
-            assert rw["lcoe_3layer_vs_si_reduction_percent"] > 32.0
-
-        # v7.0 Phase 10A, 10B, and 10C Checks
-        assert self.live_summary_data.get("v7_phase10_bifacial_and_string_enabled") is True
-        p10_stacks = self.live_summary_data.get("phase10_bifacial_and_string_dossiers", [])
-        assert len(p10_stacks) == 56, f"Expected 56 phase10_bifacial_and_string_dossiers, got {len(p10_stacks)}"
-        for p10 in p10_stacks:
-            assert p10["phase10_redundancy_verified"] is True
-            assert p10["rouard_opt_diff_percent"] <= 0.05
-            assert p10["bifacial_20pct_equivalent_power_density_mw_cm2"] > p10["opt_monofacial_4t_pce_percent"]
-            assert p10["bifacial_30pct_equivalent_power_density_mw_cm2"] > p10["bifacial_20pct_equivalent_power_density_mw_cm2"]
-            assert p10["n_cells_si_ref"] == 72
-            assert isinstance(p10["strip_width_feasible"], bool)
-
-        # v8.0 Phase 11A, 11B, and 11C Realistic Synthesis & Commercialization Checks
-        assert self.live_summary_data.get("v8_phase11_realistic_commercialization_enabled") is True
-        p11a_list = self.live_summary_data.get("phase11a_synthesis_contact_dossiers", [])
-        assert len(p11a_list) == 15, f"Expected 15 phase11a_synthesis_contact_dossiers, got {len(p11a_list)}"
-        evaluated_11a = 0
-        for p11a in p11a_list:
-            assert p11a["redundancy_verified"] is True
-            if p11a["synthesis_practicality_score_100"] is not None:
-                evaluated_11a += 1
-                assert 0.0 <= p11a["synthesis_practicality_score_100"] <= 100.0
-        assert evaluated_11a == 8, f"Expected 8 evaluated Phase 11A dossiers, got {evaluated_11a}"
-
-        p11b_list = self.live_summary_data.get("phase11b_realistic_commercialization_dossiers", [])
-        assert len(p11b_list) == 15, f"Expected 15 phase11b_realistic_commercialization_dossiers, got {len(p11b_list)}"
-        for p11b in p11b_list:
-            assert p11b["phase11_redundancy_verified"] is True
-            assert p11b["rouard_ceiling_2l_diff_percent"] <= 0.05
-            assert p11b["default_stack_layers"] == 2
-            assert p11b["include_rear_ir_cell"] is False
-            assert (
-                p11b["demonstrated_2l_mono_pce_percent"]
-                < p11b["stretch_2l_mono_pce_percent"]
-                < p11b["ceiling_2l_mono_pce_percent"]
-                < p11b["radiative_2l_mono_pce_percent"]
-            )
-            assert p11b["utility_breakeven_top_pce_percent"] > p11b["demonstrated_top_pce_percent"]
-            assert p11b["rooftop_breakeven_top_pce_percent"] > p11b["demonstrated_top_pce_percent"]
-
-        self.log("   [OK] live_mp_discovery_summary.json verified: 100 -> 91 -> 47 -> 40 -> 15 finalists, spring/migration heuristics, Lab/Defect, Synthesis/Contact, TMM, Graded-ARC, LCOE, Bifacial/String & Requirements-Based Commercialization.")
+        self.log(f"   [OK] pipeline summary is consistent: {len(records)} screened, {n_fin} not excluded, {len(pairs)} example pairs.")
 
     def audit_negative_synthesis_priors(self) -> None:
         """Audit LBNL 80k solid-state recipes and A-Lab precursor genome negative priors."""
@@ -407,15 +301,14 @@ class RepoConsistencyAuditor:
         self.log(f"   [OK] negative_synthesis_priors.json verified: 80,806 LBNL recipes (18,869 impure), 1,035 A-Lab reactions (892 stalled), {len(chemsys_priors)} chemsys.")
 
     def audit_mp_live_qe_decks(self) -> None:
-        """Audit Quantum ESPRESSO decks and CIF files for the 15 live MP finalists."""
+        """Audit Quantum ESPRESSO decks and CIF files for the shortlisted compounds."""
         self.log(f"-> Auditing live MP Quantum ESPRESSO decks in {self.mp_live_qe_dir} ...")
         assert self.mp_live_qe_dir.exists(), f"Missing {self.mp_live_qe_dir}"
 
         deck_files = sorted(os.listdir(self.mp_live_qe_dir))
-        assert len(deck_files) == 30, f"Expected 30 files in {self.mp_live_qe_dir}, found {len(deck_files)}: {deck_files}"
 
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in self.live_summary_data["finalists"]}
-        assert len(finalists_by_id) == 15, f"Expected 15 finalists in live summary, got {len(finalists_by_id)}"
+        assert len(deck_files) == 2 * len(finalists_by_id), "one input deck and one CIF per finalist, nothing else"
 
         for cid, fin in finalists_by_id.items():
             cand = fin["candidate"]
@@ -496,168 +389,30 @@ class RepoConsistencyAuditor:
                 f"Expected {expected_ntyp} species in {in_file}, found {len(species_found)}"
             )
 
-        self.log("   [OK] All 15 live MP finalists possess valid, synchronized CIF & Quantum ESPRESSO decks with IUPAC atomic masses.")
+        self.log("   [OK] All shortlisted compounds possess valid, synchronized CIF & Quantum ESPRESSO decks with IUPAC atomic masses.")
 
     # =========================================================================
     # Documentation Consistency Checks
     # =========================================================================
 
     def audit_readme_markdown(self) -> None:
-        """Parse README.md and verify stage/provenance table, funnel numbers, candidate formulas, and finalist table values."""
-        self.log(f"-> Auditing {self.readme_path} ...")
-        assert self.readme_path.exists(), f"Missing {self.readme_path}"
+        """The README results block must equal a fresh render of the pipeline summary."""
+        from .report_blocks import readme_block, render_results_block
+
         text = self.readme_path.read_text(encoding="utf-8")
-
-        # 1. Pipeline stage, what the code does, and provenance table verification
-        assert "What the code does" in text, "Missing 'What the code does' column in README.md stage table"
-        assert "Provenance" in text, "Missing 'Provenance' column in README.md stage table"
-        for prov_tag in ["MP_DFT", "HEURISTIC", "ASSUMED", "COMPUTED_HERE"]:
-            assert prov_tag in text, f"Missing provenance tag {prov_tag} in README.md"
-
-        # 2. v2.0 funnel counts and formulas
-        assert "20 Candidates Screened" in text or "20 generated" in text
-        assert "17 dynamically & ion-stable" in text or "17 dynamically" in text or "17 Stage 2" in text
-        assert "12 manufacturable" in text
-        assert "8 promoted to Stage 4" in text or "8 Gate A" in text
-        assert "5 Prescreen Finalists" in text or "5 prescreen finalists" in text.lower()
-        for f_name in [
-            "Sr2ZnOS2", "Zn2SbS2Br3", "Cu3BiS2Cl2", "BaZrS3", "AgBiSe2",
-            "BiSCl", "SbSeI", "BiCuSeI2", "Bi2SnSe3I2", "BiCuOS",
-            "BaBiO2Cl", "Sr2Cu2O2S", "Ba2BiS3Cl", "Ba2BiSe3I", "Cu2SnSeI2",
-        ]:
-            assert f_name in text, f"Missing v2.0 candidate formula {f_name} in README.md"
-
-        # 3. v2.0 Finalist table verification
-        for cid, fin in {f["candidate"]["candidate_id"]: f for f in self.summary_data["finalists"]}.items():
-            pattern = rf"`{cid}`\s*\|\s*`{fin['candidate']['formula_reduced']}`.*"
-            match = re.search(pattern, text)
-            assert match is not None, f"Could not find table row for {cid} in README.md"
-            row = match.group(0)
-            assert f"${fin['synthesis']['active_layer_cost_usd_m2']:.4f}" in row
-            assert f"{fin['optics']['standalone_slme_percent']:.2f}%" in row
-            assert f"{fin['optics']['tandem_4t_total_eff_percent']:.2f}%" in row
-            assert fin["redundancy_verification"]["sha256_digest"] in row
-
-        # 4. v3.0, v4.0 & v5.0 Live MP Funnel & Finalists verification
-        assert "100" in text, "Missing 100 live MP candidates in README.md"
-        assert "91" in text, "Missing 91 Stage 2 count in README.md"
-        assert "47" in text, "Missing 47 Stage 3 count in README.md"
-        assert "40" in text, "Missing 40 Gate A count in README.md"
-        assert "80,806" in text or "80806" in text, "Missing LBNL 80,806 dataset count in README.md"
-        assert "18,869" in text or "18869" in text, "Missing LBNL 18,869 impure count in README.md"
-        assert "1,035" in text or "1035" in text, "Missing A-Lab 1,035 count in README.md"
-        assert "892" in text, "Missing A-Lab 892 negative stalls count in README.md"
-
-        # Verify all 15 live MP finalist IDs appear
-        for mp_id in self.expected_live_mp_finalists.keys():
-            assert mp_id in text, f"Missing live MP finalist ID {mp_id} in README.md"
-
-        # Check top tandem pairs (scalar + single-ARC TMM + Graded-ARC TMM + Techno-Economics + Requirements TEA)
-        assert "42.32%" in text, "Missing 42.32% top scalar 4T PCE in README.md"
-        assert "42.22%" in text, "Missing 42.22% Stage 5 double-pass 4T PCE in README.md"
-        assert "41.71%" in text, "Missing 41.71% Stage 5 double-pass 4T PCE in README.md"
-        assert "40.71%" in text, "Missing 40.71% top single-ARC TMM 4T PCE in README.md"
-        assert "43.08%" in text, "Missing 43.08% top Graded-ARC TMM 4T PCE in README.md"
-        assert "4.420" in text, "Missing CER_3L = 4.420 in README.md"
-        assert "0.0394" in text, "Missing $0.0394/m2 cost in README.md"
-        assert "15.72%" in text, "Missing 15.72% utility break-even top-cell PCE in README.md"
-
-        # Check pytest verification reference
-        assert "test" in text.lower() and "passed" in text.lower(), (
-            "Missing pytest verification reference in README.md"
+        for tag in ("MP_DFT", "LITERATURE", "COMPUTED_HERE", "HEURISTIC", "ASSUMED"):
+            assert tag in text, f"README.md does not explain provenance tag {tag}"
+        assert readme_block(text) == render_results_block(self.live_summary_data), (
+            "README results are stale: run python -m failsmart_matengine.report_blocks --write"
         )
+        self.log("   [OK] README results block matches the pipeline summary.")
 
-        self.log("   [OK] README.md contains stage/provenance table, v2.0 fixture benchmarks, cached MP funnel, pair-spring/migration heuristics, TMM optics, and techno-economic scenarios.")
-
-    def audit_memory_and_failure_ledger_markdown(self) -> None:
-        """Parse docs/MEMORY_AND_FAILURE_LEDGER.md and verify all 23 v2 entries and 9 core v3/v4/v5 finalists."""
-        self.log(f"-> Auditing {self.ledger_doc_path} ...")
-        assert self.ledger_doc_path.exists(), f"Missing {self.ledger_doc_path}"
-        text = self.ledger_doc_path.read_text(encoding="utf-8")
-
-        # 1. Failure taxonomy
-        for fail_code in [
-            "IMAGINARY_PHONON", "HULL_INSTABILITY", "ION_MIGRATION_INSTABILITY",
-            "OXIDE_IMPURITY_SINK", "AQUEOUS_LEACHING", "TIER2_COST_EXCEEDED",
-            "LOW_DIM_POLARON_RISK", "ANION_PHASE_SEGREGATION",
-            "BANDGAP_OUT_OF_WINDOW", "DEEP_SRH_DEFECT",
-        ]:
-            assert fail_code in text, f"Missing failure code {fail_code} in {self.ledger_doc_path}"
-
-        # 2. All 23 v2 ledger entries present
-        for entry in self.summary_data["ledger_entries"]:
-            cid = entry["candidate_id"]
-            formula = entry["formula_reduced"]
-            pattern = rf"`{cid}`\s*\|\s*`{formula}`.*"
-            match = re.search(pattern, text)
-            assert match is not None, f"Could not find row for {cid} ({formula}) in {self.ledger_doc_path}"
-
-        # 3. All 9 core live MP finalist IDs present
-        for mp_id in self.core_live_mp_finalists.keys():
-            assert mp_id in text, f"Missing live MP finalist ID {mp_id} in {self.ledger_doc_path}"
-
-        # 4. v3.0, v4.0 & v5.0 negative priors and counts
-        assert "80,806" in text or "80806" in text
-        assert "18,869" in text or "18869" in text
-        assert "1,035" in text or "1035" in text
-        assert "892" in text
-        assert "42.22%" in text
-        assert "41.71%" in text
-        assert "0.0394" in text
-        assert "15.72%" in text
-
-        self.log("   [OK] docs/MEMORY_AND_FAILURE_LEDGER.md is synchronized with v2.0, v3.0, v4.0, and v5.0 Graded-ARC & Techno-Economics.")
-
-    def audit_verification_report_markdown(self) -> None:
-        """Parse docs/VERIFICATION_AND_TEST_REPORT.md and verify 18 tests and all 9 core live MP finalists."""
-        self.log(f"-> Auditing {self.verif_report_path} ...")
-        assert self.verif_report_path.exists(), f"Missing {self.verif_report_path}"
-        text = self.verif_report_path.read_text(encoding="utf-8")
-
-        # 1. 18 comprehensive tests verified
-        assert "18" in text, f"Missing '18' tests count in {self.verif_report_path}"
-
-        # 2. All 9 core live MP finalist IDs present
-        for mp_id in self.core_live_mp_finalists.keys():
-            assert mp_id in text, f"Missing live MP finalist ID {mp_id} in {self.verif_report_path}"
-
-        # 3. v3.0, v4.0 & v5.0 negative priors and top stacks
-        assert "80,806" in text or "80806" in text
-        assert "18,869" in text or "18869" in text
-        assert "1,035" in text or "1035" in text
-        assert "892" in text
-        assert "42.22%" in text
-        assert "41.71%" in text
-        assert "0.0394" in text
-        assert "15.72%" in text
-
-        self.log("   [OK] docs/VERIFICATION_AND_TEST_REPORT.md contains verified 18-test suite and all 9 core live MP finalists.")
-
-    def audit_plan_markdown(self) -> None:
-        """Parse docs/PLAN.md and verify consistency with v2.0 + v3.0 + v4.0 + v5.0 roadmap."""
-        self.log(f"-> Auditing {self.plan_doc_path} ...")
-        assert self.plan_doc_path.exists(), f"Missing {self.plan_doc_path}"
-        text = self.plan_doc_path.read_text(encoding="utf-8")
-
-        # v2.0 checks
-        assert "ION_MIGRATION_INSTABILITY" in text
-        assert "0.65" in text
-        for fin in self.summary_data["finalists"]:
-            formula = fin["candidate"]["formula_reduced"]
-            assert formula in text, f"v2 Finalist formula {formula} not in {self.plan_doc_path}"
-
-        # v3.0, v4.0 & v5.0 checks
-        assert "100" in text
-        assert "80,806" in text or "80806" in text
-        assert "1,035" in text or "1035" in text
-        assert "892" in text
-        assert "42.22%" in text
-        assert "41.71%" in text
-        assert "15.72%" in text
-        for mp_id in self.core_live_mp_finalists.keys():
-            assert mp_id in text, f"Live MP finalist {mp_id} missing in {self.plan_doc_path}"
-
-        self.log("   [OK] docs/PLAN.md contains verified v2.0, v3.0, v4.0, and v5.0 Graded-ARC + Techno-Economics roadmap.")
+    def audit_superseded_documents(self) -> None:
+        """Documents that keep numbers from old runs must say so at the top."""
+        for name in ("HISTORICAL_RESULTS.md", "MEMORY_AND_FAILURE_LEDGER.md", "VERIFICATION_AND_TEST_REPORT.md", "PLAN.md"):
+            head = "\n".join((self.root / "docs" / name).read_text(encoding="utf-8").splitlines()[:12])
+            assert "HISTORICAL_RESULTS" in name or "Superseded numbers" in head, f"docs/{name} has no notice"
+        self.log("   [OK] documents with superseded numbers carry a notice.")
 
     def audit_markdown_katex_safety(self) -> None:
         """Scan all repository Markdown files for undefined KaTeX macros and unescaped currency dollars."""
@@ -713,7 +468,7 @@ class RepoConsistencyAuditor:
     def run_full_audit(self) -> bool:
         """Run all verification audits and return True if 100% aligned."""
         self.log("=" * 78)
-        self.log("FailSmart-MatEngine Repository Consistency & Documentation Audit (v8.0)")
+        self.log("FailSmart-MatEngine Repository Consistency & Documentation Audit")
         self.log(f"Repository Root: {self.root}")
         self.log("=" * 78)
 
@@ -730,9 +485,7 @@ class RepoConsistencyAuditor:
 
             # Documentation & KaTeX Safety Checks
             self.audit_readme_markdown()
-            self.audit_memory_and_failure_ledger_markdown()
-            self.audit_verification_report_markdown()
-            self.audit_plan_markdown()
+            self.audit_superseded_documents()
             self.audit_markdown_katex_safety()
 
         except AssertionError as e:
@@ -746,8 +499,7 @@ class RepoConsistencyAuditor:
             return False
 
         self.log("=" * 78)
-        self.log("[PASS] 100% CROSS-REPOSITORY CONSISTENCY, KATEX SAFETY & NUMERICAL ALIGNMENT CONFIRMED (v8.0)")
-        self.log("All v2.0-v8.0 benchmarks, live MP discovery, synthesis/contact, and realistic 4-path commercialization metrics match.")
+        self.log("[PASS] Files are consistent with each other (this does not validate the physics).")
         self.log("=" * 78)
         return True
 

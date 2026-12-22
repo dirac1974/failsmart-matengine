@@ -25,6 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=9.0.0",
+    "pytest-xdist>=3.8.0",
 ]
 # Machine-learned potential screen (failsmart_matengine/ml_screen.py). Install a CUDA build of
 # torch first, or pip will fetch the CPU build on Windows.

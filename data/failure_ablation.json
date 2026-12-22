@@ -2,61 +2,61 @@
   "method": "leave-one-chemical-system-out; recipe-weighted Brier score and log loss (lower is better)",
   "min_recipes": 5,
   "data": "data/negative_synthesis_priors.json",
-  "total_systems": 4292,
-  "total_recipes": 34639,
-  "global_impurity_rate": 0.2928,
+  "total_systems": 17551,
+  "total_recipes": 76935,
+  "global_impurity_rate": 0.2367,
   "class_impurity_rate": {
-    "oxide": 0.2717,
-    "chalcogenide": 0.3629,
-    "other": 0.3886
+    "other": 0.2908,
+    "oxide": 0.2114,
+    "chalcogenide": 0.2336
   },
   "class_recipes": {
-    "oxide": 27652,
-    "chalcogenide": 3307,
-    "other": 3680
+    "other": 22577,
+    "oxide": 47239,
+    "chalcogenide": 7119
   },
-  "systems_scored_with_related_prior": 1214,
+  "systems_scored_with_related_prior": 2707,
   "provenance": "COMPUTED_HERE on LITERATURE counts",
   "all": {
-    "systems": 1239,
-    "recipes": 29424,
+    "systems": 2774,
+    "recipes": 54319,
     "global": {
-      "brier": 0.02217,
-      "log_loss": 0.55537
+      "brier": 0.02464,
+      "log_loss": 0.54071
     },
     "anion_class": {
-      "brier": 0.02205,
-      "log_loss": 0.55463
+      "brier": 0.02337,
+      "log_loss": 0.53724
     },
     "related": {
-      "brier": 0.01778,
-      "log_loss": 0.54362
+      "brier": 0.02034,
+      "log_loss": 0.52888
     },
-    "related_brier_improvement_vs_global_percent": 19.8,
+    "related_brier_improvement_vs_global_percent": 17.45,
     "improvement_bootstrap_95_percent": [
-      12.04,
-      27.13
+      13.24,
+      21.24
     ]
   },
   "chalcogenide": {
-    "systems": 142,
-    "recipes": 2298,
+    "systems": 269,
+    "recipes": 3961,
     "global": {
-      "brier": 0.03333,
-      "log_loss": 0.57688
+      "brier": 0.03024,
+      "log_loss": 0.52971
     },
     "anion_class": {
-      "brier": 0.04381,
-      "log_loss": 0.60036
+      "brier": 0.0304,
+      "log_loss": 0.53015
     },
     "related": {
-      "brier": 0.02929,
-      "log_loss": 0.56767
+      "brier": 0.02609,
+      "log_loss": 0.51954
     },
-    "related_brier_improvement_vs_global_percent": 12.12,
+    "related_brier_improvement_vs_global_percent": 13.72,
     "improvement_bootstrap_95_percent": [
-      -12.5,
-      31.34
+      -1.04,
+      27.41
     ]
   }
 }

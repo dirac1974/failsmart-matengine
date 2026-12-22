@@ -1,7 +1,7 @@
 ! FailSmart-MatEngine Neutral Vacancy Supercell QE Deck (2x1x1)
 ! Candidate: mp-559071 (Ag2Bi2S3Cl2) | Removed Species: Cl | Label: V_Cl (resonant/shallow donor, ns2 antibonding) at frac=(0.39338, 0.89478, 0.76343)
 ! Supercell sites (with neutral vacancy): 71 (host=72) | d_perp_min = 10.798 A
-! Point-Charge Image Estimate: E_pc(|q|=1) = 0.1436 eV, E_pc(|q|=2) = 0.5744 eV
+! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0718 eV, E_pc(|q|=2) = 0.2872 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 8.0080 g at T = 335.0 C
 &CONTROL
   calculation = 'relax',

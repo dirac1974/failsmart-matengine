@@ -17,13 +17,12 @@ Three parts:
 Commands:
 
     python -m failsmart_matengine.failure_evidence ablation     # does the recipe data predict anything?
-    python -m failsmart_matengine.failure_evidence scorecards   # write outputs/material_scorecards.{json,md}
+    python -m failsmart_matengine.failure_evidence scorecards   # print the cards stored in the pipeline summary
 """
 
 from __future__ import annotations
 
 import csv
-import hashlib
 import itertools
 import json
 import math
@@ -37,13 +36,15 @@ PRIORS_JSON = _REPO_ROOT / "data" / "negative_synthesis_priors.json"
 DEVICE_CSV = _REPO_ROOT / "data" / "device_failure_records.csv"
 ABLATION_JSON = _REPO_ROOT / "data" / "failure_ablation.json"
 SUMMARY_JSON = _REPO_ROOT / "outputs" / "live_mp_discovery_summary.json"
-SCORECARDS_JSON = _REPO_ROOT / "outputs" / "material_scorecards.json"
-SCORECARDS_MD = _REPO_ROOT / "outputs" / "material_scorecards.md"
+
+
 
 CHALCOGENS = frozenset({"S", "Se", "Te"})
 HALOGENS = frozenset({"Cl", "Br", "I"})
 PNICTOGENS = frozenset({"Bi", "Sb"})
 COINAGE = frozenset({"Cu", "Ag"})
+# Cations allowed beside Sn in the tin(II) chalcogenide family (SnS relatives)
+TIN_LIKE = frozenset({"Sn", "Ge", "Pb"})
 
 # Judgement thresholds (ASSUMED). Change them here, not in the logic below.
 RULES: Dict[str, Any] = {
@@ -313,15 +314,27 @@ def device_records() -> List[Dict[str, Any]]:
 
 
 def material_family(elements: Iterable[str]) -> Optional[str]:
-    """Family used to look up analog device records. None if no studied relatives are on file."""
+    """Family used to look up analog device records. None if no studied relatives are on file.
+
+    Assigned from the element list alone, so relatives share chemistry but not always the
+    structure or the oxidation state (SnS is tin(II), layered SnS2-type phases are tin(IV);
+    AlCuSnS4 is not a kesterite). Analogy only, tier T2.
+    """
     els = set(elements)
-    if not (els & PNICTOGENS) or not (els & CHALCOGENS):
-        return None
+    if not els & CHALCOGENS:
+        return "BISMUTH_OXYHALIDE" if {"Bi", "O"} <= els and els & HALOGENS else None
     if els & HALOGENS:
-        return "PNICTOGEN_CHALCOHALIDE"
-    if els & COINAGE:
-        return "COINAGE_PNICTOGEN_CHALCOGENIDE"
-    return "PNICTOGEN_CHALCOGENIDE"
+        if "Sn" in els:
+            return "TIN_CHALCOHALIDE"
+        return "PNICTOGEN_CHALCOHALIDE" if els & PNICTOGENS else None
+    if els & PNICTOGENS:
+        return "COINAGE_PNICTOGEN_CHALCOGENIDE" if els & COINAGE else "PNICTOGEN_CHALCOGENIDE"
+    if "Sn" in els:
+        if els & COINAGE:
+            return "COINAGE_TIN_CHALCOGENIDE"
+        if els <= TIN_LIKE | CHALCOGENS:
+            return "TIN_CHALCOGENIDE"
+    return None
 
 
 def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
@@ -330,7 +343,9 @@ def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
     This is evidence by analogy (tier T2). It produces flags and context, never a rejection.
     """
     fam = material_family(elements)
-    recs = [r for r in device_records() if r["family"] == fam] if fam else []
+    family_recs = [r for r in device_records() if r["family"] == fam] if fam else []
+    # Mitigations are shown, never computed with: they add no flag, efficiency or limit
+    recs = [r for r in family_recs if r["finding_type"] != "mitigation"]
     eff = [r["value"] for r in recs if r["finding_type"] in ("record_efficiency", "certified_efficiency")]
     lim = [r["value"] for r in recs if r["finding_type"] == "theoretical_efficiency_limit"]
     mechanisms = sorted({r["mechanism_class"] for r in recs})
@@ -341,6 +356,7 @@ def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
         "best_analog_efficiency_percent": max(eff) if eff else None,
         "lowest_analog_theoretical_limit_percent": min(lim) if lim else None,
         "analog_mechanisms": mechanisms,
+        "known_mitigations": [r["record_id"] for r in family_recs if r["finding_type"] == "mitigation"],
         "flags": flags,
         "sources": sorted({r["source_doi"] or r["source_url"] for r in recs}),
         "basis": "analogy to studied relatives (LITERATURE records; the inference is not a measurement of this material)",
@@ -379,7 +395,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "window_probability": elec["window_probability"],
         "best_analog_efficiency_percent": dev["best_analog_efficiency_percent"],
         "lowest_analog_theoretical_limit_percent": dev["lowest_analog_theoretical_limit_percent"],
-        "flags": eff_flags,
+        "flags": _with_screening_flags("effective", eff_flags, shortlist_row),
     }
 
     # Cost: raw active-layer cost is negligible; element criticality is what matters at scale
@@ -387,7 +403,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "tier": TIERS[4],
         "active_layer_cost_usd_m2": synth.get("active_layer_cost_usd_m2"),
         "critical_elements": critical,
-        "flags": ["CRITICAL_ELEMENTS"] if critical else [],
+        "flags": _with_screening_flags("cost", ["CRITICAL_ELEMENTS"] if critical else [], shortlist_row),
     }
 
     # Stable: hull distance from the database; relatives' decomposition as analogy
@@ -400,7 +416,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "tier": TIERS[3],
         "e_above_hull_mev": hull,
         "hull_band": "on" if hull <= RULES["hull_on_mev"] else "near" if hull <= RULES["hull_near_mev"] else "far",
-        "flags": stab_flags,
+        "flags": _with_screening_flags("stable", stab_flags, shortlist_row),
     }
 
     # Synthesizable: has it been made, and what do recipes for this chemistry say?
@@ -413,7 +429,9 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "interval_90": syn["interval_90"],
         "likely_impurity_phases": syn["likely_impurity_phases"],
         "evidence_grade": syn["evidence_grade"],
-        "flags": syn["flags"] + ([] if known else ["NEVER_SYNTHESISED"]),
+        "flags": _with_screening_flags(
+            "synthesizable", syn["flags"] + ([] if known else ["NEVER_SYNTHESISED"]), shortlist_row
+        ),
     }
 
     # Queue class (rules R5 to R7 in the guide)
@@ -447,7 +465,16 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "synthesizable": synthesizable,
         "analog_family": dev["family"],
         "analog_records": dev["records"],
+        "known_mitigations": dev["known_mitigations"],
     }
+
+
+def _with_screening_flags(axis: str, flags: List[str], row: Dict[str, Any]) -> List[str]:
+    """Axis flags plus the funnel's screening flags that belong to this axis, without repeats."""
+    from .methodology_checks import FLAG_AXIS
+
+    extra = [fl for fl in row.get("screening_flags", []) if FLAG_AXIS[fl] == axis]
+    return list(dict.fromkeys(flags + extra))
 
 
 _CLASS_ORDER = {"CALCULATE_FIRST": 0, "CALCULATE_NEXT": 1, "PARK": 2}
@@ -461,18 +488,9 @@ def build_scorecards(summary: Dict[str, Any]) -> List[Dict[str, Any]]:
     return cards
 
 
-def summary_digest(path: Path = SUMMARY_JSON) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def render_scorecards_markdown(cards: List[Dict[str, Any]], digest: str) -> str:
+def render_scorecards_markdown(cards: List[Dict[str, Any]]) -> str:
+    """Markdown table of the cards (used in the generated README block)."""
     lines = [
-        "# Material scorecards (generated)",
-        "",
-        "Generated by `python -m failsmart_matengine.failure_evidence scorecards` from",
-        f"`outputs/live_mp_discovery_summary.json` (sha256 `{digest[:16]}`). Do not edit by hand.",
-        "Rules and tiers: `docs/MATERIAL_EVALUATION_RULES.md`.",
-        "",
         "| Class | ID | Formula | Layer | Gap (eV) | P(window) | Made before | Hull (meV) | Critical | Recipes | Impurity rate (90%) | Analog best / limit (%) | Flags |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
@@ -499,23 +517,6 @@ def render_scorecards_markdown(cards: List[Dict[str, Any]], digest: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_scorecards() -> Dict[str, Any]:
-    summary = json.loads(SUMMARY_JSON.read_text(encoding="utf-8"))
-    digest = summary_digest()
-    cards = build_scorecards(summary)
-    payload = {
-        "generated_from": "outputs/live_mp_discovery_summary.json",
-        "summary_sha256": digest,
-        "rules": RULES,
-        "tiers": list(TIERS),
-        "class_counts": {k: sum(1 for c in cards if c["queue_class"] == k) for k in _CLASS_ORDER},
-        "scorecards": cards,
-    }
-    SCORECARDS_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    SCORECARDS_MD.write_text(render_scorecards_markdown(cards, digest), encoding="utf-8")
-    return payload
-
-
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     cmd = args[0] if args else "scorecards"
@@ -525,9 +526,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(json.dumps(res, indent=2))
         return 0
     if cmd == "scorecards":
-        payload = write_scorecards()
-        print(json.dumps(payload["class_counts"], indent=2))
-        print(f"Wrote {SCORECARDS_JSON.relative_to(_REPO_ROOT)} and {SCORECARDS_MD.relative_to(_REPO_ROOT)}")
+        cards = json.loads(SUMMARY_JSON.read_text(encoding="utf-8"))["scorecards"]
+        print(json.dumps({k: sum(1 for c in cards if c["queue_class"] == k) for k in _CLASS_ORDER}, indent=2))
+        print(render_scorecards_markdown(cards))
         return 0
     print(__doc__)
     return 2

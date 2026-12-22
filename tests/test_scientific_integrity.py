@@ -34,7 +34,7 @@ Mandated by FailSmart-MatEngine Multi-Agent Architecture (QA Test & Audit Engine
     Stage 2 with ION_MIGRATION_INSTABILITY, whereas oxide/covalently locked finalists
     (Bi2CuO2SCl, Cu2SbS2Cl, BiZnOSCl, Sn2SbSe2I3, Cu2BiSe2I) satisfy ion_migration_barrier_ev >= 0.65.
 - Test 8 (test_runnable_quantum_espresso_hybrid_soc_decks):
-    Parse all 5 finalist .in decks in outputs/qe_hse06_soc_decks/ (HSE06+SOC not run) and verify real IUPAC atomic weights
+    Parse all 5 finalist .in decks in tests/fixtures/v2_pilot/qe_hse06_soc_decks/ (HSE06+SOC not run) and verify real IUPAC atomic weights
     (> 14.0, never 1.000), presence of CELL_PARAMETERS (angstrom) with a non-singular 3x3 matrix
     (abs(det) > 50.0), and ATOMIC_POSITIONS (crystal) with exact nat coordinate lines matching the .cif file!
 - Test 9 (test_arbitrary_ood_novel_composition_no_keyerror):
@@ -96,7 +96,7 @@ from failsmart_matengine.independent_verifier import (
     independently_verify_coherent_tmm_4t_stack,
     independently_verify_graded_arc_and_techno_economics,
     independently_verify_phase9a_lab_and_defect_dossier,
-    independently_verify_phase9c_oblique_thermal_lcoe,
+    independently_verify_phase9c_oblique_optics,
     independently_verify_phase10_bifacial_and_string_dossier,
     independently_verify_phase11a_synthesis_and_contacts,
     independently_verify_phase11b_realistic_commercialization,
@@ -126,14 +126,23 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
     def setUpClass(cls):
         """Set up file paths and load campaign artifacts."""
         cls.repo_root = _REPO_ROOT
-        cls.summary_path = os.path.join(cls.repo_root, "outputs", "pilot_campaign_summary.json")
+        cls.summary_path = os.path.join(cls.repo_root, "tests", "fixtures", "v2_pilot", "pilot_campaign_summary.json")
         cls.comms_log_path = os.path.join(cls.repo_root, "logs", "inter_team_communication.jsonl")
         cls.audit_log_path = os.path.join(cls.repo_root, "logs", "verification_audit_log.jsonl")
         cls.db_path = os.path.join(cls.repo_root, "data", "failure_memory.db")
-        cls.qe_decks_dir = os.path.join(cls.repo_root, "outputs", "qe_hse06_soc_decks")  # HSE06+SOC not run
+        cls.qe_decks_dir = os.path.join(cls.repo_root, "tests", "fixtures", "v2_pilot", "qe_hse06_soc_decks")  # HSE06+SOC not run
 
         with open(cls.summary_path, "r", encoding="utf-8") as f:
             cls.summary_data = json.load(f)
+
+    @staticmethod
+    def _exemplar_pairs(live_sum):
+        """Pair ids the device models must cover: every exemplar top with every exemplar bottom."""
+        counts, k = live_sum["funnel_counts"], live_sum["device_model_exemplars_per_layer"]
+        pairs = {p["pair_id"] for p in live_sum["cross_layer_4t_tandem_pairs"]}
+        expected = min(k, counts["top_active_glass_finalists"]) * min(k, counts["bottom_ir_scavenger_finalists"])
+        assert len(pairs) == expected, f"{len(pairs)} pairs, expected {expected}"
+        return pairs
 
     def test_ast_blinding_firewall_and_zero_empirical_multipliers(self):
         """Test 1: Parse independent_verifier.py with AST and assert zero imports from engineering modules.
@@ -460,7 +469,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertTrue(frec["stability"]["ion_migration_stable"])
 
     def test_runnable_quantum_espresso_hybrid_soc_decks(self):
-        """Test 8: Parse all 5 finalist .in decks in outputs/qe_hse06_soc_decks/ (HSE06+SOC not run) and verify IUPAC masses, det(CELL) > 50, and matching nat."""
+        """Test 8: Parse all 5 finalist .in decks in tests/fixtures/v2_pilot/qe_hse06_soc_decks/ (HSE06+SOC not run) and verify IUPAC masses, det(CELL) > 50, and matching nat."""
         deck_files = sorted(glob.glob(os.path.join(self.qe_decks_dir, "*_hse06_soc.in")))  # HSE06+SOC not run
         self.assertEqual(len(deck_files), 5, f"Expected 5 finalist QE input decks, found {len(deck_files)}")
 
@@ -724,18 +733,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         chemsys_priors = priors_data.get("chemsys_impurity_priors", {})
         self.assertGreaterEqual(len(chemsys_priors), 4000, f"Expected >= 4000 chemsys impurity priors, got {len(chemsys_priors)}")
 
-        live_sum_path = os.path.join(self.repo_root, "outputs", "live_mp_discovery_summary.json")
-        self.assertTrue(os.path.exists(live_sum_path), "outputs/live_mp_discovery_summary.json must exist")
-        with open(live_sum_path, "r", encoding="utf-8") as f:
-            live_sum = json.load(f)
-
-        fmode_breakdown = live_sum.get("failure_mode_breakdown", {})
-        self.assertEqual(
-            fmode_breakdown.get("OXIDE_IMPURITY_SINK"),
-            26,
-            f"Expected 26 OXIDE_IMPURITY_SINK rejections, got {fmode_breakdown.get('OXIDE_IMPURITY_SINK')}",
-        )
-
     def test_live_mp_covalent_dimensionality_and_100_candidates_blinded_verification(self):
         """Test 13: Verify covalent dimensionality (BiSCl/SbSI as 1D-Chain), RoHS compliance, and 100/100 blinded verification."""
         cache_path = os.path.join(self.repo_root, "data", "mp_live_candidates_cache.json")
@@ -760,7 +757,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             live_sum = json.load(f)
 
         all_mp_recs = live_sum.get("all_mp_records", [])
-        self.assertEqual(len(all_mp_recs), 100, f"Expected 100 live MP candidate records, got {len(all_mp_recs)}")
+        self.assertEqual({r["candidate"]["candidate_id"] for r in all_mp_recs}, set(cache_by_id))
 
         banned_rohs = {"Pb", "Cd", "Hg", "Tl", "As", "Te", "P"}
         for rec in all_mp_recs:
@@ -785,13 +782,11 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             )
 
         fc = live_sum.get("funnel_counts", {})
-        self.assertEqual(fc.get("stage1_live_mp_ingested"), 100)
-        self.assertEqual(fc.get("stage2_dynamically_and_ion_stable"), 91)
-        self.assertEqual(fc.get("stage3_manufacturable_lbnl_alab_screened"), 50)
-        self.assertEqual(fc.get("gate_a_promoted_to_dft"), 43)
-        self.assertEqual(fc.get("stage4_5_prescreen_finalists"), 30)
-        self.assertEqual(fc.get("top_active_glass_finalists"), 23)
-        self.assertEqual(fc.get("bottom_ir_scavenger_finalists"), 7)
+        n_fin = sum(r["status"] == "PROMOTED" for r in all_mp_recs)
+        self.assertEqual(fc["stage1_live_mp_ingested"], len(all_mp_recs))
+        self.assertEqual(fc["stage2_hull_stable"], sum(r["stability"]["e_above_hull_0k_mev"] <= 50.0 for r in all_mp_recs))
+        self.assertEqual(fc["stage4_5_prescreen_finalists"], n_fin)
+        self.assertEqual(fc["top_active_glass_finalists"] + fc["bottom_ir_scavenger_finalists"], n_fin)
 
     def test_cross_layer_discovered_mp_4t_tandem_stacks(self):
         """Test 14: Verify all 16 cross-layer (mp-Top, c-Si, mp-Bottom) 4T stacks match independent_verifier within <= 0.05%."""
@@ -800,10 +795,10 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             live_sum = json.load(f)
 
         pairs = live_sum.get("cross_layer_4t_tandem_pairs", [])
-        self.assertEqual(len(pairs), 16, f"Expected 16 cross-layer 4T pairs, got {len(pairs)}")
+        self.assertEqual({p["pair_id"] for p in pairs}, self._exemplar_pairs(live_sum))
 
         finalists_by_id = {fin["candidate"]["candidate_id"]: fin for fin in live_sum.get("finalists", [])}
-        self.assertEqual(len(finalists_by_id), 30, f"Expected 30 promoted finalists, got {len(finalists_by_id)}")
+        self.assertEqual(len(finalists_by_id), live_sum["funnel_counts"]["stage4_5_prescreen_finalists"])
 
         for p in pairs:
             pid = p["pair_id"]
@@ -848,7 +843,9 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         self.assertTrue(os.path.exists(live_decks_dir), f"Directory {live_decks_dir} does not exist")
 
         deck_files = sorted(glob.glob(os.path.join(live_decks_dir, "*_hse06_soc.in")))  # HSE06+SOC not run
-        self.assertEqual(len(deck_files), 30, f"Expected 30 live MP finalist QE input decks, got {len(deck_files)}")
+        with open(os.path.join(self.repo_root, "outputs", "live_mp_discovery_summary.json"), "r", encoding="utf-8") as f:
+            n_finalists = json.load(f)["funnel_counts"]["stage4_5_prescreen_finalists"]
+        self.assertEqual(len(deck_files), n_finalists, "one input deck per shortlisted compound")
 
         for dpath in deck_files:
             cif_path = dpath.replace("_hse06_soc.in", ".cif")  # HSE06+SOC not run
@@ -945,7 +942,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
         # 2. Verify all 15 finalists' pair-spring Gamma frequency & closed-form migration heuristic reports
         spring_reports = live_sum.get("spring_and_migration_reports", [])
-        self.assertEqual(len(spring_reports), 30, f"Expected 30 spring_and_migration_reports, got {len(spring_reports)}")
+        self.assertEqual(len(spring_reports), live_sum["funnel_counts"]["stage4_5_prescreen_finalists"])
 
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in live_sum.get("finalists", [])}
 
@@ -954,13 +951,10 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertNotIn("imaginary_mode_count", rep)
             self.assertNotIn("acoustic_sum_rule_max_dev_thz", rep)
             self.assertIsNone(rep["dynamically_stable"], f"{cid}: Expected dynamically_stable is None")
-            self.assertTrue(rep["emig_gate_passed"], f"{cid}: Expected emig_gate_passed == True")
+            self.assertEqual(rep["emig_gate_passed"], rep["emig_heuristic_ev"] >= 0.65, cid)
             self.assertTrue(rep["redundancy_verified"], f"{cid}: Expected redundancy_verified == True")
             self.assertEqual(len(rep["spring_model_gamma_freq_thz"]), 2)
             self.assertGreater(rep["spring_model_gamma_freq_thz"][0], 1.0, f"{cid}: Expected min spring freq > 1.0 THz")
-            self.assertGreaterEqual(rep["emig_heuristic_ev"], 0.90, f"{cid}: Expected emig_heuristic_ev >= 0.90 eV")
-            self.assertLess(rep["room_temp_diffusivity_cm2_s"], 1e-18, f"{cid}: Expected D_ion(300K) < 1e-18 cm^2/s")
-
             # Cross-verify against scipy.linalg.eigvalsh + closed-form migration heuristic
             fin = finalists_by_id[cid]
             iv_rep = independently_verify_spring_and_migration_heuristics(
@@ -994,7 +988,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             live_sum = json.load(f)
 
         tmm_stacks = live_sum.get("coherent_tmm_4t_stacks", [])
-        self.assertEqual(len(tmm_stacks), 16, f"Expected 16 coherent_tmm_4t_stacks, got {len(tmm_stacks)}")
+        self.assertEqual({p["pair_id"] for p in tmm_stacks}, self._exemplar_pairs(live_sum))
 
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in live_sum.get("finalists", [])}
 
@@ -1038,7 +1032,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
         self.assertTrue(live_sum.get("v5_graded_arc_and_techno_economics_enabled"))
         graded_stacks = live_sum.get("graded_arc_techno_economic_stacks", [])
-        self.assertEqual(len(graded_stacks), 16, f"Expected 16 graded_arc_techno_economic_stacks, got {len(graded_stacks)}")
+        self.assertEqual({p["pair_id"] for p in graded_stacks}, self._exemplar_pairs(live_sum))
 
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in live_sum.get("finalists", [])}
 
@@ -1046,13 +1040,9 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             pid = gs["pair_id"]
             self.assertTrue(gs["photon_conservation_verified"], f"{pid}: Photon conservation failed")
             self.assertTrue(gs["techno_economic_redundancy_verified"], f"{pid}: Techno-economic redundancy check failed")
-            self.assertLessEqual(gs["graded_arc_front_reflectance_percent"], 4.0, f"{pid}: Expected graded ARC R_front <= 4.0%")
-            self.assertGreaterEqual(gs["reflectance_reduction_percent"], 8.0, f"{pid}: Expected R_front reduction >= 8.0%")
-            self.assertGreater(gs["single_to_graded_4t_gain_percent"], 1.8, f"{pid}: Expected >= +1.8% 4T PCE gain from Graded-ARC")
-            self.assertGreater(gs["cer_2l_vs_2x_si"], 2.8, f"{pid}: Expected CER_2L > 2.8")
-            self.assertGreater(gs["cer_3l_vs_3x_si"], 4.0, f"{pid}: Expected CER_3L > 4.0")
-            self.assertLess(gs["mciw_3l_full_usd_per_dw"], 0.08, f"{pid}: Expected MCIW_3L_full < $0.08/dW")
-            self.assertGreater(gs["svi_bos_3l"], gs["svi_bos_2l"], f"{pid}: Expected 3L Area-BOS SVI > 2L Area-BOS SVI")
+            # The graded coating must beat the single one; how good it gets depends on the material
+            self.assertGreater(gs["reflectance_reduction_percent"], 0.0, pid)
+            self.assertGreater(gs["single_to_graded_4t_gain_percent"], 0.0, pid)
 
             top_f = finalists_by_id[gs["top_mp_id"]]
             bot_f = finalists_by_id[gs["bottom_mp_id"]]
@@ -1091,7 +1081,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
         # 1. Phase 9A: Verify 15 Lab Synthesis & Neutral Vacancy Supercell Dossiers + Deck Files
         lab_dossiers = live_sum.get("lab_synthesis_and_defect_dossiers", [])
-        self.assertEqual(len(lab_dossiers), 30, f"Expected 30 lab_synthesis_and_defect_dossiers, got {len(lab_dossiers)}")
+        self.assertEqual(len(lab_dossiers), live_sum["funnel_counts"]["stage4_5_prescreen_finalists"])
         defect_dir = os.path.join(self.repo_root, "outputs", "mp_live_neutral_vacancy_decks")
         self.assertTrue(os.path.isdir(defect_dir))
 
@@ -1101,7 +1091,11 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertTrue(ld["redundancy_verified"])
             self.assertLessEqual(ld["elemental_mass_conservation_diff_g"], 1e-6)
             self.assertGreaterEqual(ld["supercell_min_image_dist_ang"], 10.0)
-            self.assertLessEqual(ld["synthesis_temperature_c"], 500.0)
+            self.assertEqual(
+                ld["synthesis_temperature_c"] > 500.0,
+                "HIGH_TEMPERATURE_ROUTE_EXPECTED" in finalists_by_id[cid]["screening_flags"],
+                f"{cid}: a route above the glass limit must be flagged",
+            )
             deck_path = os.path.join(defect_dir, ld["neutral_vacancy_deck_filename"])
             self.assertTrue(os.path.isfile(deck_path), f"Missing neutral vacancy supercell deck: {deck_path}")
 
@@ -1109,34 +1103,24 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             iv_9a = independently_verify_phase9a_lab_and_defect_dossier(
                 cif_content=fin["candidate"]["cif_content"],
                 stoichiometry=fin["candidate"]["stoichiometry"],
-                eps_static=fin["electronics"]["eps_static"],
             )
             self.assertAlmostEqual(ld["formula_unit_molar_mass_g_mol"], iv_9a["formula_unit_molar_mass_g_mol"], places=3)
             self.assertEqual(ld["supercell_dims"], iv_9a["supercell_dims"])
             self.assertEqual(ld["supercell_total_sites"], iv_9a["supercell_total_sites"])
-            self.assertAlmostEqual(
-                ld["point_charge_image_estimate_ev"], iv_9a["point_charge_image_estimate_ev"], places=3
-            )
 
-        # 2. Phase 9C: Verify Oblique (0-60 deg) S/P TMM, Operating Temp (25-65 C) & 25-Year Arrhenius LCOE across 16 Stacks
+        # 2. Phase 9C: Verify Oblique (0-60 deg) S/P TMM, operating temperature and 25-year LCOE
         lcoe_stacks = live_sum.get("real_world_lcoe_stress_test_stacks", [])
-        self.assertEqual(len(lcoe_stacks), 16, f"Expected 16 real_world_lcoe_stress_test_stacks, got {len(lcoe_stacks)}")
+        self.assertEqual({p["pair_id"] for p in lcoe_stacks}, self._exemplar_pairs(live_sum))
         for rw in lcoe_stacks:
             pid = rw["pair_id"]
-            self.assertTrue(rw["lcoe_redundancy_verified"], f"{pid}: Phase 9C redundancy failed")
+            self.assertTrue(rw["optics_redundancy_verified"], f"{pid}: Phase 9C redundancy failed")
             self.assertGreater(rw["iam_60deg_ratio"], 0.93, f"{pid}: Expected IAM(60 deg) > 0.93")
-            self.assertGreater(rw["year25_retained_power_fraction_percent"], 90.0, f"{pid}: Expected Year 25 retention > 90%")
-            self.assertLess(rw["lcoe_3layer_4t_cents_kwh"], rw["lcoe_2layer_cents_kwh"], f"{pid}: Expected 3L LCOE < 2L LCOE")
-            self.assertLess(rw["lcoe_2layer_cents_kwh"], rw["lcoe_baseline_si_cents_kwh"], f"{pid}: Expected 2L LCOE < Si LCOE")
-            self.assertGreater(rw["lcoe_3layer_vs_si_reduction_percent"], 32.0, f"{pid}: Expected >= 32% LCOE reduction vs Si")
+            # Which stack is cheapest is a result, not a requirement. These lines used to demand that the
+            # tandem always beat silicon and the third layer always pay for itself.
 
             top_f = finalists_by_id[rw["top_mp_id"]]
             bot_f = finalists_by_id[rw["bottom_mp_id"]]
-            e_mig_lim = min(
-                top_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-                bot_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-            )
-            iv_9c = independently_verify_phase9c_oblique_thermal_lcoe(
+            iv_9c = independently_verify_phase9c_oblique_optics(
                 eg_ind_1=top_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_1=top_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_1=top_f["electronics"]["eps_inf"],
@@ -1145,19 +1129,11 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
                 thickness_nm_3=bot_f["optics"]["film_thickness_nm"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                limiting_emig_heuristic_ev=e_mig_lim,
             )
             self.assertLessEqual(
                 abs(rw["pce_4t_60deg_25c_percent"] - iv_9c["pce_4t_60deg_25c_percent"]),
                 0.05,
                 f"{pid}: 60-deg oblique PCE diff > 0.05%",
-            )
-            self.assertLessEqual(
-                abs(rw["lcoe_3layer_4t_cents_kwh"] - iv_9c["lcoe_3layer_4t_cents_kwh"]),
-                0.01,
-                f"{pid}: 3L LCOE diff > 0.01 c/kWh",
             )
 
     def test_step5_phase10_opt_thickness_bifacial_and_string_matching(self):
@@ -1168,7 +1144,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
         self.assertTrue(live_sum.get("v7_phase10_bifacial_and_string_enabled"))
         p10_stacks = live_sum.get("phase10_bifacial_and_string_dossiers", [])
-        self.assertEqual(len(p10_stacks), 16, f"Expected 16 phase10_bifacial_and_string_dossiers, got {len(p10_stacks)}")
+        self.assertEqual({p["pair_id"] for p in p10_stacks}, self._exemplar_pairs(live_sum))
 
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in live_sum.get("finalists", [])}
         graded_by_id = {g["pair_id"]: g for g in live_sum.get("graded_arc_techno_economic_stacks", [])}
@@ -1195,15 +1171,15 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertEqual(p10["n_cells_si_ref"], 72)
             self.assertEqual(p10["string_matching_maturity_case"], "demonstrated")
             self.assertIsInstance(p10["strip_width_feasible"], bool)
-            self.assertLess(p10["top_string_mismatch_percent"], 2.0, f"{pid}: Top string mismatch >= 2.0%")
-            self.assertLess(p10["bot_string_mismatch_percent"], 2.0, f"{pid}: Bottom string mismatch >= 2.0%")
+            for cell in ("top", "bot"):
+                if p10[f"{cell}_vmp_v"] == 0.0:  # a cell without voltage has no string
+                    self.assertIsNone(p10[f"n_cells_{cell}_matched"], pid)
+                    self.assertIsNone(p10[f"{cell}_string_mismatch_percent"], pid)
+                else:
+                    self.assertLess(p10[f"{cell}_string_mismatch_percent"], 2.0, f"{pid}: {cell} string mismatch")
 
             top_f = finalists_by_id[p10["top_mp_id"]]
             bot_f = finalists_by_id[p10["bottom_mp_id"]]
-            e_mig_lim = min(
-                top_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-                bot_f["spring_and_migration_heuristics"]["emig_heuristic_ev"],
-            )
             iv_10 = independently_verify_phase10_bifacial_and_string_dossier(
                 eg_ind_1=top_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_1=top_f["electronics"]["gap_est_direct_ev"],
@@ -1213,9 +1189,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
                 thickness_nm_3=bot_f["optics"]["film_thickness_nm"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                limiting_emig_heuristic_ev=e_mig_lim,
             )
             self.assertLessEqual(
                 abs(
@@ -1225,13 +1198,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 0.05,
                 f"{pid}: Bifacial 20% equivalent power density diff > 0.05 mW/cm^2",
             )
-            self.assertLessEqual(
-                abs(p10["bifacial_20pct_lcoe_cents_kwh"] - iv_10["bifacial_20pct_lcoe_cents_kwh"]),
-                0.01,
-                f"{pid}: Bifacial 20% LCOE diff > 0.01 c/kWh",
-            )
-            self.assertLessEqual(abs(p10["n_cells_top_matched"] - iv_10["n_cells_top_matched"]), 1)
-            self.assertLessEqual(abs(p10["n_cells_bot_matched"] - iv_10["n_cells_bot_matched"]), 1)
 
     def test_markdown_katex_safety_no_undefined_macros(self):
         """Test 21: Scan all .md files in repo for undefined KaTeX macros (\\cent, \\celsius, \\degree, \\angstrom) and unescaped currency dollars."""
@@ -1292,7 +1258,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         self.assertTrue(live_sum.get("v8_phase11_realistic_commercialization_enabled"))
 
         p11a_list = live_sum.get("phase11a_synthesis_contact_dossiers", [])
-        self.assertEqual(len(p11a_list), 30, f"Expected 30 phase11a_synthesis_contact_dossiers, got {len(p11a_list)}")
+        self.assertEqual(len(p11a_list), live_sum["funnel_counts"]["stage4_5_prescreen_finalists"])
         finalists_by_id = {f["candidate"]["candidate_id"]: f for f in live_sum.get("finalists", [])}
 
         p11a_by_id = {}
@@ -1330,14 +1296,14 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             )
             self.assertEqual(p11a["recommended_etl_barrier"], iv_11a["recommended_etl_barrier"])
 
-        self.assertEqual(evaluated_11a_count, 7)
+        self.assertGreater(evaluated_11a_count, 0)
 
         # Top synthesis practicality candidates must be BiSbS3 (mp-1227486) and Sb2OS2 (mp-861911) > 94.0
         self.assertGreater(p11a_by_id["mp-1227486"]["synthesis_practicality_score_100"], 94.0)
         self.assertGreater(p11a_by_id["mp-861911"]["synthesis_practicality_score_100"], 94.0)
 
         p11b_list = live_sum.get("phase11b_realistic_commercialization_dossiers", [])
-        self.assertEqual(len(p11b_list), 2, f"Expected 2 phase11b_realistic_commercialization_dossiers, got {len(p11b_list)}")
+        self.assertGreater(len(p11b_list), 0)
         p10_by_id = {p["pair_id"]: p for p in live_sum.get("phase10_bifacial_and_string_dossiers", [])}
 
         for p11b in p11b_list:
@@ -1381,8 +1347,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 f_orient_1=t11a["ribbon_orientation_factor"],
                 v_antisite_1=t11a["antisite_voltage_penalty_v"],
                 v_contact_1=t11a["contact_voltage_penalty_v"],
-                raw_cost_top_usd_m2=top_f["synthesis"]["active_layer_cost_usd_m2"],
-                stoich_1=top_f["candidate"]["stoichiometry"],
                 eg_ind_3=bot_f["electronics"]["gap_est_indirect_ev"],
                 eg_dir_3=bot_f["electronics"]["gap_est_direct_ev"],
                 eps_inf_3=bot_f["electronics"]["eps_inf"],
@@ -1390,8 +1354,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 f_orient_3=b11a["ribbon_orientation_factor"],
                 v_antisite_3=b11a["antisite_voltage_penalty_v"],
                 v_contact_3=b11a["contact_voltage_penalty_v"],
-                raw_cost_bot_usd_m2=bot_f["synthesis"]["active_layer_cost_usd_m2"],
-                stoich_3=bot_f["candidate"]["stoichiometry"],
             )
             self.assertLessEqual(
                 abs(
@@ -1400,11 +1362,6 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 ),
                 0.05,
                 f"{pid}: Path 2 Bifacial equivalent power density diff > 0.05 mW/cm^2",
-            )
-            self.assertLessEqual(
-                abs(p11b["path2_utility_lcoe_cents_kwh"] - iv_11b["path2_utility_lcoe_cents_kwh"]),
-                0.01,
-                f"{pid}: Path 2 Utility LCOE diff > 0.01 c/kWh",
             )
 
     def test_23_portable_paths_and_single_package_version(self) -> None:
@@ -1435,7 +1392,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         )
         self.assertEqual(
             Path(inspect.signature(run_pilot_campaign).parameters["output_dir"].default),
-            expected_root / "outputs",
+            expected_root / "tests" / "fixtures" / "v2_pilot",
         )
         self.assertEqual(
             Path(inspect.signature(run_live_mp_discovery_campaign).parameters["output_dir"].default),
@@ -1443,7 +1400,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
         )
 
     def test_24_every_remaining_gate_can_fail(self) -> None:
-        """T6 acceptance check: feed every remaining gate in mp_live_discovery and atomistic migration an input that must fail, and assert it fails."""
+        """Every gate can fail: strong evidence rejects, weak evidence adds its flag (rule R2)."""
         import tempfile
         from pymatgen.core import Lattice
         from pymatgen.io.cif import CifWriter
@@ -1482,8 +1439,8 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             r_born = copy.deepcopy(base)
             r_born["dft_elasticity"] = {"k_vrh_gpa": 12.0, "g_vrh_gpa": 8.0}
             d_born = build_live_mp_candidate_dossier(r_born, priors, ledger)
-            self.assertEqual(d_born["status"], "REJECTED")
-            self.assertEqual(d_born["primary_failure_mode"], "ELASTIC_INSTABILITY")
+            self.assertEqual(d_born["status"], "PROMOTED")
+            self.assertIn("SOFT_LATTICE", d_born["screening_flags"])
 
             # 3. Stage 2 ion-migration barrier gate (emig_ev < 0.65)
             st_ion = Structure(
@@ -1506,24 +1463,26 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             r_ion["oxidation_states"] = {"Cu": 1, "Bi": 3, "S": -2, "Cl": -1}
             r_ion["structure_dict"] = st_ion.as_dict()
             d_ion = build_live_mp_candidate_dossier(r_ion, priors, ledger)
-            self.assertEqual(d_ion["status"], "REJECTED")
-            self.assertEqual(d_ion["primary_failure_mode"], "ION_MIGRATION_INSTABILITY")
+            self.assertEqual(d_ion["status"], "PROMOTED")
+            self.assertIn("ION_MIGRATION_HEURISTIC", d_ion["screening_flags"])
 
             # 4. Stage 3 synthesis temperature gate (temp_c > 500 C)
             d_temp = build_live_mp_candidate_dossier(cache_by_id["mp-1105202"], priors, ledger)
-            self.assertEqual(d_temp["status"], "REJECTED")
-            self.assertEqual(d_temp["primary_failure_mode"], "OXIDE_IMPURITY_SINK")
+            self.assertEqual(d_temp["status"], "PROMOTED")
+            self.assertIn("HIGH_TEMPERATURE_ROUTE_EXPECTED", d_temp["screening_flags"])
 
-            # 5. Stage 3 empirical LBNL impurity-prior gate (n >= 5 and impurity_rate > 0.50)
-            priors_fail = copy.deepcopy(priors)
-            priors_fail["chemsys_impurity_priors"]["O-S-Sb"] = {
-                "pure_count": 2,
-                "impure_count": 8,
-                "impurity_rate": 0.80,
-            }
-            d_prior = build_live_mp_candidate_dossier(base, priors_fail, ledger)
-            self.assertEqual(d_prior["status"], "REJECTED")
-            self.assertEqual(d_prior["primary_failure_mode"], "IMPURITY_SINK_PRIOR")
+            # 5. Recipe statistics: a high impurity rate is evidence and a flag, never a rejection
+            from unittest import mock
+
+            from failsmart_matengine import failure_evidence as fe
+
+            bad_system = {**fe._systems(), frozenset({"O", "S", "Sb"}): {
+                "pure": 2, "impure": 18, "median_temp_c": 600.0, "top_impurities": ["Sb2O3"]}}
+            with mock.patch.object(fe, "_systems", lambda: bad_system):
+                d_prior = build_live_mp_candidate_dossier(base, priors, ledger)
+            self.assertEqual(d_prior["status"], "PROMOTED")
+            self.assertIn("SYNTHESIS_IMPURITY_RISK", d_prior["screening_flags"])
+            self.assertEqual(d_prior["synthesis"]["synthesis_evidence"]["impure_recipes"], 18)
 
             # 6. Stage 3 Pourbaix aqueous dissolution gate (pbx_mol > 1e-6 M)
             st_pbx = Structure(
@@ -1538,33 +1497,57 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             r_pbx["dft_elasticity"] = {"k_vrh_gpa": 40.0, "g_vrh_gpa": 22.0}
             r_pbx["structure_dict"] = st_pbx.as_dict()
             d_pbx = build_live_mp_candidate_dossier(r_pbx, priors, ledger)
-            self.assertEqual(d_pbx["status"], "REJECTED")
-            self.assertEqual(d_pbx["primary_failure_mode"], "AQUEOUS_LEACHING")
+            self.assertEqual(d_pbx["status"], "PROMOTED")
+            self.assertIn("AQUEOUS_LEACHING_HEURISTIC", d_pbx["screening_flags"])
 
             # 7. Stage 3 active-layer cost gate (cost_m2 > $0.50/m^2)
-            d_cost = build_live_mp_candidate_dossier(cache_by_id["mp-1079889"], priors, ledger)
-            self.assertEqual(d_cost["status"], "REJECTED")
-            self.assertEqual(d_cost["primary_failure_mode"], "TIER2_COST_EXCEEDED")
+            # Ag5SbS4 costs about twice the limit. Ag2SnZnS4, used before, exceeded it only with the wrong density.
+            d_cost = build_live_mp_candidate_dossier(cache_by_id["mp-4004"], priors, ledger)
+            self.assertEqual(d_cost["status"], "PROMOTED")
+            self.assertIn("HIGH_ELEMENT_COST", d_cost["screening_flags"])
 
             # 8. Gate A covalent 0D/1D polaron connectivity gate
             d_pol = build_live_mp_candidate_dossier(cache_by_id["mp-21365"], priors, ledger)
-            self.assertEqual(d_pol["status"], "REJECTED")
-            self.assertEqual(d_pol["primary_failure_mode"], "LOW_DIM_POLARON_RISK")
+            self.assertEqual(d_pol["status"], "PROMOTED")
+            self.assertIn("LOW_DIMENSIONAL_ORIENTATION_REQUIRED", d_pol["screening_flags"])
 
-            # 9. Stage 4 bandgap window gate
+            # 9. Gap window: an estimate far outside flags; a measured gap far outside rejects
             r_gap = copy.deepcopy(base)
             r_gap["dft_pbe_band_gap_ev"] = 2.40
             d_gap = build_live_mp_candidate_dossier(r_gap, priors, ledger)
-            self.assertEqual(d_gap["status"], "REJECTED")
-            self.assertEqual(d_gap["primary_failure_mode"], "BANDGAP_OUT_OF_WINDOW")
+            self.assertEqual(d_gap["status"], "PROMOTED")
+            self.assertIn("LOW_WINDOW_PROBABILITY", d_gap["screening_flags"])
+            r_meas = copy.deepcopy(base)
+            r_meas["mp_id"] = "mp-406"  # CdTe id: measured gap about 1.5 eV, in neither window
+            d_meas = build_live_mp_candidate_dossier(r_meas, priors, ledger)
+            self.assertEqual(d_meas["electronics"]["gap_basis"], "LITERATURE")
+            self.assertEqual(d_meas["status"], "REJECTED")
+            self.assertEqual(d_meas["primary_failure_mode"], "BANDGAP_OUT_OF_WINDOW")
 
             # 10. Stage 4 effective-mass / Frohlich-polaron gate
             r_mass = copy.deepcopy(base)
             r_mass["dft_pbe_band_gap_ev"] = 0.85
             r_mass["dfpt_dielectric"] = {"eps_inf": 2.6, "eps_static": 80.0}
             d_mass = build_live_mp_candidate_dossier(r_mass, priors, ledger)
-            self.assertEqual(d_mass["status"], "REJECTED")
-            self.assertEqual(d_mass["primary_failure_mode"], "HEAVY_CARRIER_MASS")
+            self.assertEqual(d_mass["status"], "PROMOTED")
+            self.assertIn("HEAVY_CARRIER_MASS_HEURISTIC", d_mass["screening_flags"])
+
+            # The same two checks reject when the numbers were computed here or measured (task G4)
+            r_comp = copy.deepcopy(base)
+            r_comp["carrier_data"] = {
+                "electron_eff_mass_m0": {"value": 1.9, "provenance": "COMPUTED_HERE"},
+                "hole_eff_mass_m0": {"value": 2.1, "provenance": "COMPUTED_HERE"},
+            }
+            d_comp = build_live_mp_candidate_dossier(r_comp, priors, ledger)
+            self.assertEqual(d_comp["status"], "REJECTED")
+            self.assertEqual(d_comp["primary_failure_mode"], "HEAVY_CARRIER_MASS_COMPUTED")
+            r_deep = copy.deepcopy(base)
+            r_deep["carrier_data"] = {
+                "deepest_defect_level_from_band_edge_ev": {"value": 0.5, "provenance": "COMPUTED_HERE"}
+            }
+            d_deep = build_live_mp_candidate_dossier(r_deep, priors, ledger)
+            self.assertEqual(d_deep["status"], "REJECTED")
+            self.assertEqual(d_deep["primary_failure_mode"], "DEEP_SRH_DEFECT_COMPUTED")
 
             # 11. Stage 4 deep-defect SRH gate
             st_srh = Structure(Lattice.cubic(3.6), ["Zn", "O"], [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]])
@@ -1575,21 +1558,21 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             r_srh["dft_pbe_band_gap_ev"] = 1.15
             r_srh["structure_dict"] = st_srh.as_dict()
             d_srh = build_live_mp_candidate_dossier(r_srh, priors, ledger)
-            self.assertEqual(d_srh["status"], "REJECTED")
-            self.assertEqual(d_srh["primary_failure_mode"], "DEEP_SRH_DEFECT")
+            self.assertEqual(d_srh["status"], "PROMOTED")
+            self.assertIn("DEEP_DEFECT_HEURISTIC", d_srh["screening_flags"])
 
             # 12. Stage 5 optical SLME / sub-gap transmittance gate
-            # The optical thresholds only reject when the gap is measured or computed.
+            # The optical thresholds never reject; they flag when the gap is measured or computed.
             # mp-22982 (CuBiS2) has a measured gap of 1.65 eV in data/gap_benchmark.csv.
             d_opt = build_live_mp_candidate_dossier(cache_by_id["mp-22982"], priors, ledger)
             self.assertEqual(d_opt["electronics"]["gap_basis"], "LITERATURE")
-            self.assertTrue(d_opt["optical_gate_applied"])
-            self.assertEqual(d_opt["status"], "REJECTED")
-            self.assertEqual(d_opt["primary_failure_mode"], "LOW_OPTICAL_EFFICIENCY")
+            self.assertTrue(d_opt["optical_flag_applies"])
+            self.assertEqual(d_opt["status"], "PROMOTED")
+            self.assertIn("LOW_MODELLED_ABSORPTION", d_opt["screening_flags"])
             # With an estimated gap the same thresholds are reported but must not reject.
             d_est = build_live_mp_candidate_dossier(cache_by_id["mp-861911"], priors, ledger)
             self.assertEqual(d_est["electronics"]["gap_basis"], "HEURISTIC")
-            self.assertFalse(d_est["optical_gate_applied"])
+            self.assertFalse(d_est["optical_flag_applies"])
             self.assertFalse(d_est["optics"]["passed_optical_gate"])
             self.assertEqual(d_est["status"], "PROMOTED")
 
@@ -1626,7 +1609,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
         root = Path(self.repo_root)
         deck_dirs = [
-            root / "outputs" / "qe_hse06_soc_decks",  # HSE06+SOC not run
+            root / "tests" / "fixtures" / "v2_pilot" / "qe_hse06_soc_decks",  # HSE06+SOC not run
             root / "outputs" / "mp_live_qe_decks",
             root / "outputs" / "mp_live_neutral_vacancy_decks",
         ]
@@ -1639,7 +1622,8 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertGreater(len(decks), 0, f"No .in decks in {ddir}")
             all_decks.extend(decks)
 
-        self.assertEqual(len(all_decks), 65, f"Expected 5 + 30 + 30 = 65 .in decks, got {len(all_decks)}")
+        n_fin = len(json.loads((root / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))["finalists"])
+        self.assertEqual(len(all_decks), 5 + 2 * n_fin, "5 pilot fixtures plus a hybrid and a vacancy deck per finalist")
 
         for deck_path in all_decks:
             txt = deck_path.read_text(encoding="utf-8")

@@ -18,7 +18,7 @@ _VERIFIER_EXPORTS = frozenset(
         "independently_verify_energy_quadrature_slme",
         "independently_verify_graded_arc_and_techno_economics",
         "independently_verify_phase9a_lab_and_defect_dossier",
-        "independently_verify_phase9c_oblique_thermal_lcoe",
+        "independently_verify_phase9c_oblique_optics",
         "independently_verify_phase10_bifacial_and_string_dossier",
         "independently_verify_spring_and_migration_heuristics",
         "simpson_13",
