@@ -323,7 +323,8 @@
     "Te": {
      "z_valence": 16.0,
      "ecut_ha": 40.0,
-     "md5": "a76e87ca2e0880c45ac880fb7ef9a6f1"
+     "md5": "a76e87ca2e0880c45ac880fb7ef9a6f1",
+     "unsound": "CdTe test, GitHub run 51038945862: this file moves the total energy by -17.6 Ry against the scalar-relativistic Te file, with the same model core charge, and gives wrong valence bands. Not used."
     },
     "Ti": {
      "z_valence": 12.0,

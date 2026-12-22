@@ -186,3 +186,27 @@ def test_meshes_respect_the_lattice_symmetry():
     assert max(lengths) - min(lengths) < 1e-6
     assert dft.symmetric_mesh(s, (3, 3, 4)) == (4, 4, 4)
     assert dft.symmetric_mesh(dft.standard_primitive(dft.load_structure("mp-23072")), (4, 4, 2)) == (4, 4, 2)
+
+
+def test_unsound_tellurium_file_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="not usable"):
+        dft.prepare(["mp-406"], tmp_path, "pbesol_soc")
+
+
+def test_soc_run_with_another_ground_state_is_ignored(tmp_path, monkeypatch):
+    gaps = {("mp-1218912", "hyb"): 1.5, ("mp-1218912", "nosoc"): 0.7, ("mp-1218912", "soc"): 0.5}
+    _fake(monkeypatch, gaps)
+    fake = dft.parse_pw_output
+
+    def shifted(path):
+        r = fake(path)
+        if r["spin_orbit"]:
+            r["total_energy_ev"] -= 100.0
+        return r
+
+    monkeypatch.setattr(dft, "parse_pw_output", shifted)
+    paths = [tmp_path / f"{e}__{k}.out" for e, k in gaps]
+    for p in paths:
+        p.write_text("", encoding="utf-8")
+    e = dft.collect(paths, tmp_path / "r.json", [e for e, _ in gaps])["results"]["mp-1218912"]
+    assert e["best_gap_ev"] is None and any("may be unsound" in p for p in e["problems"])

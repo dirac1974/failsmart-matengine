@@ -61,8 +61,9 @@ USABLE_LEVEL = "HYBRID_PLUS_SOC_SHIFT"
 SEMILOCAL_LEVEL = "SEMILOCAL_ONLY"
 MIN_CONTROLS_FOR_SIGMA = 3
 _RY_EV = 13.605693
-# Total energies with and without SOC from matching pseudopotentials differed by less than 0.1 Ry per atom
-# in every sound pair run for this kit. CdTe, with a broken file, differed by 6 Ry per atom.
+# Guard against a broken fully relativistic file, which showed up as 6 Ry per atom in CdTe (the Te file).
+# Sound pairs run for this kit stayed below 0.1 Ry per atom. Cd compounds trip the guard too, because the two
+# Cd files differ in model core charge; that is a refusal to check by hand, not proof of a fault.
 MAX_SOC_ENERGY_SHIFT_RY = 0.5
 
 # Numerical settings (ASSUMED defaults; converge them for each material before relying on 0.05 eV).
@@ -204,6 +205,9 @@ def pw_input(
     missing = [e for e in species if e not in table]
     if missing:
         raise ValueError(f"no {pset} pseudopotential for {missing}")
+    for e in species:
+        if "unsound" in table[e]:
+            raise ValueError(f"{pset}/{e}.upf is not usable. {table[e]['unsound']}")
     if level == "hse_nosoc" and calculation != "scf":
         raise ValueError("pw.x cannot run a non-self-consistent hybrid calculation")
     nel = _electrons(struct["sites"], pset)
@@ -523,7 +527,7 @@ def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool) -> Dict
         n_atoms = sum(soc["composition"].values())
         if e_ref is not None and abs(e_soc - e_ref) / _RY_EV / n_atoms > MAX_SOC_ENERGY_SHIFT_RY:
             problems.append(f"PBEsol total energies with and without SOC differ by {abs(e_soc - e_ref) / _RY_EV:.1f} Ry: "
-                            "a fully relativistic pseudopotential is unsound, SOC gap ignored")
+                            "a fully relativistic pseudopotential may be unsound, SOC gap ignored")
             soc = None
     comps = {
         "hybrid_nosoc_ev": hyb and hyb["gap_ev"],
