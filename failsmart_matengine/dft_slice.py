@@ -61,13 +61,16 @@ USABLE_LEVEL = "HYBRID_PLUS_SOC_SHIFT"
 SEMILOCAL_LEVEL = "SEMILOCAL_ONLY"
 MIN_CONTROLS_FOR_SIGMA = 3
 _RY_EV = 13.605693
+# Total energies with and without SOC from matching pseudopotentials differed by less than 0.1 Ry per atom
+# in every sound pair run for this kit. CdTe, with a broken file, differed by 6 Ry per atom.
+MAX_SOC_ENERGY_SHIFT_RY = 0.5
 
 # Numerical settings (ASSUMED defaults; converge them for each material before relying on 0.05 eV).
 SCF_SPACING = 0.25      # 1/angstrom, including 2 pi
 DENSE_SPACING = 0.15
 # Hybrid runs use one mesh for k and for the exchange sum. A coarse exchange mesh is the largest
 # numerical error of the whole kit: see the silicon scan in docs/DFT_RUN_KIT.md.
-HYBRID_SPACING = 0.51
+HYBRID_SPACING = 0.52
 ECUT_MARGIN = 1.0       # multiplies the PseudoDojo "normal" cutoff hint
 
 
@@ -514,6 +517,14 @@ def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool) -> Dict
 
     hyb, soc, nosoc = densest("hybrid_nosoc"), densest("pbesol_soc"), densest("pbesol_nosoc")
     nosoc_same = next((r for r in runs.get("pbesol_nosoc", []) if hyb and r["k_points"] and r["k_points"] == hyb["k_points"]), None)
+    if soc:
+        e_soc, e_ref = (next((r["total_energy_ev"] for r in runs.get(c, []) if r["total_energy_ev"]), None)
+                        for c in ("pbesol_soc", "pbesol_nosoc"))
+        n_atoms = sum(soc["composition"].values())
+        if e_ref is not None and abs(e_soc - e_ref) / _RY_EV / n_atoms > MAX_SOC_ENERGY_SHIFT_RY:
+            problems.append(f"PBEsol total energies with and without SOC differ by {abs(e_soc - e_ref) / _RY_EV:.1f} Ry: "
+                            "a fully relativistic pseudopotential is unsound, SOC gap ignored")
+            soc = None
     comps = {
         "hybrid_nosoc_ev": hyb and hyb["gap_ev"],
         "pbesol_nosoc_same_mesh_ev": nosoc_same and nosoc_same["gap_ev"],

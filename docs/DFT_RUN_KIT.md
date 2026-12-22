@@ -53,7 +53,7 @@ What the best-gap rule uses is the last column, and it hardly depends on the k-m
 | ZnS | 4 x 4 x 4 | 1.368 |
 | ZnS | 6 x 6 x 6 | 1.372 |
 
-So the kit uses one mesh for both, with a spacing of 0.51 per angstrom (4 x 4 x 4 for silicon and ZnS). That costs about 0.01 eV in these two tests.
+So the kit uses one mesh for both, with a spacing of at most 0.52 per angstrom (4 x 4 x 4 for silicon and ZnS). That costs about 0.01 eV in these two tests.
 Lowering the exchange cutoff `ecutfock` from twice `ecutwfc` to `ecutwfc` changed both gaps by less than 0.001 eV and halved the time for ZnS.
 
 The older decks in `outputs/mp_live_qe_decks/` use a mesh of 1 or 2 in every direction. For small cells that is not enough.
