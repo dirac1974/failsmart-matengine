@@ -714,6 +714,8 @@ class Phase11ASynthesisContactDossier(_ProvenanceTaggedModel):
     critical_mineral_index: float
     has_critical_mineral: bool
     synthesis_practicality_score_100: Optional[float] = None
+    contact_alignment_class: str = "NOT_EVALUATED"
+    contact_flags: List[str] = []
     redundancy_verified: bool
     sha256_digest: str
 

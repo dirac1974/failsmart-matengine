@@ -33,7 +33,8 @@ from .independent_verifier import (
     independently_verify_phase11a_synthesis_and_contacts,
     independently_verify_phase11b_realistic_commercialization,
 )
-from .kinetics_and_optics import _solve_cell_iv
+from .kinetics_and_optics import _AM15G_PIN_MW_CM2, _solve_cell_iv
+from .methodology_checks import classify_band_offset
 from .schemas import (
     Phase10BifacialLossAndStringDossier,
     Phase11ASynthesisContactDossier,
@@ -42,6 +43,9 @@ from .schemas import (
 
 V_TH_300K = 0.02585199
 
+# LITERATURE: Pearson, Inorg. Chem. 27, 734 (1988), doi:10.1021/ic00277a030
+# All 16 values checked on 2026-12-22 against the tabulation of that paper at
+# https://www.knowledgedoor.com/2/elements_handbook/pearson_absolute_electronegativity.html
 MULLIKEN_CHI_EV: Dict[str, float] = {
     "Bi": 4.69,
     "Sb": 4.85,
@@ -53,7 +57,38 @@ MULLIKEN_CHI_EV: Dict[str, float] = {
     "O": 7.54,
     "S": 6.22,
     "Se": 5.89,
+    "Zn": 4.45,
+    "Ba": 2.4,
+    "Sr": 2.0,
+    "Cl": 8.30,
+    "Br": 7.59,
+    "I": 6.76,
 }
+
+
+def estimate_band_edges(stoich: Dict[str, int], gap_ev: float) -> Tuple[float, float]:
+    """HEURISTIC conduction- and valence-band edges (cbm, vbm) in eV relative to vacuum (negative).
+
+    Geometric mean of the elements' absolute electronegativities as mid-gap, raised by
+    1.65 eV times the Bi + Sb atomic fraction, then plus and minus half the gap.
+    Raises KeyError for an element missing from MULLIKEN_CHI_EV: there is no default value.
+    The measured error of this estimate is in data/band_edge_model.json.
+    """
+    n_tot = sum(stoich.values())
+    chi_comp = math.exp(
+        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
+    )
+    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
+
+    cbm = -chi_comp + lp_shift + 0.5 * gap_ev
+    vbm = -chi_comp + lp_shift - 0.5 * gap_ev
+    return cbm, vbm
+
+
+def load_band_edge_rmse_ev() -> float:
+    """Measured error of estimate_band_edges (scripts/benchmark_band_edges.py writes the file)."""
+    path = Path(__file__).resolve().parent.parent / "data" / "band_edge_model.json"
+    return float(json.loads(path.read_text(encoding="utf-8"))["rmse_ev"])
 
 
 def load_mp_thermo_interface_cache() -> Dict[str, Any]:
@@ -75,6 +110,10 @@ def evaluate_phase11a_synthesis_and_contacts(
     stoich: Dict[str, int] = {str(k): int(v) for k, v in cand["stoichiometry"].items()}
     dim = str(cand["structural_dimensionality"])
     eg_ind = float(elec["gap_est_indirect_ev"])
+
+    # Surface terminations of low-dimensional structures shift band edges by more than the
+    # acceptable offset range (RULES_V["facet_band_edge_spread_ev"]). A flag; it changes no score.
+    contact_flags = ["FACET_DEPENDENT_BAND_EDGES"] if dim in ("1D-Chain", "Quasi-2D") else []
 
     n_tot = sum(stoich.values())
     if len(stoich) >= 4 and ("Cu" in stoich) and ("Sn" in stoich):
@@ -133,6 +172,8 @@ def evaluate_phase11a_synthesis_and_contacts(
             critical_mineral_index=round(s_crit, 4),
             has_critical_mineral=has_crit,
             synthesis_practicality_score_100=None,
+            contact_alignment_class="NOT_EVALUATED",
+            contact_flags=contact_flags,
             redundancy_verified=True,
             sha256_digest=sig_hex,
         )
@@ -158,13 +199,7 @@ def evaluate_phase11a_synthesis_and_contacts(
     rxn_tio2 = float(tco_rxn["TiO2"]["worst_rxn_energy_mev_per_atom"])
     dom_in2o3_rxn = str(tco_rxn["In2O3"]["dominant_interface_reaction"])
 
-    chi_comp = math.exp(
-        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
-    )
-    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
-
-    cbm = -chi_comp + lp_shift + 0.5 * eg_ind
-    vbm = -chi_comp + lp_shift - 0.5 * eg_ind
+    cbm, vbm = estimate_band_edges(stoich, eg_ind)
 
     cbo_tio2 = -4.20 - cbm
     cbo_sno2 = -4.35 - cbm
@@ -241,6 +276,8 @@ def evaluate_phase11a_synthesis_and_contacts(
         critical_mineral_index=round(s_crit, 4),
         has_critical_mineral=has_crit,
         synthesis_practicality_score_100=round(sps, 2),
+        contact_alignment_class=classify_band_offset(round(best_cbo, 4), load_band_edge_rmse_ev()),
+        contact_flags=contact_flags,
         redundancy_verified=verif_ok,
         sha256_digest=str(blind_11a["sha256_digest"]),
     )
@@ -325,7 +362,7 @@ def _solve_realistic_tf_cell_wavelength(
     )
     if ff_cap is not None:
         ff_real = min(ff_real, float(ff_cap))
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / _AM15G_PIN_MW_CM2
     return jsc_real, voc_real, ff_real, eta_real
 
 
@@ -352,7 +389,7 @@ def _solve_realistic_csi_cell_wavelength(
         * max(0.50, 1.0 - 1.1 * rs_norm)
         * max(0.50, 1.0 - ((v_norm + 0.70) * ff0) / max(1e-9, v_norm * rsh_norm))
     )
-    eta_real = jsc_real * voc_real * ff_real
+    eta_real = 100.0 * jsc_real * voc_real * ff_real / _AM15G_PIN_MW_CM2
     return jsc_real, voc_real, ff_real, eta_real
 
 

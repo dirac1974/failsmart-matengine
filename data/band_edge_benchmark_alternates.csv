@@ -1,0 +1,7 @@
+formula,measured_electron_affinity_ev,measured_gap_ev,method,sample,source_doi,source_url,opened_on,note
+SnS,3.78,1.09,UPS and XPS ionisation potential minus optical gap,single crystal,,https://arxiv.org/pdf/2409.17412,2026-12-22,Stated by the source (Table 2).
+CuInSe2,3.7,1.4,UPS plus inverse photoemission,"industrial film, sputter-cleaned",,https://publikationen.bibliothek.kit.edu/1000159052/157459312,2026-12-22,"Work function 4.30 eV, conduction band about 0.6 eV above the Fermi level. The 1.4 eV gap is the widened surface gap, so the surface is not bulk CuInSe2."
+Cu2O,3.04,2.17,photoelectric threshold minus gap,"single crystal, (111)",,https://arxiv.org/pdf/1909.08440,2026-12-22,Older ionisation energy of 5.21 eV cited by the source.
+In2O3,3.7,3.6,photoelectron spectroscopy,evaporated film,10.1063/1.371579,https://api.openalex.org/works/doi:10.1063/1.371579,2026-12-22,Abstract gives ionisation potential 7.3 eV and affinity 3.7 eV; the gap is their difference.
+Sb2S3,3.45,1.77,UPS valence-band edge minus optical gap,chemical-bath film,,https://pmc.ncbi.nlm.nih.gov/articles/PMC7970575/,2026-12-22,Stated by the source.
+Cu3BiS3,3.78,1.2,XPS ionisation potential minus optical gap,not stated in the abstract,10.1021/acsami.9b04268,https://api.openalex.org/works/doi:10.1021/acsami.9b04268,2026-12-22,Abstract gives ionisation potential 4.98 eV and gap 1.2 eV; affinity is their difference.
