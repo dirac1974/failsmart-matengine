@@ -272,7 +272,6 @@ def test_v4_the_top_window_is_a_recorded_owner_decision():
     assert isinstance(decision["keep_bottom_layer"], bool)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V5 {OPEN_V}")
 def test_v5_published_hybrid_gaps_were_tested_before_use():
     from failsmart_matengine import gap_model
 

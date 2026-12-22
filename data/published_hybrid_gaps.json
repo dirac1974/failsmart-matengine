@@ -1,0 +1,752 @@
+{
+  "source": "Kim et al., Sci. Data 7, 387 (2020), doi:10.6084/m9.figshare.12839240",
+  "entries": {
+    "mp-1078366": {
+      "gap_ev": 1.3768,
+      "soc_included": false,
+      "database_file": "Bi2O1S2_196230.json"
+    },
+    "mp-1079889": {
+      "gap_ev": 1.2172,
+      "soc_included": false,
+      "database_file": "Ag2S4Sn1Zn1_605734.json"
+    },
+    "mp-1105202": {
+      "gap_ev": 1.671,
+      "soc_included": false,
+      "database_file": "Ba2Bi1In1Se5_424932.json"
+    },
+    "mp-1189339": {
+      "gap_ev": 1.3909,
+      "soc_included": false,
+      "database_file": "Ba2In1Sb1Se5_425179.json"
+    },
+    "mp-1190401": {
+      "gap_ev": 2.0648,
+      "soc_included": false,
+      "database_file": "Ag1Ba1S3Sb1_195746.json"
+    },
+    "mp-1192595": {
+      "gap_ev": 2.0095,
+      "soc_included": false,
+      "database_file": "Ba2Se4Sn1_252048.json"
+    },
+    "mp-1194539": {
+      "gap_ev": 2.7854,
+      "soc_included": false,
+      "database_file": "Ag2Al2Bi2Cl8S3_428725.json"
+    },
+    "mp-1203387": {
+      "gap_ev": 2.2237,
+      "soc_included": false,
+      "database_file": "Ba2Ga1Sb1Se5_425156.json"
+    },
+    "mp-1203584": {
+      "gap_ev": 2.2861,
+      "soc_included": false,
+      "database_file": "Ba2Bi1Ga1Se5_425157.json"
+    },
+    "mp-1205419": {
+      "gap_ev": 1.4745,
+      "soc_included": false,
+      "database_file": "S3Sn1Sr1_651032.json"
+    },
+    "mp-12181": {
+      "gap_ev": 2.273,
+      "soc_included": false,
+      "database_file": "Ba1S2Sn1_2587.json"
+    },
+    "mp-12364": {
+      "gap_ev": 1.4581,
+      "soc_included": false,
+      "database_file": "Ba1Cu2Se4Sn1_170857.json"
+    },
+    "mp-14280": {
+      "gap_ev": 2.1858,
+      "soc_included": false,
+      "database_file": "Ga2S5Sn2_37173.json"
+    },
+    "mp-17324": {
+      "gap_ev": 1.54,
+      "soc_included": false,
+      "database_file": "S3Sn1Zr1_73711.json"
+    },
+    "mp-17954": {
+      "gap_ev": 1.5854,
+      "soc_included": false,
+      "database_file": "Ba1Cu2S4Sn1_52685.json"
+    },
+    "mp-21365": {
+      "gap_ev": 2.137,
+      "soc_included": false,
+      "database_file": "In1S3Sb1_300207.json"
+    },
+    "mp-22982": {
+      "gap_ev": 1.2862,
+      "soc_included": false,
+      "database_file": "Bi1Cu1S2_171052.json"
+    },
+    "mp-23318": {
+      "gap_ev": 2.7036,
+      "soc_included": false,
+      "database_file": "Bi1Cl1S1_100173.json"
+    },
+    "mp-23324": {
+      "gap_ev": 2.6544,
+      "soc_included": false,
+      "database_file": "Bi1Br1S1_25574.json"
+    },
+    "mp-23474": {
+      "gap_ev": 1.0128,
+      "soc_included": false,
+      "database_file": "Ag1Bi3S5_171229.json"
+    },
+    "mp-27802": {
+      "gap_ev": 1.6257,
+      "soc_included": false,
+      "database_file": "Ba1S3Sn2_26333.json"
+    },
+    "mp-27891": {
+      "gap_ev": 1.469,
+      "soc_included": false,
+      "database_file": "Bi2O2S1_29451.json"
+    },
+    "mp-29284": {
+      "gap_ev": 1.5196,
+      "soc_included": false,
+      "database_file": "Ca2S5Sb2_201044.json"
+    },
+    "mp-4468": {
+      "gap_ev": 1.6276,
+      "soc_included": false,
+      "database_file": "Cu1S2Sb1_171051.json"
+    },
+    "mp-5045": {
+      "gap_ev": 1.9405,
+      "soc_included": false,
+      "database_file": "Ge1S3Sn1_411241.json"
+    },
+    "mp-541832": {
+      "gap_ev": 2.8734,
+      "soc_included": false,
+      "database_file": "Ba2S4Sn1_42036.json"
+    },
+    "mp-555166": {
+      "gap_ev": 1.3668,
+      "soc_included": false,
+      "database_file": "Ag2Ba1S4Sn1_41898.json"
+    },
+    "mp-555269": {
+      "gap_ev": 2.2333,
+      "soc_included": false,
+      "database_file": "Ag3S3Sb1_33714.json"
+    },
+    "mp-556094": {
+      "gap_ev": 1.9951,
+      "soc_included": false,
+      "database_file": "Ag1Bi1Cl2S1_413290.json"
+    },
+    "mp-556541": {
+      "gap_ev": 2.1606,
+      "soc_included": false,
+      "database_file": "Cl1In1S4Sb2_159468.json"
+    },
+    "mp-559521": {
+      "gap_ev": 2.2778,
+      "soc_included": false,
+      "database_file": "Bi2Cl1In1S4_484.json"
+    },
+    "mp-559864": {
+      "gap_ev": 2.1266,
+      "soc_included": false,
+      "database_file": "Br1In1S4Sb2_159467.json"
+    },
+    "mp-864638": {
+      "gap_ev": 2.1665,
+      "soc_included": false,
+      "database_file": "Ba2Bi1In1S5_261678.json"
+    },
+    "mp-540644": {
+      "gap_ev": 1.8766,
+      "soc_included": false,
+      "database_file": "I6S1Sn4_12165.json"
+    },
+    "mp-556231": {
+      "gap_ev": 2.6519,
+      "soc_included": false,
+      "database_file": "Bi1Ga1In2S6_410032.json"
+    },
+    "mp-27195": {
+      "gap_ev": 2.3865,
+      "soc_included": false,
+      "database_file": "Bi2In4S9_2839.json"
+    },
+    "mp-23514": {
+      "gap_ev": 2.5501,
+      "soc_included": false,
+      "database_file": "Bi1I1S1_23631.json"
+    },
+    "mp-1202711": {
+      "gap_ev": 2.3996,
+      "soc_included": false,
+      "database_file": "Ba1S5Sn2_424620.json"
+    },
+    "mp-27916": {
+      "gap_ev": 0.4278,
+      "soc_included": true,
+      "database_file": "Ag1Bi1Se2_26518.json"
+    },
+    "mp-559071": {
+      "gap_ev": 2.5013,
+      "soc_included": false,
+      "database_file": "Ag2Bi2Cl2S3_412076.json"
+    },
+    "mp-1195160": {
+      "gap_ev": 2.4001,
+      "soc_included": false,
+      "database_file": "Al2Bi2Cl8Cu2S3_428727.json"
+    },
+    "mp-1191223": {
+      "gap_ev": 1.0954,
+      "soc_included": false,
+      "database_file": "S7Sb4Sn1_169941.json"
+    },
+    "mp-4515": {
+      "gap_ev": 1.7169,
+      "soc_included": false,
+      "database_file": "Ag3S3Sb1_181518.json"
+    },
+    "mp-558368": {
+      "gap_ev": 1.4845,
+      "soc_included": false,
+      "database_file": "Ag1Bi2Cl1S3_412372.json"
+    },
+    "mp-1194265": {
+      "gap_ev": 2.1796,
+      "soc_included": false,
+      "database_file": "Mg2Se4Sn1_642819.json"
+    },
+    "mp-607291": {
+      "gap_ev": 1.6602,
+      "soc_included": false,
+      "database_file": "Bi1Cu3S3_14305.json"
+    },
+    "mp-20331": {
+      "gap_ev": 1.2327,
+      "soc_included": false,
+      "database_file": "Cu1Sb1Se2_238476.json"
+    },
+    "mp-4004": {
+      "gap_ev": 1.5965,
+      "soc_included": false,
+      "database_file": "Ag5S4Sb1_16987.json"
+    },
+    "mp-1183370": {
+      "gap_ev": 1.5846,
+      "soc_included": false,
+      "database_file": "Ba1S3Sn1_616071.json"
+    },
+    "mp-1172905": {
+      "gap_ev": 1.091,
+      "soc_included": false,
+      "database_file": "Ag1Bi1S2_44340.json"
+    },
+    "mp-17835": {
+      "gap_ev": 1.089,
+      "soc_included": false,
+      "database_file": "S5Sb2Sn2_35641.json"
+    },
+    "mp-715212": {
+      "gap_ev": 2.023,
+      "soc_included": false,
+      "database_file": "Bi3In5S12_23315.json"
+    },
+    "mp-29678": {
+      "gap_ev": 1.091,
+      "soc_included": false,
+      "database_file": "Ag1Bi1S2_44340.json"
+    },
+    "mp-973217": {
+      "gap_ev": 2.0549,
+      "soc_included": false,
+      "database_file": "I1S1Sb1_85298.json"
+    },
+    "mp-17691": {
+      "gap_ev": 1.9084,
+      "soc_included": false,
+      "database_file": "Cu3S3Sb1_403113.json"
+    },
+    "mp-8231": {
+      "gap_ev": 1.5653,
+      "soc_included": false,
+      "database_file": "O1S1Zr1_36111.json"
+    },
+    "mp-29476": {
+      "gap_ev": 1.3441,
+      "soc_included": false,
+      "database_file": "Cu3Sb1Se3_401095.json"
+    },
+    "mp-554238": {
+      "gap_ev": 1.6343,
+      "soc_included": false,
+      "database_file": "Bi1Cl2Cu1S1_413289.json"
+    },
+    "mp-1194838": {
+      "gap_ev": 2.1226,
+      "soc_included": false,
+      "database_file": "Ga2Ge1S6Sn1_195177.json"
+    }
+  },
+  "benchmark_matches": {
+    "mp-2809": {
+      "gap_ev": 1.8727,
+      "soc_included": false,
+      "database_file": "S3Sb2_26751.json"
+    },
+    "mp-2160": {
+      "gap_ev": 1.0359,
+      "soc_included": false,
+      "database_file": "Sb2Se3_651519.json"
+    },
+    "mp-22856": {
+      "gap_ev": 1.9508,
+      "soc_included": false,
+      "database_file": "Bi2S3_153946.json"
+    },
+    "mp-2231": {
+      "gap_ev": 1.2491,
+      "soc_included": false,
+      "database_file": "S1Sn1_30271.json"
+    },
+    "mp-4468": {
+      "gap_ev": 1.6276,
+      "soc_included": false,
+      "database_file": "Cu1S2Sb1_171051.json"
+    },
+    "mp-20331": {
+      "gap_ev": 1.2327,
+      "soc_included": false,
+      "database_file": "Cu1Sb1Se2_238476.json"
+    },
+    "mp-22982": {
+      "gap_ev": 1.2862,
+      "soc_included": false,
+      "database_file": "Bi1Cu1S2_171052.json"
+    },
+    "mp-4840": {
+      "gap_ev": 1.0768,
+      "soc_included": false,
+      "database_file": "Cu1Ga1Se2_247513.json"
+    },
+    "mp-1079541": {
+      "gap_ev": 1.2447,
+      "soc_included": false,
+      "database_file": "Cu2S4Sn1Zn1_189286.json"
+    },
+    "mp-1078918": {
+      "gap_ev": 0.6489,
+      "soc_included": false,
+      "database_file": "Cu2Se4Sn1Zn1_189278.json"
+    },
+    "mp-406": {
+      "gap_ev": 1.6325,
+      "soc_included": false,
+      "database_file": "Cd1Te1_93944.json"
+    },
+    "mp-23514": {
+      "gap_ev": 2.5501,
+      "soc_included": false,
+      "database_file": "Bi1I1S1_23631.json"
+    },
+    "mp-23041": {
+      "gap_ev": 2.2489,
+      "soc_included": false,
+      "database_file": "I1S1Sb1_25572.json"
+    },
+    "mp-22939": {
+      "gap_ev": 3.5454,
+      "soc_included": false,
+      "database_file": "Bi1Cl1O1_195115.json"
+    },
+    "mp-540771": {
+      "gap_ev": 1.8437,
+      "soc_included": false,
+      "database_file": "Ba1S3Zr1_23288.json"
+    },
+    "mp-23116": {
+      "gap_ev": 1.1467,
+      "soc_included": false,
+      "database_file": "Bi1Cu1O1Se1_74475.json"
+    },
+    "mp-23072": {
+      "gap_ev": 3.0897,
+      "soc_included": false,
+      "database_file": "Bi1Br1O1_24609.json"
+    },
+    "mp-23020": {
+      "gap_ev": 2.1945,
+      "soc_included": false,
+      "database_file": "Bi1I1Se1_280311.json"
+    },
+    "mp-23324": {
+      "gap_ev": 2.6544,
+      "soc_included": false,
+      "database_file": "Bi1Br1S1_25574.json"
+    },
+    "mp-22996": {
+      "gap_ev": 1.986,
+      "soc_included": false,
+      "database_file": "I1Sb1Se1_31292.json"
+    },
+    "mp-22965": {
+      "gap_ev": 1.7388,
+      "soc_included": false,
+      "database_file": "Bi1I1Te1_10500.json"
+    },
+    "mp-22995": {
+      "gap_ev": 1.5183,
+      "soc_included": false,
+      "database_file": "Ag3I1S1_159858.json"
+    },
+    "mp-1105645": {
+      "gap_ev": 1.0051,
+      "soc_included": false,
+      "database_file": "Ag3Br1S1_174097.json"
+    },
+    "mp-578882": {
+      "gap_ev": 2.4838,
+      "soc_included": false,
+      "database_file": "I3Pb2S2Sb1_418344.json"
+    },
+    "mp-561134": {
+      "gap_ev": 1.1484,
+      "soc_included": false,
+      "database_file": "I3S2Sb1Sn2_23344.json"
+    },
+    "mp-554238": {
+      "gap_ev": 1.6343,
+      "soc_included": false,
+      "database_file": "Bi1Cl2Cu1S1_413289.json"
+    },
+    "mp-556094": {
+      "gap_ev": 1.9951,
+      "soc_included": false,
+      "database_file": "Ag1Bi1Cl2S1_413290.json"
+    },
+    "mp-2242": {
+      "gap_ev": 1.7653,
+      "soc_included": false,
+      "database_file": "Ge1S1_1256.json"
+    },
+    "mp-541837": {
+      "gap_ev": 0.2329,
+      "soc_included": true,
+      "database_file": "Bi2Se3_617072.json"
+    },
+    "mp-22736": {
+      "gap_ev": 1.2221,
+      "soc_included": false,
+      "database_file": "Cu1In1S2_66865.json"
+    },
+    "mp-19833": {
+      "gap_ev": 1.2639,
+      "soc_included": false,
+      "database_file": "Ag1In1S2_28750.json"
+    },
+    "mp-20554": {
+      "gap_ev": 0.738,
+      "soc_included": false,
+      "database_file": "Ag1In1Se2_28751.json"
+    },
+    "mp-5342": {
+      "gap_ev": 1.9858,
+      "soc_included": false,
+      "database_file": "Ag1Ga1S2_23698.json"
+    },
+    "mp-5518": {
+      "gap_ev": 1.2369,
+      "soc_included": false,
+      "database_file": "Ag1Ga1Se2_28748.json"
+    },
+    "mp-3647": {
+      "gap_ev": 4.0754,
+      "soc_included": false,
+      "database_file": "Ga1Li1S2_68465.json"
+    },
+    "mp-1190399": {
+      "gap_ev": 3.2726,
+      "soc_included": false,
+      "database_file": "Ge2Na2S6Zn1_239705.json"
+    },
+    "mp-1190388": {
+      "gap_ev": 3.7018,
+      "soc_included": false,
+      "database_file": "Ga2Ge1Na2S6_239702.json"
+    },
+    "mp-1190": {
+      "gap_ev": 2.5352,
+      "soc_included": false,
+      "database_file": "Se1Zn1_185134.json"
+    },
+    "mp-2176": {
+      "gap_ev": 2.1923,
+      "soc_included": false,
+      "database_file": "Te1Zn1_185141.json"
+    },
+    "mp-21276": {
+      "gap_ev": 0.4749,
+      "soc_included": true,
+      "database_file": "Pb1S1_62190.json"
+    },
+    "mp-2201": {
+      "gap_ev": 0.0,
+      "soc_included": true,
+      "database_file": "Pb1Se1_63096.json"
+    },
+    "mp-19717": {
+      "gap_ev": 0.4211,
+      "soc_included": true,
+      "database_file": "Pb1Te1_63098.json"
+    }
+  },
+  "ambiguous": [
+    {
+      "kind": "candidate",
+      "mp_id": "mp-22971",
+      "matches": [
+        {
+          "gap_ev": 2.4244,
+          "soc_included": false,
+          "database_file": "Br1S1Sb1_25571.json"
+        },
+        {
+          "gap_ev": 2.4521,
+          "soc_included": false,
+          "database_file": "Br1S1Sb1_61802.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-23041",
+      "matches": [
+        {
+          "gap_ev": 2.2489,
+          "soc_included": false,
+          "database_file": "I1S1Sb1_25572.json"
+        },
+        {
+          "gap_ev": 2.2602,
+          "soc_included": false,
+          "database_file": "I1S1Sb1_26924.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-3922",
+      "matches": [
+        {
+          "gap_ev": 2.0708,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_16578.json"
+        },
+        {
+          "gap_ev": 2.0547,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_56836.json"
+        },
+        {
+          "gap_ev": 2.0602,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_85130.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-1205392",
+      "matches": [
+        {
+          "gap_ev": 2.0708,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_16578.json"
+        },
+        {
+          "gap_ev": 2.0547,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_56836.json"
+        },
+        {
+          "gap_ev": 2.0602,
+          "soc_included": false,
+          "database_file": "Ag1S2Sb1_85130.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-28711",
+      "matches": [
+        {
+          "gap_ev": 1.7612,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_12120.json"
+        },
+        {
+          "gap_ev": 1.8773,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_189831.json"
+        },
+        {
+          "gap_ev": 1.895,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_189832.json"
+        },
+        {
+          "gap_ev": 1.9396,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_68346.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-1103194",
+      "matches": [
+        {
+          "gap_ev": 2.4244,
+          "soc_included": false,
+          "database_file": "Br1S1Sb1_25571.json"
+        },
+        {
+          "gap_ev": 2.4521,
+          "soc_included": false,
+          "database_file": "Br1S1Sb1_61802.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-1095595",
+      "matches": [
+        {
+          "gap_ev": 2.2489,
+          "soc_included": false,
+          "database_file": "I1S1Sb1_25572.json"
+        },
+        {
+          "gap_ev": 2.2602,
+          "soc_included": false,
+          "database_file": "I1S1Sb1_26924.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-17322",
+      "matches": [
+        {
+          "gap_ev": 1.5821,
+          "soc_included": false,
+          "database_file": "Cu2S4Sn1Sr1_356.json"
+        },
+        {
+          "gap_ev": 1.5728,
+          "soc_included": false,
+          "database_file": "Cu2S4Sn1Sr1_43131.json"
+        }
+      ]
+    },
+    {
+      "kind": "candidate",
+      "mp_id": "mp-16988",
+      "matches": [
+        {
+          "gap_ev": 1.5821,
+          "soc_included": false,
+          "database_file": "Cu2S4Sn1Sr1_356.json"
+        },
+        {
+          "gap_ev": 1.5728,
+          "soc_included": false,
+          "database_file": "Cu2S4Sn1Sr1_43131.json"
+        }
+      ]
+    },
+    {
+      "kind": "benchmark",
+      "mp_id": "mp-22811",
+      "matches": [
+        {
+          "gap_ev": 0.5902,
+          "soc_included": false,
+          "database_file": "Cu1In1Se2_154405.json"
+        },
+        {
+          "gap_ev": 0.7354,
+          "soc_included": false,
+          "database_file": "Cu1In1Se2_73351.json"
+        }
+      ]
+    },
+    {
+      "kind": "benchmark",
+      "mp_id": "mp-22987",
+      "matches": [
+        {
+          "gap_ev": 2.2663,
+          "soc_included": false,
+          "database_file": "Bi1I1O1_24610.json"
+        },
+        {
+          "gap_ev": 2.255,
+          "soc_included": false,
+          "database_file": "Bi1I1O1_29145.json"
+        }
+      ]
+    },
+    {
+      "kind": "benchmark",
+      "mp_id": "mp-10695",
+      "matches": [
+        {
+          "gap_ev": 3.622,
+          "soc_included": false,
+          "database_file": "S1Zn1_248503.json"
+        },
+        {
+          "gap_ev": 3.6094,
+          "soc_included": false,
+          "database_file": "S1Zn1_77090.json"
+        }
+      ]
+    },
+    {
+      "kind": "benchmark",
+      "mp_id": "mp-28711",
+      "matches": [
+        {
+          "gap_ev": 1.7612,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_12120.json"
+        },
+        {
+          "gap_ev": 1.8773,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_189831.json"
+        },
+        {
+          "gap_ev": 1.895,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_189832.json"
+        },
+        {
+          "gap_ev": 1.9396,
+          "soc_included": false,
+          "database_file": "O1S2Sb2_68346.json"
+        }
+      ]
+    }
+  ]
+}
