@@ -7,7 +7,38 @@ Ask before any run longer than an hour, and before every run on someone else's c
 
 ## What has been run
 
-@@RESULTS@@
+All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 7.6). Gaps in eV:
+
+| Control | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
+|---|---|---|---|---|---|
+| Silicon | 0.44 | 1.27 | 1.15 | 1.12 | +0.03 |
+| ZnS | 1.94 | 3.32 | 3.31 | 3.60 | -0.29 |
+| CdTe | refused | 1.74 | none | 1.50 |  |
+| BiOBr | 1.76 | 2.98 | 2.55 | 2.70 | -0.15 |
+| BiOI | 1.09 | 2.06 | 1.66 | 1.80 | -0.14 |
+| AgGaS2 | 1.26 | 2.54 | 2.53 | 2.65 | -0.12 |
+| AgBiS2 (ordered model) | 0.17 | 1.02 | 0.78 | 0.98 | -0.20 |
+
+- The error bar from the 5 benchmark controls is **0.19 eV**. The calibrated estimate has 0.44 eV and the assumed value was 0.25 eV.
+- All 5 benchmark gaps come out too low, by 0.18 eV on average. The kit does not correct for this.
+- None of these controls contains copper, tin or antimony. The error bar may be too small for such candidates.
+- CdTe has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Compounds with cadmium need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
+
+The inputs and outputs are in `data/dft_control_runs.zip`, the collected numbers in `data/dft_results.json`. A test checks that the second follows from the first.
+
+Time on those machines, whole cell at the kit's default meshes:
+
+| Cell | Atoms | PBEsol with SOC, both steps | Hybrid |
+|---|---|---|---|
+| ZnS | 2 | 3 min | 2 min |
+| SnSSe | 3 | 9 min | 2 min |
+| BiOBr | 6 | 12 min | 11 min |
+| AgGaS2 | 8 | 46 min | 29 min |
+
+Cost grows steeply with cell size. AgBiSCl2 (10 atoms) was estimated at over an hour for the hybrid step and was not finished.
+Sb2S3 (20 atoms) was run only at PBEsol without spin-orbit, one step, in 23 minutes: 1.23 eV against 1.70 eV measured. That is a semilocal gap, not a result for the material. Its hybrid run needs a bigger computer.
+
+The smallest candidate in the queue, SnSSe (`mp-1218912`, a predicted ordered structure), was also run: 1.50 eV. It is not in `data/dft_results.json`, because adding it changes the pipeline's outputs, which must be regenerated in the same commit. Its files are in the same zip.
 
 ## How a gap is made
 
@@ -106,6 +137,7 @@ python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbeso
 
 - `run.sh` without `--start` only prints its plan.
 - `NP` is the number of MPI ranks, `NK` the number of k-point pools; `NP` must be a multiple of `NK`. More pools are faster and use more memory.
+- If `mpirun` says there are not enough slots, set `MPIRUN="mpirun --oversubscribe"`.
 - On Intel chips with two kinds of cores, compare 6, 8 and 16 ranks with `benchmark` before a long run.
 - `collect` writes `data/dft_results.json` from scratch, so list every folder you want in it, controls included.
 - After `collect`, rerun the pipeline. Candidates with a usable gap then show `COMPUTED_HERE`.

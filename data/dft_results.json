@@ -6,7 +6,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.2033,
+   "sigma_ev": 0.1891,
    "components": {
     "hybrid_nosoc_ev": 1.2746,
     "pbesol_nosoc_same_mesh_ev": 0.5706,
@@ -171,7 +171,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.2033,
+   "sigma_ev": 0.1891,
    "components": {
     "hybrid_nosoc_ev": 3.3193,
     "pbesol_nosoc_same_mesh_ev": 1.952,
@@ -551,7 +551,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.2033,
+   "sigma_ev": 0.1891,
    "components": {
     "hybrid_nosoc_ev": 2.9814,
     "pbesol_nosoc_same_mesh_ev": 2.1866,
@@ -764,7 +764,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.2033,
+   "sigma_ev": 0.1891,
    "components": {
     "hybrid_nosoc_ev": 2.0621,
     "pbesol_nosoc_same_mesh_ev": 1.4966,
@@ -972,23 +972,119 @@
    "problems": []
   },
   "mp-5342": {
-   "best_gap_ev": 1.2602,
-   "gap_level": "SEMILOCAL_ONLY",
-   "usable_as_candidate_gap": false,
-   "method": "PBEsol with SOC only (dft_slice); underestimates the gap",
+   "best_gap_ev": 2.5335,
+   "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+   "usable_as_candidate_gap": true,
+   "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": null,
+   "sigma_ev": 0.1891,
    "components": {
-    "hybrid_nosoc_ev": null,
-    "pbesol_nosoc_same_mesh_ev": null,
+    "hybrid_nosoc_ev": 2.5423,
+    "pbesol_nosoc_same_mesh_ev": 1.269,
     "pbesol_soc_ev": 1.2602,
-    "pbesol_nosoc_densest_ev": null
+    "pbesol_nosoc_densest_ev": 1.269
    },
    "code": [
     "Quantum ESPRESSO pw.x 7.6"
    ],
    "structure_source": "Crystallography Open Database 9009931 (LITERATURE, experimental geometry)",
    "runs": [
+    {
+     "file": "hse_nosoc.scf.out",
+     "calculation": "scf",
+     "converged": true,
+     "vbm_ev": 6.7742,
+     "cbm_ev": 9.3165,
+     "gap_ev": 2.5423,
+     "min_direct_gap_ev": 2.5423,
+     "total_energy_ev": -13499.695894,
+     "functional": "HSE",
+     "hybrid": true,
+     "spin_orbit": false,
+     "code": "Quantum ESPRESSO pw.x 7.6",
+     "n_electrons": 88.0,
+     "n_bands": 51,
+     "n_kpoints": 6,
+     "ecutwfc_ry": 82.0,
+     "pseudopotentials": [
+      {
+       "element": "Ag",
+       "file": "Ag.upf",
+       "md5": "5c15ac5abd22ca6a4a3ac0571d057869"
+      },
+      {
+       "element": "Ga",
+       "file": "Ga.upf",
+       "md5": "2bb81bf6f0a8d9832cf3329850435ecf"
+      },
+      {
+       "element": "S",
+       "file": "S.upf",
+       "md5": "6027e7704d67ae28863b2247926ce6f3"
+      }
+     ],
+     "composition": {
+      "Ag": 2,
+      "Ga": 2,
+      "S": 4
+     },
+     "wall_time": "29m25.81s",
+     "output_sha256": "0b8a021cbd3ba40d460d4cb43a1c50fcb29f3dad79d26b5f7031cc3ced127118",
+     "input_sha256": "6c184712d236a414e122c138310885f9a321a395787789f217561a85451bee9e",
+     "k_mesh": [
+      3,
+      3,
+      3
+     ]
+    },
+    {
+     "file": "pbesol_nosoc.scf.out",
+     "calculation": "scf",
+     "converged": true,
+     "vbm_ev": 7.3584,
+     "cbm_ev": 8.6274,
+     "gap_ev": 1.269,
+     "min_direct_gap_ev": 1.269,
+     "total_energy_ev": -13788.184218,
+     "functional": "PBESOL",
+     "hybrid": false,
+     "spin_orbit": false,
+     "code": "Quantum ESPRESSO pw.x 7.6",
+     "n_electrons": 88.0,
+     "n_bands": 51,
+     "n_kpoints": 6,
+     "ecutwfc_ry": 82.0,
+     "pseudopotentials": [
+      {
+       "element": "Ag",
+       "file": "Ag.upf",
+       "md5": "ad830d0ddad01bb1c4c3455ef2da8ae5"
+      },
+      {
+       "element": "Ga",
+       "file": "Ga.upf",
+       "md5": "3b2828b26f3ae6b9eab8bf4a0fe74f9e"
+      },
+      {
+       "element": "S",
+       "file": "S.upf",
+       "md5": "501737efeeef1fb1c631cda521d4e019"
+      }
+     ],
+     "composition": {
+      "Ag": 2,
+      "Ga": 2,
+      "S": 4
+     },
+     "wall_time": "40.29s",
+     "output_sha256": "7fe908c77d52f625208abe6ae6297bd64ecec11c4cc5765942be0afde4bfa4b7",
+     "input_sha256": "ed45984bff8a9d18a14218a111ed6c56f8bf7eb0086fc88d23474ac053322672",
+     "k_mesh": [
+      3,
+      3,
+      3
+     ]
+    },
     {
      "file": "pbesol_soc.nscf.out",
      "calculation": "nscf",
@@ -1094,7 +1190,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.2033,
+   "sigma_ev": 0.1891,
    "components": {
     "hybrid_nosoc_ev": 1.0176,
     "pbesol_nosoc_same_mesh_ev": 0.4091,
@@ -1300,6 +1396,69 @@
     }
    ],
    "problems": []
+  },
+  "mp-2809": {
+   "best_gap_ev": 1.2276,
+   "gap_level": "SEMILOCAL_ONLY",
+   "usable_as_candidate_gap": false,
+   "method": "PBEsol without SOC only (dft_slice); underestimates the gap",
+   "provenance": "COMPUTED_HERE",
+   "sigma_ev": null,
+   "components": {
+    "hybrid_nosoc_ev": null,
+    "pbesol_nosoc_same_mesh_ev": null,
+    "pbesol_soc_ev": null,
+    "pbesol_nosoc_densest_ev": 1.2276
+   },
+   "code": [
+    "Quantum ESPRESSO pw.x 7.6"
+   ],
+   "structure_source": "Crystallography Open Database 9007373 (LITERATURE, experimental geometry)",
+   "runs": [
+    {
+     "file": "pbesol_nosoc.scf.out",
+     "calculation": "scf",
+     "converged": true,
+     "vbm_ev": 7.3478,
+     "cbm_ev": 8.5754,
+     "gap_ev": 1.2276,
+     "min_direct_gap_ev": 1.3024,
+     "total_energy_ev": -23365.678266,
+     "functional": "PBESOL",
+     "hybrid": false,
+     "spin_orbit": false,
+     "code": "Quantum ESPRESSO pw.x 7.6",
+     "n_electrons": 192.0,
+     "n_bands": 111,
+     "n_kpoints": 45,
+     "ecutwfc_ry": 80.0,
+     "pseudopotentials": [
+      {
+       "element": "S",
+       "file": "S.upf",
+       "md5": "501737efeeef1fb1c631cda521d4e019"
+      },
+      {
+       "element": "Sb",
+       "file": "Sb.upf",
+       "md5": "2020bd72f0bb479b6072cd87c995babf"
+      }
+     ],
+     "composition": {
+      "Sb": 8,
+      "S": 12
+     },
+     "wall_time": "23m20.57s",
+     "output_sha256": "81eb8a078bcb3752f9c826d90470803c35039305a1ba2d463d0f77af41e57ee6",
+     "input_sha256": "44fae12278fefe92c2c0df80f434f859ad2f12378d0a59da55477387a07d8628",
+     "k_mesh": [
+      8,
+      4,
+      4
+     ]
+    }
+   ],
+   "problems": []
   }
  },
  "controls": {
@@ -1346,10 +1505,10 @@
   "mp-5342": {
    "measured_gap_ev": 2.65,
    "measured_source": "10.3390/nano15020147",
-   "computed_gap_ev": 1.2602,
-   "gap_level": "SEMILOCAL_ONLY",
-   "error_ev": -1.3898,
-   "counted_in_sigma": false
+   "computed_gap_ev": 2.5335,
+   "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+   "error_ev": -0.1165,
+   "counted_in_sigma": true
   },
   "mp-29678": {
    "measured_gap_ev": 0.98,
@@ -1358,11 +1517,19 @@
    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
    "error_ev": -0.1989,
    "counted_in_sigma": true
+  },
+  "mp-2809": {
+   "measured_gap_ev": 1.7,
+   "measured_source": "10.3390/nano12020198",
+   "computed_gap_ev": 1.2276,
+   "gap_level": "SEMILOCAL_ONLY",
+   "error_ev": -0.4724,
+   "counted_in_sigma": false
   }
  },
  "sigma": {
-  "sigma_ev": 0.2033,
-  "n_controls": 4,
+  "sigma_ev": 0.1891,
+  "n_controls": 5,
   "basis": "RMSE of controls (COMPUTED_HERE vs LITERATURE)"
  }
 }

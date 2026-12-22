@@ -673,7 +673,7 @@ def benchmark(pseudo_root: str | Path, work_dir: str | Path, ranks: Sequence[int
                     t0 = time.perf_counter()
                     try:
                         with out.open("w", encoding="utf-8") as fh:
-                            rc = subprocess.run(["mpirun", "-np", str(n), exe, "-nk", str(n), "-in", "pbesol_nosoc.scf.in"],
+                            rc = subprocess.run([*os.environ.get("MPIRUN", "mpirun").split(), "-np", str(n), exe, "-nk", str(n), "-in", "pbesol_nosoc.scf.in"],
                                                 cwd=folder, env=env, stdout=fh, timeout=limit_s).returncode
                         row["seconds"] = round(time.perf_counter() - t0, 1)
                         row["status"] = "converged" if rc == 0 and parse_pw_output(out)["converged"] else "failed"
