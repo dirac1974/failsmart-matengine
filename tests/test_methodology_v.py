@@ -345,7 +345,6 @@ def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error(
         assert d["contact_alignment_class"] == expected
 
 
-@pytest.mark.xfail(strict=True, reason=f"V9 {OPEN_V}")
 def test_v9_mitigations_are_records_with_sources_not_multipliers():
     from failsmart_matengine import failure_evidence as fe
 
