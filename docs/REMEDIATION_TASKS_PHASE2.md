@@ -26,15 +26,15 @@ For an engineer or coding agent picking this up cold. Findings are in [`AUDIT_20
 
 | Gap | Title | Status | Notes |
 |---|---|---|---|
-| G1 | Auditor without pinned live results | todo | |
-| G2 | Generated README results block | todo | |
-| G3 | Flag measured polymorph gaps | todo | |
-| G4 | Heuristics flag, never reject | todo | |
+| G1 | Auditor without pinned live results | done 2026-12-22 | overnight/2026-12-22 |
+| G2 | Generated README results block | done 2026-12-22 | README rewritten around it; old results in HISTORICAL_RESULTS.md |
+| G3 | Flag measured polymorph gaps | done 2026-12-22 |  |
+| G4 | Heuristics flag, never reject | done 2026-12-22 | strong inputs reject under *_COMPUTED names |
 | G5 | DFT run kit | todo | HUMAN GATE before long runs |
 | G6 | GPU screen with machine-learned potentials | todo | |
-| G7 | Continuous integration | todo | |
-| G8 | Quarantine the v2 pilot | todo | |
-| G9 | Ledger persists between runs | todo | |
+| G7 | Continuous integration | done 2026-12-22 | constraints-ci.txt pins versions |
+| G8 | Quarantine the v2 pilot | done 2026-12-22 |  |
+| G9 | Ledger persists between runs | done 2026-12-22 | similarity score uses literature seeds only (decision D7) |
 
 ---
 

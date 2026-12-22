@@ -164,14 +164,6 @@ def test_scorecards_are_ordered_by_class_then_window_probability():
     assert keys == sorted(keys)
 
 
-def test_committed_scorecards_match_the_summary_they_were_generated_from():
-    """If the summary has changed since generation, regenerate; this test then checks equality."""
-    committed = json.loads((ROOT / "outputs" / "material_scorecards.json").read_text(encoding="utf-8"))
-    if committed["summary_sha256"] != fe.summary_digest():
-        pytest.skip("summary changed: run `python -m failsmart_matengine.failure_evidence scorecards`")
-    assert committed["scorecards"] == fe.build_scorecards(_summary())
-
-
 def test_rules_guide_documents_every_threshold_and_tier():
     guide = (ROOT / "docs" / "MATERIAL_EVALUATION_RULES.md").read_text(encoding="utf-8")
     for tier in fe.TIERS:
@@ -189,7 +181,6 @@ def test_rules_guide_documents_every_threshold_and_tier():
 OPEN_F = "open task, see docs/FAILURE_DATA_PLAN.md section 5"
 
 
-@pytest.mark.xfail(strict=True, reason=f"F1 {OPEN_F}")
 def test_f1_scorecards_are_part_of_the_pipeline_summary():
     summary = _summary()
     assert "scorecards" in summary
@@ -197,7 +188,6 @@ def test_f1_scorecards_are_part_of_the_pipeline_summary():
     assert not (ROOT / "outputs" / "material_scorecards.json").exists()
 
 
-@pytest.mark.xfail(strict=True, reason=f"F2 {OPEN_F}")
 def test_f2_recipe_statistics_never_reject_a_candidate():
     summary = _summary()
     for rec in summary["all_mp_records"]:

@@ -91,7 +91,10 @@ def test_c4_measured_gap_overrides_the_estimate():
     cubis2 = recs["mp-22982"]
     assert cubis2["electronics"]["gap_basis"] == "LITERATURE"
     assert cubis2["electronics"]["gap_est_indirect_ev"] == pytest.approx(1.65, abs=0.01)
-    assert cubis2["status"] == "REJECTED"
+    # 1.65 +/- 0.10 eV touches the window at 1.75. Until task V2 this entry was rejected by a modelled
+    # absorption limit; that limit now only flags (rule R2).
+    assert cubis2["status"] == "PROMOTED"
+    assert "LOW_MODELLED_ABSORPTION" in cubis2["screening_flags"]
     cusbse2 = recs["mp-20331"]
     assert cusbse2["electronics"]["gap_basis"] == "LITERATURE"
     assert cusbse2["primary_failure_mode"] == "BANDGAP_OUT_OF_WINDOW"
@@ -113,11 +116,13 @@ def test_c6_shortlist_is_ranked_and_honest_about_resolution():
     for r in s["not_excluded"]:
         if r["gap_basis"] == "HEURISTIC":
             assert r["window_probability"] <= ceiling[r["target_layer"]] + 1e-4
-    known_first = [r["is_experimentally_known"] for r in sorted(
-        (r for r in s["not_excluded"] if r["gap_basis"] == "HEURISTIC"),
-        key=lambda r: s["dft_queue"].index(r["candidate_id"]),
-    )]
-    assert known_first == sorted(known_first, reverse=True), "synthesised phases must head the DFT queue"
+    # Since task V6 the class decides first: a synthesised phase that needs critical elements is
+    # parked and no longer precedes an unmade phase without them.
+    by_id = {r["candidate_id"]: r for r in s["not_excluded"]}
+    order = {"CALCULATE_FIRST": 0, "CALCULATE_NEXT": 1, "PARK": 2}
+    classes = [order[by_id[cid]["queue_class"]] for cid in s["dft_queue"]]
+    assert classes == sorted(classes)
+    assert all(by_id[c]["is_experimentally_known"] for c in s["dft_queue"] if by_id[c]["queue_class"] == "CALCULATE_FIRST")
 
 
 def test_c7_lessons_file_and_memory_instructions_exist():
@@ -133,7 +138,6 @@ def test_c7_lessons_file_and_memory_instructions_exist():
 # Open gaps (strict expected failures; remove the marker when closed)
 # ---------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason=f"G1 {OPEN}")
 def test_g1_repository_auditor_passes_without_hardcoded_live_results():
     """G1: the auditor passes and contains no pinned numbers from a past run of the live funnel."""
     proc = subprocess.run(
@@ -146,7 +150,6 @@ def test_g1_repository_auditor_passes_without_hardcoded_live_results():
         assert stale not in src, f"pinned live-run value {stale!r} still in repo_auditor.py"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G2 {OPEN}")
 def test_g2_readme_results_block_is_generated_from_outputs():
     """G2: README holds a generated results block that matches the current summary exactly."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -156,7 +159,6 @@ def test_g2_readme_results_block_is_generated_from_outputs():
     assert m.group(1) == mod.render_results_block(_summary())
 
 
-@pytest.mark.xfail(strict=True, reason=f"G3 {OPEN}")
 def test_g3_measured_polymorph_gap_is_flagged():
     """G3: a theoretical entry whose composition has a measured polymorph carries that gap as a flag."""
     rec = _records_by_id()["mp-861911"]  # Sb2OS2, C2/m theoretical; kermesite mp-28711 measured 2.04 eV
@@ -166,7 +168,6 @@ def test_g3_measured_polymorph_gap_is_flagged():
     assert el["gap_basis"] == "HEURISTIC", "a different polymorph's gap must not replace this entry's gap"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G4 {OPEN}")
 def test_g4_uncalibrated_heuristics_flag_but_never_reject():
     """G4: carrier-mass, Frohlich and defect-depth heuristics are flags, not gates."""
     flag_modes = {"HEAVY_CARRIER_MASS", "DEEP_SRH_DEFECT"}
@@ -207,7 +208,6 @@ def test_g6_gpu_ml_screen_is_optional_and_tagged():
     assert re.search(r"^ml\s*=", pyproject, re.MULTILINE), "optional dependency group 'ml' missing"
 
 
-@pytest.mark.xfail(strict=True, reason=f"G7 {OPEN}")
 def test_g7_ci_runs_tests_and_auditor():
     """G7: continuous integration runs the test suite and the auditor."""
     wf = ROOT / ".github" / "workflows" / "ci.yml"
@@ -216,7 +216,6 @@ def test_g7_ci_runs_tests_and_auditor():
     assert "pytest" in text and "repo_auditor" in text
 
 
-@pytest.mark.xfail(strict=True, reason=f"G8 {OPEN}")
 def test_g8_v2_pilot_quarantined_as_fixtures():
     """G8 (old T9): the v2 pilot tables are labelled synthetic fixtures."""
     src = (ROOT / "failsmart_matengine" / "physics_calculators.py").read_text(encoding="utf-8")
@@ -225,7 +224,6 @@ def test_g8_v2_pilot_quarantined_as_fixtures():
     assert (ROOT / "tests" / "fixtures" / "v2_pilot").is_dir()
 
 
-@pytest.mark.xfail(strict=True, reason=f"G9 {OPEN}")
 def test_g9_failure_ledger_persists_between_runs():
     """G9 (old T11): the ledger is only reset when the caller asks (a `reset_ledger` flag, default False)."""
     import inspect

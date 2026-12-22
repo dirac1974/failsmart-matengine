@@ -113,3 +113,21 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 **What happened:** an audit noticed that a second veto gate named in the original design did not exist, and implemented it. The gate rejected on heuristics, re-tested conditions already tested, and could not change any outcome.
 **Why it mattered:** it added code that contradicts the evaluation rules and had to be removed.
 **Check that would have caught it:** report findings and ask; implement only what the work order lists.
+
+### L19. Check a fix against a conservation law, not against the bug report
+
+**What happened:** a work order correctly found that light was attenuated twice, and prescribed deleting one factor. Applied literally, the stack reflected, absorbed and transmitted up to 121% of the incoming light, because the two remaining terms came from different optical models.
+**Why it mattered:** the original error lost photons; the fix would have created them and raised the reported efficiency.
+**Check that would have caught it:** reflection + transmission + absorption in every layer equals 1, tested to 1e-10 (`tests/test_optics_energy_conservation.py`).
+
+### L20. Match elements, not letters
+
+**What happened:** a filter meant to drop fluorides, iodates and chlorates searched the formula text for "F", "IO" and "ClO". It also dropped every iron compound and the bismuth oxyhalides.
+**Why it mattered:** whole families, including BiOI, a known photovoltaic material, never entered the screen, and nothing reported their absence.
+**Check that would have caught it:** run every filter on known materials that must pass, and count what each filter removes.
+
+### L21. Never truncate silently
+
+**What happened:** 117 compounds were cached but a default argument screened the first 100, sorted by hull distance.
+**Why it mattered:** results described as "all candidates" left out 17.
+**Check that would have caught it:** the auditor now requires the screened set to equal the cached set.

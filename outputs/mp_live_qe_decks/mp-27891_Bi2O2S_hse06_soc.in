@@ -1,0 +1,51 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-27891 (Bi2O2S) | Target: BOTTOM_IR_075EV
+! Space Group: Pnnm (#58) | nat = 10
+&CONTROL
+  calculation = 'scf',
+  prefix = 'bi2o2s',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 10,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 2, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Bi     208.9804  Bi_ONCV_PBE_FR-1.2.upf
+  O       15.9994  O_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      3.84260289      0.00000000      0.00000000
+      0.00000000      3.87729595      0.00000000
+      0.00000000      0.00000000     11.96368844
+ATOMIC_POSITIONS (crystal)
+  Bi     0.50000000    0.41933740    0.85612083
+  Bi     0.50000000    0.58066260    0.14387917
+  Bi     0.00000000    0.91933740    0.64387917
+  Bi     0.00000000    0.08066260    0.35612083
+  S      0.00000000    0.00000000    0.00000000
+  S      0.50000000    0.50000000    0.50000000
+  O      0.00000000    0.44099725    0.74910853
+  O      0.00000000    0.55900275    0.25089147
+  O      0.50000000    0.94099725    0.75089147
+  O      0.50000000    0.05900275    0.24910853
+K_POINTS automatic
+  6 6 2 0 0 0

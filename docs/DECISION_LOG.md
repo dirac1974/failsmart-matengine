@@ -1,0 +1,21 @@
+# Decision log
+
+Decisions taken while working, newest section last. Each entry: what was decided, why, and what would change it.
+
+## 2026-12-22, overnight work on `overnight/2026-12-22`
+
+The owner asked for the open work to be finished autonomously and for every decision to be recorded.
+
+| # | Decision | Why | What would change it |
+|---|---|---|---|
+| D1 | Work on one branch from `integrate-main` and open a pull request; do not touch `main` | The repository rule says the owner merges | - |
+| D2 | **Task M4 not done as written.** The top cell's absorbed share now comes from the same coherent field solution as reflection and transmission | The work order removed one of two factors. That pairs a double-pass absorption with a coherent transmission and creates photons: reflected + absorbed + transmitted reached 1.21. Confirmed separately by a second reviewer with other code | Nothing; energy conservation is now a test |
+| D3 | All 117 cached compounds are screened, not the first 100 | The list was sorted by hull distance and silently cut, so 17 compounds were never looked at | - |
+| D4 | The query filter works on elements and bond lengths, not on substrings of the formula | `"F"` matched every iron compound and `"IO"`, `"BrO"`, `"ClO"` matched bismuth oxyhalides. The cache was fetched with the old filter, so those compounds are still missing from it | A refresh with a Materials Project key adds them |
+| D5 | Tests that pinned results of the old rejection rules were rewritten (`test_24`, `c4`, `c6` and counts) | Tasks G4, F2, V2 and V6 change those rules on purpose. Acceptance tests of open tasks were not edited | - |
+| D6 | Carrier masses and defect depths can reject only when computed here or measured, under separate names (`..._COMPUTED`) | Task G4 asks for this, and the gate registry must tell weak from strong evidence | - |
+| D7 | The ledger's similarity score compares only with the three literature seeds | The ledger now persists. Scoring against the pipeline's own earlier rejections would make every run depend on the last and return its own guesses as evidence. No gate uses the score | A tested, graded use of the project's own results |
+| D8 | Device models run first on compounds with cached reaction energies | Without those the contact and cost models cannot be evaluated at all. The device models select nothing, so this changes no ranking | Reaction energies for more compounds |
+| D9 | Old result tables moved out of the README to `docs/HISTORICAL_RESULTS.md` | They predate the calibrated gaps, and readers quoted them as current | - |
+| D10 | The synthetic pilot writes to `tests/fixtures/v2_pilot/`, not to `outputs/` | Invented crystals next to real results were mistaken for results | - |
+| D11 | Assertions that the tandem must be cheaper than silicon, and the third layer cheaper than the second, were removed | They fixed the conclusion in advance. With different example compounds the third layer raises the cost | - |

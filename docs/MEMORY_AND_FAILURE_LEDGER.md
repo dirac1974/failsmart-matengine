@@ -1,6 +1,9 @@
 # Contrastive Failure Memory Ledger & Negative-Results Architecture
 
 > [!WARNING]
+> **Superseded numbers.** Counts, efficiencies, costs and test totals in this file come from runs before v0.8 and are not updated. Current results are in the generated block of [`README.md`](../README.md).
+
+> [!WARNING]
 > **Read first (independent audit, 2026-11):** the ledger is reset at the start of every run, its embedding (`composition_embedding`) is a hand-built composition vector (MACE not run), and its score does not feed any gate. Failure labels come from heuristic rules. See [`INDEPENDENT_AUDIT_2026-11.md`](INDEPENDENT_AUDIT_2026-11.md) and [`REMEDIATION_TASKS.md`](REMEDIATION_TASKS.md).
 
 ## 1. Why Negative Results Are First-Class Data

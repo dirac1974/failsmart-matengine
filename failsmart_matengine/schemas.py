@@ -142,6 +142,8 @@ class SynthesisRouteReport(_ProvenanceTaggedModel):
     pourbaix_stable_ph4_to_9: bool
     active_layer_cost_usd_m2: float
     contrastive_synthesizability_score: float
+    # Published-recipe impurity evidence (rate, interval, grade, phases, flags); never a rejection
+    synthesis_evidence: Optional[Dict[str, Any]] = None
     passed_stage3: bool
     failure_reason: Optional[str] = None
 
@@ -177,6 +179,7 @@ class ElectronicDefectReport(_ProvenanceTaggedModel):
         "gap_error_bar_ev": ProvenanceTag.COMPUTED_HERE,
         "window_probability": ProvenanceTag.COMPUTED_HERE,
         "gap_heuristic_ev": ProvenanceTag.HEURISTIC,
+        "measured_polymorph_gap_ev": ProvenanceTag.LITERATURE,
         "soc_splitting_ev": ProvenanceTag.HEURISTIC,
         "electron_eff_mass_m0": ProvenanceTag.HEURISTIC,
         "hole_eff_mass_m0": ProvenanceTag.HEURISTIC,
@@ -200,6 +203,11 @@ class ElectronicDefectReport(_ProvenanceTaggedModel):
     gap_basis: str = "HEURISTIC"
     gap_source: Optional[str] = None
     gap_heuristic_ev: Optional[float] = None
+    # Measured gap of another polymorph with the same composition. Context only: it never
+    # replaces this entry's own gap and gates nothing.
+    measured_polymorph_mp_id: Optional[str] = None
+    measured_polymorph_gap_ev: Optional[float] = None
+    heuristic_flags: List[str] = Field(default_factory=list)
     soc_splitting_ev: float
     electron_eff_mass_m0: float
     hole_eff_mass_m0: float
@@ -525,7 +533,8 @@ class RealWorldLCOEStressTestReport(_ProvenanceTaggedModel):
         "iam_60deg_ratio": ProvenanceTag.COMPUTED_HERE,
         "pce_4t_noct_45c_percent": ProvenanceTag.COMPUTED_HERE,
         "pce_4t_desert_65c_percent": ProvenanceTag.COMPUTED_HERE,
-        "temp_coeff_rel_pct_per_k": ProvenanceTag.COMPUTED_HERE,
+        "temp_coeff_rel_pct_per_k": ProvenanceTag.HEURISTIC,
+        "top_cell_voc_temp_coeff_from_deficit_mv_per_k": ProvenanceTag.ASSUMED,
         "limiting_emig_heuristic_ev": ProvenanceTag.HEURISTIC,
         "annual_degradation_rate_pct_yr": ProvenanceTag.HEURISTIC,
         "year25_retained_power_fraction_percent": ProvenanceTag.HEURISTIC,
@@ -554,6 +563,8 @@ class RealWorldLCOEStressTestReport(_ProvenanceTaggedModel):
     pce_4t_noct_45c_percent: float
     pce_4t_desert_65c_percent: float
     temp_coeff_rel_pct_per_k: float
+    top_cell_voc_temp_coeff_from_deficit_mv_per_k: float
+    temperature_flags: List[str] = Field(default_factory=list)
     limiting_emig_heuristic_ev: float
     annual_degradation_rate_pct_yr: float
     year25_retained_power_fraction_percent: float

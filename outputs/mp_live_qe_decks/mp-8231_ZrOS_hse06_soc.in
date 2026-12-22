@@ -1,0 +1,47 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-8231 (ZrOS) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: P4/nmm (#129) | nat = 6
+&CONTROL
+  calculation = 'scf',
+  prefix = 'zros',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 6,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 1, nqx2 = 1, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Zr      91.2240  Zr_ONCV_PBE_FR-1.2.upf
+  O       15.9994  O_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      3.59664283      0.00000000      0.00000000
+      0.00000000      3.59664283      0.00000000
+      0.00000000      0.00000000      6.36714842
+ATOMIC_POSITIONS (crystal)
+  Zr     0.75000000    0.75000000    0.80364861
+  Zr     0.25000000    0.25000000    0.19635139
+  S      0.25000000    0.25000000    0.62848430
+  S      0.75000000    0.75000000    0.37151570
+  O      0.75000000    0.25000000    0.00000000
+  O      0.25000000    0.75000000    0.00000000
+K_POINTS automatic
+  7 7 4 0 0 0

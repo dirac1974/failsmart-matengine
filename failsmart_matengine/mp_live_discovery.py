@@ -18,6 +18,7 @@ Security & Reproducibility Mandate:
 from __future__ import annotations
 
 import json
+from collections import Counter
 import math
 import os
 import warnings
@@ -60,6 +61,8 @@ from .physics_calculators import (
     compute_exact_frohlich_alpha,
     verify_charge_neutrality,
 )
+from .failure_evidence import synthesis_evidence
+from .methodology_checks import RULES_V, queue_from_summary, toxic_elements_present
 from .schemas import (
     AdversarialAuditReport,
     CandidateMaterial,
@@ -102,9 +105,34 @@ BANNED_OXO_CATION_SPECIES = {
     "Cl+", "Cl3+", "Cl5+", "Cl7+", "Br+", "Br3+", "Br5+", "I+", "I3+", "I5+", "I7+",
     "N3+", "N5+", "P3+", "P5+", "C4+",
 }
-BANNED_FORMULA_SUBSTRINGS = (
-    "SO4", "SO3", "SeO3", "SeO4", "ClO", "BrO", "IO", "SCl7", "SCl9", "SeCl9", "CO3", "NO3", "PO4", "F"
-)
+# Bond lengths (angstrom) below which a nonmetal is bonded to oxygen as an oxo-anion centre
+# (sulfate, selenite, chlorate, iodate, carbonate, nitrate, phosphate). Single bonds in these
+# groups are 1.2 to 1.9 A; non-bonded contacts in oxychalcogenides and oxyhalides exceed 2.5 A.
+OXO_CENTRE_MAX_BOND_ANG = 2.05
+OXO_CENTRES = {"S", "Se", "Cl", "Br", "I", "C", "N", "P"}
+
+
+def excluded_anion_chemistry(struct: Structure) -> Optional[str]:
+    """Reason to leave a compound out of the search, or None.
+
+    Decided from elements and bond lengths. An earlier version matched substrings of the
+    formula, so "F" removed every iron compound and "IO", "BrO" and "ClO" removed the bismuth
+    oxyhalides (BiIO, BiBrO, BiClO), which are solar-absorber candidates.
+    """
+    symbols = [site.specie.symbol for site in struct]
+    if "F" in symbols:
+        return "contains fluorine"
+    for i, site in enumerate(struct):
+        if symbols[i] not in OXO_CENTRES:
+            continue
+        for nb in struct.get_neighbors(site, OXO_CENTRE_MAX_BOND_ANG + 0.25):
+            el = nb.specie.symbol
+            if el == "O" and nb.nn_distance <= OXO_CENTRE_MAX_BOND_ANG:
+                return f"oxo-anion ({symbols[i]} bonded to O)"
+            if symbols[i] in ("S", "Se") and el == "Cl":
+                return f"chalcogen(IV) chloride ({symbols[i]} bonded to Cl)"
+    return None
+
 
 # Search queries across mixed-anion chalcohalides, oxychalcogenides, and lone-pair multinary chalcogenides
 LIVE_MP_SEARCH_PAIRS: List[List[str]] = [
@@ -224,11 +252,11 @@ def _resolve_integer_oxidation_states(
 def fetch_live_mp_semiconductors(
     cache_path: Optional[Path] = None,
     refresh: bool = False,
-    max_candidates: int = 100,
+    max_candidates: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """Query the live Materials Project API (`MPRester`) or load verified public cache.
 
-    Never writes `MP_API_KEY` to disk. Returns up to `max_candidates` unique, ordered,
+    Never writes `MP_API_KEY` to disk. Returns every record (or the first `max_candidates`): unique, ordered,
     charge-neutral mixed-anion & lone-pair multinary semiconductors with DFT structures,
     convex hull distances, DFPT dielectric constants (when available), and Voigt-Reuss-Hill
     elastic moduli (when available).
@@ -287,13 +315,12 @@ def fetch_live_mp_semiconductors(
                 has_lone_pair = bool(els & {"Bi", "Sb", "Sn"})
                 if not (has_mixed_anions or has_lone_pair):
                     continue
-                fp = str(d.formula_pretty)
-                if any(sub in fp for sub in BANNED_FORMULA_SUBSTRINGS):
-                    continue
                 ps = set(d.possible_species or [])
                 if ps & BANNED_OXO_CATION_SPECIES:
                     continue
                 if d.structure is None or not d.structure.is_ordered:
+                    continue
+                if excluded_anion_chemistry(d.structure):
                     continue
                 docs_by_id[mid] = d
 
@@ -427,7 +454,7 @@ def _classify_crystal_family(stoich: Dict[str, int], dim: str, sg_sym: str) -> s
 
 
 def _estimate_gap_from_mp_pbe(
-    rec: Dict[str, Any], stoich: Dict[str, int], struct: Structure
+    rec: Dict[str, Any], stoich: Dict[str, int], dim: str
 ) -> Dict[str, Any]:
     """Best-available band gap plus heuristic carrier properties for a Materials Project entry.
 
@@ -477,13 +504,18 @@ def _estimate_gap_from_mp_pbe(
     gap_mgga_soc = round(0.5 * (pbe_gap + gap_ind), 2)
 
     # Effective masses from connectivity & orbital character heuristic
-    dim = compute_covalent_dimensionality_from_structure(struct)
     dim_penalty = 0.28 if dim in ("1D-Chain", "0D-Isolated") else (0.04 if dim == "Quasi-2D" else 0.0)
     me = round(float(np.clip(0.18 + 0.07 * gap_ind + 0.12 * o_frac - 0.06 * (bi_frac + sb_sn_frac) + dim_penalty, 0.14, 1.45)), 2)
     mh = round(float(np.clip(me * (1.38 + 0.20 * o_frac) + 0.5 * dim_penalty, 0.20, 1.95)), 2)
 
     avg_mass = sum(IUPAC_ATOMIC_MASSES.get(el, 50.0) * cnt for el, cnt in stoich.items()) / total_atoms
     w_lo_thz = round(float(np.clip(1.75 / math.sqrt(avg_mass / 42.0), 0.85, 2.45)), 4)
+
+    # Computed or measured carrier data replace the composition rules when a record carries them:
+    # rec["carrier_data"] = {"electron_eff_mass_m0": {"value": 0.3, "provenance": "COMPUTED_HERE"}}
+    carrier = rec.get("carrier_data") or {}
+    me = float(carrier.get("electron_eff_mass_m0", {}).get("value", me))
+    mh = float(carrier.get("hole_eff_mass_m0", {}).get("value", mh))
 
     m_dom = max(me, mh)
     omega_lo = 2.0 * math.pi * w_lo_thz * 1e12
@@ -518,7 +550,9 @@ def _estimate_gap_from_mp_pbe(
             dom_vac = f"V_{vac_el} (shallow donor, ns2 antibonding)"
             def_ev = 0.07
 
-    prov_overrides: Dict[str, ProvenanceTag] = {}
+    def_ev = float(carrier.get("deepest_defect_level_from_band_edge_ev", {}).get("value", def_ev))
+
+    prov_overrides: Dict[str, ProvenanceTag] = {k: ProvenanceTag(v["provenance"]) for k, v in carrier.items()}
     if gap_res["basis"] != "HEURISTIC":
         prov_overrides["gap_est_indirect_ev"] = ProvenanceTag(gap_res["basis"])
     if gap_res["basis"] == "LITERATURE":
@@ -537,6 +571,8 @@ def _estimate_gap_from_mp_pbe(
         "gap_basis": str(gap_res["basis"]),
         "gap_source": str(gap_res["source"]),
         "gap_heuristic_ev": float(gap_res["gap_heuristic_ev"]),
+        "measured_polymorph_mp_id": gap_res.get("measured_polymorph_mp_id"),
+        "measured_polymorph_gap_ev": gap_res.get("measured_polymorph_gap_ev"),
         "soc_splitting_ev": soc_split,
         "electron_eff_mass_m0": me,
         "hole_eff_mass_m0": mh,
@@ -646,7 +682,7 @@ def build_live_mp_candidate_dossier(
     tol = round(float(np.clip(1.0 - 0.04 * min(bvs_gii, 2.5), 0.78, 0.99)), 2)
 
     # Pre-evaluate gap heuristic to assign each MP semiconductor to Track A or Track B
-    elec_dict = _estimate_gap_from_mp_pbe(rec, stoich, parsed_struct)
+    elec_dict = _estimate_gap_from_mp_pbe(rec, stoich, dim)
     elec_prov = elec_dict.pop("provenance", {})
     # Assign the layer whose target window the gap is more likely to fall in
     target_layer = best_layer(elec_dict["gap_est_indirect_ev"], elec_dict["gap_error_bar_ev"])
@@ -681,6 +717,17 @@ def build_live_mp_candidate_dossier(
         data_source="LIVE_MP_API",
     )
     cand_dump = cand.model_dump()
+    # Weak evidence adds a flag here. Only the hull distance and a measured or computed gap reject
+    # (docs/MATERIAL_EVALUATION_RULES.md, rule R2; methodology_checks.GATE_REGISTRY).
+    screening_flags: List[str] = []
+
+    def finish(dossier: Dict[str, Any]) -> Dict[str, Any]:
+        dossier["screening_flags"] = sorted(set(screening_flags))
+        dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
+        return dossier
+
+    if toxic_elements_present(els):
+        screening_flags.append("TOXIC_ELEMENT")
 
     # Stage 2: Live MP Convex Hull + Elasticity + Debye + 3D Structure Ion-Migration Gate
     ehull_mev = float(rec["energy_above_hull_mev"])
@@ -705,18 +752,15 @@ def build_live_mp_candidate_dossier(
     born_ok = (k_gpa > 15.0) and (g_gpa > 12.0)
     hull_ok = ehull_mev <= 50.0
     ion_ok = emig_ev >= 0.65
-    passed_s2 = bool(born_ok and hull_ok and ion_ok)
+    passed_s2 = bool(hull_ok)
+    if not born_ok:
+        screening_flags.append("SOFT_LATTICE")
+    if not ion_ok:
+        screening_flags.append("ION_MIGRATION_HEURISTIC")
 
     s2_reason = None
     if not hull_ok:
         s2_reason = f"HULL_INSTABILITY: Live MP dE_hull = {ehull_mev:.1f} meV/atom (> 50 meV/atom threshold)"
-    elif not born_ok:
-        s2_reason = f"ELASTIC_INSTABILITY: G = {g_gpa:.1f} GPa violates Born stability"
-    elif not ion_ok:
-        s2_reason = (
-            f"ION_MIGRATION_INSTABILITY: 3D sublattice E_mig = {emig_ev:.2f} eV (< 0.65 eV Stage 2b threshold) -> "
-            "Superionic Cu+/Ag+ percolation channel"
-        )
 
     # Empirical competing phases from LBNL 80k pair sinks (strictly filtered to candidate elements + O)
     pair_sinks = neg_priors.get("element_pair_impurity_sinks", {})
@@ -792,8 +836,7 @@ def build_live_mp_candidate_dossier(
             "reason": s2_reason,
             "stability": stab_dump,
         }
-        dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
-        return dossier
+        return finish(dossier)
 
     # Stage 3: Retrosynthesis grounded in LBNL 80k Impurity Dataset + A-Lab Precursor Genome
     chemsys_key = "-".join(sorted(els))
@@ -808,8 +851,8 @@ def build_live_mp_candidate_dossier(
         has_halide = any(e in els for e in ("Cl", "Br", "I"))
         temp_c = 335.0 if has_halide else 375.0
 
-    # Empirical LBNL prior rule: record raw impurity_rate when n_recipes > 0 (None otherwise),
-    # and reject when n_recipes >= 5 and impurity_rate > 0.50.
+    # Raw impurity rate of published recipes for this chemical system (None without recipes).
+    # The estimate with its interval is in `synthesis_evidence`; neither ever rejects.
     n_prior_recipes = int(cs_prior.get("pure_count", 0)) + int(cs_prior.get("impure_count", 0))
     sink_risk: Optional[float] = (
         round(float(cs_prior["impurity_rate"]), 4)
@@ -829,26 +872,17 @@ def build_live_mp_candidate_dossier(
     synth_score, _, _ = ledger.score_contrastive_risk(emb)
 
     temp_ok = temp_c <= 500.0
-    prior_ok = True if (sink_risk is None or n_prior_recipes < 5) else (sink_risk <= 0.50)
     pbx_ok = pbx_mol <= 1.0e-6
     cost_ok = cost_m2 <= 0.50
-    passed_s3 = bool(temp_ok and prior_ok and pbx_ok and cost_ok)
-
-    s3_reason = None
+    syn_evidence = synthesis_evidence(els)
     if not temp_ok:
-        s3_reason = (
-            f"OXIDE_IMPURITY_SINK: Requires {temp_c:.0f} C (> 500 C soda-lime glass ceiling) "
-            f"to overcome refractory {sinks[0]} impurity sink (LBNL-80k/A-Lab prior)"
-        )
-    elif not prior_ok:
-        s3_reason = (
-            f"IMPURITY_SINK_PRIOR: Empirical LBNL prior for {chemsys_key} has impurity_rate = "
-            f"{sink_risk:.3f} (> 0.50 threshold across n={n_prior_recipes} recipes)"
-        )
-    elif not pbx_ok:
-        s3_reason = f"AQUEOUS_LEACHING: Pourbaix dissolution {pbx_mol:.2e} mol/L (> 1e-6 M) in pH 4-9 rainwater"
-    elif not cost_ok:
-        s3_reason = f"TIER2_COST_EXCEEDED: Raw active-layer element cost ${cost_m2:.4f}/m^2 exceeds $0.50/m^2 gate"
+        screening_flags.append("HIGH_TEMPERATURE_ROUTE_EXPECTED")
+    if not pbx_ok:
+        screening_flags.append("AQUEOUS_LEACHING_HEURISTIC")
+    if not cost_ok:
+        screening_flags.append("HIGH_ELEMENT_COST")
+    if "SYNTHESIS_IMPURITY_RISK" in syn_evidence["flags"]:
+        screening_flags.append("SYNTHESIS_IMPURITY_RISK")
 
     precursors = [f"{e}-Precursor" for e in els[:3]]
     synth = SynthesisRouteReport(
@@ -864,23 +898,11 @@ def build_live_mp_candidate_dossier(
         pourbaix_stable_ph4_to_9=pbx_ok,
         active_layer_cost_usd_m2=cost_m2,
         contrastive_synthesizability_score=synth_score,
-        passed_stage3=passed_s3,
-        failure_reason=s3_reason,
+        synthesis_evidence=syn_evidence,
+        passed_stage3=True,
+        failure_reason=None,
     )
     synth_dump = synth.model_dump()
-
-    if not passed_s3:
-        dossier = {
-            "candidate": cand_dump,
-            "stage_reached": 3,
-            "status": "REJECTED",
-            "primary_failure_mode": (s3_reason or "STAGE3_FAIL").split(":")[0],
-            "reason": s3_reason,
-            "stability": stab_dump,
-            "synthesis": synth_dump,
-        }
-        dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
-        return dossier
 
     # Gate A: Adversarial Red-Team Pre-DFT Veto (Topological 0D/1D Polaron Connectivity)
     # Anion mixing enthalpy and TCO interfacial reaction energy are not computed at Gate A -> None ("NOT_EVALUATED").
@@ -890,15 +912,12 @@ def build_live_mp_candidate_dossier(
     polaron_flag = dim in ("0D-Isolated", "1D-Chain")
 
     if polaron_flag:
-        decision = "VETO_REJECT"
-        fail_mode = "LOW_DIM_POLARON_RISK"
+        screening_flags.append("LOW_DIMENSIONAL_ORIENTATION_REQUIRED")
         critique = (
-            f"VETO: {dim} topological connectivity detected directly from 3D MP crystal structure "
-            f"({mp_id} {formula}, {sg_sym}) causes carrier localization across van der Waals gaps."
+            f"FLAG: {dim} bonding network in the Materials Project structure ({mp_id} {formula}, "
+            f"{sg_sym}). Films need the chains or ribbons oriented along the current direction."
         )
     else:
-        decision = "PROMOTE"
-        fail_mode = None
         critique = (
             f"PROMOTE: {dim} framework ({sg_sym}) passes topological connectivity check "
             "(anion mixing and TCO reaction not evaluated at Gate A)."
@@ -913,25 +932,11 @@ def build_live_mp_candidate_dossier(
         tco_compatible=None,
         polaron_dimensionality_flag=polaron_flag,
         epistemic_uncertainty_flag=False,
-        decision=decision,
+        decision="PROMOTE",
         critique_summary=critique,
-        primary_failure_mode=fail_mode,
+        primary_failure_mode=None,
     )
     gate_a_dump = gate_a.model_dump()
-
-    if decision == "VETO_REJECT":
-        dossier = {
-            "candidate": cand_dump,
-            "stage_reached": 3,
-            "status": "REJECTED",
-            "primary_failure_mode": fail_mode,
-            "reason": critique,
-            "stability": stab_dump,
-            "synthesis": synth_dump,
-            "gate_a": gate_a_dump,
-        }
-        dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
-        return dossier
 
     # Stage 4 & 5: Heuristic Gap/Polaron/Defect Prescreen & Sequential 4T Optics
     # Window gate: keep the candidate if its target window lies within one error bar of the gap.
@@ -947,23 +952,45 @@ def build_live_mp_candidate_dossier(
 
     mass_ok = max(elec_dict["electron_eff_mass_m0"], elec_dict["hole_eff_mass_m0"]) <= 0.80 and elec_dict["frohlich_alpha"] <= 5.0
     srh_ok = elec_dict["deepest_defect_level_from_band_edge_ev"] <= 0.15
-    passed_s4 = bool(gap_ok and mass_ok and srh_ok)
+    # Composition-rule masses and defect depths are not calibrated: they flag. They reject only when
+    # the numbers were computed here or measured (GATE_REGISTRY entries ending in _COMPUTED).
+    strong = {"COMPUTED_HERE", "LITERATURE"}
+    mass_basis = [
+        ProvenanceTag(elec_prov.get(k, ProvenanceTag.HEURISTIC)).value
+        for k in ("electron_eff_mass_m0", "hole_eff_mass_m0")
+    ]
+    srh_basis = ProvenanceTag(
+        elec_prov.get("deepest_defect_level_from_band_edge_ev", ProvenanceTag.HEURISTIC)
+    ).value
+    mass_rejects = not mass_ok and all(b in strong for b in mass_basis)
+    srh_rejects = not srh_ok and srh_basis in strong
+    gap_rejects = not gap_ok and gap_basis != "HEURISTIC"
+    heuristic_flags: List[str] = []
+    if not mass_ok and not mass_rejects:
+        heuristic_flags.append("HEAVY_CARRIER_MASS_HEURISTIC")
+    if not srh_ok and not srh_rejects:
+        heuristic_flags.append("DEEP_DEFECT_HEURISTIC")
+    screening_flags.extend(heuristic_flags)
+    if not gap_ok and not gap_rejects:
+        screening_flags.append("LOW_WINDOW_PROBABILITY")
+    passed_s4 = not (gap_rejects or mass_rejects or srh_rejects)
 
     s4_reason = None
-    if not gap_ok:
+    if gap_rejects:
         s4_reason = (
             f"BANDGAP_OUT_OF_WINDOW: fundamental gap = {eg:.2f} +/- {gap_err_bar:.2f} eV ({gap_basis}; "
             f"MP PBE = {rec['dft_pbe_band_gap_ev']:.2f} eV, P_win = {win_prob:.3f}) misses {target_layer} "
             f"1-sigma window [{w_lo - gap_err_bar:.2f}, {w_hi + gap_err_bar:.2f}] eV"
         )
-    elif not mass_ok:
-        s4_reason = f"HEAVY_CARRIER_MASS: max(m_e*, m_h*) = {max(elec_dict['electron_eff_mass_m0'], elec_dict['hole_eff_mass_m0']):.2f} m0 or alpha_F = {elec_dict['frohlich_alpha']:.2f}"
-    elif not srh_ok:
-        s4_reason = f"DEEP_SRH_DEFECT: {elec_dict['dominant_vacancy_defect']} at {elec_dict['deepest_defect_level_from_band_edge_ev']:.2f} eV (> 0.15 eV)"
+    elif mass_rejects:
+        s4_reason = f"HEAVY_CARRIER_MASS_COMPUTED: max(m_e*, m_h*) = {max(elec_dict['electron_eff_mass_m0'], elec_dict['hole_eff_mass_m0']):.2f} m0 or alpha_F = {elec_dict['frohlich_alpha']:.2f}"
+    elif srh_rejects:
+        s4_reason = f"DEEP_SRH_DEFECT_COMPUTED: {elec_dict['dominant_vacancy_defect']} at {elec_dict['deepest_defect_level_from_band_edge_ev']:.2f} eV (> 0.15 eV)"
 
     elec = ElectronicDefectReport(
         candidate_id=mp_id,
         srh_recombination_safe=srh_ok,
+        heuristic_flags=heuristic_flags,
         passed_stage4_and_5=passed_s4,
         failure_reason=s4_reason,
         provenance=elec_prov,
@@ -982,12 +1009,14 @@ def build_live_mp_candidate_dossier(
     opt = OpticalTandemReport(**opt_dict)
     opt_dump = opt.model_dump()
 
-    # The optical thresholds are a deterministic function of the gap. Applying them to an
-    # estimated gap would re-impose a hard window at a point estimate, so they only reject
-    # when the gap is measured (LITERATURE) or computed (COMPUTED_HERE).
-    optical_gate_applied = elec.gap_basis != "HEURISTIC"
-    passed_all_stages = bool(elec.passed_stage4_and_5 and (opt.passed_optical_gate or not optical_gate_applied))
-    final_reason = elec.failure_reason or (opt.failure_reason if optical_gate_applied else None)
+    # The optical thresholds are a deterministic function of the gap and an assumed film
+    # thickness, so they never reject. With a measured or computed gap a miss is flagged; with an
+    # estimated gap it would only repeat LOW_WINDOW_PROBABILITY.
+    optical_flag_applies = elec.gap_basis != "HEURISTIC"
+    if optical_flag_applies and not opt.passed_optical_gate:
+        screening_flags.append("LOW_MODELLED_ABSORPTION")
+    passed_all_stages = bool(elec.passed_stage4_and_5)
+    final_reason = elec.failure_reason
 
     dossier = {
         "candidate": cand_dump,
@@ -1000,10 +1029,9 @@ def build_live_mp_candidate_dossier(
         "gate_a": gate_a_dump,
         "electronics": elec_dump,
         "optics": opt_dump,
-        "optical_gate_applied": optical_gate_applied,
+        "optical_flag_applies": optical_flag_applies,
     }
-    dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
-    return dossier
+    return finish(dossier)
 
 
 DEVICE_MODEL_EXEMPLARS_PER_LAYER = 4
@@ -1038,14 +1066,12 @@ def build_ranked_shortlist(
             "is_experimentally_known": known.get(cid, False),
             "e_above_hull_mev": d["stability"]["e_above_hull_0k_mev"],
             "nsites": c["nsites_unit_cell"],
+            "measured_polymorph_mp_id": e.get("measured_polymorph_mp_id"),
+            "measured_polymorph_gap_ev": e.get("measured_polymorph_gap_ev"),
+            "screening_flags": d["screening_flags"],
         }
 
     not_excluded = [row(d) for d in finalists]
-    # Calculation queue: synthesised phases first, then by window probability, then smaller cells
-    dft_queue = sorted(
-        (r for r in not_excluded if r["gap_basis"] == "HEURISTIC"),
-        key=lambda r: (not r["is_experimentally_known"], -r["window_probability"], r["nsites"]),
-    )
     excluded_by_known_gap = [
         {**row(d), "reason": d.get("reason")}
         for d in all_dossiers
@@ -1056,13 +1082,31 @@ def build_ranked_shortlist(
     ]
     return {
         "not_excluded": not_excluded,
-        "dft_queue": [r["candidate_id"] for r in dft_queue],
+        "dft_queue": [],  # filled by finalise_queue once the scorecards exist
         "excluded_by_known_gap": excluded_by_known_gap,
         "max_window_probability_for_estimated_gap": {
             layer: window_probability(0.5 * (lo + hi), float(load_gap_model()["sigma_ev"]), layer)
             for layer, (lo, hi) in GAP_WINDOWS.items()
         },
     }
+
+
+def finalise_queue(summary: Dict[str, Any]) -> None:
+    """Add scorecards to the summary and order the calculation queue by expected in-window
+    results per unit cost (tasks F1 and V6)."""
+    from .failure_evidence import build_scorecards
+
+    shortlist = summary["ranked_shortlist"]
+    ordered = queue_from_summary(summary)
+    by_id = {r["candidate_id"]: r for r in ordered}
+    for row in shortlist["not_excluded"]:
+        q = by_id.get(row["candidate_id"])
+        if q is not None:
+            for key in ("queue_class", "relative_cost", "queue_priority"):
+                row[key] = q[key]
+    shortlist["dft_queue"] = [r["candidate_id"] for r in ordered]
+    shortlist["queue_cost_exponent"] = RULES_V["cost_exponent"]
+    summary["scorecards"] = build_scorecards(summary)
 
 
 def compute_cross_layer_4t_stack_wavelength(
@@ -1300,7 +1344,7 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
   <div class="kpi-grid">
     <div class="kpi-card">
       <div class="kpi-label">MP Funnel Counts</div>
-      <div class="kpi-value">{counts['stage1_live_mp_ingested']} &rarr; {counts['stage2_dynamically_and_ion_stable']} &rarr; {counts['stage3_manufacturable_lbnl_alab_screened']} &rarr; {counts['gate_a_promoted_to_dft']} &rarr; {counts['stage4_5_prescreen_finalists']}</div>
+      <div class="kpi-value">{counts['stage1_live_mp_ingested']} &rarr; {counts['stage2_hull_stable']} &rarr; {counts['stage3_synthesis_flags_assigned']} &rarr; {counts['gate_a_promoted_to_dft']} &rarr; {counts['stage4_5_prescreen_finalists']}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Prescreen Finalists</div>
@@ -1349,8 +1393,9 @@ switchTab('P11B', document.querySelector('.tab-btn'));
 
 def run_live_mp_discovery_campaign(
     output_dir: str | Path = _REPO_ROOT / "outputs",
-    max_candidates: int = 100,
+    max_candidates: Optional[int] = None,
     refresh_mp_cache: bool = False,
+    reset_ledger: bool = False,
 ) -> Dict[str, Any]:
     """Execute the Open-World Live Materials Project + LBNL 80k Impurity & A-Lab Precursor Genome Discovery Campaign."""
     out_path = Path(output_dir)
@@ -1363,12 +1408,13 @@ def run_live_mp_discovery_campaign(
     neg_priors = load_negative_synthesis_priors()
     raw_mp_records = fetch_live_mp_semiconductors(refresh=refresh_mp_cache, max_candidates=max_candidates)
     ledger = ContrastiveFailureLedger(db_path=str(_REPO_ROOT / "data" / "mp_live_failure_memory.db"))
-    ledger.reset_to_historical_seeds()
+    if reset_ledger:
+        ledger.reset_to_historical_seeds()
 
     funnel_counts = {
         "stage1_live_mp_ingested": len(raw_mp_records),
-        "stage2_dynamically_and_ion_stable": 0,
-        "stage3_manufacturable_lbnl_alab_screened": 0,
+        "stage2_hull_stable": 0,
+        "stage3_synthesis_flags_assigned": 0,
         "gate_a_promoted_to_dft": 0,
         "stage4_5_prescreen_finalists": 0,
         "top_active_glass_finalists": 0,
@@ -1394,9 +1440,9 @@ def run_live_mp_discovery_campaign(
         op = dossier.get("optics")
 
         if st["passed_stage2"]:
-            funnel_counts["stage2_dynamically_and_ion_stable"] += 1
+            funnel_counts["stage2_hull_stable"] += 1
         if sy and sy["passed_stage3"]:
-            funnel_counts["stage3_manufacturable_lbnl_alab_screened"] += 1
+            funnel_counts["stage3_synthesis_flags_assigned"] += 1
         if dossier.get("gate_a") and dossier["gate_a"]["decision"] == "PROMOTE":
             funnel_counts["gate_a_promoted_to_dft"] += 1
 
@@ -1499,10 +1545,16 @@ def run_live_mp_discovery_campaign(
         )
     )
 
-    # Device-model exemplars: the downstream optics and cost models run on the highest
-    # window-probability shortlist entries of each layer only (they add no selection power).
-    top_finalists = [f for f in finalists if f["candidate"]["target_layer"] == "TOP_ACTIVE_GLASS_185EV"][:DEVICE_MODEL_EXEMPLARS_PER_LAYER]
-    bot_finalists = [f for f in finalists if f["candidate"]["target_layer"] == "BOTTOM_IR_075EV"][:DEVICE_MODEL_EXEMPLARS_PER_LAYER]
+    # Device-model exemplars: the downstream optics and cost models run on a few shortlist entries
+    # per layer (they add no selection power). Entries with cached reaction energies come first,
+    # because the contact and commercialisation models cannot be evaluated without them.
+    def exemplars(layer: str) -> List[Dict[str, Any]]:
+        of_layer = [f for f in finalists if f["candidate"]["target_layer"] == layer]
+        of_layer.sort(key=lambda f: f["phase11a_synthesis_contact_dossier"]["contact_voltage_penalty_v"] is None)
+        return of_layer[:DEVICE_MODEL_EXEMPLARS_PER_LAYER]
+
+    top_finalists = exemplars("TOP_ACTIVE_GLASS_185EV")
+    bot_finalists = exemplars("BOTTOM_IR_075EV")
 
     cross_pairs: List[Dict[str, Any]] = []
     coherent_tmm_stacks: List[Dict[str, Any]] = []
@@ -1579,6 +1631,7 @@ def run_live_mp_discovery_campaign(
         },
         "funnel_counts": funnel_counts,
         "failure_mode_breakdown": failure_mode_breakdown,
+        "screening_flag_counts": dict(sorted(Counter(f for d in all_dossiers for f in d["screening_flags"]).items())),
         "gap_model": {k: v for k, v in load_gap_model().items() if k in ("form", "coefficients", "n_benchmark", "leave_one_out", "leave_one_family_out", "sigma_ev", "sigma_basis")},
         "ranked_shortlist": shortlist,
         "device_model_exemplars_per_layer": DEVICE_MODEL_EXEMPLARS_PER_LAYER,
@@ -1594,6 +1647,7 @@ def run_live_mp_discovery_campaign(
         "phase11b_realistic_commercialization_dossiers": phase11b_realistic_comm_stacks,
         "all_mp_records": all_dossiers,
     }
+    finalise_queue(summary)
     (out_path / "live_mp_discovery_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     write_failsmart_dashboard_html(summary, out_path / "failsmart_dashboard.html")
     return summary
@@ -1601,7 +1655,8 @@ def run_live_mp_discovery_campaign(
 
 def main() -> int:
     """Command-line entry point: run the live Materials Project campaign."""
-    res = run_live_mp_discovery_campaign()
+    # Committed outputs start from the literature seeds so a rerun reproduces them exactly.
+    res = run_live_mp_discovery_campaign(reset_ledger=True)
     print("Live MP v4.0-v8.0 Funnel Counts:", json.dumps(res["funnel_counts"], indent=2))
     print(f"\n=== Phase 11A: Synthesis Practicality & Contact Alignment Ranking ({len(res['phase11a_synthesis_contact_dossiers'])} Finalists) ===")
     for p11a in res["phase11a_synthesis_contact_dossiers"]:

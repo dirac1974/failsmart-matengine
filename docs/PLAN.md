@@ -1,5 +1,8 @@
 # FailSmart-MatEngine: Expert Scientific Team & Implementation Plan
 
+> [!WARNING]
+> **Superseded numbers.** Counts, efficiencies, costs and test totals in this file come from runs before v0.8 and are not updated. Current results are in the generated block of [`README.md`](../README.md).
+
 > [!IMPORTANT]
 > **This is not the current plan.** The current plan is [`WORK_ORDER.md`](WORK_ORDER.md). This file is the original design target and is kept for history.
 

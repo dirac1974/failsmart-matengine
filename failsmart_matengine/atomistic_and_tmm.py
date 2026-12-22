@@ -23,6 +23,7 @@ import numpy as np
 from pymatgen.core import Structure
 from pymatgen.io.cif import CifParser
 
+from .methodology_checks import top_cell_temperature_report
 from .coherent_optics import layer_absorptance, normal_incidence_layer_absorptance
 from .kinetics_and_optics import (
     _AM15G_E_EV,
@@ -1166,6 +1167,7 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
     # 2. Field Operating Temperature Coefficient (25 C -> 45 C NOCT -> 65 C Desert Peak)
     eta_top_25, eta_si_25, eta_bot_25 = subcell_0deg
     gamma_top = -0.00440 / (eg_ind_1 ** 0.65)
+    temp_rep = top_cell_temperature_report(eg_ind_1)
     gamma_si = -0.00440 / (1.12 ** 0.65)
     gamma_bot = -0.00440 / (eg_ind_3 ** 0.65)
 
@@ -1267,6 +1269,8 @@ def evaluate_phase9c_real_world_lcoe_stress_test(
         pce_4t_noct_45c_percent=round(pce_45c_raw, 2),
         pce_4t_desert_65c_percent=round(pce_65c_raw, 2),
         temp_coeff_rel_pct_per_k=round(beta_rel_pct_k, 4),
+        top_cell_voc_temp_coeff_from_deficit_mv_per_k=temp_rep["top_cell_voc_temp_coeff_from_deficit_mv_per_k"],
+        temperature_flags=temp_rep["temperature_flags"],
         limiting_emig_heuristic_ev=round(e_mig_lim, 4),
         annual_degradation_rate_pct_yr=round(r_deg * 100.0, 4),
         year25_retained_power_fraction_percent=round(yr25_ret_pct, 2),

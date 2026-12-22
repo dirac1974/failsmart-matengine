@@ -96,12 +96,14 @@ def generate_qe_hybrid_soc_input(cand_dict: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-_DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "outputs"
+# The pilot is synthetic test data, so it is written next to the tests, not into outputs/
+_DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "v2_pilot"
 
 
 def run_pilot_campaign(
     output_dir: str | Path = _DEFAULT_OUTPUT_DIR,
     include_ood: bool = True,
+    reset_ledger: bool = False,
 ) -> Dict[str, Any]:
     """Execute Campaign v2.0 with Blinded Specification Redundancy, Stage 2b Gate & SMACT OOD Discovery."""
     out_path = Path(output_dir)
@@ -115,7 +117,8 @@ def run_pilot_campaign(
     bus.reset_logs()
 
     ledger = ContrastiveFailureLedger()
-    ledger.reset_to_historical_seeds()
+    if reset_ledger:
+        ledger.reset_to_historical_seeds()
 
     candidates = stage1_generate_candidates(include_ood=include_ood)
 
@@ -138,7 +141,7 @@ def run_pilot_campaign(
 
     funnel_counts = {
         "stage1_generated": len(candidates),
-        "stage2_dynamically_and_ion_stable": 0,
+        "stage2_hull_stable": 0,
         "stage3_manufacturable": 0,
         "gate_a_promoted_to_dft": 0,
         "stage4_5_prescreen_finalists": 0,
@@ -225,7 +228,7 @@ def run_pilot_campaign(
             })
             continue
 
-        funnel_counts["stage2_dynamically_and_ion_stable"] += 1
+        funnel_counts["stage2_hull_stable"] += 1
 
         # Stage 3: Synthesis Kinetics (<=500 C), Impurity Sinks, Pourbaix & $/m^2 Cost
         synth = stage3_evaluate_synthesis_and_speciation(cand, ledger)
@@ -503,7 +506,8 @@ def run_pilot_campaign(
 
 def main() -> int:
     """Command-line entry point: run the pilot campaign."""
-    res = run_pilot_campaign()
+    # Start from the literature seeds so the committed fixtures can be reproduced exactly
+    res = run_pilot_campaign(reset_ledger=True)
     print("Funnel Counts:", json.dumps(res["funnel_counts"], indent=2))
     print("\nPromoted Prescreen Finalists:")
     for f in res["finalists"]:

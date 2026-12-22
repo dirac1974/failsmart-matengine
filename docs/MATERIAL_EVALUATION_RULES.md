@@ -130,6 +130,6 @@ All are judgement calls (`ASSUMED`), kept in one dictionary, `RULES`, in `failur
 
 ```bash
 python -m failsmart_matengine.failure_evidence ablation     # rewrite data/failure_ablation.json
-python -m failsmart_matengine.failure_evidence scorecards   # rewrite outputs/material_scorecards.json and .md
+python -m failsmart_matengine.failure_evidence scorecards   # print the cards stored in the pipeline summary
 pytest -q tests/test_failure_evidence.py
 ```

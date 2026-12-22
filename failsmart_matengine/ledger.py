@@ -404,7 +404,12 @@ class ContrastiveFailureLedger:
             conn.commit()
 
     def score_contrastive_risk(self, query_embedding: List[float]) -> Tuple[float, Optional[str], float]:
-        """Compute contrastive synthesizability score and nearest failure mode in composition-embedding space."""
+        """Similarity to the seeded literature failures in composition-embedding space.
+
+        Only the literature seeds are compared. The ledger now persists between runs, so scoring
+        against this pipeline's own earlier rejections would make each run depend on the last and
+        feed its own guesses back as evidence. The score is information; no gate uses it.
+        """
         q = np.array(query_embedding, dtype=np.float64)
         q_norm = np.linalg.norm(q)
         if q_norm < 1e-9:
@@ -413,7 +418,8 @@ class ContrastiveFailureLedger:
 
         with self._connect() as conn:
             rows = conn.execute(
-                "SELECT formula_reduced, status, primary_failure_mode, composition_embedding FROM material_evaluations"
+                "SELECT formula_reduced, status, primary_failure_mode, composition_embedding "
+                "FROM material_evaluations WHERE candidate_id LIKE 'LIT-%'"
             ).fetchall()
 
         max_fail_sim = 0.0

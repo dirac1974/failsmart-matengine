@@ -1,0 +1,61 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: mp-28711 (Sb2OS2) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: P-1 (#2) | nat = 20
+&CONTROL
+  calculation = 'scf',
+  prefix = 'sb2os2',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 20,
+  ntyp = 3,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 1, nqx3 = 2,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Sb     121.7600  Sb_ONCV_PBE_FR-1.2.upf
+  O       15.9994  O_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+      5.87456237      0.00000000     -1.48989776
+     -3.27711012      7.39973098     -1.53792701
+      0.00000000      0.00000000     11.07382990
+ATOMIC_POSITIONS (crystal)
+  Sb     0.34125400    0.35394600    0.08970500
+  Sb     0.65874600    0.64605400    0.91029500
+  Sb     0.37541200    0.87357000    0.13702900
+  Sb     0.62458800    0.12643000    0.86297100
+  Sb     0.98100700    0.33852600    0.37152700
+  Sb     0.01899300    0.66147400    0.62847300
+  Sb     0.95585700    0.83079900    0.36867900
+  Sb     0.04414300    0.16920100    0.63132100
+  S      0.76902100    0.47764400    0.08570500
+  S      0.23097900    0.52235600    0.91429500
+  S      0.76820300    0.94938800    0.08727600
+  S      0.23179700    0.05061200    0.91272400
+  S      0.48910500    0.80955200    0.70895800
+  S      0.51089500    0.19044800    0.29104200
+  S      0.51083200    0.29035400    0.69950300
+  S      0.48916800    0.70964600    0.30049700
+  O      0.92838400    0.58702100    0.42971900
+  O      0.07161600    0.41297900    0.57028100
+  O      0.97201100    0.10305200    0.43349100
+  O      0.02798900    0.89694800    0.56650900
+K_POINTS automatic
+  4 3 2 0 0 0

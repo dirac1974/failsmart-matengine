@@ -43,12 +43,12 @@ Update this table in every pull request.
 | Task | What | Status | Needs |
 |---|---|---|---|
 | V1 | Gate audit and review | **done** (this branch) | |
-| V2 | The funnel rejects only on strong evidence | todo | G4, F2 merged |
+| V2 | The funnel rejects only on strong evidence | done 2026-12-22 | G4, F2 merged |
 | V3 | Positive controls | todo | V2; **HUMAN GATE** (Materials Project key) |
-| V6 | Queue ordered by expected results per unit cost | todo | F1 merged |
+| V6 | Queue ordered by expected results per unit cost | done 2026-12-22 | F1 merged |
 | V4 | Top window: analysis, then owner decision | todo | V2; **HUMAN GATE** (decision) |
 | V5 | Published hybrid-functional gaps, tested before use | todo | network access to figshare |
-| V7 | Temperature: fix the label, report the deficit formula | todo | |
+| V7 | Temperature: fix the label, report the deficit formula | done 2026-12-22 | |
 | V8 | Benchmark the band-edge estimate | todo | |
 | V9 | Mitigations as sourced records | todo | F4 merged |
 | V10 | Phonon check, known phases first | todo | G6 merged; **HUMAN GATE** before runs on another person's computer |
