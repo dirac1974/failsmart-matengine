@@ -318,7 +318,6 @@ def test_v7_temperature_rule_of_thumb_is_labelled_and_the_deficit_formula_report
         assert isinstance(s["temperature_flags"], list)
 
 
-@pytest.mark.xfail(strict=True, reason=f"V8 {OPEN_V}")
 def test_v8_band_edge_estimates_are_benchmarked_and_classified_with_their_error():
     rows = _rows("band_edge_benchmark.csv")
     assert len(rows) >= 10

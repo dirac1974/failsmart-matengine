@@ -19,3 +19,5 @@ The owner asked for the open work to be finished autonomously and for every deci
 | D9 | Old result tables moved out of the README to `docs/HISTORICAL_RESULTS.md` | They predate the calibrated gaps, and readers quoted them as current | - |
 | D10 | The synthetic pilot writes to `tests/fixtures/v2_pilot/`, not to `outputs/` | Invented crystals next to real results were mistaken for results | - |
 | D11 | Assertions that the tandem must be cheaper than silicon, and the third layer cheaper than the second, were removed | They fixed the conclusion in advance. With different example compounds the third layer raises the cost | - |
+| D12 | The top window stays at 1.75 to 1.95 eV and task V4 stays open | The acceptance test requires a person's decision. Recording one in the owner's name would be false | The owner's answer to `WINDOW_DECISION_BRIEF.md` |
+| D13 | The contact-alignment estimate stays visible but every evaluated case reads `UNRESOLVED` | Tested on 12 measured compounds its error is 0.59 eV, worse than always guessing the average (0.50 eV). It selects nothing | A better estimate, or measured band edges |

@@ -3356,6 +3356,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "294ccd9083e2f89e503dd2d557692ea58125aa8952e53c627a365db4c359666e"
       }
@@ -3958,6 +3962,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "989a9decb84744a56c38b8fdded7e84840cb32a1260478fd87b00fefbb9bd8cf"
       }
@@ -4555,6 +4563,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "413c759d88e6147697a2b7f8d4dde6a0b5ac75b6ce93c8508aef92889dd8f60a"
       }
@@ -5163,6 +5175,8 @@
         "critical_mineral_index": 0.0786,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1f7c431346aec838b77be0ad2add7fb50fc0614e2949736174e83586aa716724"
       }
@@ -5762,6 +5776,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "dbc71d2898f4dfc3c06f41e4f9fa6209a000f71ec2addd48e3f123b724ffbd1e"
       }
@@ -6361,6 +6379,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "43fa8e300086ffc0778561fdb407283ad7cc24ecc47073f541fd60321a727860"
       }
@@ -6964,6 +6986,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "1696d5020a4d23a3142a4716d03629dda34cf37c2f32dd7486e575890e625b5e"
       }
@@ -7569,6 +7595,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "89505a98f2770b792a3279755dad96ba5efcc18d841cfde062cff3de856743d7"
       }
@@ -8168,6 +8196,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8dd5ccc6fdeb929d6d47d502f4bc36745214ded7e35ac0e30d25e3532b9e00da"
       }
@@ -8785,6 +8817,8 @@
         "critical_mineral_index": 0.1031,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "6c4a38c8426050fd7b7d03ac77a96bf54edd4213ee5e80cb6e91a18eed327547"
       }
@@ -9385,6 +9419,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c64df7f87d0966afa4add67892e6768affe1182cc97232abc1f5a1380f42ee1d"
       }
@@ -9987,6 +10023,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 94.76,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f7f3ccf8be114803485e92467ad046add7dd1cb3bcfe493b4a36c97f65def24a"
       }
@@ -10597,6 +10637,8 @@
         "critical_mineral_index": 0.1714,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1f3e25aa96413da52a548beaf2f7d3cdd81d16771acfa41ad778d56a9c4027de"
       }
@@ -11198,6 +11240,8 @@
         "critical_mineral_index": 0.275,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "32c38306a30583cab286aa69108c1f89796d01f05062fb9f4a6570b2cf4c05c4"
       }
@@ -11798,6 +11842,8 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "4083ff721edb7e799508725df88b15f7a26f88be7a08e2718cee739e442d310f"
       }
@@ -12399,6 +12445,8 @@
         "critical_mineral_index": 0.1625,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "173af9f9515ea88be0457c6ed762f7ca5e0c8162a0dd5a0977093a62c5c83b8b"
       }
@@ -13005,6 +13053,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0790379a6e37dac0a51b22054ee2646379a6a1395fccc233196204a1192f4d61"
       }
@@ -13611,6 +13663,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
       }
@@ -14222,6 +14278,8 @@
         "critical_mineral_index": 0.2643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7d015d87c581b7877bfe9844d788bbec9684aca1ba4f3d946e74623da814604d"
       }
@@ -14825,6 +14883,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "3984f1ed49cbd8007010122a63ed32144ca3976288938e6eaebf22116af66274"
       }
@@ -15431,6 +15493,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "844964226629ce9e9d0a5a411f53f740a9cebfcfb0afc7661aa2892df373963c"
       }
@@ -16043,6 +16109,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "e99838de60df80822dc9e83e43dd4b499eb117e84a5a24a77d50d000b21c5610"
       }
@@ -16651,6 +16719,10 @@
         "critical_mineral_index": 0.09,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0dbdca5472d648312689f17a382cdc0d77855ef1e7d95c24fd339a548da83ff8"
       }
@@ -17258,6 +17330,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "74cc9c918a96c464dd8dc88b1a3bc5761fed0db0f020f9f3b3248b0661f2cfb6"
       }
@@ -17864,6 +17938,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 89.54,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "68ad15a6378875580a738d59fd2460aa30842f691b3f738b75182a8a8e068c30"
       }
@@ -18471,6 +18549,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e6613ea3cc2af9735bd38a2fc84c6923d51221f6e4cdde216bdc7605453f13db"
       }
@@ -19080,6 +19162,8 @@
         "critical_mineral_index": 0.1429,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "8e032be8e438ebbe3be9dcb12a37be7ebb2359af4488b87428aa8a928f5bb81a"
       }
@@ -19686,6 +19770,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "17166fedca5c344ab0952e488d8fd58fe60b203e0fbb950e5987fd028c992139"
       }
@@ -20295,6 +20383,8 @@
         "critical_mineral_index": 0.1429,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "bbc771fc89cdee7ec8983383b5cfabe00e429cc4887d4e477a99070c028635bb"
       }
@@ -20905,6 +20995,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "39a594001e0a7c0c7c324d5fa591a5e6d4681bcc56905dd773b87a2401cbb0e5"
       }
@@ -21509,6 +21601,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 80.67,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e5c015fd4c3947a10a8fbb84d9e2e1de21c3e1f733c7036bc982af670152189b"
       }
@@ -22119,6 +22215,8 @@
         "critical_mineral_index": 0.0857,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "ebba2b7af0c479705e9b5f61e163e50d4e8014c611e97d3910c30164b3fdf3bb"
       }
@@ -22727,6 +22825,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "17c42db3c2f2416f8b71acd794b4455681415908eb0705073ab2720e0588794b"
       }
@@ -23332,6 +23434,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "ddb2f6d6fb2177ac5452009c27c475a50776bf1cb769604f3541f5e7a43b00e3"
       }
@@ -23930,6 +24034,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 94.44,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "417100653cdfe0218ed7ae188bb3809eb40d77a1c6fe7b5ff54eba339cb09f1b"
       }
@@ -24531,6 +24639,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f9b7c1b59352723aadb70f4f3ee73d0a4d025a108eae8a7faa19260fd2d2c438"
       }
@@ -25130,6 +25242,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "93f4173886f092931eaa4b8ebb82006a376045a06512d016e61ed14df44f9fed"
       }
@@ -25729,6 +25843,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "4a80e84e7145b67069873bb46caac351129b605c98dc278b3a3b07bd10824c90"
       }
@@ -26335,6 +26451,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6094eeda839bed8aa87e76d00c649cc3163361f0f7ec1c5058ae37d1a7b451af"
       }
@@ -26946,6 +27066,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1bb0a9fc43330eefe9643ceb0161c7b15ba1fc926c5631ed5db568019f8e3dba"
       }
@@ -27560,6 +27682,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d7134ec72163daa47863ffb4ebbf689a36264ea33efaf59e1f193595aa71f73b"
       }
@@ -28161,6 +28287,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "459e826dd61adc0cacfd78538ae1a068b8f732728cd81c3d18fadc8ad2d48f28"
       }
@@ -28766,6 +28896,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8c08cef28504ade4308427fa0b0c713014b092c653aadcda2778391e22471684"
       }
@@ -29364,6 +29498,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "b82ecb76c5cf7923cf33225a186b9192fed39cf5875e9af20d4517357c1b77c4"
       }
@@ -29967,6 +30105,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0a0b5aeeef2b6f0403f6cce8cafe0be847abd6d75dfcd87aca3c8c6d6b44a2d7"
       }
@@ -30577,6 +30717,10 @@
         "critical_mineral_index": 0.065,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 79.71,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "4c107a3f993f6b651fbcda8847316d8de95160430080dfa379d1bde8085cc945"
       }
@@ -31185,6 +31329,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d9c085802c6e030aa2fef33f76a765eb1f36a04b3b6ff330abcbd2bb4a21c807"
       }
@@ -31787,6 +31935,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c04a8aaa7986c21c16d23d32310ef84c44022c173b101cbb54cae666db29fdb2"
       }
@@ -32392,6 +32542,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6bafb211178d8b42ca45f1071dcf6643d69fadaf2fb10beed2b36972e9cb80e3"
       }
@@ -32998,6 +33152,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e273f1035f35ada19ecb762a49306f974e7769b6b363ca913a1ab91a76cb0418"
       }
@@ -33607,6 +33765,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "ee765bf416b37dfca5f901b9520967aa6e6814511a9352ce09a53bd62f9460fb"
       }
@@ -34216,6 +34378,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "294bbc7f4c8bf03c760a0aee511aaf73d8d402f00a7deb5e27828f8cc6fb9fa6"
       }
@@ -34819,6 +34985,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "03c8d0e5b112f860465830aceebd0c07ba9581f02d2d0ff33103db5bf5a8bca8"
       }
@@ -35422,6 +35590,10 @@
         "critical_mineral_index": 0.0611,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 88.96,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "48a02f36d5e6813e8a4225f77b31f9a092c724c15cb6ab54611886ab1b0cc054"
       }
@@ -36023,6 +36195,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "af54dcbed5ba3b3f39c9b14a062df8b759a19b0008af21aef653ea3131faaa4a"
       }
@@ -36623,6 +36799,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "eb56fc36712c101c1bfdb2fda77f9e35e2b44208ce0f7b2872de5860600321c9"
       }
@@ -37232,6 +37412,8 @@
         "critical_mineral_index": 0.1714,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c0347827233a08d89fe7a7a9524acb9d90e74f54196b56665413e55aa21b9d7d"
       }
@@ -37843,6 +38025,8 @@
         "critical_mineral_index": 0.2643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0041cec89d6bc295acda896441324a58d14597396e36f3b7e9d6a26a4804ac2b"
       }
@@ -38452,6 +38636,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "88b6a0b2c4de9d67b63690b743713eec78d96abf625ac6e711d167b5ef89400e"
       }
@@ -39068,6 +39256,8 @@
         "critical_mineral_index": 0.1321,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "d67a297fd379f868830c070bdcca28a8478293ebb8517b129317a88a29952f45"
       }
@@ -39675,6 +39865,8 @@
         "critical_mineral_index": 0.0929,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c4044e44b0e88dfe84cca58655053cc521455e4475127a1088f7b1e04d057a7e"
       }
@@ -40276,6 +40468,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b8ed1ab4d4240156936c4b42b54c00d8a78780bb1af48a2b0603f9cf95d12e13"
       }
@@ -40886,6 +41080,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "40213a3f6bb889b3a01cdd3a5380fd0d60117cb41db6f35e604debf990921e27"
       }
@@ -41492,6 +41688,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "808100b14d4da282b4622d8adaf3caae58fb60e33baf348328d75dce322d3568"
       }
@@ -42090,6 +42290,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "c80fd68f7dd8697786c536f7f26f011d941396d22e5c2690ff9928a90af2c4f2"
       }
@@ -42690,6 +42894,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7750af19298ffb46af16346d7a739f4dc0081d2b713440a0707ff1f305920319"
       }
@@ -43301,6 +43507,8 @@
         "critical_mineral_index": 0.0929,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 61.68,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "793f394a4e1c36324b9f6bf04eebec38fb63dd07606974d2831bde86e0c48d77"
       }
@@ -43909,6 +44117,10 @@
         "critical_mineral_index": 0.1222,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "932db2ec46f33975ae84bd5f73aa6e79a18be449d801432a060cef3340335fdd"
       }
@@ -44512,6 +44724,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8ad5d54e0545de75da6a570b6e0d803ada2d01276e874c502a614d6afd95d894"
       }
@@ -45115,6 +45331,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "9b4803dbada0b61461c9c39f4abf0762ad1b256e18084b726bce10578c7d892f"
       }
@@ -45725,6 +45945,8 @@
         "critical_mineral_index": 0.05,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "6d24d567c95012f6ed16e1d0019637065c2d9c78d3a8c6a87b3faa6f8507b35b"
       }
@@ -46331,6 +46553,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "25eba8cf588e97412fd5ba46aa9e188009c1f216eabd66d4737fc1fbfe8c5563"
       }
@@ -46931,6 +47157,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "24aa25bccece2b28b82f41626d5777a35bf1ee08102fe2895499d72959cf778e"
       }
@@ -47534,6 +47764,8 @@
         "critical_mineral_index": 0.2,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "f0b9ff65849190e8416f5675ce347badb8039ffc4522aadd9be316250a3afe3d"
       }
@@ -48145,6 +48377,8 @@
         "critical_mineral_index": 0.0643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 49.99,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "9c6d4639d5db74098e498120f27d859a999fa7a8af1e1bc1f090b9a2fb298dfa"
       }
@@ -48746,6 +48980,10 @@
         "critical_mineral_index": 0.075,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "30d329d3d44edcf3dd9589a9f4cc21ee739ad60ea284addfd31c704c4409bb16"
       }
@@ -49354,6 +49592,10 @@
         "critical_mineral_index": 0.0786,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d52ef62d051a879f5e908b2d515dc1881056d98587cbfa0eaf960bdfba60537c"
       }
@@ -49965,6 +50207,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b93c3ebb7ca9a20825e67dac7522b9bed6e15cade1eb8c8de92c6bca2887ff84"
       }
@@ -50572,6 +50816,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f573a3e598ded810ae8d3df84966dafd82d4070c0259fe910e62eb9380fd817e"
       }
@@ -51181,6 +51429,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "a26f644c45fa8d0657154d3c9168ba59c4afb46a6bf467db228e82773aa74560"
       }
@@ -51793,6 +52043,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "8547596d507ce918dabf6dfeda97129b8361f5f43272c3baa71b033c1841670e"
       }
@@ -52395,6 +52647,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "4ab562d6c5fb8bfe422d557a4776feec63d314ec06d2519ad9cf32e2f7e97dd7"
       }
@@ -53004,6 +53260,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7eb6c096496f1813edb405a3707a49aa11d428ba752abef67503b732aeba3e0e"
       }
@@ -53615,6 +53873,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0898473a13aff608a6edf80c966d828231e18ff5902ba9cd32df88afab599833"
       }
@@ -54219,6 +54479,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "93dca7c5e2f494369568abff7ec2b20ee0565ecb8726bd6d037fb18e2fbefe1b"
       }
@@ -54821,6 +55085,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d26b4e6e4a3e96ee7005fd83b90094bcbead00482046fae5567a75c77462a3c3"
       }
@@ -55436,6 +55704,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c0e5358ee4da72d4e709c106675083b6056385a6f0a04715fff8c287aae3bdaf"
       }
@@ -56047,6 +56317,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e87b955b168ba90443db13d718dcc1408edea4cc0bfae120bcffc32d0185530c"
       }
@@ -56658,6 +56932,10 @@
         "critical_mineral_index": 0.0917,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6a13668f83f00f724f1317bfac19391a882b428fe180388f84b137810067e304"
       }
@@ -57262,6 +57540,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "003b0ad90e648a0b6209857f283baea84db9361444ac4058fab8bdd31068e76a"
       }
@@ -57865,6 +58145,10 @@
         "critical_mineral_index": 0.1733,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "47d70526d8e89b00d6fdc8692677e591e8742ea9888ba9be7dd52a8a26aef232"
       }
@@ -58467,6 +58751,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "ab73b84db5f3cdf580f4099bb6997f5d4176628f543a45c74b45deec4afa036f"
       }
@@ -59073,6 +59361,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0e8c6a410e12d9e4859cc8c317073db7d3de8f5577b369ea0c15ae482935933e"
       }
@@ -59675,6 +59967,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "7b1a6ce5f28d19863e4c2a72a5819dd1d0d14fde9e24954f69c88c5fa4509748"
       }
@@ -60286,6 +60582,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d5ced67995264f9c23e4dc59f07c6f3333a0c0ba4b1543d052535c52b2c36f88"
       }
@@ -60889,6 +61189,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "9139baf8212d9a62e69a0967b54ff907720e5d1d530a6026c53f269225f34986"
       }
@@ -61503,6 +61807,8 @@
         "critical_mineral_index": 0.05,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "592b5848e919a7d2dbdd3269466b156588c39a68811634e31d00004f69d94740"
       }
@@ -62105,6 +62411,10 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "fe7715746069d482e1b5ae74951dedf3500d05efcce68f20818d1e579455926d"
       }
@@ -62707,6 +63017,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "cb834c1056d7a49dca915e290f254108bd384429e80c6ecf9dca2a0303b6325c"
       }
@@ -63308,6 +63620,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f1ccbe825328e4f5fda57a5296d4cf71436e988006592b84d13aefbd47e63bca"
       }
@@ -63910,6 +64226,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1c850a220b0f313103b97a128a775405b7bc8f45fdfb5cf76836de38da9d5551"
       }
@@ -64520,6 +64838,10 @@
         "critical_mineral_index": 0.18,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "eecf4208718d1093e1301fac6e051da32fed7fca5bbbdef03fffe1ce46f3c94c"
       }
@@ -65121,6 +65443,8 @@
         "critical_mineral_index": 0.1,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0f5ef96fd115818ff7d63124430d1e117d6d0de74be9d20a50f1b8b220a74229"
       }
@@ -65731,6 +66055,10 @@
         "critical_mineral_index": 0.175,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "a27b27c311dd3bdf3a8819f6a2ddb87e370044958aaa732c7abf2dcf1add6ffe"
       }
@@ -66333,6 +66661,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "f90a07e888a1dcbf45254b9f93fe0b2dc6dcb88ce95045c15497a1a35272b23c"
       }
@@ -66951,6 +67281,10 @@
         "critical_mineral_index": 0.0647,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "651581d7c1278df5b1cfe5d84b7fc6107cc12c1cf8d28c522180d6320b087e8d"
       }
@@ -67553,6 +67887,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "82055dd601ac517d9ad2d52c8ba0d295ce8a58f9e9b209fbade3c06fae0166f3"
       }
@@ -68154,6 +68492,8 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "dcffba3cd6ed87f440a0b9ca90641a1ff75e91257a68d6e1dd630def37658d2b"
       }
@@ -68756,6 +69096,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "cdef97333e3c6be0e5697b7d050923a45e2ad4d928da13f935561ad27d7b0147"
       }
@@ -69358,6 +69700,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b6a4c85459f842986547681b1b5de953786e1d1450ee916ac7faada676c09164"
       }
@@ -69977,6 +70321,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "fafea12f3b26d6c78b4bed6c5f3b7b17b18bc0842659cd5d5b19484863eb21a1"
       }
@@ -70577,6 +70923,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "09e8f1dd7fdd7fe6f118ff3b217e7b97508bedf0b3a58997f0f42c05e5748968"
       }
@@ -79333,6 +79681,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": 94.76,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "f7f3ccf8be114803485e92467ad046add7dd1cb3bcfe493b4a36c97f65def24a"
     },
@@ -79384,6 +79736,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": 94.44,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "417100653cdfe0218ed7ae188bb3809eb40d77a1c6fe7b5ff54eba339cb09f1b"
     },
@@ -79434,6 +79790,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": 89.54,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "68ad15a6378875580a738d59fd2460aa30842f691b3f738b75182a8a8e068c30"
     },
@@ -79484,6 +79844,10 @@
       "critical_mineral_index": 0.0611,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": 88.96,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "48a02f36d5e6813e8a4225f77b31f9a092c724c15cb6ab54611886ab1b0cc054"
     },
@@ -79535,6 +79899,10 @@
       "critical_mineral_index": 0.13,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": 80.67,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "e5c015fd4c3947a10a8fbb84d9e2e1de21c3e1f733c7036bc982af670152189b"
     },
@@ -79586,6 +79954,10 @@
       "critical_mineral_index": 0.065,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": 79.71,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "4c107a3f993f6b651fbcda8847316d8de95160430080dfa379d1bde8085cc945"
     },
@@ -79637,6 +80009,8 @@
       "critical_mineral_index": 0.0929,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": 61.68,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "793f394a4e1c36324b9f6bf04eebec38fb63dd07606974d2831bde86e0c48d77"
     },
@@ -79688,6 +80062,8 @@
       "critical_mineral_index": 0.0643,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": 49.99,
+      "contact_alignment_class": "UNRESOLVED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "9c6d4639d5db74098e498120f27d859a999fa7a8af1e1bc1f090b9a2fb298dfa"
     },
@@ -79736,6 +80112,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "294ccd9083e2f89e503dd2d557692ea58125aa8952e53c627a365db4c359666e"
     },
@@ -79784,6 +80164,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "989a9decb84744a56c38b8fdded7e84840cb32a1260478fd87b00fefbb9bd8cf"
     },
@@ -79832,6 +80216,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "413c759d88e6147697a2b7f8d4dde6a0b5ac75b6ce93c8508aef92889dd8f60a"
     },
@@ -79880,6 +80268,8 @@
       "critical_mineral_index": 0.0786,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "1f7c431346aec838b77be0ad2add7fb50fc0614e2949736174e83586aa716724"
     },
@@ -79928,6 +80318,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "dbc71d2898f4dfc3c06f41e4f9fa6209a000f71ec2addd48e3f123b724ffbd1e"
     },
@@ -79976,6 +80370,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "43fa8e300086ffc0778561fdb407283ad7cc24ecc47073f541fd60321a727860"
     },
@@ -80024,6 +80422,10 @@
       "critical_mineral_index": 0.13,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "1696d5020a4d23a3142a4716d03629dda34cf37c2f32dd7486e575890e625b5e"
     },
@@ -80072,6 +80474,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "89505a98f2770b792a3279755dad96ba5efcc18d841cfde062cff3de856743d7"
     },
@@ -80120,6 +80524,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "8dd5ccc6fdeb929d6d47d502f4bc36745214ded7e35ac0e30d25e3532b9e00da"
     },
@@ -80168,6 +80576,8 @@
       "critical_mineral_index": 0.1031,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "6c4a38c8426050fd7b7d03ac77a96bf54edd4213ee5e80cb6e91a18eed327547"
     },
@@ -80216,6 +80626,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "c64df7f87d0966afa4add67892e6768affe1182cc97232abc1f5a1380f42ee1d"
     },
@@ -80264,6 +80676,8 @@
       "critical_mineral_index": 0.1714,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "1f3e25aa96413da52a548beaf2f7d3cdd81d16771acfa41ad778d56a9c4027de"
     },
@@ -80312,6 +80726,8 @@
       "critical_mineral_index": 0.275,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "32c38306a30583cab286aa69108c1f89796d01f05062fb9f4a6570b2cf4c05c4"
     },
@@ -80360,6 +80776,8 @@
       "critical_mineral_index": 0.2357,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "4083ff721edb7e799508725df88b15f7a26f88be7a08e2718cee739e442d310f"
     },
@@ -80408,6 +80826,8 @@
       "critical_mineral_index": 0.1625,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "173af9f9515ea88be0457c6ed762f7ca5e0c8162a0dd5a0977093a62c5c83b8b"
     },
@@ -80456,6 +80876,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "0790379a6e37dac0a51b22054ee2646379a6a1395fccc233196204a1192f4d61"
     },
@@ -80504,6 +80928,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
     },
@@ -80552,6 +80980,8 @@
       "critical_mineral_index": 0.2643,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "7d015d87c581b7877bfe9844d788bbec9684aca1ba4f3d946e74623da814604d"
     },
@@ -80600,6 +81030,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "3984f1ed49cbd8007010122a63ed32144ca3976288938e6eaebf22116af66274"
     },
@@ -80648,6 +81082,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "844964226629ce9e9d0a5a411f53f740a9cebfcfb0afc7661aa2892df373963c"
     },
@@ -80696,6 +81134,8 @@
       "critical_mineral_index": 0.0722,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "e99838de60df80822dc9e83e43dd4b499eb117e84a5a24a77d50d000b21c5610"
     },
@@ -80744,6 +81184,10 @@
       "critical_mineral_index": 0.09,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "0dbdca5472d648312689f17a382cdc0d77855ef1e7d95c24fd339a548da83ff8"
     },
@@ -80792,6 +81236,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "74cc9c918a96c464dd8dc88b1a3bc5761fed0db0f020f9f3b3248b0661f2cfb6"
     },
@@ -80840,6 +81286,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "e6613ea3cc2af9735bd38a2fc84c6923d51221f6e4cdde216bdc7605453f13db"
     },
@@ -80888,6 +81338,8 @@
       "critical_mineral_index": 0.1429,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "8e032be8e438ebbe3be9dcb12a37be7ebb2359af4488b87428aa8a928f5bb81a"
     },
@@ -80936,6 +81388,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "17166fedca5c344ab0952e488d8fd58fe60b203e0fbb950e5987fd028c992139"
     },
@@ -80984,6 +81440,8 @@
       "critical_mineral_index": 0.1429,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "bbc771fc89cdee7ec8983383b5cfabe00e429cc4887d4e477a99070c028635bb"
     },
@@ -81032,6 +81490,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "39a594001e0a7c0c7c324d5fa591a5e6d4681bcc56905dd773b87a2401cbb0e5"
     },
@@ -81080,6 +81540,8 @@
       "critical_mineral_index": 0.0857,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "ebba2b7af0c479705e9b5f61e163e50d4e8014c611e97d3910c30164b3fdf3bb"
     },
@@ -81128,6 +81590,10 @@
       "critical_mineral_index": 0.0813,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "17c42db3c2f2416f8b71acd794b4455681415908eb0705073ab2720e0588794b"
     },
@@ -81176,6 +81642,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "ddb2f6d6fb2177ac5452009c27c475a50776bf1cb769604f3541f5e7a43b00e3"
     },
@@ -81224,6 +81692,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "f9b7c1b59352723aadb70f4f3ee73d0a4d025a108eae8a7faa19260fd2d2c438"
     },
@@ -81272,6 +81744,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "93f4173886f092931eaa4b8ebb82006a376045a06512d016e61ed14df44f9fed"
     },
@@ -81320,6 +81794,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "4a80e84e7145b67069873bb46caac351129b605c98dc278b3a3b07bd10824c90"
     },
@@ -81368,6 +81844,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "6094eeda839bed8aa87e76d00c649cc3163361f0f7ec1c5058ae37d1a7b451af"
     },
@@ -81416,6 +81896,8 @@
       "critical_mineral_index": 0.0722,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "1bb0a9fc43330eefe9643ceb0161c7b15ba1fc926c5631ed5db568019f8e3dba"
     },
@@ -81464,6 +81946,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "d7134ec72163daa47863ffb4ebbf689a36264ea33efaf59e1f193595aa71f73b"
     },
@@ -81512,6 +81998,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "459e826dd61adc0cacfd78538ae1a068b8f732728cd81c3d18fadc8ad2d48f28"
     },
@@ -81560,6 +82050,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "8c08cef28504ade4308427fa0b0c713014b092c653aadcda2778391e22471684"
     },
@@ -81608,6 +82102,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "b82ecb76c5cf7923cf33225a186b9192fed39cf5875e9af20d4517357c1b77c4"
     },
@@ -81656,6 +82154,8 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "0a0b5aeeef2b6f0403f6cce8cafe0be847abd6d75dfcd87aca3c8c6d6b44a2d7"
     },
@@ -81704,6 +82204,10 @@
       "critical_mineral_index": 0.0813,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "d9c085802c6e030aa2fef33f76a765eb1f36a04b3b6ff330abcbd2bb4a21c807"
     },
@@ -81752,6 +82256,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "c04a8aaa7986c21c16d23d32310ef84c44022c173b101cbb54cae666db29fdb2"
     },
@@ -81800,6 +82306,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "6bafb211178d8b42ca45f1071dcf6643d69fadaf2fb10beed2b36972e9cb80e3"
     },
@@ -81848,6 +82358,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "e273f1035f35ada19ecb762a49306f974e7769b6b363ca913a1ab91a76cb0418"
     },
@@ -81896,6 +82410,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "ee765bf416b37dfca5f901b9520967aa6e6814511a9352ce09a53bd62f9460fb"
     },
@@ -81944,6 +82462,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "294bbc7f4c8bf03c760a0aee511aaf73d8d402f00a7deb5e27828f8cc6fb9fa6"
     },
@@ -81992,6 +82514,8 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "03c8d0e5b112f860465830aceebd0c07ba9581f02d2d0ff33103db5bf5a8bca8"
     },
@@ -82040,6 +82564,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "af54dcbed5ba3b3f39c9b14a062df8b759a19b0008af21aef653ea3131faaa4a"
     },
@@ -82088,6 +82616,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "eb56fc36712c101c1bfdb2fda77f9e35e2b44208ce0f7b2872de5860600321c9"
     },
@@ -82136,6 +82668,8 @@
       "critical_mineral_index": 0.1714,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "c0347827233a08d89fe7a7a9524acb9d90e74f54196b56665413e55aa21b9d7d"
     },
@@ -82184,6 +82718,8 @@
       "critical_mineral_index": 0.2643,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "0041cec89d6bc295acda896441324a58d14597396e36f3b7e9d6a26a4804ac2b"
     },
@@ -82232,6 +82768,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "88b6a0b2c4de9d67b63690b743713eec78d96abf625ac6e711d167b5ef89400e"
     },
@@ -82280,6 +82820,8 @@
       "critical_mineral_index": 0.1321,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "d67a297fd379f868830c070bdcca28a8478293ebb8517b129317a88a29952f45"
     },
@@ -82328,6 +82870,8 @@
       "critical_mineral_index": 0.0929,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "c4044e44b0e88dfe84cca58655053cc521455e4475127a1088f7b1e04d057a7e"
     },
@@ -82376,6 +82920,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "b8ed1ab4d4240156936c4b42b54c00d8a78780bb1af48a2b0603f9cf95d12e13"
     },
@@ -82424,6 +82970,8 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "40213a3f6bb889b3a01cdd3a5380fd0d60117cb41db6f35e604debf990921e27"
     },
@@ -82472,6 +83020,10 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "808100b14d4da282b4622d8adaf3caae58fb60e33baf348328d75dce322d3568"
     },
@@ -82520,6 +83072,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "c80fd68f7dd8697786c536f7f26f011d941396d22e5c2690ff9928a90af2c4f2"
     },
@@ -82568,6 +83124,8 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "7750af19298ffb46af16346d7a739f4dc0081d2b713440a0707ff1f305920319"
     },
@@ -82616,6 +83174,10 @@
       "critical_mineral_index": 0.1222,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "932db2ec46f33975ae84bd5f73aa6e79a18be449d801432a060cef3340335fdd"
     },
@@ -82664,6 +83226,10 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "8ad5d54e0545de75da6a570b6e0d803ada2d01276e874c502a614d6afd95d894"
     },
@@ -82712,6 +83278,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "9b4803dbada0b61461c9c39f4abf0762ad1b256e18084b726bce10578c7d892f"
     },
@@ -82760,6 +83330,8 @@
       "critical_mineral_index": 0.05,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "6d24d567c95012f6ed16e1d0019637065c2d9c78d3a8c6a87b3faa6f8507b35b"
     },
@@ -82808,6 +83380,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "25eba8cf588e97412fd5ba46aa9e188009c1f216eabd66d4737fc1fbfe8c5563"
     },
@@ -82856,6 +83432,10 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "24aa25bccece2b28b82f41626d5777a35bf1ee08102fe2895499d72959cf778e"
     },
@@ -82904,6 +83484,8 @@
       "critical_mineral_index": 0.2,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "f0b9ff65849190e8416f5675ce347badb8039ffc4522aadd9be316250a3afe3d"
     },
@@ -82952,6 +83534,10 @@
       "critical_mineral_index": 0.075,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "30d329d3d44edcf3dd9589a9f4cc21ee739ad60ea284addfd31c704c4409bb16"
     },
@@ -83000,6 +83586,10 @@
       "critical_mineral_index": 0.0786,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "d52ef62d051a879f5e908b2d515dc1881056d98587cbfa0eaf960bdfba60537c"
     },
@@ -83048,6 +83638,8 @@
       "critical_mineral_index": 0.0722,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "b93c3ebb7ca9a20825e67dac7522b9bed6e15cade1eb8c8de92c6bca2887ff84"
     },
@@ -83096,6 +83688,10 @@
       "critical_mineral_index": 0.13,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "f573a3e598ded810ae8d3df84966dafd82d4070c0259fe910e62eb9380fd817e"
     },
@@ -83144,6 +83740,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "a26f644c45fa8d0657154d3c9168ba59c4afb46a6bf467db228e82773aa74560"
     },
@@ -83192,6 +83790,8 @@
       "critical_mineral_index": 0.1375,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "8547596d507ce918dabf6dfeda97129b8361f5f43272c3baa71b033c1841670e"
     },
@@ -83240,6 +83840,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "4ab562d6c5fb8bfe422d557a4776feec63d314ec06d2519ad9cf32e2f7e97dd7"
     },
@@ -83288,6 +83892,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "7eb6c096496f1813edb405a3707a49aa11d428ba752abef67503b732aeba3e0e"
     },
@@ -83336,6 +83942,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "0898473a13aff608a6edf80c966d828231e18ff5902ba9cd32df88afab599833"
     },
@@ -83384,6 +83992,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "93dca7c5e2f494369568abff7ec2b20ee0565ecb8726bd6d037fb18e2fbefe1b"
     },
@@ -83432,6 +84044,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "d26b4e6e4a3e96ee7005fd83b90094bcbead00482046fae5567a75c77462a3c3"
     },
@@ -83480,6 +84096,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "c0e5358ee4da72d4e709c106675083b6056385a6f0a04715fff8c287aae3bdaf"
     },
@@ -83528,6 +84146,10 @@
       "critical_mineral_index": 0.0813,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "e87b955b168ba90443db13d718dcc1408edea4cc0bfae120bcffc32d0185530c"
     },
@@ -83576,6 +84198,10 @@
       "critical_mineral_index": 0.0917,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "6a13668f83f00f724f1317bfac19391a882b428fe180388f84b137810067e304"
     },
@@ -83624,6 +84250,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "003b0ad90e648a0b6209857f283baea84db9361444ac4058fab8bdd31068e76a"
     },
@@ -83672,6 +84300,10 @@
       "critical_mineral_index": 0.1733,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "47d70526d8e89b00d6fdc8692677e591e8742ea9888ba9be7dd52a8a26aef232"
     },
@@ -83720,6 +84352,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "ab73b84db5f3cdf580f4099bb6997f5d4176628f543a45c74b45deec4afa036f"
     },
@@ -83768,6 +84404,10 @@
       "critical_mineral_index": 0.13,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "0e8c6a410e12d9e4859cc8c317073db7d3de8f5577b369ea0c15ae482935933e"
     },
@@ -83816,6 +84456,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "7b1a6ce5f28d19863e4c2a72a5819dd1d0d14fde9e24954f69c88c5fa4509748"
     },
@@ -83864,6 +84508,10 @@
       "critical_mineral_index": 0.0813,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "d5ced67995264f9c23e4dc59f07c6f3333a0c0ba4b1543d052535c52b2c36f88"
     },
@@ -83912,6 +84560,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "9139baf8212d9a62e69a0967b54ff907720e5d1d530a6026c53f269225f34986"
     },
@@ -83960,6 +84612,8 @@
       "critical_mineral_index": 0.05,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "592b5848e919a7d2dbdd3269466b156588c39a68811634e31d00004f69d94740"
     },
@@ -84008,6 +84662,10 @@
       "critical_mineral_index": 0.2357,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "fe7715746069d482e1b5ae74951dedf3500d05efcce68f20818d1e579455926d"
     },
@@ -84056,6 +84714,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "cb834c1056d7a49dca915e290f254108bd384429e80c6ecf9dca2a0303b6325c"
     },
@@ -84104,6 +84764,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "f1ccbe825328e4f5fda57a5296d4cf71436e988006592b84d13aefbd47e63bca"
     },
@@ -84152,6 +84816,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "1c850a220b0f313103b97a128a775405b7bc8f45fdfb5cf76836de38da9d5551"
     },
@@ -84200,6 +84866,10 @@
       "critical_mineral_index": 0.18,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "eecf4208718d1093e1301fac6e051da32fed7fca5bbbdef03fffe1ce46f3c94c"
     },
@@ -84248,6 +84918,8 @@
       "critical_mineral_index": 0.1,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "0f5ef96fd115818ff7d63124430d1e117d6d0de74be9d20a50f1b8b220a74229"
     },
@@ -84296,6 +84968,10 @@
       "critical_mineral_index": 0.175,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "a27b27c311dd3bdf3a8819f6a2ddb87e370044958aaa732c7abf2dcf1add6ffe"
     },
@@ -84344,6 +85020,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "f90a07e888a1dcbf45254b9f93fe0b2dc6dcb88ce95045c15497a1a35272b23c"
     },
@@ -84392,6 +85070,10 @@
       "critical_mineral_index": 0.0647,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "651581d7c1278df5b1cfe5d84b7fc6107cc12c1cf8d28c522180d6320b087e8d"
     },
@@ -84440,6 +85122,10 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [
+        "FACET_DEPENDENT_BAND_EDGES"
+      ],
       "redundancy_verified": true,
       "sha256_digest": "82055dd601ac517d9ad2d52c8ba0d295ce8a58f9e9b209fbade3c06fae0166f3"
     },
@@ -84488,6 +85174,8 @@
       "critical_mineral_index": 0.2357,
       "has_critical_mineral": true,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "dcffba3cd6ed87f440a0b9ca90641a1ff75e91257a68d6e1dd630def37658d2b"
     },
@@ -84536,6 +85224,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "cdef97333e3c6be0e5697b7d050923a45e2ad4d928da13f935561ad27d7b0147"
     },
@@ -84584,6 +85274,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "b6a4c85459f842986547681b1b5de953786e1d1450ee916ac7faada676c09164"
     },
@@ -84632,6 +85324,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "fafea12f3b26d6c78b4bed6c5f3b7b17b18bc0842659cd5d5b19484863eb21a1"
     },
@@ -84680,6 +85374,8 @@
       "critical_mineral_index": 0.0,
       "has_critical_mineral": false,
       "synthesis_practicality_score_100": null,
+      "contact_alignment_class": "NOT_EVALUATED",
+      "contact_flags": [],
       "redundancy_verified": true,
       "sha256_digest": "09e8f1dd7fdd7fe6f118ff3b217e7b97508bedf0b3a58997f0f42c05e5748968"
     }
@@ -89783,41 +90479,41 @@
       "radiative_3l_mono_pce_percent": 41.78,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 45.29,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 8.3,
       "demonstrated_top_voc_v": 1.1109,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.97,
+      "demonstrated_2l_mono_pce_percent": 21.96,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 11.03,
       "stretch_top_voc_v": 1.235,
-      "stretch_2l_mono_pce_percent": 24.69,
+      "stretch_2l_mono_pce_percent": 24.68,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 13.29,
       "ceiling_top_voc_v": 1.4169,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.95,
+      "ceiling_2l_mono_pce_percent": 26.94,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 26.3,
-      "gap_sens_2l_mono_high_percent": 26.91,
+      "gap_sens_2l_mono_low_percent": 26.29,
+      "gap_sens_2l_mono_high_percent": 26.9,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.0,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.69,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.68,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.838,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.5,
-      "path2_utility_lcoe_cents_kwh": 4.226,
-      "path2_rooftop_lcoe_cents_kwh": 6.456,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.78,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.839,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.502,
+      "path2_utility_lcoe_cents_kwh": 4.227,
+      "path2_rooftop_lcoe_cents_kwh": 6.458,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.77,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.735,
+      "path3_utility_lcoe_cents_kwh": 4.736,
       "path4_bipv_window_pce_percent": 9.57,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.72,
@@ -89826,7 +90522,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "a50c72286d05f7497f20955f935449fdaef5b57b3ca86bdb5d5878cbd4b94f9b"
+      "sha256_digest": "0e3cfbb4655a02fadf0ec6c2ad0098adbe726f615b290500b429a8f6984612c8"
     },
     {
       "provenance": {
@@ -89940,41 +90636,41 @@
       "radiative_3l_mono_pce_percent": 38.49,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 43.17,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 8.3,
       "demonstrated_top_voc_v": 1.1109,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.97,
+      "demonstrated_2l_mono_pce_percent": 21.96,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 11.03,
       "stretch_top_voc_v": 1.235,
-      "stretch_2l_mono_pce_percent": 24.69,
+      "stretch_2l_mono_pce_percent": 24.68,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 13.29,
       "ceiling_top_voc_v": 1.4169,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.95,
+      "ceiling_2l_mono_pce_percent": 26.94,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 26.3,
-      "gap_sens_2l_mono_high_percent": 26.91,
+      "gap_sens_2l_mono_low_percent": 26.29,
+      "gap_sens_2l_mono_high_percent": 26.9,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.37,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.69,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.68,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.838,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.5,
-      "path2_utility_lcoe_cents_kwh": 4.226,
-      "path2_rooftop_lcoe_cents_kwh": 6.456,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.78,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.839,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.502,
+      "path2_utility_lcoe_cents_kwh": 4.227,
+      "path2_rooftop_lcoe_cents_kwh": 6.458,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.77,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.735,
+      "path3_utility_lcoe_cents_kwh": 4.736,
       "path4_bipv_window_pce_percent": 9.57,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.72,
@@ -89983,7 +90679,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "e229dca41f9651ba09ec996eafcefe66875e7ec3e25bf57dbc47a53aeaba8522"
+      "sha256_digest": "cc17c68ad054d0ef51ad779045bab19de65b4dfac166afd96e0e59fab40fceb7"
     },
     {
       "provenance": {
@@ -90097,41 +90793,41 @@
       "radiative_3l_mono_pce_percent": 37.94,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 42.83,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 8.3,
       "demonstrated_top_voc_v": 1.1109,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.97,
+      "demonstrated_2l_mono_pce_percent": 21.96,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 11.03,
       "stretch_top_voc_v": 1.235,
-      "stretch_2l_mono_pce_percent": 24.69,
+      "stretch_2l_mono_pce_percent": 24.68,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 13.29,
       "ceiling_top_voc_v": 1.4169,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.95,
+      "ceiling_2l_mono_pce_percent": 26.94,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 26.3,
-      "gap_sens_2l_mono_high_percent": 26.91,
+      "gap_sens_2l_mono_low_percent": 26.29,
+      "gap_sens_2l_mono_high_percent": 26.9,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 99.68,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.69,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.68,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.838,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.5,
-      "path2_utility_lcoe_cents_kwh": 4.226,
-      "path2_rooftop_lcoe_cents_kwh": 6.456,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.78,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.839,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.502,
+      "path2_utility_lcoe_cents_kwh": 4.227,
+      "path2_rooftop_lcoe_cents_kwh": 6.458,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.77,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.735,
+      "path3_utility_lcoe_cents_kwh": 4.736,
       "path4_bipv_window_pce_percent": 9.57,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.72,
@@ -90140,7 +90836,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "3f8c7404956811e705a35b82ea142562a3f681715e6e031d9c51b3d739d22e6f"
+      "sha256_digest": "bcd5241da33a77085568d1da56ae5ccefc4d3d512a5ff1f39bc8e4d587c48857"
     },
     {
       "provenance": {
@@ -90254,42 +90950,42 @@
       "radiative_3l_mono_pce_percent": 40.21,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 44.64,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 8.31,
       "demonstrated_top_voc_v": 1.1111,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.96,
+      "demonstrated_2l_mono_pce_percent": 21.95,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 11.04,
+      "stretch_top_pce_percent": 11.03,
       "stretch_top_voc_v": 1.2352,
-      "stretch_2l_mono_pce_percent": 24.68,
+      "stretch_2l_mono_pce_percent": 24.67,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 13.3,
       "ceiling_top_voc_v": 1.4171,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.95,
+      "ceiling_2l_mono_pce_percent": 26.94,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 26.3,
-      "gap_sens_2l_mono_high_percent": 26.89,
+      "gap_sens_2l_mono_low_percent": 26.29,
+      "gap_sens_2l_mono_high_percent": 26.88,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.33,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.69,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 30.67,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.839,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.502,
-      "path2_utility_lcoe_cents_kwh": 4.227,
-      "path2_rooftop_lcoe_cents_kwh": 6.456,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.78,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.84,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.504,
+      "path2_utility_lcoe_cents_kwh": 4.228,
+      "path2_rooftop_lcoe_cents_kwh": 6.458,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.77,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.735,
-      "path4_bipv_window_pce_percent": 9.58,
+      "path3_utility_lcoe_cents_kwh": 4.737,
+      "path4_bipv_window_pce_percent": 9.57,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.74,
       "rooftop_breakeven_top_pce_percent": 14.08,
@@ -90297,7 +90993,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "bc42884b2a0d429b84ad077b027ad429165172ba1a686438786ce9379707ed50"
+      "sha256_digest": "713fda9b11756aeef1821b18a96fa82dab68412e2c9351c4f88140bae1a0f624"
     },
     {
       "provenance": {
@@ -90411,42 +91107,42 @@
       "radiative_3l_mono_pce_percent": 38.89,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 43.33,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 7.27,
       "demonstrated_top_voc_v": 1.2698,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 22.53,
+      "demonstrated_2l_mono_pce_percent": 22.52,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 9.26,
       "stretch_top_voc_v": 1.3939,
-      "stretch_2l_mono_pce_percent": 24.52,
+      "stretch_2l_mono_pce_percent": 24.51,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 10.92,
       "ceiling_top_voc_v": 1.5758,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.18,
+      "ceiling_2l_mono_pce_percent": 26.17,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 25.15,
-      "gap_sens_2l_mono_high_percent": 26.9,
+      "gap_sens_2l_mono_low_percent": 25.14,
+      "gap_sens_2l_mono_high_percent": 26.89,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.33,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.92,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.91,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.757,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.362,
-      "path2_utility_lcoe_cents_kwh": 4.307,
-      "path2_rooftop_lcoe_cents_kwh": 6.594,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.13,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.758,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.364,
+      "path2_utility_lcoe_cents_kwh": 4.308,
+      "path2_rooftop_lcoe_cents_kwh": 6.596,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.12,
       "path3_module_cost_usd_m2": 57.52,
-      "path3_utility_lcoe_cents_kwh": 4.829,
-      "path4_bipv_window_pce_percent": 7.87,
+      "path3_utility_lcoe_cents_kwh": 4.83,
+      "path4_bipv_window_pce_percent": 7.86,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.7,
       "rooftop_breakeven_top_pce_percent": 14.04,
@@ -90454,7 +91150,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "e5b2df0746dc2adeb87b5263bc1c3cc1b76f615cbcdf57a2665fe13a846ebee3"
+      "sha256_digest": "38278f8883cea00f605eecd11b1e5aa4be087e9433eb5cee135b91ddee570443"
     },
     {
       "provenance": {
@@ -90568,42 +91264,42 @@
       "radiative_3l_mono_pce_percent": 37.17,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 41.86,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 7.27,
       "demonstrated_top_voc_v": 1.2698,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 22.53,
+      "demonstrated_2l_mono_pce_percent": 22.52,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 9.26,
       "stretch_top_voc_v": 1.3939,
-      "stretch_2l_mono_pce_percent": 24.52,
+      "stretch_2l_mono_pce_percent": 24.51,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 10.92,
       "ceiling_top_voc_v": 1.5758,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.18,
+      "ceiling_2l_mono_pce_percent": 26.17,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 25.15,
-      "gap_sens_2l_mono_high_percent": 26.9,
+      "gap_sens_2l_mono_low_percent": 25.14,
+      "gap_sens_2l_mono_high_percent": 26.89,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.36,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.92,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.91,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.757,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.362,
-      "path2_utility_lcoe_cents_kwh": 4.307,
-      "path2_rooftop_lcoe_cents_kwh": 6.594,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.13,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.758,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.364,
+      "path2_utility_lcoe_cents_kwh": 4.308,
+      "path2_rooftop_lcoe_cents_kwh": 6.596,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.12,
       "path3_module_cost_usd_m2": 57.52,
-      "path3_utility_lcoe_cents_kwh": 4.829,
-      "path4_bipv_window_pce_percent": 7.87,
+      "path3_utility_lcoe_cents_kwh": 4.83,
+      "path4_bipv_window_pce_percent": 7.86,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.7,
       "rooftop_breakeven_top_pce_percent": 14.04,
@@ -90611,7 +91307,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "3eb2aa09e293a73c21dd7003d33dd60b5e2d921be68f1c5ac9645cb35a697d3c"
+      "sha256_digest": "90c6721a0e5dece1e845bd2c8dbab4f43d8cba6bcc8ab9d424824187178ed556"
     },
     {
       "provenance": {
@@ -90725,42 +91421,42 @@
       "radiative_3l_mono_pce_percent": 36.63,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 41.51,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 7.27,
       "demonstrated_top_voc_v": 1.2698,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 22.53,
+      "demonstrated_2l_mono_pce_percent": 22.52,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 9.26,
       "stretch_top_voc_v": 1.3939,
-      "stretch_2l_mono_pce_percent": 24.52,
+      "stretch_2l_mono_pce_percent": 24.51,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 10.92,
       "ceiling_top_voc_v": 1.5758,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.18,
+      "ceiling_2l_mono_pce_percent": 26.17,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 25.15,
-      "gap_sens_2l_mono_high_percent": 26.9,
+      "gap_sens_2l_mono_low_percent": 25.14,
+      "gap_sens_2l_mono_high_percent": 26.89,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 99.67,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.92,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.91,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.757,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.362,
-      "path2_utility_lcoe_cents_kwh": 4.307,
-      "path2_rooftop_lcoe_cents_kwh": 6.594,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.13,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.758,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.364,
+      "path2_utility_lcoe_cents_kwh": 4.308,
+      "path2_rooftop_lcoe_cents_kwh": 6.596,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.12,
       "path3_module_cost_usd_m2": 57.52,
-      "path3_utility_lcoe_cents_kwh": 4.829,
-      "path4_bipv_window_pce_percent": 7.87,
+      "path3_utility_lcoe_cents_kwh": 4.83,
+      "path4_bipv_window_pce_percent": 7.86,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.7,
       "rooftop_breakeven_top_pce_percent": 14.04,
@@ -90768,7 +91464,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "a3549827a21d01bc77d1603c3eec4f6bcd065dba78a4d3e96a2e2a1f85f733e8"
+      "sha256_digest": "6f9133f4dc55ab79d93faca972923bc31babb0cb353215db20a4a03736ed834c"
     },
     {
       "provenance": {
@@ -90882,41 +91578,41 @@
       "radiative_3l_mono_pce_percent": 40.54,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 44.06,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 7.19,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 7.18,
       "demonstrated_top_voc_v": 1.2701,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 22.59,
+      "demonstrated_2l_mono_pce_percent": 22.58,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 9.14,
       "stretch_top_voc_v": 1.3942,
-      "stretch_2l_mono_pce_percent": 24.54,
+      "stretch_2l_mono_pce_percent": 24.53,
       "stretch_3l_mono_pce_percent": null,
-      "ceiling_top_pce_percent": 10.78,
+      "ceiling_top_pce_percent": 10.77,
       "ceiling_top_voc_v": 1.5761,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 26.18,
+      "ceiling_2l_mono_pce_percent": 26.17,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 25.19,
-      "gap_sens_2l_mono_high_percent": 26.72,
+      "gap_sens_2l_mono_low_percent": 25.18,
+      "gap_sens_2l_mono_high_percent": 26.71,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 102.99,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.91,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.9,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 4.749,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.349,
-      "path2_utility_lcoe_cents_kwh": 4.308,
-      "path2_rooftop_lcoe_cents_kwh": 6.596,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.12,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 4.75,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.351,
+      "path2_utility_lcoe_cents_kwh": 4.309,
+      "path2_rooftop_lcoe_cents_kwh": 6.598,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 25.11,
       "path3_module_cost_usd_m2": 57.52,
-      "path3_utility_lcoe_cents_kwh": 4.83,
+      "path3_utility_lcoe_cents_kwh": 4.831,
       "path4_bipv_window_pce_percent": 7.76,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 15.71,
@@ -90925,7 +91621,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.01,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "793e73334a9f5fc5d98cd061a6b958aaa3a121e3781417c562d7b94fc6fb6984"
+      "sha256_digest": "4ecbb15a343518b725c166f7b39896126d1bdb211d45a76df8775180874375e1"
     },
     {
       "provenance": {
@@ -91039,41 +91735,41 @@
       "radiative_3l_mono_pce_percent": 41.51,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 45.02,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 9.03,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 9.02,
       "demonstrated_top_voc_v": 0.7937,
       "demonstrated_top_ff": 0.73,
       "demonstrated_2l_mono_pce_percent": 18.4,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 12.5,
+      "stretch_top_pce_percent": 12.49,
       "stretch_top_voc_v": 0.9238,
-      "stretch_2l_mono_pce_percent": 21.87,
+      "stretch_2l_mono_pce_percent": 21.86,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 16.06,
       "ceiling_top_voc_v": 1.1103,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.44,
+      "ceiling_2l_mono_pce_percent": 25.43,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.05,
-      "gap_sens_2l_mono_high_percent": 26.03,
+      "gap_sens_2l_mono_low_percent": 24.04,
+      "gap_sens_2l_mono_high_percent": 26.02,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 102.99,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.17,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.16,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.444,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.535,
-      "path2_utility_lcoe_cents_kwh": 4.39,
-      "path2_rooftop_lcoe_cents_kwh": 6.736,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.5,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.445,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.538,
+      "path2_utility_lcoe_cents_kwh": 4.391,
+      "path2_rooftop_lcoe_cents_kwh": 6.738,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.49,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.925,
+      "path3_utility_lcoe_cents_kwh": 4.926,
       "path4_bipv_window_pce_percent": 11.56,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 16.1,
@@ -91082,7 +91778,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "db1db17b5aedc8a6545d93e8ad635fb66008a41fa55b19ac53b15781ccb5646a"
+      "sha256_digest": "14a3eb10c272a707200766d241f5069725739138796b878e2fcaf871d51761e9"
     },
     {
       "provenance": {
@@ -91196,41 +91892,41 @@
       "radiative_3l_mono_pce_percent": 39.91,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 44.34,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 9.03,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 9.02,
       "demonstrated_top_voc_v": 0.7937,
       "demonstrated_top_ff": 0.73,
       "demonstrated_2l_mono_pce_percent": 18.4,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 12.5,
+      "stretch_top_pce_percent": 12.49,
       "stretch_top_voc_v": 0.9238,
-      "stretch_2l_mono_pce_percent": 21.87,
+      "stretch_2l_mono_pce_percent": 21.86,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 16.06,
       "ceiling_top_voc_v": 1.1103,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.44,
+      "ceiling_2l_mono_pce_percent": 25.43,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.05,
-      "gap_sens_2l_mono_high_percent": 26.03,
+      "gap_sens_2l_mono_low_percent": 24.04,
+      "gap_sens_2l_mono_high_percent": 26.02,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.33,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.17,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.16,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.444,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.535,
-      "path2_utility_lcoe_cents_kwh": 4.39,
-      "path2_rooftop_lcoe_cents_kwh": 6.736,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.5,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.445,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.538,
+      "path2_utility_lcoe_cents_kwh": 4.391,
+      "path2_rooftop_lcoe_cents_kwh": 6.738,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.49,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.925,
+      "path3_utility_lcoe_cents_kwh": 4.926,
       "path4_bipv_window_pce_percent": 11.56,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 16.1,
@@ -91239,7 +91935,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "72a2135567eca27626fe4295584eadf13192e2240dc7b2e410fd509108c18a1a"
+      "sha256_digest": "cd423b5dc41f5965fa1c62f516876c4052e467a3ddcb86ecdcd0ba4d77830e20"
     },
     {
       "provenance": {
@@ -91353,41 +92049,41 @@
       "radiative_3l_mono_pce_percent": 38.31,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 42.99,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 9.03,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 9.02,
       "demonstrated_top_voc_v": 0.7937,
       "demonstrated_top_ff": 0.73,
       "demonstrated_2l_mono_pce_percent": 18.4,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 12.5,
+      "stretch_top_pce_percent": 12.49,
       "stretch_top_voc_v": 0.9238,
-      "stretch_2l_mono_pce_percent": 21.87,
+      "stretch_2l_mono_pce_percent": 21.86,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 16.06,
       "ceiling_top_voc_v": 1.1103,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.44,
+      "ceiling_2l_mono_pce_percent": 25.43,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.05,
-      "gap_sens_2l_mono_high_percent": 26.03,
+      "gap_sens_2l_mono_low_percent": 24.04,
+      "gap_sens_2l_mono_high_percent": 26.02,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 103.37,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.17,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.16,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.444,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.535,
-      "path2_utility_lcoe_cents_kwh": 4.39,
-      "path2_rooftop_lcoe_cents_kwh": 6.736,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.5,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.445,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.538,
+      "path2_utility_lcoe_cents_kwh": 4.391,
+      "path2_rooftop_lcoe_cents_kwh": 6.738,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.49,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.925,
+      "path3_utility_lcoe_cents_kwh": 4.926,
       "path4_bipv_window_pce_percent": 11.56,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 16.1,
@@ -91396,7 +92092,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "bf9b4700095b57a573cf6768df014c6cd4ffb01b258ea7bc3582efa67487bc2b"
+      "sha256_digest": "bcae6ae819f128011a14e3f167ba8e18477b8a56fee9fd8234f9cd59b5d8bdbb"
     },
     {
       "provenance": {
@@ -91510,41 +92206,41 @@
       "radiative_3l_mono_pce_percent": 37.8,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 42.68,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 9.03,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 9.02,
       "demonstrated_top_voc_v": 0.7937,
       "demonstrated_top_ff": 0.73,
       "demonstrated_2l_mono_pce_percent": 18.4,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 12.5,
+      "stretch_top_pce_percent": 12.49,
       "stretch_top_voc_v": 0.9238,
-      "stretch_2l_mono_pce_percent": 21.87,
+      "stretch_2l_mono_pce_percent": 21.86,
       "stretch_3l_mono_pce_percent": null,
       "ceiling_top_pce_percent": 16.06,
       "ceiling_top_voc_v": 1.1103,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.44,
+      "ceiling_2l_mono_pce_percent": 25.43,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.05,
-      "gap_sens_2l_mono_high_percent": 26.03,
+      "gap_sens_2l_mono_low_percent": 24.04,
+      "gap_sens_2l_mono_high_percent": 26.02,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 99.68,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.17,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.16,
       "path2_module_cost_usd_m2": 65.88,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.444,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.535,
-      "path2_utility_lcoe_cents_kwh": 4.39,
-      "path2_rooftop_lcoe_cents_kwh": 6.736,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.5,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.445,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 8.538,
+      "path2_utility_lcoe_cents_kwh": 4.391,
+      "path2_rooftop_lcoe_cents_kwh": 6.738,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.49,
       "path3_module_cost_usd_m2": 57.53,
-      "path3_utility_lcoe_cents_kwh": 4.925,
+      "path3_utility_lcoe_cents_kwh": 4.926,
       "path4_bipv_window_pce_percent": 11.56,
       "path4_dgu_cost_usd_m2": 76.38,
       "utility_breakeven_top_pce_percent": 16.1,
@@ -91553,7 +92249,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "f3909498e4cc418e5403462e0c6d779f1aa2d06b4a5b5109846cc96fddd25eee"
+      "sha256_digest": "5cce33bce4db974be9af6681a10fb270d825282366a7bd14a3c5b2252221ae15"
     },
     {
       "provenance": {
@@ -91667,41 +92363,41 @@
       "radiative_3l_mono_pce_percent": 40.87,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 44.39,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
-      "demonstrated_top_pce_percent": 6.02,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
+      "demonstrated_top_pce_percent": 6.01,
       "demonstrated_top_voc_v": 1.0349,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.42,
+      "demonstrated_2l_mono_pce_percent": 21.41,
       "demonstrated_3l_mono_pce_percent": null,
-      "stretch_top_pce_percent": 8.19,
+      "stretch_top_pce_percent": 8.18,
       "stretch_top_voc_v": 1.2041,
-      "stretch_2l_mono_pce_percent": 23.59,
+      "stretch_2l_mono_pce_percent": 23.58,
       "stretch_3l_mono_pce_percent": null,
-      "ceiling_top_pce_percent": 10.09,
+      "ceiling_top_pce_percent": 10.08,
       "ceiling_top_voc_v": 1.4199,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.49,
+      "ceiling_2l_mono_pce_percent": 25.48,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.79,
-      "gap_sens_2l_mono_high_percent": 25.75,
+      "gap_sens_2l_mono_low_percent": 24.78,
+      "gap_sens_2l_mono_high_percent": 25.74,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 109.62,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.22,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.21,
       "path2_module_cost_usd_m2": 71.58,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.031,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.751,
-      "path2_utility_lcoe_cents_kwh": 4.48,
-      "path2_rooftop_lcoe_cents_kwh": 6.821,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.55,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.032,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.754,
+      "path2_utility_lcoe_cents_kwh": 4.481,
+      "path2_rooftop_lcoe_cents_kwh": 6.824,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.54,
       "path3_module_cost_usd_m2": 63.63,
-      "path3_utility_lcoe_cents_kwh": 5.041,
+      "path3_utility_lcoe_cents_kwh": 5.043,
       "path4_bipv_window_pce_percent": 7.26,
       "path4_dgu_cost_usd_m2": 82.08,
       "utility_breakeven_top_pce_percent": 16.43,
@@ -91710,7 +92406,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "746e9fb6225c97b7d3cc8ef97bbbde84bb26a6172a753ed07e71f05a7501f72f"
+      "sha256_digest": "b5c432beb05536566366dd637a10661cd9fcb92311b9be1298bfb4d441917534"
     },
     {
       "provenance": {
@@ -91824,42 +92520,42 @@
       "radiative_3l_mono_pce_percent": 39.26,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 43.7,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 6.03,
       "demonstrated_top_voc_v": 1.0352,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.41,
+      "demonstrated_2l_mono_pce_percent": 21.4,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 8.2,
       "stretch_top_voc_v": 1.2044,
-      "stretch_2l_mono_pce_percent": 23.58,
+      "stretch_2l_mono_pce_percent": 23.57,
       "stretch_3l_mono_pce_percent": null,
-      "ceiling_top_pce_percent": 10.11,
+      "ceiling_top_pce_percent": 10.1,
       "ceiling_top_voc_v": 1.4202,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.49,
+      "ceiling_2l_mono_pce_percent": 25.48,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.78,
-      "gap_sens_2l_mono_high_percent": 25.74,
+      "gap_sens_2l_mono_low_percent": 24.77,
+      "gap_sens_2l_mono_high_percent": 25.73,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 109.96,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.22,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.21,
       "path2_module_cost_usd_m2": 71.58,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.032,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.754,
-      "path2_utility_lcoe_cents_kwh": 4.48,
-      "path2_rooftop_lcoe_cents_kwh": 6.821,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.55,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.033,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.756,
+      "path2_utility_lcoe_cents_kwh": 4.481,
+      "path2_rooftop_lcoe_cents_kwh": 6.823,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.54,
       "path3_module_cost_usd_m2": 63.63,
-      "path3_utility_lcoe_cents_kwh": 5.041,
-      "path4_bipv_window_pce_percent": 7.28,
+      "path3_utility_lcoe_cents_kwh": 5.043,
+      "path4_bipv_window_pce_percent": 7.27,
       "path4_dgu_cost_usd_m2": 82.08,
       "utility_breakeven_top_pce_percent": 16.45,
       "rooftop_breakeven_top_pce_percent": 14.4,
@@ -91867,7 +92563,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "0cf0318984c03ca8662f62485400402a383ad4f84756508cd103d50da4999a96"
+      "sha256_digest": "7bb41671ba61de81dda9b91c3592d553b0a1420aae720b690c25ae3e3ba05b18"
     },
     {
       "provenance": {
@@ -91981,42 +92677,42 @@
       "radiative_3l_mono_pce_percent": 37.53,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 42.22,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 6.03,
       "demonstrated_top_voc_v": 1.0352,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.41,
+      "demonstrated_2l_mono_pce_percent": 21.4,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 8.2,
       "stretch_top_voc_v": 1.2044,
-      "stretch_2l_mono_pce_percent": 23.58,
+      "stretch_2l_mono_pce_percent": 23.57,
       "stretch_3l_mono_pce_percent": null,
-      "ceiling_top_pce_percent": 10.11,
+      "ceiling_top_pce_percent": 10.1,
       "ceiling_top_voc_v": 1.4202,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.49,
+      "ceiling_2l_mono_pce_percent": 25.48,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.78,
-      "gap_sens_2l_mono_high_percent": 25.74,
+      "gap_sens_2l_mono_low_percent": 24.77,
+      "gap_sens_2l_mono_high_percent": 25.73,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 109.99,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.22,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.21,
       "path2_module_cost_usd_m2": 71.58,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.032,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.754,
-      "path2_utility_lcoe_cents_kwh": 4.48,
-      "path2_rooftop_lcoe_cents_kwh": 6.821,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.55,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.033,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.756,
+      "path2_utility_lcoe_cents_kwh": 4.481,
+      "path2_rooftop_lcoe_cents_kwh": 6.823,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.54,
       "path3_module_cost_usd_m2": 63.63,
-      "path3_utility_lcoe_cents_kwh": 5.041,
-      "path4_bipv_window_pce_percent": 7.28,
+      "path3_utility_lcoe_cents_kwh": 5.043,
+      "path4_bipv_window_pce_percent": 7.27,
       "path4_dgu_cost_usd_m2": 82.08,
       "utility_breakeven_top_pce_percent": 16.45,
       "rooftop_breakeven_top_pce_percent": 14.4,
@@ -92024,7 +92720,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "52fba1eaa5c756e6cd9970b48baafabc18c017bf540618d8688a7f3a250afd25"
+      "sha256_digest": "32be63a8c867e8db9b1b71ff34ebee615d7be8e95a12d109e058baaff3011d78"
     },
     {
       "provenance": {
@@ -92138,42 +92834,42 @@
       "radiative_3l_mono_pce_percent": 36.98,
       "radiative_3l_bif20_equivalent_power_density_mw_cm2": 41.87,
       "path0_si_mono_pce_percent": 22.94,
-      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.65,
-      "path0_utility_lcoe_cents_kwh": 4.246,
-      "path0_rooftop_lcoe_cents_kwh": 6.802,
+      "path0_si_bif20_equivalent_power_density_mw_cm2": 26.64,
+      "path0_utility_lcoe_cents_kwh": 4.248,
+      "path0_rooftop_lcoe_cents_kwh": 6.804,
       "demonstrated_top_pce_percent": 6.03,
       "demonstrated_top_voc_v": 1.0352,
       "demonstrated_top_ff": 0.73,
-      "demonstrated_2l_mono_pce_percent": 21.41,
+      "demonstrated_2l_mono_pce_percent": 21.4,
       "demonstrated_3l_mono_pce_percent": null,
       "stretch_top_pce_percent": 8.2,
       "stretch_top_voc_v": 1.2044,
-      "stretch_2l_mono_pce_percent": 23.58,
+      "stretch_2l_mono_pce_percent": 23.57,
       "stretch_3l_mono_pce_percent": null,
-      "ceiling_top_pce_percent": 10.11,
+      "ceiling_top_pce_percent": 10.1,
       "ceiling_top_voc_v": 1.4202,
       "ceiling_bot_mono_pce_percent": null,
       "ceiling_bot_mono_voc_v": null,
-      "ceiling_2l_mono_pce_percent": 25.49,
+      "ceiling_2l_mono_pce_percent": 25.48,
       "ceiling_3l_mono_pce_percent": null,
-      "gap_sens_2l_mono_low_percent": 24.78,
-      "gap_sens_2l_mono_high_percent": 25.74,
+      "gap_sens_2l_mono_low_percent": 24.77,
+      "gap_sens_2l_mono_high_percent": 25.73,
       "gap_sens_3l_mono_low_percent": null,
       "gap_sens_3l_mono_high_percent": null,
       "path1_3l_bif20_equivalent_power_density_mw_cm2": null,
       "path1_module_cost_usd_m2": 106.3,
       "path1_utility_lcoe_cents_kwh": null,
       "path1_rooftop_lcoe_cents_kwh": null,
-      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.22,
+      "path2_2l_bif20_equivalent_power_density_mw_cm2": 29.21,
       "path2_module_cost_usd_m2": 71.58,
-      "demonstrated_path2_utility_lcoe_cents_kwh": 5.032,
-      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.754,
-      "path2_utility_lcoe_cents_kwh": 4.48,
-      "path2_rooftop_lcoe_cents_kwh": 6.821,
-      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.55,
+      "demonstrated_path2_utility_lcoe_cents_kwh": 5.033,
+      "demonstrated_path2_rooftop_lcoe_cents_kwh": 7.756,
+      "path2_utility_lcoe_cents_kwh": 4.481,
+      "path2_rooftop_lcoe_cents_kwh": 6.823,
+      "path3_2t_bif20_equivalent_power_density_mw_cm2": 24.54,
       "path3_module_cost_usd_m2": 63.63,
-      "path3_utility_lcoe_cents_kwh": 5.041,
-      "path4_bipv_window_pce_percent": 7.28,
+      "path3_utility_lcoe_cents_kwh": 5.043,
+      "path4_bipv_window_pce_percent": 7.27,
       "path4_dgu_cost_usd_m2": 82.08,
       "utility_breakeven_top_pce_percent": 16.45,
       "rooftop_breakeven_top_pce_percent": 14.4,
@@ -92181,7 +92877,7 @@
       "recommended_commercial_path": "PATH2_2L_ACTIVE_GLASS_IF_BREAKEVEN_MET",
       "rouard_ceiling_2l_diff_percent": 0.0,
       "phase11_redundancy_verified": true,
-      "sha256_digest": "35e20a642517f90c6abff3ec360f7b6f111fab806e1cf49139f91c109c3678b5"
+      "sha256_digest": "4187bf8721afae2b080861f23f0f81cb2dcd9d9b407e83716c569b35730ac114"
     }
   ],
   "all_mp_records": [
@@ -92783,6 +93479,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d26b4e6e4a3e96ee7005fd83b90094bcbead00482046fae5567a75c77462a3c3"
       }
@@ -93395,6 +94095,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "8547596d507ce918dabf6dfeda97129b8361f5f43272c3baa71b033c1841670e"
       }
@@ -94007,6 +94709,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "e99838de60df80822dc9e83e43dd4b499eb117e84a5a24a77d50d000b21c5610"
       }
@@ -94618,6 +95322,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1bb0a9fc43330eefe9643ceb0161c7b15ba1fc926c5631ed5db568019f8e3dba"
       }
@@ -95229,6 +95935,10 @@
         "critical_mineral_index": 0.0917,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6a13668f83f00f724f1317bfac19391a882b428fe180388f84b137810067e304"
       }
@@ -95833,6 +96543,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "003b0ad90e648a0b6209857f283baea84db9361444ac4058fab8bdd31068e76a"
       }
@@ -96451,6 +97163,10 @@
         "critical_mineral_index": 0.0647,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "651581d7c1278df5b1cfe5d84b7fc6107cc12c1cf8d28c522180d6320b087e8d"
       }
@@ -97065,6 +97781,8 @@
         "critical_mineral_index": 0.05,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "592b5848e919a7d2dbdd3269466b156588c39a68811634e31d00004f69d94740"
       }
@@ -97675,6 +98393,8 @@
         "critical_mineral_index": 0.05,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "6d24d567c95012f6ed16e1d0019637065c2d9c78d3a8c6a87b3faa6f8507b35b"
       }
@@ -98274,6 +98994,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "dbc71d2898f4dfc3c06f41e4f9fa6209a000f71ec2addd48e3f123b724ffbd1e"
       }
@@ -98876,6 +99600,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "cb834c1056d7a49dca915e290f254108bd384429e80c6ecf9dca2a0303b6325c"
       }
@@ -99486,6 +100212,8 @@
         "critical_mineral_index": 0.1714,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1f3e25aa96413da52a548beaf2f7d3cdd81d16771acfa41ad778d56a9c4027de"
       }
@@ -100097,6 +100825,8 @@
         "critical_mineral_index": 0.2643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0041cec89d6bc295acda896441324a58d14597396e36f3b7e9d6a26a4804ac2b"
       }
@@ -100706,6 +101436,8 @@
         "critical_mineral_index": 0.1429,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "8e032be8e438ebbe3be9dcb12a37be7ebb2359af4488b87428aa8a928f5bb81a"
       }
@@ -101311,6 +102043,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "89505a98f2770b792a3279755dad96ba5efcc18d841cfde062cff3de856743d7"
       }
@@ -101919,6 +102653,8 @@
         "critical_mineral_index": 0.0786,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1f7c431346aec838b77be0ad2add7fb50fc0614e2949736174e83586aa716724"
       }
@@ -102528,6 +103264,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7eb6c096496f1813edb405a3707a49aa11d428ba752abef67503b732aeba3e0e"
       }
@@ -103139,6 +103877,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0898473a13aff608a6edf80c966d828231e18ff5902ba9cd32df88afab599833"
       }
@@ -103740,6 +104480,8 @@
         "critical_mineral_index": 0.1,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0f5ef96fd115818ff7d63124430d1e117d6d0de74be9d20a50f1b8b220a74229"
       }
@@ -104343,6 +105085,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "3984f1ed49cbd8007010122a63ed32144ca3976288938e6eaebf22116af66274"
       }
@@ -104952,6 +105698,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "88b6a0b2c4de9d67b63690b743713eec78d96abf625ac6e711d167b5ef89400e"
       }
@@ -105558,6 +106308,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0e8c6a410e12d9e4859cc8c317073db7d3de8f5577b369ea0c15ae482935933e"
       }
@@ -106161,6 +106915,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "9139baf8212d9a62e69a0967b54ff907720e5d1d530a6026c53f269225f34986"
       }
@@ -106767,6 +107525,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 89.54,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "68ad15a6378875580a738d59fd2460aa30842f691b3f738b75182a8a8e068c30"
       }
@@ -107374,6 +108136,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e6613ea3cc2af9735bd38a2fc84c6923d51221f6e4cdde216bdc7605453f13db"
       }
@@ -107976,6 +108742,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "4ab562d6c5fb8bfe422d557a4776feec63d314ec06d2519ad9cf32e2f7e97dd7"
       }
@@ -108579,6 +109349,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "294ccd9083e2f89e503dd2d557692ea58125aa8952e53c627a365db4c359666e"
       }
@@ -109182,6 +109956,10 @@
         "critical_mineral_index": 0.0611,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 88.96,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "48a02f36d5e6813e8a4225f77b31f9a092c724c15cb6ab54611886ab1b0cc054"
       }
@@ -109783,6 +110561,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b8ed1ab4d4240156936c4b42b54c00d8a78780bb1af48a2b0603f9cf95d12e13"
       }
@@ -110386,6 +111166,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "9b4803dbada0b61461c9c39f4abf0762ad1b256e18084b726bce10578c7d892f"
       }
@@ -110988,6 +111772,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "ab73b84db5f3cdf580f4099bb6997f5d4176628f543a45c74b45deec4afa036f"
       }
@@ -111588,6 +112376,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "24aa25bccece2b28b82f41626d5777a35bf1ee08102fe2895499d72959cf778e"
       }
@@ -112671,6 +113463,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f1ccbe825328e4f5fda57a5296d4cf71436e988006592b84d13aefbd47e63bca"
       }
@@ -113273,6 +114069,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "cdef97333e3c6be0e5697b7d050923a45e2ad4d928da13f935561ad27d7b0147"
       }
@@ -113883,6 +114681,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "40213a3f6bb889b3a01cdd3a5380fd0d60117cb41db6f35e604debf990921e27"
       }
@@ -114485,6 +115285,10 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "fe7715746069d482e1b5ae74951dedf3500d05efcce68f20818d1e579455926d"
       }
@@ -115579,6 +116383,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d5ced67995264f9c23e4dc59f07c6f3333a0c0ba4b1543d052535c52b2c36f88"
       }
@@ -116187,6 +116995,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d9c085802c6e030aa2fef33f76a765eb1f36a04b3b6ff330abcbd2bb4a21c807"
       }
@@ -116798,6 +117610,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e87b955b168ba90443db13d718dcc1408edea4cc0bfae120bcffc32d0185530c"
       }
@@ -117409,6 +118225,8 @@
         "critical_mineral_index": 0.0722,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b93c3ebb7ca9a20825e67dac7522b9bed6e15cade1eb8c8de92c6bca2887ff84"
       }
@@ -118007,6 +118825,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "b82ecb76c5cf7923cf33225a186b9192fed39cf5875e9af20d4517357c1b77c4"
       }
@@ -118616,6 +119438,8 @@
         "critical_mineral_index": 0.1714,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c0347827233a08d89fe7a7a9524acb9d90e74f54196b56665413e55aa21b9d7d"
       }
@@ -119226,6 +120050,10 @@
         "critical_mineral_index": 0.18,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "eecf4208718d1093e1301fac6e051da32fed7fca5bbbdef03fffe1ce46f3c94c"
       }
@@ -119826,6 +120654,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7750af19298ffb46af16346d7a739f4dc0081d2b713440a0707ff1f305920319"
       }
@@ -120423,6 +121253,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "413c759d88e6147697a2b7f8d4dde6a0b5ac75b6ce93c8508aef92889dd8f60a"
       }
@@ -121033,6 +121867,10 @@
         "critical_mineral_index": 0.175,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "a27b27c311dd3bdf3a8819f6a2ddb87e370044958aaa732c7abf2dcf1add6ffe"
       }
@@ -121640,6 +122478,8 @@
         "critical_mineral_index": 0.0929,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c4044e44b0e88dfe84cca58655053cc521455e4475127a1088f7b1e04d057a7e"
       }
@@ -122249,6 +123089,8 @@
         "critical_mineral_index": 0.1429,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "bbc771fc89cdee7ec8983383b5cfabe00e429cc4887d4e477a99070c028635bb"
       }
@@ -122851,6 +123693,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "7b1a6ce5f28d19863e4c2a72a5819dd1d0d14fde9e24954f69c88c5fa4509748"
       }
@@ -123454,6 +124300,10 @@
         "critical_mineral_index": 0.1733,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "47d70526d8e89b00d6fdc8692677e591e8742ea9888ba9be7dd52a8a26aef232"
       }
@@ -124056,6 +124906,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 94.76,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f7f3ccf8be114803485e92467ad046add7dd1cb3bcfe493b4a36c97f65def24a"
       }
@@ -124661,6 +125515,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6bafb211178d8b42ca45f1071dcf6643d69fadaf2fb10beed2b36972e9cb80e3"
       }
@@ -125280,6 +126138,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "fafea12f3b26d6c78b4bed6c5f3b7b17b18bc0842659cd5d5b19484863eb21a1"
       }
@@ -125888,6 +126748,10 @@
         "critical_mineral_index": 0.0813,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "17c42db3c2f2416f8b71acd794b4455681415908eb0705073ab2720e0588794b"
       }
@@ -126490,6 +127354,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "989a9decb84744a56c38b8fdded7e84840cb32a1260478fd87b00fefbb9bd8cf"
       }
@@ -127092,6 +127960,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "b6a4c85459f842986547681b1b5de953786e1d1450ee916ac7faada676c09164"
       }
@@ -127703,6 +128573,8 @@
         "critical_mineral_index": 0.0643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 49.99,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "9c6d4639d5db74098e498120f27d859a999fa7a8af1e1bc1f090b9a2fb298dfa"
       }
@@ -128309,6 +129181,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "6094eeda839bed8aa87e76d00c649cc3163361f0f7ec1c5058ae37d1a7b451af"
       }
@@ -128915,6 +129791,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "808100b14d4da282b4622d8adaf3caae58fb60e33baf348328d75dce322d3568"
       }
@@ -129521,6 +130401,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "25eba8cf588e97412fd5ba46aa9e188009c1f216eabd66d4737fc1fbfe8c5563"
       }
@@ -130136,6 +131020,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c0e5358ee4da72d4e709c106675083b6056385a6f0a04715fff8c287aae3bdaf"
       }
@@ -130744,6 +131630,10 @@
         "critical_mineral_index": 0.1222,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "932db2ec46f33975ae84bd5f73aa6e79a18be449d801432a060cef3340335fdd"
       }
@@ -131355,6 +132245,8 @@
         "critical_mineral_index": 0.0929,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 61.68,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "793f394a4e1c36324b9f6bf04eebec38fb63dd07606974d2831bde86e0c48d77"
       }
@@ -131960,6 +132852,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8c08cef28504ade4308427fa0b0c713014b092c653aadcda2778391e22471684"
       }
@@ -132562,6 +133458,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "82055dd601ac517d9ad2d52c8ba0d295ce8a58f9e9b209fbade3c06fae0166f3"
       }
@@ -133176,6 +134076,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d7134ec72163daa47863ffb4ebbf689a36264ea33efaf59e1f193595aa71f73b"
       }
@@ -133778,6 +134682,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c04a8aaa7986c21c16d23d32310ef84c44022c173b101cbb54cae666db29fdb2"
       }
@@ -134376,6 +135282,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": 94.44,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "417100653cdfe0218ed7ae188bb3809eb40d77a1c6fe7b5ff54eba339cb09f1b"
       }
@@ -134979,6 +135889,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "1696d5020a4d23a3142a4716d03629dda34cf37c2f32dd7486e575890e625b5e"
       }
@@ -135585,6 +136499,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "17166fedca5c344ab0952e488d8fd58fe60b203e0fbb950e5987fd028c992139"
       }
@@ -136194,6 +137112,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "294bbc7f4c8bf03c760a0aee511aaf73d8d402f00a7deb5e27828f8cc6fb9fa6"
       }
@@ -136803,6 +137725,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "ee765bf416b37dfca5f901b9520967aa6e6814511a9352ce09a53bd62f9460fb"
       }
@@ -137413,6 +138339,8 @@
         "critical_mineral_index": 0.0857,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "ebba2b7af0c479705e9b5f61e163e50d4e8014c611e97d3910c30164b3fdf3bb"
       }
@@ -138012,6 +138940,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "43fa8e300086ffc0778561fdb407283ad7cc24ecc47073f541fd60321a727860"
       }
@@ -138618,6 +139550,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e273f1035f35ada19ecb762a49306f974e7769b6b363ca913a1ab91a76cb0418"
       }
@@ -139229,6 +140165,8 @@
         "critical_mineral_index": 0.2643,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "7d015d87c581b7877bfe9844d788bbec9684aca1ba4f3d946e74623da814604d"
       }
@@ -139829,6 +140767,8 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "4083ff721edb7e799508725df88b15f7a26f88be7a08e2718cee739e442d310f"
       }
@@ -140429,6 +141369,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "eb56fc36712c101c1bfdb2fda77f9e35e2b44208ce0f7b2872de5860600321c9"
       }
@@ -141046,6 +141990,8 @@
         "critical_mineral_index": 0.1031,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "6c4a38c8426050fd7b7d03ac77a96bf54edd4213ee5e80cb6e91a18eed327547"
       }
@@ -141647,6 +142593,10 @@
         "critical_mineral_index": 0.075,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "30d329d3d44edcf3dd9589a9f4cc21ee739ad60ea284addfd31c704c4409bb16"
       }
@@ -142263,6 +143213,8 @@
         "critical_mineral_index": 0.1321,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "d67a297fd379f868830c070bdcca28a8478293ebb8517b129317a88a29952f45"
       }
@@ -142871,6 +143823,10 @@
         "critical_mineral_index": 0.0786,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "d52ef62d051a879f5e908b2d515dc1881056d98587cbfa0eaf960bdfba60537c"
       }
@@ -143473,6 +144429,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "1c850a220b0f313103b97a128a775405b7bc8f45fdfb5cf76836de38da9d5551"
       }
@@ -144078,6 +145036,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "ddb2f6d6fb2177ac5452009c27c475a50776bf1cb769604f3541f5e7a43b00e3"
       }
@@ -144681,6 +145641,8 @@
         "critical_mineral_index": 0.2,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "f0b9ff65849190e8416f5675ce347badb8039ffc4522aadd9be316250a3afe3d"
       }
@@ -145287,6 +146249,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "499e31faf43479ae830cb20c61bb08188a74080afc2462053139b0ad337dd83a"
       }
@@ -146374,6 +147340,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "93dca7c5e2f494369568abff7ec2b20ee0565ecb8726bd6d037fb18e2fbefe1b"
       }
@@ -146978,6 +147948,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 80.67,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "e5c015fd4c3947a10a8fbb84d9e2e1de21c3e1f733c7036bc982af670152189b"
       }
@@ -147579,6 +148553,8 @@
         "critical_mineral_index": 0.275,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "32c38306a30583cab286aa69108c1f89796d01f05062fb9f4a6570b2cf4c05c4"
       }
@@ -148180,6 +149156,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "af54dcbed5ba3b3f39c9b14a062df8b759a19b0008af21aef653ea3131faaa4a"
       }
@@ -148783,6 +149763,10 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8ad5d54e0545de75da6a570b6e0d803ada2d01276e874c502a614d6afd95d894"
       }
@@ -149389,6 +150373,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "844964226629ce9e9d0a5a411f53f740a9cebfcfb0afc7661aa2892df373963c"
       }
@@ -149999,6 +150987,10 @@
         "critical_mineral_index": 0.065,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": 79.71,
+        "contact_alignment_class": "UNRESOLVED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "4c107a3f993f6b651fbcda8847316d8de95160430080dfa379d1bde8085cc945"
       }
@@ -150600,6 +151592,8 @@
         "critical_mineral_index": 0.1625,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "173af9f9515ea88be0457c6ed762f7ca5e0c8162a0dd5a0977093a62c5c83b8b"
       }
@@ -151685,6 +152679,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0790379a6e37dac0a51b22054ee2646379a6a1395fccc233196204a1192f4d61"
       }
@@ -152292,6 +153290,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "74cc9c918a96c464dd8dc88b1a3bc5761fed0db0f020f9f3b3248b0661f2cfb6"
       }
@@ -152891,6 +153891,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "4a80e84e7145b67069873bb46caac351129b605c98dc278b3a3b07bd10824c90"
       }
@@ -153498,6 +154500,10 @@
         "critical_mineral_index": 0.13,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f573a3e598ded810ae8d3df84966dafd82d4070c0259fe910e62eb9380fd817e"
       }
@@ -154098,6 +155104,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "c64df7f87d0966afa4add67892e6768affe1182cc97232abc1f5a1380f42ee1d"
       }
@@ -154697,6 +155705,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "8dd5ccc6fdeb929d6d47d502f4bc36745214ded7e35ac0e30d25e3532b9e00da"
       }
@@ -155298,6 +156310,8 @@
         "critical_mineral_index": 0.2357,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "dcffba3cd6ed87f440a0b9ca90641a1ff75e91257a68d6e1dd630def37658d2b"
       }
@@ -155907,6 +156921,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "a26f644c45fa8d0657154d3c9168ba59c4afb46a6bf467db228e82773aa74560"
       }
@@ -156988,6 +158004,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "09e8f1dd7fdd7fe6f118ff3b217e7b97508bedf0b3a58997f0f42c05e5748968"
       }
@@ -157586,6 +158604,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "c80fd68f7dd8697786c536f7f26f011d941396d22e5c2690ff9928a90af2c4f2"
       }
@@ -158185,6 +159207,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "93f4173886f092931eaa4b8ebb82006a376045a06512d016e61ed14df44f9fed"
       }
@@ -158795,6 +159819,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "39a594001e0a7c0c7c324d5fa591a5e6d4681bcc56905dd773b87a2401cbb0e5"
       }
@@ -159397,6 +160423,8 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "f90a07e888a1dcbf45254b9f93fe0b2dc6dcb88ce95045c15497a1a35272b23c"
       }
@@ -160005,6 +161033,10 @@
         "critical_mineral_index": 0.09,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "0dbdca5472d648312689f17a382cdc0d77855ef1e7d95c24fd339a548da83ff8"
       }
@@ -160606,6 +161638,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "459e826dd61adc0cacfd78538ae1a068b8f732728cd81c3d18fadc8ad2d48f28"
       }
@@ -161209,6 +162245,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "03c8d0e5b112f860465830aceebd0c07ba9581f02d2d0ff33103db5bf5a8bca8"
       }
@@ -161812,6 +162850,8 @@
         "critical_mineral_index": 0.1375,
         "has_critical_mineral": true,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [],
         "redundancy_verified": true,
         "sha256_digest": "0a0b5aeeef2b6f0403f6cce8cafe0be847abd6d75dfcd87aca3c8c6d6b44a2d7"
       }
@@ -162413,6 +163453,10 @@
         "critical_mineral_index": 0.0,
         "has_critical_mineral": false,
         "synthesis_practicality_score_100": null,
+        "contact_alignment_class": "NOT_EVALUATED",
+        "contact_flags": [
+          "FACET_DEPENDENT_BAND_EDGES"
+        ],
         "redundancy_verified": true,
         "sha256_digest": "f9b7c1b59352723aadb70f4f3ee73d0a4d025a108eae8a7faa19260fd2d2c438"
       }
