@@ -354,7 +354,6 @@ def test_v9_mitigations_are_records_with_sources_not_multipliers():
     assert "recovery_factor" not in source and "passivation_multiplier" not in source
 
 
-@pytest.mark.xfail(strict=True, reason=f"V10 {OPEN_V}")
 def test_v10_phonon_stability_is_checked_on_known_phases_first():
     controls = json.loads((DATA / "phonon_controls.json").read_text(encoding="utf-8"))
     for key in ("model", "model_version", "supercell_rule", "imaginary_threshold_thz", "n_controls",

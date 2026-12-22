@@ -239,9 +239,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         **screen(Structure.from_dict(records[mid]["structure_dict"]))}
         print(mid, results[mid]["formula"], results[mid]["relaxation"]["volume_change_percent"],
               (results[mid]["phonons"] or {}).get("min_frequency_thz"), results[mid]["flags"], flush=True)
-    RESULTS_JSON.write_text(json.dumps({
+    text = json.dumps({
         "model": model_info()["model_name"], "model_version": model_version(), "device": select_device(),
-        "provenance": ProvenanceTag.MLIP.value, "results": results}, indent=2) + "\n", encoding="utf-8")
+        "provenance": ProvenanceTag.MLIP.value, "results": results}, indent=2)
+    RESULTS_JSON.write_text(text + "\n", encoding="utf-8")
     return 0
 
 
