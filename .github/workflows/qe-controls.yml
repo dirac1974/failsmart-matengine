@@ -38,6 +38,9 @@ jobs:
         env:
           CASE: ${{ matrix.case }}
           MPIRUN: mpirun --oversubscribe
+          # Some runners expose a network device that Open MPI's UCX layer cannot open; use shared memory only.
+          OMPI_MCA_pml: ob1
+          OMPI_MCA_btl: self,sm
         run: |
           mkdir -p results
           { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt

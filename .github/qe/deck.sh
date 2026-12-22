@@ -2,6 +2,7 @@
 #  a) exactly as generated, with every file the deck's pseudopotential source really offers;
 #  b) as generated, with the source's newest existing files put under the names the deck asks for;
 #  c) as b, but 2x2x2 k-points, one exchange point and 40 Ry, to reach the end of an SCF run.
+# One k-point pool: pw.x refuses the stress of a hybrid functional with pools.
 set -uo pipefail
 deck="$PWD/outputs/mp_live_qe_decks/mp-1218912_SnSSe_hse06_soc.in"
 src=http://www.quantum-simulation.org/potentials/sg15_oncv/upf

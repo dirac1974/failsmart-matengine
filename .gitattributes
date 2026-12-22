@@ -1,0 +1,2 @@
+# Real program outputs: keep the bytes, their hashes are recorded.
+tests/fixtures/qe/* -text
