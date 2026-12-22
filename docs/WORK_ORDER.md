@@ -27,7 +27,8 @@ What the pipeline can and cannot say today: it produces a queue of candidates fo
 1. Owner: merge, and answer the window brief.
 2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33).
 3. More controls for the run kit, first copper and antimony compounds, until there are ten.
-4. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
+4. Ba2SnSe4: read the full papers and calculate its defects on suitable hardware (`BA2SNSE4.md`). Its carrier masses are done.
+5. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
 
 ---
 

@@ -303,7 +303,7 @@ def window_probability(gap_ev: float, sigma_ev: float, layer: str) -> float:
     """Probability that the true gap lies in the layer's target window, for a normal error model."""
     lo, hi = WINDOWS[layer]
     s = max(1e-9, sigma_ev) * math.sqrt(2.0)
-    return round(0.5 * (math.erf((hi - gap_ev) / s) - math.erf((lo - gap_ev) / s)), 4)
+    return round(0.5 * (math.erf((hi - gap_ev) / s) - math.erf((lo - gap_ev) / s)), 6)
 
 
 def best_layer(gap_ev: float, sigma_ev: float) -> str:

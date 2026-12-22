@@ -266,3 +266,17 @@ def test_reference_run_on_another_mesh_gives_no_gap(silicon_runs, tmp_path):
 def test_band_run_without_its_self_consistent_run_is_refused(silicon_runs, tmp_path):
     del silicon_runs["pbesol_soc.scf.out"]
     assert _collect_silicon(silicon_runs, tmp_path)["usable_as_candidate_gap"] is False
+
+
+def test_ba2snse4_masses_follow_from_the_committed_runs():
+    """The numbers in docs/BA2SNSE4.md come from data/ba2snse4_band_runs.zip."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("carrier_masses", ROOT / "scripts" / "carrier_masses.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    r = mod.main()
+    assert r["valence_maximum_at_gamma"] and r["conduction_minimum_at_gamma"]
+    assert r["gap_pbesol_no_soc_ev"] == pytest.approx(1.30, abs=0.005)
+    assert [r[f"step_{s}_per_angstrom"][c]["conductivity"] for c in ("electron", "hole") for s in ("0.04", "0.08")] == \
+        pytest.approx([0.26, 0.28, 0.63, 0.82], abs=0.006)

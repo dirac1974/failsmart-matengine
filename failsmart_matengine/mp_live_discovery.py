@@ -267,7 +267,46 @@ MP_SUMMARY_FIELDS = [
     "structure",
     "density",
     "volume",
+    "origins",
 ]
+
+
+# Functionals the gap correction was fitted on, best first. Materials Project serves a meta-GGA gap for some
+# entries; it is about 0.35 to 0.6 eV wider than PBE, so the PBE correction must not be added to it.
+SEMILOCAL_RUN_TYPES = ("GGA", "GGA+U", "PBEsol")
+
+
+def pick_semilocal_gap(tasks: List[Tuple[str, str, str, Optional[float]]]) -> Optional[Tuple[float, str]]:
+    """(gap, functional) from (task id, run type, task type, gap) rows: PBE before PBEsol, static runs first."""
+    usable = [t for t in tasks if t[1] in SEMILOCAL_RUN_TYPES and t[3] is not None]
+    if not usable:
+        return None
+    best = min(usable, key=lambda t: (SEMILOCAL_RUN_TYPES.index(t[1]), t[2] != "Static", t[0]))
+    return float(best[3]), best[1]
+
+
+def _semilocal_gaps(mpr: Any, docs: List[Any]) -> Dict[str, Tuple[Optional[float], str]]:
+    """Gap and functional for each summary document, replacing meta-GGA gaps by PBE (or PBEsol) ones."""
+    origin = {str(d.material_id): str(o.task_id) for d in docs for o in (d.origins or []) if o.name == "electronic_structure"}
+
+    def tasks(ids: List[str], fields: List[str]) -> List[Any]:
+        return [t for i in range(0, len(ids), 100) for t in mpr.materials.tasks.search(task_ids=ids[i:i + 100], fields=fields)]
+
+    run_type = {str(t.task_id): str(t.run_type) for t in tasks(sorted(set(origin.values())), ["task_id", "run_type"])}
+    out: Dict[str, Tuple[Optional[float], str]] = {
+        str(d.material_id): (float(d.band_gap or 0.0), run_type.get(origin.get(str(d.material_id), ""), "unknown")) for d in docs
+    }
+    redo = sorted(m for m, (_, f) in out.items() if f not in SEMILOCAL_RUN_TYPES)
+    if redo:
+        owner = {str(t): str(m.material_id)
+                 for m in mpr.materials.search(material_ids=redo, fields=["material_id", "task_ids"]) for t in m.task_ids}
+        rows: Dict[str, List[Tuple[str, str, str, Optional[float]]]] = {}
+        for t in tasks(sorted(owner), ["task_id", "run_type", "task_type", "output"]):
+            gap = t.output.bandgap if t.output else None
+            rows.setdefault(owner[str(t.task_id)], []).append((str(t.task_id), str(t.run_type), str(t.task_type), gap))
+        for m in redo:
+            out[m] = pick_semilocal_gap(rows.get(m, [])) or (None, out[m][1])
+    return out
 
 
 def _dielectric_from_mp_doc(dd: Any) -> Optional[Dict[str, float]]:
@@ -314,13 +353,18 @@ def _mp_docs_to_record(
     dielectric: Optional[Dict[str, float]],
     elasticity: Optional[Dict[str, float]],
     allow_mp_oxidation_states: bool = False,
+    gap: Optional[Tuple[Optional[float], str]] = None,
 ) -> Optional[Dict[str, Any]]:
     """One Materials Project summary document (plus dielectric and elastic data) as a cache record.
 
     Returns None when no neutral integer oxidation states are found or two atoms are closer than
     1.75 angstrom. allow_mp_oxidation_states also accepts the database's own species for elements
-    that are missing from PREFERRED_OX_STATES (used for named entries only).
+    that are missing from PREFERRED_OX_STATES (used for named entries only). gap is the value and
+    functional from _semilocal_gaps; an entry without any semilocal gap gives None.
     """
+    gap_ev, gap_functional = gap or (float(d.band_gap or 0.0), "unknown")
+    if gap_ev is None:
+        return None
     st: Structure = d.structure
     raw_comp = {el.symbol: int(round(cnt)) for el, cnt in st.composition.reduced_composition.items()}
     # Order stoichiometry keys: cations first (alphabetical), anions second in ANION_ORDER
@@ -346,7 +390,8 @@ def _mp_docs_to_record(
         "stoichiometry": ordered_stoich,
         "oxidation_states": ox_states,
         "energy_above_hull_mev": round(float(d.energy_above_hull or 0.0) * 1000.0, 2),
-        "dft_pbe_band_gap_ev": round(float(d.band_gap or 0.0), 3),
+        "dft_pbe_band_gap_ev": round(gap_ev, 3),
+        "dft_gap_functional": gap_functional,
         "dft_is_gap_direct": bool(d.is_gap_direct),
         "is_experimentally_known": not bool(d.theoretical),
         "nsites": int(len(st)),
@@ -423,6 +468,7 @@ def fetch_live_mp_semiconductors(
                 docs_by_id[mid] = d
 
         mids = sorted(docs_by_id.keys())
+        gaps = _semilocal_gaps(mpr, list(docs_by_id.values()))
         diel_docs = mpr.materials.dielectric.search(
             material_ids=mids, fields=["material_id", "e_electronic", "e_total"]
         )
@@ -435,7 +481,7 @@ def fetch_live_mp_semiconductors(
 
     records: List[Dict[str, Any]] = []
     for mid, d in sorted(docs_by_id.items(), key=lambda kv: (float(kv[1].energy_above_hull or 0.0), kv[0])):
-        rec = _mp_docs_to_record(d, diel_map.get(mid), elas_map.get(mid))
+        rec = _mp_docs_to_record(d, diel_map.get(mid), elas_map.get(mid), gap=gaps[mid])
         if rec is not None:
             records.append(rec)
 
@@ -459,17 +505,19 @@ def fetch_mp_records_by_id(ids: List[str]) -> List[Dict[str, Any]]:
     with MPRester(api_key) as mpr:
         docs = {str(d.material_id): d for d in mpr.materials.summary.search(
             material_ids=list(ids), fields=MP_SUMMARY_FIELDS)}
+        gaps = _semilocal_gaps(mpr, list(docs.values()))
         diel_docs = mpr.materials.dielectric.search(
             material_ids=list(ids), fields=["material_id", "e_electronic", "e_total"])
         elas_docs = mpr.materials.elasticity.search(
             material_ids=list(ids), fields=["material_id", "bulk_modulus", "shear_modulus"])
     diel_map = {str(dd.material_id): _dielectric_from_mp_doc(dd) for dd in diel_docs}
     elas_map = {str(ed.material_id): _elasticity_from_mp_doc(ed) for ed in elas_docs}
-    return mp_docs_to_records_by_id(ids, docs, diel_map, elas_map)
+    return mp_docs_to_records_by_id(ids, docs, diel_map, elas_map, gaps)
 
 
 def mp_docs_to_records_by_id(
-    ids: List[str], docs: Dict[str, Any], diel_map: Dict[str, Any], elas_map: Dict[str, Any]
+    ids: List[str], docs: Dict[str, Any], diel_map: Dict[str, Any], elas_map: Dict[str, Any],
+    gaps: Optional[Dict[str, Tuple[Optional[float], str]]] = None,
 ) -> List[Dict[str, Any]]:
     """Turn already fetched documents into records, one per id, or raise naming the ids that failed."""
     records: List[Dict[str, Any]] = []
@@ -477,7 +525,8 @@ def mp_docs_to_records_by_id(
     for mid in ids:
         rec = None
         if mid in docs:
-            rec = _mp_docs_to_record(docs[mid], diel_map.get(mid), elas_map.get(mid), allow_mp_oxidation_states=True)
+            rec = _mp_docs_to_record(docs[mid], diel_map.get(mid), elas_map.get(mid), allow_mp_oxidation_states=True,
+                                     gap=(gaps or {}).get(mid))
         if rec is None:
             failed.append(mid)
         else:
