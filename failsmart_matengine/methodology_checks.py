@@ -59,6 +59,15 @@ RULES_V: Dict[str, Any] = {
     "toxic_elements": ("As", "Cd", "Hg", "Pb", "Tl"),
     # Tolerance (absolute efficiency points) that defines a window around the best gap.
     "window_tolerance_abs_pct": 1.0,
+    # Phonon check with the machine-learned potential (task V10). ASSUMED, fixed by the task
+    # text before anything was run; do not tune them to the results.
+    "phonon_min_supercell_angstrom": 10.0,
+    "phonon_imaginary_threshold_thz": -0.5,
+    # Numerical settings. A convergence check is recorded in data/phonon_convergence.json.
+    "phonon_displacement_angstrom": 0.01,
+    "mlip_relax_fmax_ev_per_angstrom": 1.0e-4,
+    # Volume change on relaxation that earns the flag MLIP_LARGE_RELAXATION. ASSUMED.
+    "mlip_large_relaxation_volume_pct": 5.0,
 }
 
 # ---------------------------------------------------------------- 1. gate audit

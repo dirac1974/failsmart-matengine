@@ -11,6 +11,7 @@ class ProvenanceTag(str, Enum):
     COMPUTED_HERE = "COMPUTED_HERE"
     HEURISTIC = "HEURISTIC"
     ASSUMED = "ASSUMED"
+    MLIP = "MLIP"
 
 
 def _annotation_is_numeric(ann: Any) -> bool:
