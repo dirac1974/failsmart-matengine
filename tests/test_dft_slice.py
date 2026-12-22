@@ -210,3 +210,15 @@ def test_soc_run_with_another_ground_state_is_ignored(tmp_path, monkeypatch):
         p.write_text("", encoding="utf-8")
     e = dft.collect(paths, tmp_path / "r.json", [e for e, _ in gaps])["results"]["mp-1218912"]
     assert e["best_gap_ev"] is None and any("may be unsound" in p for p in e["problems"])
+
+
+def test_committed_control_results_follow_from_the_committed_outputs(tmp_path):
+    """data/dft_results.json is what ``collect`` gives for the pw.x outputs in data/dft_control_runs.zip."""
+    import zipfile
+
+    with zipfile.ZipFile(ROOT / "data" / "dft_control_runs.zip") as z:
+        z.extractall(tmp_path)
+    committed = json.loads((ROOT / "data" / "dft_results.json").read_text(encoding="utf-8"))
+    pairs = [(f, i) for i in committed["results"] for f in sorted((tmp_path / i).iterdir())]
+    again = dft.collect([f for f, _ in pairs], tmp_path / "again.json", [i for _, i in pairs])
+    assert json.loads(json.dumps(again)) == committed
