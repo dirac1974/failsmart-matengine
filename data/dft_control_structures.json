@@ -1,0 +1,484 @@
+{
+ "note": "Experimental structures from the Crystallography Open Database for control compounds that are not in data/mp_live_candidates_cache.json, reduced to the primitive cell with pymatgen. The Materials Project id is the matching composition and space group, not the source of the coordinates.",
+ "silicon_measured_gap": {
+  "gap_ev": 1.12,
+  "provenance": "LITERATURE",
+  "doi": "10.3390/nano16231530",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13860456/",
+  "quote": "the silicon band-gap energy (1.12 eV at room temperature)"
+ },
+ "structures": {
+  "mp-149": {
+   "formula": "Si",
+   "space_group": "Fd-3m",
+   "cod_id": "2104737",
+   "url": "https://www.crystallography.net/cod/2104737.cif",
+   "doi": "10.1107/S0108768110011845",
+   "cif_sha256": "eafbca3474de5b7fd1f57725f2951d5872a027abc7ebdf0610b374e45c629005",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -2.71548,
+     -2.71548,
+     0.0
+    ],
+    [
+     -2.71548,
+     0.0,
+     -2.71548
+    ],
+    [
+     -0.0,
+     -2.71548,
+     -2.71548
+    ]
+   ],
+   "sites": [
+    [
+     "Si",
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Si",
+     0.75,
+     0.75,
+     0.75
+    ]
+   ]
+  },
+  "mp-406": {
+   "formula": "CdTe",
+   "space_group": "F-43m",
+   "cod_id": "9008840",
+   "url": "https://www.crystallography.net/cod/9008840.cif",
+   "doi": null,
+   "cif_sha256": "adcd7a51ab9fe40503d8e90b080df2feb3f6f0ad8e5e492cf92bd3270b7de165",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -3.24,
+     -3.24,
+     0.0
+    ],
+    [
+     -3.24,
+     0.0,
+     -3.24
+    ],
+    [
+     -0.0,
+     -3.24,
+     -3.24
+    ]
+   ],
+   "sites": [
+    [
+     "Cd",
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Te",
+     0.75,
+     0.75,
+     0.75
+    ]
+   ]
+  },
+  "mp-10695": {
+   "formula": "ZnS",
+   "space_group": "F-43m",
+   "cod_id": "9000107",
+   "url": "https://www.crystallography.net/cod/9000107.cif",
+   "doi": null,
+   "cif_sha256": "476247ff81b4957b7e7413d44e9cc6ce9d752f5f2f25013900ed7af75dc0c415",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -2.70465,
+     -2.70465,
+     0.0
+    ],
+    [
+     -2.70465,
+     0.0,
+     -2.70465
+    ],
+    [
+     -0.0,
+     -2.70465,
+     -2.70465
+    ]
+   ],
+   "sites": [
+    [
+     "S",
+     0.75,
+     0.75,
+     0.75
+    ],
+    [
+     "Zn",
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "mp-23072": {
+   "formula": "BiBrO",
+   "space_group": "P4/nmm",
+   "cod_id": "9009161",
+   "url": "https://www.crystallography.net/cod/9009161.cif",
+   "doi": null,
+   "cif_sha256": "9822880479c34fc607e9e417ffabc91260cf00a858ab1e7a97080d1fff0279eb",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -3.916,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -3.916,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     8.077
+    ]
+   ],
+   "sites": [
+    [
+     "Bi",
+     0.0,
+     0.5,
+     0.154
+    ],
+    [
+     "Bi",
+     0.5,
+     0.0,
+     0.846
+    ],
+    [
+     "Br",
+     0.0,
+     0.5,
+     0.653
+    ],
+    [
+     "Br",
+     0.5,
+     0.0,
+     0.347
+    ],
+    [
+     "O",
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "O",
+     0.5,
+     0.5,
+     0.0
+    ]
+   ]
+  },
+  "mp-22987": {
+   "formula": "BiIO",
+   "space_group": "P4/nmm",
+   "cod_id": "9009164",
+   "url": "https://www.crystallography.net/cod/9009164.cif",
+   "doi": null,
+   "cif_sha256": "d580513282d28791df1ca8a1b93b76ec5708c93f0b4315627f8ec49af19a0197",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -3.985,
+     0.0,
+     -0.0
+    ],
+    [
+     -0.0,
+     -3.985,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     9.129
+    ]
+   ],
+   "sites": [
+    [
+     "Bi",
+     0.0,
+     0.5,
+     0.132
+    ],
+    [
+     "Bi",
+     0.5,
+     0.0,
+     0.868
+    ],
+    [
+     "I",
+     0.0,
+     0.5,
+     0.668
+    ],
+    [
+     "I",
+     0.5,
+     0.0,
+     0.332
+    ],
+    [
+     "O",
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "O",
+     0.5,
+     0.5,
+     0.0
+    ]
+   ]
+  },
+  "mp-5342": {
+   "formula": "GaAgS2",
+   "space_group": "I-42d",
+   "cod_id": "9009931",
+   "url": "https://www.crystallography.net/cod/9009931.cif",
+   "doi": "10.1016/0038-1098(73)90638-8",
+   "cif_sha256": "fe2ce7417a68d785b08a961d4c8a1cdc52638fd9f1ac35e6717f7967054eaa67",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -5.754,
+     0.0,
+     0.0
+    ],
+    [
+     -0.0,
+     -5.754,
+     -0.0
+    ],
+    [
+     2.877,
+     2.877,
+     5.1475
+    ]
+   ],
+   "sites": [
+    [
+     "Ag",
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     "Ag",
+     0.25,
+     0.75,
+     0.5
+    ],
+    [
+     "Ga",
+     0.5,
+     0.5,
+     0.0
+    ],
+    [
+     "Ga",
+     0.75,
+     0.25,
+     0.5
+    ],
+    [
+     "S",
+     0.821,
+     0.875,
+     0.25
+    ],
+    [
+     "S",
+     0.625,
+     0.179,
+     0.75
+    ],
+    [
+     "S",
+     0.429,
+     0.375,
+     0.25
+    ],
+    [
+     "S",
+     0.125,
+     0.571,
+     0.75
+    ]
+   ]
+  },
+  "mp-2809": {
+   "formula": "Sb2S3",
+   "space_group": "Pnma",
+   "cod_id": "9007373",
+   "url": "https://www.crystallography.net/cod/9007373.cif",
+   "doi": "10.1007/s00269-005-0470-y",
+   "cif_sha256": "3f95e4e86227a74b8197ecd6d9319882773cee4d00d71c84cb1ff41bf0363dca",
+   "provenance": "LITERATURE",
+   "lattice": [
+    [
+     -0.0,
+     -3.836,
+     -0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -11.229
+    ],
+    [
+     11.311,
+     0.0,
+     0.0
+    ]
+   ],
+   "sites": [
+    [
+     "Sb",
+     0.75,
+     0.8261,
+     0.5293
+    ],
+    [
+     "Sb",
+     0.25,
+     0.1739,
+     0.4707
+    ],
+    [
+     "Sb",
+     0.25,
+     0.3261,
+     0.9707
+    ],
+    [
+     "Sb",
+     0.75,
+     0.6739,
+     0.0293
+    ],
+    [
+     "Sb",
+     0.25,
+     0.536,
+     0.6495
+    ],
+    [
+     "Sb",
+     0.75,
+     0.464,
+     0.3505
+    ],
+    [
+     "Sb",
+     0.75,
+     0.036,
+     0.8505
+    ],
+    [
+     "Sb",
+     0.25,
+     0.964,
+     0.1495
+    ],
+    [
+     "S",
+     0.25,
+     0.9386,
+     0.6251
+    ],
+    [
+     "S",
+     0.75,
+     0.0614,
+     0.3749
+    ],
+    [
+     "S",
+     0.75,
+     0.4386,
+     0.8749
+    ],
+    [
+     "S",
+     0.25,
+     0.5614,
+     0.1251
+    ],
+    [
+     "S",
+     0.75,
+     0.6917,
+     0.7079
+    ],
+    [
+     "S",
+     0.25,
+     0.3083,
+     0.2921
+    ],
+    [
+     "S",
+     0.25,
+     0.1917,
+     0.7921
+    ],
+    [
+     "S",
+     0.75,
+     0.8083,
+     0.2079
+    ],
+    [
+     "S",
+     0.25,
+     0.6231,
+     0.4503
+    ],
+    [
+     "S",
+     0.75,
+     0.3769,
+     0.5497
+    ],
+    [
+     "S",
+     0.75,
+     0.1231,
+     0.0497
+    ],
+    [
+     "S",
+     0.25,
+     0.8769,
+     0.9503
+    ]
+   ]
+  }
+ }
+}
