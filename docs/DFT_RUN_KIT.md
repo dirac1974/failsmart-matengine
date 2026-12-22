@@ -1,0 +1,169 @@
+# DFT run kit
+
+This kit calculates band gaps from first principles with Quantum ESPRESSO (`pw.x`) and feeds them back to the pipeline.
+It writes the inputs, you run them, it reads the outputs. It never starts a calculation unless you ask it to.
+
+Ask before any run longer than an hour, and before every run on someone else's computer.
+
+## What has been run
+
+All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 7.6). Gaps in eV:
+
+| Control | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
+|---|---|---|---|---|---|---|
+| Silicon | 0.57 | 0.44 | 1.27 | 1.15 | 1.12 | +0.03 |
+| ZnS | 1.95 | 1.94 | 3.32 | 3.31 | 3.60 | -0.29 |
+| CdTe | 0.65 | refused | 1.74 | none | 1.50 |  |
+| BiOBr | 2.19 | 1.76 | 2.98 | 2.55 | 2.70 | -0.15 |
+| BiOI | 1.50 | 1.09 | 2.06 | 1.66 | 1.80 | -0.14 |
+| AgGaS2 | 1.27 | 1.26 | 2.54 | 2.53 | 2.65 | -0.12 |
+| Sb2S3 | 1.23 | not run | not run | none | 1.70 |  |
+| SnS | 0.97 | 0.77 | 1.39 | 1.19 | 1.28 | -0.09 |
+
+- The error bar from the 5 benchmark controls is **0.17 eV**, against 0.43 eV for the calibrated estimate and 0.25 eV assumed before.
+- All 5 benchmark gaps come out too low; the mean error is -0.16 eV. The kit does not correct for this.
+- 5 controls is a small set, and none contains copper or antimony. The error bar may be too small for such candidates.
+- The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
+
+What failed or is incomplete:
+
+- **CdTe** has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Cadmium compounds need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
+- **Sb2S3** (20 atoms) was run only at PBEsol without SOC, in 23 minutes. Its hybrid run needs a bigger computer.
+- **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
+- **AgGaS2** stopped with the same error at first and finished after the fix.
+
+Two candidates from the queue were also run. They are not in `data/dft_results.json`, because adding them changes the pipeline's outputs, which must be regenerated in the same commit:
+
+| Candidate | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap |
+|---|---|---|---|---|
+| SnSSe `mp-1218912` (predicted ordered structure) | 0.91 | 0.77 | 1.64 | 1.50 |
+| AgBiS2 `mp-29678` (ordered R-3m model, not the cubic phase of the films) | 0.41 | 0.17 | 1.03 | 0.80 |
+
+For AgBiS2 the spin-orbit gap comes from an 8 x 8 x 8 mesh. The default 14 x 14 x 14 mesh did not finish in 49 minutes.
+
+The inputs and outputs of the runs in both tables are in `data/dft_control_runs.zip`, the collected control numbers in `data/dft_results.json`. A test checks that the second follows from the first.
+
+Time on those machines:
+
+| Cell | Atoms | PBEsol with SOC, both steps | Hybrid |
+|---|---|---|---|
+| ZnS | 2 | 3 min | 2 min |
+| SnSSe | 3 | 9 min | 2 min |
+| BiOBr | 6 | 12 min | 11 min |
+| AgGaS2 | 8 | 46 min | 29 min |
+| AgBiS2 | 4 | over 49 min | 39 min |
+
+The `benchmark` command was also run there: silicon took 2 seconds, and Sb2S3 did not finish in its 5-minute limit.
+
+## How a gap is made
+
+One number needs three calculations per material:
+
+| Folder (level) | What it calculates | Why |
+|---|---|---|
+| `pbesol_soc` | PBEsol gap with spin-orbit coupling, on a dense k-mesh | Finds the band edges and the effect of heavy atoms |
+| `hse_nosoc` | Screened hybrid (HSE) gap without spin-orbit, and the PBEsol gap on the same mesh | Corrects the PBEsol gap, which is too small |
+
+`best gap = hybrid(no SOC) - (PBEsol(no SOC) - PBEsol(SOC))`
+
+The hybrid run and the PBEsol run without spin-orbit must use the same k-points. The kit checks this.
+If any of the three gaps is zero or negative, the rule does not apply and the kit gives no number.
+
+**A PBEsol gap alone is not a prediction.** The kit stores it, but the pipeline cannot use it:
+
+- For a candidate, `best_gap_ev` stays empty until all three parts exist.
+- For a control (a compound with a measured gap), `best_gap_ev` holds the best value available, labelled `SEMILOCAL_ONLY` and `usable_as_candidate_gap: false`. `gap_model.dft_gap_table` drops every entry with that label.
+
+The error bar of the computed gaps is the typical error (RMSE) of the controls against their measured gaps.
+It needs at least three benchmark controls. Silicon is reported but not counted, because it is an easy case.
+With fewer than three, the pipeline keeps its assumed 0.25 eV.
+
+## The exchange mesh matters most
+
+A hybrid calculation sums over a second mesh (`nqx1`, `nqx2`, `nqx3`). Too coarse, and the gap is far too large.
+Silicon, hybrid without spin-orbit, on a 6 x 6 x 6 k-mesh:
+
+| Exchange mesh | Hybrid gap (eV) | Hybrid minus PBEsol, same mesh (eV) |
+|---|---|---|
+| 1 x 1 x 1 | 2.576 | 1.986 |
+| 2 x 2 x 2 | 1.727 | 1.136 |
+| 3 x 3 x 3 | 1.357 | 0.767 |
+| 6 x 6 x 6 | 1.282 | 0.691 |
+
+What the best-gap rule uses is the last column, and it hardly depends on the k-mesh once the exchange mesh is fine enough:
+
+| Material | Mesh for k and exchange | Hybrid minus PBEsol (eV) |
+|---|---|---|
+| Silicon | 4 x 4 x 4 | 0.704 |
+| Silicon | 6 x 6 x 6 | 0.691 |
+| ZnS | 4 x 4 x 4 | 1.368 |
+| ZnS | 6 x 6 x 6 | 1.372 |
+
+So the kit uses one mesh for both, with a spacing of at most 0.52 per angstrom (4 x 4 x 4 for silicon and ZnS). That costs about 0.01 eV in these two tests.
+Lowering the exchange cutoff `ecutfock` from twice `ecutwfc` to `ecutwfc` changed both gaps by less than 0.001 eV and halved the time for ZnS.
+
+The older decks in `outputs/mp_live_qe_decks/` use a mesh of 1 or 2 in every direction. For small cells that is not enough.
+
+## Set up
+
+### Windows
+
+1. In an administrator PowerShell: `wsl --install -d Ubuntu-24.04`, then restart.
+2. Create `C:\Users\<you>\.wslconfig` with about 80% of your memory and your core count, then run `wsl --shutdown`:
+
+   ```
+   [wsl2]
+   memory=51GB
+   processors=16
+   ```
+3. For a GPU, install only the normal NVIDIA driver for Windows. Do not install a Linux driver inside WSL.
+
+### Quantum ESPRESSO on the CPU
+
+Inside Ubuntu, with conda or miniforge:
+
+```
+conda create -n qe --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+conda activate qe
+```
+
+This is the build used for the runs above. If `pw.x` stops with `UCX ERROR ... Address not valid`, run
+`export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,sm` first. Some of the cloud machines needed it.
+
+### Quantum ESPRESSO on an NVIDIA GPU (not tried here)
+
+Install the NVIDIA HPC SDK and build with CMake. Version 7.6 removed the old options `QE_ENABLE_CUDA` and
+`QE_ENABLE_OPENACC`; the replacement is `-DQE_GPU="openacc;cuda"`. Follow the
+[CMake page of the Quantum ESPRESSO wiki](https://gitlab.com/QEF/q-e/-/wikis/Developers/CMake-build-system).
+
+## Use
+
+Run these from the repository folder.
+
+```
+python -m failsmart_matengine.dft_slice pseudos --out runs/pseudos       # download and check pseudopotentials
+python -m failsmart_matengine.dft_slice benchmark --ranks 4 8            # time silicon, then Sb2S3 (30 min limit per run)
+python -m failsmart_matengine.dft_slice queue                            # what the pipeline wants calculated
+python -m failsmart_matengine.dft_slice prepare mp-1218912 --level pbesol_soc
+python -m failsmart_matengine.dft_slice prepare mp-1218912 --level hse_nosoc
+PSEUDO_ROOT=runs/pseudos NP=8 NK=4 bash runs/mp-1218912_hse_nosoc/run.sh --start
+python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbesol_soc mp-1218912=runs/mp-1218912_hse_nosoc
+```
+
+- `run.sh` without `--start` only prints its plan.
+- `NP` is the number of MPI ranks, `NK` the number of k-point pools; `NP` must be a multiple of `NK`. More pools are faster and use more memory.
+- If `mpirun` says there are not enough slots, set `MPIRUN="mpirun --oversubscribe"`.
+- On Intel chips with two kinds of cores, compare 6, 8 and 16 ranks with `benchmark` before a long run.
+- `collect` writes `data/dft_results.json` from scratch, so list every folder you want in it, controls included.
+- After `collect`, rerun the pipeline. Candidates with a usable gap then show `COMPUTED_HERE`.
+
+**On another PC:** copy the run folders and `runs/pseudos`, install `pw.x` as above, start `run.sh`, and copy the folders back.
+
+**On GitHub, free:** list cases in `.github/qe/cases.json` and push to `wip/dft`. The workflow `qe-controls` runs each one for up to 55 minutes on 4 cores and keeps the outputs for 30 days. A case is a script name in `.github/qe/`, or `<id>_<level>`.
+
+## Limits
+
+- Structures are not relaxed. The controls use experimental structures from the Crystallography Open Database, the candidates use Materials Project geometries. The error bar does not include that difference.
+- Meshes and cutoffs are defaults. Converge them for a material before trusting differences below about 0.1 eV.
+- Optical gaps are measured at room temperature and include exciton effects; the calculation has neither.
+- Pseudopotentials are the PseudoDojo v0.4 standard sets. Source, SHA-256 and MD5 are in `data/dft_pseudopotentials.json`. The files are downloaded, not redistributed: the pages opened on 2026-12-22 state no licence for them.

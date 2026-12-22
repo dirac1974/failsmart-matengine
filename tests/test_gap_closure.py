@@ -220,7 +220,6 @@ def test_g4_uncalibrated_heuristics_flag_but_never_reject():
     assert "heuristic_flags" in ElectronicDefectReport.model_fields
 
 
-@pytest.mark.xfail(strict=True, reason=f"G5 {OPEN}")
 def test_g5_dft_kit_collects_results_that_the_pipeline_uses(tmp_path):
     """G5: dft_slice turns a Quantum ESPRESSO output into data the gap model reads as COMPUTED_HERE."""
     dft = importlib.import_module("failsmart_matengine.dft_slice")

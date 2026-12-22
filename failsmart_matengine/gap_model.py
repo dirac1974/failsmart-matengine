@@ -213,11 +213,18 @@ def measured_gap_table() -> Dict[str, Dict[str, Any]]:
 
 @lru_cache(maxsize=1)
 def dft_gap_table() -> Dict[str, Dict[str, Any]]:
-    """First-principles gaps computed with the DFT run kit, keyed by id (COMPUTED_HERE)."""
+    """Usable first-principles gaps from the DFT run kit, keyed by id (COMPUTED_HERE).
+
+    Entries not marked usable (for example a semilocal gap of a control compound) are dropped."""
     if not DFT_RESULTS_JSON.exists():
         return {}
     data = json.loads(DFT_RESULTS_JSON.read_text(encoding="utf-8"))
-    return {k: v for k, v in data.get("results", {}).items() if v.get("best_gap_ev") is not None}
+    return {
+        k: v for k, v in data.get("results", {}).items()
+        if v.get("best_gap_ev") is not None
+        and v.get("usable_as_candidate_gap") is True
+        and v.get("gap_level") == "HYBRID_PLUS_SOC_SHIFT"
+    }
 
 
 @lru_cache(maxsize=1)

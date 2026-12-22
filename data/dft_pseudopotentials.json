@@ -1,0 +1,1188 @@
+{
+ "note": "Extracted from the PseudoDojo archives and hint files named below; the pseudopotential files themselves are not redistributed here. ecut_ha is the PseudoDojo 'normal' hint in hartree.",
+ "sets": {
+  "pbesol_fr": {
+   "table": "PseudoDojo ONCVPSP v0.4 standard",
+   "functional": "PBEsol",
+   "relativity": "full",
+   "archive": "nc-fr-04_pbesol_standard_upf.tgz",
+   "url": "https://www.pseudo-dojo.org/pseudos/nc-fr-04_pbesol_standard_upf.tgz",
+   "sha256": "1aa17b4d36aa54da1b434bc356348bf537611ad3fb67a45ae9432b490b41d47f",
+   "hints_url": "https://www.pseudo-dojo.org/nc-fr-04_pbesol_standard.json",
+   "elements": {
+    "Ag": {
+     "z_valence": 19.0,
+     "ecut_ha": 41.0,
+     "md5": "05bcc08ea0391819cca48cd128a40a5b"
+    },
+    "Al": {
+     "z_valence": 3.0,
+     "ecut_ha": 20.0,
+     "md5": "d44fa2773df9e18b8e992602b4c62ffc"
+    },
+    "Ar": {
+     "z_valence": 8.0,
+     "ecut_ha": 33.0,
+     "md5": "292dedd2a09522243a9afab21f44e993"
+    },
+    "As": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "d0d055611261f640508515d1f0f7d3bd"
+    },
+    "Au": {
+     "z_valence": 19.0,
+     "ecut_ha": 38.0,
+     "md5": "689136a016ed296fd61a38904181f805"
+    },
+    "B": {
+     "z_valence": 3.0,
+     "ecut_ha": 38.0,
+     "md5": "ccad1301adbe9645d383087c369f7308"
+    },
+    "Ba": {
+     "z_valence": 10.0,
+     "ecut_ha": 22.0,
+     "md5": "e0752a1a60a4a19523036eb4b041d56a"
+    },
+    "Be": {
+     "z_valence": 4.0,
+     "ecut_ha": 44.0,
+     "md5": "97a3cc812afc7d41f4d0706346f74a16"
+    },
+    "Bi": {
+     "z_valence": 15.0,
+     "ecut_ha": 33.0,
+     "md5": "6872f064adb6bc5e400c0fc6d475decc"
+    },
+    "Br": {
+     "z_valence": 7.0,
+     "ecut_ha": 23.0,
+     "md5": "073f7d55fb6e1df9e72b9e6a0e496fa0"
+    },
+    "C": {
+     "z_valence": 4.0,
+     "ecut_ha": 41.0,
+     "md5": "1bfda90bf19835f72030bda263774fd2"
+    },
+    "Ca": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "7e1cb44bff05bdf7def77669e54e4e98"
+    },
+    "Cd": {
+     "z_valence": 20.0,
+     "ecut_ha": 51.0,
+     "md5": "a9a506d39d68c5feb0e152de60b58430"
+    },
+    "Cl": {
+     "z_valence": 7.0,
+     "ecut_ha": 29.0,
+     "md5": "2c17f4880e745c5392458e8e6dff5cd9"
+    },
+    "Co": {
+     "z_valence": 17.0,
+     "ecut_ha": 48.0,
+     "md5": "c2a1826c693179e91d31a93b758a5866"
+    },
+    "Cr": {
+     "z_valence": 14.0,
+     "ecut_ha": 47.0,
+     "md5": "5df5a2cd694807371cf9e370e61b6302"
+    },
+    "Cs": {
+     "z_valence": 9.0,
+     "ecut_ha": 25.0,
+     "md5": "7d606f3e162958304584c14a6aaf44fb"
+    },
+    "Cu": {
+     "z_valence": 19.0,
+     "ecut_ha": 46.0,
+     "md5": "671528895750fe37a60e51686acf0911"
+    },
+    "F": {
+     "z_valence": 7.0,
+     "ecut_ha": 42.0,
+     "md5": "2559b2cb93e5f3673c173e9fa3618b6c"
+    },
+    "Fe": {
+     "z_valence": 16.0,
+     "ecut_ha": 45.0,
+     "md5": "e2653008dfd2f0fc9cb544fd7603449c"
+    },
+    "Ga": {
+     "z_valence": 13.0,
+     "ecut_ha": 40.0,
+     "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+    },
+    "Ge": {
+     "z_valence": 14.0,
+     "ecut_ha": 39.0,
+     "md5": "8432e9b49637d71d34d25fddc86ea3f6"
+    },
+    "H": {
+     "z_valence": 1.0,
+     "ecut_ha": 36.0,
+     "md5": "a9f76c6bca887c0d877766e08b7de5fd"
+    },
+    "He": {
+     "z_valence": 2.0,
+     "ecut_ha": 45.0,
+     "md5": "2eeb291836703192f9f772d6d597fe42"
+    },
+    "Hf": {
+     "z_valence": 12.0,
+     "ecut_ha": 29.0,
+     "md5": "3ac53144da0368f816b5cab44150a0cb"
+    },
+    "Hg": {
+     "z_valence": 20.0,
+     "ecut_ha": 33.0,
+     "md5": "1d8c13524e3af90056996aa7446e89f8"
+    },
+    "I": {
+     "z_valence": 7.0,
+     "ecut_ha": 35.0,
+     "md5": "e22ff10861411e5f8d51de364fee62ed"
+    },
+    "In": {
+     "z_valence": 13.0,
+     "ecut_ha": 35.0,
+     "md5": "62653fde2b758f2dda308cfc56276bdb"
+    },
+    "Ir": {
+     "z_valence": 17.0,
+     "ecut_ha": 34.0,
+     "md5": "33b25ac69bf595a4cd2505eaee2e55ee"
+    },
+    "K": {
+     "z_valence": 9.0,
+     "ecut_ha": 37.0,
+     "md5": "ee0ba40f1f25df8caefc53478547489d"
+    },
+    "Kr": {
+     "z_valence": 8.0,
+     "ecut_ha": 26.0,
+     "md5": "845b91458736cd305b86ad1d89c66276"
+    },
+    "La": {
+     "z_valence": 11.0,
+     "ecut_ha": 55.0,
+     "md5": "314cc03ff4aeaf212ec3c3caadd2a04c"
+    },
+    "Li": {
+     "z_valence": 3.0,
+     "ecut_ha": 37.0,
+     "md5": "d4e5e8d0860ac71c9399bbc47864f398"
+    },
+    "Mg": {
+     "z_valence": 10.0,
+     "ecut_ha": 42.0,
+     "md5": "33a612cbe3904028fb6f045b742bf6a3"
+    },
+    "Mn": {
+     "z_valence": 15.0,
+     "ecut_ha": 48.0,
+     "md5": "caae4b5fdb53922d83fee904c45933e3"
+    },
+    "Mo": {
+     "z_valence": 14.0,
+     "ecut_ha": 40.0,
+     "md5": "095e8e07538451f3332339b11a952fa5"
+    },
+    "N": {
+     "z_valence": 5.0,
+     "ecut_ha": 42.0,
+     "md5": "0ad18bed2a95dfb23ae8a753ca4ae73c"
+    },
+    "Na": {
+     "z_valence": 9.0,
+     "ecut_ha": 44.0,
+     "md5": "25862511c10e36d19acfa811fa8c54d9"
+    },
+    "Nb": {
+     "z_valence": 13.0,
+     "ecut_ha": 41.0,
+     "md5": "b588f4603ebaf4aea7e946cab76dfa76"
+    },
+    "Ne": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "e23fb68e2b1db23ddf9df4ca931cce5f"
+    },
+    "Ni": {
+     "z_valence": 18.0,
+     "ecut_ha": 49.0,
+     "md5": "5455a6682c97bdfa0a87afd35ef7c071"
+    },
+    "O": {
+     "z_valence": 6.0,
+     "ecut_ha": 42.0,
+     "md5": "a1969bbd51a79f57ce766e937222aee4"
+    },
+    "Os": {
+     "z_valence": 16.0,
+     "ecut_ha": 37.0,
+     "md5": "4a637a5805c2032bc93e799fcf4c8a1b"
+    },
+    "P": {
+     "z_valence": 5.0,
+     "ecut_ha": 22.0,
+     "md5": "69ddffe7fab13d5d6700200644b5f92a"
+    },
+    "Pb": {
+     "z_valence": 14.0,
+     "ecut_ha": 28.0,
+     "md5": "1a4a225ba40f39324ebf66196ded7c6c"
+    },
+    "Pd": {
+     "z_valence": 18.0,
+     "ecut_ha": 41.0,
+     "md5": "a0c4f33d447f793cf1367a4df1a5fbab"
+    },
+    "Po": {
+     "z_valence": 16.0,
+     "ecut_ha": 32.0,
+     "md5": "118c5f753c3792b1138ce8d7dd66df28"
+    },
+    "Pt": {
+     "z_valence": 18.0,
+     "ecut_ha": 42.0,
+     "md5": "6c051d349fbf23ecce3df9047bb7914e"
+    },
+    "Rb": {
+     "z_valence": 9.0,
+     "ecut_ha": 23.0,
+     "md5": "8d8b26013d8e8757dc1d71e53fdd7ecf"
+    },
+    "Re": {
+     "z_valence": 15.0,
+     "ecut_ha": 36.0,
+     "md5": "c7d5523000c2705a0366135e315cf5d3"
+    },
+    "Rh": {
+     "z_valence": 17.0,
+     "ecut_ha": 44.0,
+     "md5": "a04fb4c475086b860e2709f6e6f3aa9d"
+    },
+    "Rn": {
+     "z_valence": 18.0,
+     "ecut_ha": 36.0,
+     "md5": "a3c7cf3cbd35812bdf7dff5e369124fa"
+    },
+    "Ru": {
+     "z_valence": 16.0,
+     "ecut_ha": 42.0,
+     "md5": "f59fc9da1b39699765306b66e3e72103"
+    },
+    "S": {
+     "z_valence": 6.0,
+     "ecut_ha": 26.0,
+     "md5": "6f2104d84512ddbd1260add5738d7d1d"
+    },
+    "Sb": {
+     "z_valence": 15.0,
+     "ecut_ha": 40.0,
+     "md5": "0728af543a0ee08efde700a1c0fe00d2"
+    },
+    "Sc": {
+     "z_valence": 11.0,
+     "ecut_ha": 39.0,
+     "md5": "281b5eb4136abb2321bc54d68b62561f"
+    },
+    "Se": {
+     "z_valence": 16.0,
+     "ecut_ha": 43.0,
+     "md5": "666d3fce17080e2232e5bf8193ff52c1"
+    },
+    "Si": {
+     "z_valence": 4.0,
+     "ecut_ha": 18.0,
+     "md5": "634e5fb0bdd2c4a07ca8312dc9ca950d"
+    },
+    "Sn": {
+     "z_valence": 14.0,
+     "ecut_ha": 36.0,
+     "md5": "782cd817fe2c844a13ddd6add8fbb684"
+    },
+    "Sr": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "3d4f3f57f07cb1e041295ddc4720582f"
+    },
+    "Ta": {
+     "z_valence": 13.0,
+     "ecut_ha": 29.0,
+     "md5": "5971cbb3c5b368ce67bac8ba476809f3"
+    },
+    "Tc": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "34b2f91bc2c8cff346148636c64a6614"
+    },
+    "Te": {
+     "z_valence": 16.0,
+     "ecut_ha": 40.0,
+     "md5": "a76e87ca2e0880c45ac880fb7ef9a6f1",
+     "unsound": "CdTe test, GitHub run 51038945862: this file moves the total energy by -17.6 Ry against the scalar-relativistic Te file, with the same model core charge, and gives wrong valence bands. Not used."
+    },
+    "Ti": {
+     "z_valence": 12.0,
+     "ecut_ha": 42.0,
+     "md5": "61ef259e91e508f3ceddc2a3fda82bce"
+    },
+    "Tl": {
+     "z_valence": 13.0,
+     "ecut_ha": 31.0,
+     "md5": "fe8ae4dddb95dc14b6cb3b750f4fb184"
+    },
+    "V": {
+     "z_valence": 13.0,
+     "ecut_ha": 42.0,
+     "md5": "e19afb397e24e7ad6ceb5676ce37ca07"
+    },
+    "W": {
+     "z_valence": 14.0,
+     "ecut_ha": 37.0,
+     "md5": "99b5dc1ce2b6278a7a0733bbb601886c"
+    },
+    "Xe": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "4aaf282d4f0fb1be073af1071bb986db"
+    },
+    "Y": {
+     "z_valence": 11.0,
+     "ecut_ha": 36.0,
+     "md5": "72f8cc7578cac77463e076cec7da57b0"
+    },
+    "Zn": {
+     "z_valence": 20.0,
+     "ecut_ha": 42.0,
+     "md5": "4736ca5057ecd586be92fdab05acd4e4"
+    },
+    "Zr": {
+     "z_valence": 12.0,
+     "ecut_ha": 33.0,
+     "md5": "f1404e695e32604f663a39c2d64b122d"
+    }
+   }
+  },
+  "pbesol_sr": {
+   "table": "PseudoDojo ONCVPSP v0.4 standard",
+   "functional": "PBEsol",
+   "relativity": "scalar",
+   "archive": "nc-sr-04_pbesol_standard_upf.tgz",
+   "url": "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbesol_standard_upf.tgz",
+   "sha256": "6e6af9f7ba82d95f8381760780c056b07bdedf7d4c33c1857c97613399ae3c55",
+   "hints_url": "https://www.pseudo-dojo.org/nc-sr-04_pbesol_standard.json",
+   "elements": {
+    "Ag": {
+     "z_valence": 19.0,
+     "ecut_ha": 41.0,
+     "md5": "ad830d0ddad01bb1c4c3455ef2da8ae5"
+    },
+    "Al": {
+     "z_valence": 3.0,
+     "ecut_ha": 20.0,
+     "md5": "4b95ef907ba2fc50e54ad0216b4f2438"
+    },
+    "Ar": {
+     "z_valence": 8.0,
+     "ecut_ha": 33.0,
+     "md5": "b41e494dc71d92b5113e64714e5cd4d4"
+    },
+    "As": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "8e1cf9692a75f2b458f16819c50a4a5a"
+    },
+    "Au": {
+     "z_valence": 19.0,
+     "ecut_ha": 38.0,
+     "md5": "8d16064d8d7e98bf113a192dec743e05"
+    },
+    "B": {
+     "z_valence": 3.0,
+     "ecut_ha": 38.0,
+     "md5": "be15a878c2da379e54c8795061d47fed"
+    },
+    "Ba": {
+     "z_valence": 10.0,
+     "ecut_ha": 22.0,
+     "md5": "716a24e91cb490012dd496b6aa92d00e"
+    },
+    "Be": {
+     "z_valence": 4.0,
+     "ecut_ha": 44.0,
+     "md5": "42aa5e70343c7c1323155d6616386fe8"
+    },
+    "Bi": {
+     "z_valence": 15.0,
+     "ecut_ha": 33.0,
+     "md5": "ece2eafd55f193747d21eabc8cd3a047"
+    },
+    "Br": {
+     "z_valence": 7.0,
+     "ecut_ha": 23.0,
+     "md5": "e0459f8c3e20033cb2eb8896980b5e16"
+    },
+    "C": {
+     "z_valence": 4.0,
+     "ecut_ha": 41.0,
+     "md5": "5fa7d69bb72b882977d069be8fdc8e5a"
+    },
+    "Ca": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "a29dc8ad6327e31eb11393e5c8bad56d"
+    },
+    "Cd": {
+     "z_valence": 20.0,
+     "ecut_ha": 51.0,
+     "md5": "0e89fe6a6539f617385a70bede449211"
+    },
+    "Cl": {
+     "z_valence": 7.0,
+     "ecut_ha": 29.0,
+     "md5": "e293f08f4c12298497d303fd42cb9e21"
+    },
+    "Co": {
+     "z_valence": 17.0,
+     "ecut_ha": 48.0,
+     "md5": "da2f8eda8ae963674925720b0359a264"
+    },
+    "Cr": {
+     "z_valence": 14.0,
+     "ecut_ha": 47.0,
+     "md5": "2f63f6c39a6e2dba5f93f3a870caabe7"
+    },
+    "Cs": {
+     "z_valence": 9.0,
+     "ecut_ha": 25.0,
+     "md5": "9d2f2206a14dc5b3b3f3fbfae186bed4"
+    },
+    "Cu": {
+     "z_valence": 19.0,
+     "ecut_ha": 46.0,
+     "md5": "5521c194e1bf37484dee827cb890bc02"
+    },
+    "F": {
+     "z_valence": 7.0,
+     "ecut_ha": 42.0,
+     "md5": "dff0ff0212776f6759ff62201ae92fb3"
+    },
+    "Fe": {
+     "z_valence": 16.0,
+     "ecut_ha": 45.0,
+     "md5": "d1f1a3649ace7f41c554fadafcf9d57b"
+    },
+    "Ga": {
+     "z_valence": 13.0,
+     "ecut_ha": 40.0,
+     "md5": "3b2828b26f3ae6b9eab8bf4a0fe74f9e"
+    },
+    "Ge": {
+     "z_valence": 14.0,
+     "ecut_ha": 39.0,
+     "md5": "8e03a6da1f83f2144c97aa38b08c5f4b"
+    },
+    "H": {
+     "z_valence": 1.0,
+     "ecut_ha": 36.0,
+     "md5": "2b01150b329c0ad90dcee1a32b83a999"
+    },
+    "He": {
+     "z_valence": 2.0,
+     "ecut_ha": 45.0,
+     "md5": "53e7c1c62719d0d197fa18118eb07ece"
+    },
+    "Hf": {
+     "z_valence": 12.0,
+     "ecut_ha": 29.0,
+     "md5": "a3681ad7c8cdf945f92b61bc08ee3d44"
+    },
+    "Hg": {
+     "z_valence": 20.0,
+     "ecut_ha": 33.0,
+     "md5": "728a17c070c2d88a465b772f44b40cc1"
+    },
+    "I": {
+     "z_valence": 7.0,
+     "ecut_ha": 35.0,
+     "md5": "80ed5ceb2eb9c553cfb6760a299d9c5b"
+    },
+    "In": {
+     "z_valence": 13.0,
+     "ecut_ha": 35.0,
+     "md5": "177c8ddcbbe89ff41d61e1e5cdeeb500"
+    },
+    "Ir": {
+     "z_valence": 17.0,
+     "ecut_ha": 34.0,
+     "md5": "fd32c8b7ff62fadfa2ae43f213c141cc"
+    },
+    "K": {
+     "z_valence": 9.0,
+     "ecut_ha": 37.0,
+     "md5": "edce7182b9d87be20f0c47a1752bcdc0"
+    },
+    "Kr": {
+     "z_valence": 8.0,
+     "ecut_ha": 26.0,
+     "md5": "aa937d5d82c51780c796512f9a66f4a9"
+    },
+    "La": {
+     "z_valence": 11.0,
+     "ecut_ha": 55.0,
+     "md5": "c99a2cd5cd322fb02b3f7068277e9449"
+    },
+    "Li": {
+     "z_valence": 3.0,
+     "ecut_ha": 37.0,
+     "md5": "dc9f6e608df41cc7e5665a263ba47fe0"
+    },
+    "Lu": {
+     "z_valence": 25.0,
+     "ecut_ha": 50.0,
+     "md5": "2cf202ceb20a610a614efaad492debd6"
+    },
+    "Mg": {
+     "z_valence": 10.0,
+     "ecut_ha": 42.0,
+     "md5": "8d9660e82b429ef3f9a30ab680ac0db1"
+    },
+    "Mn": {
+     "z_valence": 15.0,
+     "ecut_ha": 48.0,
+     "md5": "ef44e22c4884c1dd3870421f9f7ffd72"
+    },
+    "Mo": {
+     "z_valence": 14.0,
+     "ecut_ha": 40.0,
+     "md5": "c40353276b9086539cda6b9e5a66907b"
+    },
+    "N": {
+     "z_valence": 5.0,
+     "ecut_ha": 42.0,
+     "md5": "707446d8d13ad7070fc4441e6fbba7f1"
+    },
+    "Na": {
+     "z_valence": 9.0,
+     "ecut_ha": 44.0,
+     "md5": "3cf33920b0d224cc73e566865edb8ea2"
+    },
+    "Nb": {
+     "z_valence": 13.0,
+     "ecut_ha": 41.0,
+     "md5": "f0922cae2acd95e7020481ef16123e2a"
+    },
+    "Ne": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "cfd337cbb6070fc9a84ea2693cbe6f7f"
+    },
+    "Ni": {
+     "z_valence": 18.0,
+     "ecut_ha": 49.0,
+     "md5": "3ec56ad6bf78c9cc1bbec815420e1c7d"
+    },
+    "O": {
+     "z_valence": 6.0,
+     "ecut_ha": 42.0,
+     "md5": "f226cbcd508cec715ff87a8f75a1dfba"
+    },
+    "Os": {
+     "z_valence": 16.0,
+     "ecut_ha": 37.0,
+     "md5": "ddc0cf69cd6bd23badf4cab974e3dee8"
+    },
+    "P": {
+     "z_valence": 5.0,
+     "ecut_ha": 22.0,
+     "md5": "75867eb866653fb8e657998dd88da902"
+    },
+    "Pb": {
+     "z_valence": 14.0,
+     "ecut_ha": 28.0,
+     "md5": "d92dea44ea3e9d0586d22abbca733f25"
+    },
+    "Pd": {
+     "z_valence": 18.0,
+     "ecut_ha": 41.0,
+     "md5": "a4c6c79451c25036bd0617374706509e"
+    },
+    "Po": {
+     "z_valence": 16.0,
+     "ecut_ha": 32.0,
+     "md5": "caf711b1322d841936710b00c07e4652"
+    },
+    "Pt": {
+     "z_valence": 18.0,
+     "ecut_ha": 42.0,
+     "md5": "dfb761c35b0e2678375ef0af99f41827"
+    },
+    "Rb": {
+     "z_valence": 9.0,
+     "ecut_ha": 23.0,
+     "md5": "70d0f44fa5686d21450ca82ea5193330"
+    },
+    "Re": {
+     "z_valence": 15.0,
+     "ecut_ha": 36.0,
+     "md5": "2988852c91e1454b3b61ee36dc62db04"
+    },
+    "Rh": {
+     "z_valence": 17.0,
+     "ecut_ha": 44.0,
+     "md5": "604d644c4274a8e8048abbd897853136"
+    },
+    "Rn": {
+     "z_valence": 18.0,
+     "ecut_ha": 36.0,
+     "md5": "ada276d1ec732d7a2efaf4c748e241ff"
+    },
+    "Ru": {
+     "z_valence": 16.0,
+     "ecut_ha": 42.0,
+     "md5": "a47385e377794088105c17a9f1b3231b"
+    },
+    "S": {
+     "z_valence": 6.0,
+     "ecut_ha": 26.0,
+     "md5": "501737efeeef1fb1c631cda521d4e019"
+    },
+    "Sb": {
+     "z_valence": 15.0,
+     "ecut_ha": 40.0,
+     "md5": "2020bd72f0bb479b6072cd87c995babf"
+    },
+    "Sc": {
+     "z_valence": 11.0,
+     "ecut_ha": 39.0,
+     "md5": "09ad70155ee0d8a9b2736400d8ca1c8d"
+    },
+    "Se": {
+     "z_valence": 16.0,
+     "ecut_ha": 43.0,
+     "md5": "c42e2feaec75ccac7da27b7ff1240b9c"
+    },
+    "Si": {
+     "z_valence": 4.0,
+     "ecut_ha": 18.0,
+     "md5": "592b7731af088fcc4fa7de7cc9cfae9b"
+    },
+    "Sn": {
+     "z_valence": 14.0,
+     "ecut_ha": 36.0,
+     "md5": "c2995d571af40102bfea7461443d92cf"
+    },
+    "Sr": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "d2db0c1c352e9356681de7cb02e194d2"
+    },
+    "Ta": {
+     "z_valence": 13.0,
+     "ecut_ha": 29.0,
+     "md5": "1cbae2a3b0cc9a59d7240622ca997149"
+    },
+    "Tc": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "647e17ebc734b7054b5216ec3494b278"
+    },
+    "Te": {
+     "z_valence": 16.0,
+     "ecut_ha": 40.0,
+     "md5": "65fc77eea5748969666485d19d442a6b"
+    },
+    "Ti": {
+     "z_valence": 12.0,
+     "ecut_ha": 42.0,
+     "md5": "c7cef475492d2ee3d0561e3a3e59fcd4"
+    },
+    "Tl": {
+     "z_valence": 13.0,
+     "ecut_ha": 31.0,
+     "md5": "dd5b900b7778f9a86ee44eab64e1198d"
+    },
+    "V": {
+     "z_valence": 13.0,
+     "ecut_ha": 42.0,
+     "md5": "2b2e3a20b1205958577f75d0d746b5e3"
+    },
+    "W": {
+     "z_valence": 14.0,
+     "ecut_ha": 37.0,
+     "md5": "b5ac44390825a9169ccdba7091ec60d0"
+    },
+    "Xe": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "822d0c305aa5ad209b87f8719983e0b8"
+    },
+    "Y": {
+     "z_valence": 11.0,
+     "ecut_ha": 36.0,
+     "md5": "832b71385b8e1c8afb0d399920a8bdec"
+    },
+    "Zn": {
+     "z_valence": 20.0,
+     "ecut_ha": 42.0,
+     "md5": "467f93e155d0efaa76d9631813dc183d"
+    },
+    "Zr": {
+     "z_valence": 12.0,
+     "ecut_ha": 33.0,
+     "md5": "ea99defd96b71586426d374867e4d23c"
+    }
+   }
+  },
+  "pbe_sr": {
+   "table": "PseudoDojo ONCVPSP v0.4 standard",
+   "functional": "PBE",
+   "relativity": "scalar",
+   "archive": "nc-sr-04_pbe_standard_upf.tgz",
+   "url": "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbe_standard_upf.tgz",
+   "sha256": "603d7f07d364b60b321aa5c8eb0ae809aab339c3e884e4b62f31c35370991067",
+   "hints_url": "https://www.pseudo-dojo.org/nc-sr-04_pbe_standard.json",
+   "elements": {
+    "Ag": {
+     "z_valence": 19.0,
+     "ecut_ha": 41.0,
+     "md5": "5c15ac5abd22ca6a4a3ac0571d057869"
+    },
+    "Al": {
+     "z_valence": 3.0,
+     "ecut_ha": 20.0,
+     "md5": "a92309766db89a6b54a5f8790cc4d69e"
+    },
+    "Ar": {
+     "z_valence": 8.0,
+     "ecut_ha": 33.0,
+     "md5": "44bfab7b7a851456669622f2cdae7e2d"
+    },
+    "As": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "bfe1a874457ce592347346129958e7cf"
+    },
+    "Au": {
+     "z_valence": 19.0,
+     "ecut_ha": 38.0,
+     "md5": "4138a9cf3cc3e90cfb01cf510d76862a"
+    },
+    "B": {
+     "z_valence": 3.0,
+     "ecut_ha": 38.0,
+     "md5": "72f82fc31bc892420d0cab7e25c88ab8"
+    },
+    "Ba": {
+     "z_valence": 10.0,
+     "ecut_ha": 22.0,
+     "md5": "d1993ebf099ea5c29fdb9ecc5bd2bc91"
+    },
+    "Be": {
+     "z_valence": 4.0,
+     "ecut_ha": 44.0,
+     "md5": "1ec65472a666abaa159cc5a9486ad01e"
+    },
+    "Bi": {
+     "z_valence": 15.0,
+     "ecut_ha": 33.0,
+     "md5": "200c63f77f1a5690b65e64056759e8a3"
+    },
+    "Br": {
+     "z_valence": 7.0,
+     "ecut_ha": 23.0,
+     "md5": "68275ccec8d7d9019ef58dac33cdd12b"
+    },
+    "C": {
+     "z_valence": 4.0,
+     "ecut_ha": 41.0,
+     "md5": "34a24e64c0a39f27c6c36b90a16ac686"
+    },
+    "Ca": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "70c88f1a6e4e81b49168c3af07036c03"
+    },
+    "Cd": {
+     "z_valence": 20.0,
+     "ecut_ha": 51.0,
+     "md5": "e777d9872058904c317639d7175bcad4"
+    },
+    "Cl": {
+     "z_valence": 7.0,
+     "ecut_ha": 29.0,
+     "md5": "3907b9d6e2fcd34dd737a713d16902d8"
+    },
+    "Co": {
+     "z_valence": 17.0,
+     "ecut_ha": 48.0,
+     "md5": "b62ec28937178f21c72520159cfcee23"
+    },
+    "Cr": {
+     "z_valence": 14.0,
+     "ecut_ha": 47.0,
+     "md5": "41892f80c335c8b1e803fd21ab4016b0"
+    },
+    "Cs": {
+     "z_valence": 9.0,
+     "ecut_ha": 25.0,
+     "md5": "d01c53d012be9123745781bcb8b00a26"
+    },
+    "Cu": {
+     "z_valence": 19.0,
+     "ecut_ha": 46.0,
+     "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+    },
+    "F": {
+     "z_valence": 7.0,
+     "ecut_ha": 42.0,
+     "md5": "e79d493a50113cefedcefee2f1adb6e7"
+    },
+    "Fe": {
+     "z_valence": 16.0,
+     "ecut_ha": 45.0,
+     "md5": "a5f07f5dca5be6cacb81ceb54992e4ae"
+    },
+    "Ga": {
+     "z_valence": 13.0,
+     "ecut_ha": 40.0,
+     "md5": "2bb81bf6f0a8d9832cf3329850435ecf"
+    },
+    "Ge": {
+     "z_valence": 14.0,
+     "ecut_ha": 39.0,
+     "md5": "087fa14d6c89b52166990835c3b338da"
+    },
+    "H": {
+     "z_valence": 1.0,
+     "ecut_ha": 36.0,
+     "md5": "e96aa7e3e4a958db16958554ea960e2a"
+    },
+    "He": {
+     "z_valence": 2.0,
+     "ecut_ha": 45.0,
+     "md5": "bea2bb8a1cebdc3616da13d914a49928"
+    },
+    "Hf": {
+     "z_valence": 12.0,
+     "ecut_ha": 29.0,
+     "md5": "54f7ec7f43d5d93247b4f856bff61d17"
+    },
+    "Hg": {
+     "z_valence": 20.0,
+     "ecut_ha": 33.0,
+     "md5": "c897849fa28beee15c5add2cfc35ddc0"
+    },
+    "I": {
+     "z_valence": 7.0,
+     "ecut_ha": 35.0,
+     "md5": "d5cbca53f7cc673a7c5c719d79970e64"
+    },
+    "In": {
+     "z_valence": 13.0,
+     "ecut_ha": 35.0,
+     "md5": "835f4bf908c982ff75c88e16816a8d7f"
+    },
+    "Ir": {
+     "z_valence": 17.0,
+     "ecut_ha": 34.0,
+     "md5": "5d86907028ee51f3866c208bf0ae0585"
+    },
+    "K": {
+     "z_valence": 9.0,
+     "ecut_ha": 37.0,
+     "md5": "0aa97b2c023445f040759afc9fdb6c80"
+    },
+    "Kr": {
+     "z_valence": 8.0,
+     "ecut_ha": 26.0,
+     "md5": "0d9703b6c7da1839731aa1c7f7ea0b0a"
+    },
+    "La": {
+     "z_valence": 11.0,
+     "ecut_ha": 55.0,
+     "md5": "cd9f961d044315b77468ddb00b57bfe4"
+    },
+    "Li": {
+     "z_valence": 3.0,
+     "ecut_ha": 37.0,
+     "md5": "dbcf0ea72988e720c8c712b432d51b0d"
+    },
+    "Lu": {
+     "z_valence": 25.0,
+     "ecut_ha": 50.0,
+     "md5": "4e3a157830d2f353b16c6afd4fe1ab4b"
+    },
+    "Mg": {
+     "z_valence": 10.0,
+     "ecut_ha": 42.0,
+     "md5": "4c04d8c6e0476e83eaecaf72fa8acc4d"
+    },
+    "Mn": {
+     "z_valence": 15.0,
+     "ecut_ha": 48.0,
+     "md5": "ae71e1481ef25a952ba54bed1e0db183"
+    },
+    "Mo": {
+     "z_valence": 14.0,
+     "ecut_ha": 40.0,
+     "md5": "7ca7a9feba7bf08d88d14bc7fbf60c1e"
+    },
+    "N": {
+     "z_valence": 5.0,
+     "ecut_ha": 42.0,
+     "md5": "d34365f73bb0e2ee98afc20ec3e87676"
+    },
+    "Na": {
+     "z_valence": 9.0,
+     "ecut_ha": 44.0,
+     "md5": "ed5af011864af3d1529ce3b51bbccf87"
+    },
+    "Nb": {
+     "z_valence": 13.0,
+     "ecut_ha": 41.0,
+     "md5": "712dd6877a67fb2d3f70e8edbadf3134"
+    },
+    "Ne": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "95efbc8bd1c68b7fd47562d26f966a2e"
+    },
+    "Ni": {
+     "z_valence": 18.0,
+     "ecut_ha": 49.0,
+     "md5": "2b0a79d100e227970886d6963e34175b"
+    },
+    "O": {
+     "z_valence": 6.0,
+     "ecut_ha": 42.0,
+     "md5": "3e3f909f7470e8921608ab6b1f57bbae"
+    },
+    "Os": {
+     "z_valence": 16.0,
+     "ecut_ha": 37.0,
+     "md5": "8d1eac4ed302a563f1ddab43ce4a219c"
+    },
+    "P": {
+     "z_valence": 5.0,
+     "ecut_ha": 22.0,
+     "md5": "c802fd0635a0ed1615482a1b584dae5b"
+    },
+    "Pb": {
+     "z_valence": 14.0,
+     "ecut_ha": 28.0,
+     "md5": "465799cf2c9ea2062203eb79f5a7a375"
+    },
+    "Pd": {
+     "z_valence": 18.0,
+     "ecut_ha": 41.0,
+     "md5": "3237c1aa6638f9b139e09b989780d9a7"
+    },
+    "Po": {
+     "z_valence": 16.0,
+     "ecut_ha": 32.0,
+     "md5": "7d7cd96537e8ce84ceba4e6044c58fe7"
+    },
+    "Pt": {
+     "z_valence": 18.0,
+     "ecut_ha": 42.0,
+     "md5": "3caa314b32314335c676ebce8d0bd64e"
+    },
+    "Rb": {
+     "z_valence": 9.0,
+     "ecut_ha": 23.0,
+     "md5": "22fbbf5dec0687b4ff1c40fc0c33943f"
+    },
+    "Re": {
+     "z_valence": 15.0,
+     "ecut_ha": 36.0,
+     "md5": "e6039e10307dbe25c1a4d858b238c644"
+    },
+    "Rh": {
+     "z_valence": 17.0,
+     "ecut_ha": 44.0,
+     "md5": "cb63436a43bd782c4ab6a7e8a595cc6f"
+    },
+    "Rn": {
+     "z_valence": 18.0,
+     "ecut_ha": 36.0,
+     "md5": "630351c567d8e55a6d77ac85a2ee1a2a"
+    },
+    "Ru": {
+     "z_valence": 16.0,
+     "ecut_ha": 42.0,
+     "md5": "78a51ae3c73412a4f6c3a5ef1ff27895"
+    },
+    "S": {
+     "z_valence": 6.0,
+     "ecut_ha": 26.0,
+     "md5": "6027e7704d67ae28863b2247926ce6f3"
+    },
+    "Sb": {
+     "z_valence": 15.0,
+     "ecut_ha": 40.0,
+     "md5": "127f69b6101c45666faeae1b5d611565"
+    },
+    "Sc": {
+     "z_valence": 11.0,
+     "ecut_ha": 39.0,
+     "md5": "57c0f277cdb60d5e61f5803919373288"
+    },
+    "Se": {
+     "z_valence": 16.0,
+     "ecut_ha": 43.0,
+     "md5": "3cc46b3642295b3f4fdae63b742ce36d"
+    },
+    "Si": {
+     "z_valence": 4.0,
+     "ecut_ha": 18.0,
+     "md5": "02fab3f35e82123ef5bf1cb05d5b1a5e"
+    },
+    "Sn": {
+     "z_valence": 14.0,
+     "ecut_ha": 36.0,
+     "md5": "78e6386ae56e929f0568ae8bf606a80c"
+    },
+    "Sr": {
+     "z_valence": 10.0,
+     "ecut_ha": 34.0,
+     "md5": "b0778dfcb5475fa9ec855a14b36b97c8"
+    },
+    "Ta": {
+     "z_valence": 13.0,
+     "ecut_ha": 29.0,
+     "md5": "8e973c4b372b7a84c0ed3006b119f040"
+    },
+    "Tc": {
+     "z_valence": 15.0,
+     "ecut_ha": 42.0,
+     "md5": "21efa644d62205c874e8b99fac84aa08"
+    },
+    "Te": {
+     "z_valence": 16.0,
+     "ecut_ha": 40.0,
+     "md5": "3368f43c0236043475348b0373f3ab9d"
+    },
+    "Ti": {
+     "z_valence": 12.0,
+     "ecut_ha": 42.0,
+     "md5": "0b3868d933a8ea9356727c02a1b807de"
+    },
+    "Tl": {
+     "z_valence": 13.0,
+     "ecut_ha": 31.0,
+     "md5": "9c4ed9af7f0a8b978976503dddc2e553"
+    },
+    "V": {
+     "z_valence": 13.0,
+     "ecut_ha": 42.0,
+     "md5": "40fb93c06b4f9d8c28c5ccd071294a04"
+    },
+    "W": {
+     "z_valence": 14.0,
+     "ecut_ha": 37.0,
+     "md5": "cb94e439a9e4ea809831d6e90c63864e"
+    },
+    "Xe": {
+     "z_valence": 8.0,
+     "ecut_ha": 34.0,
+     "md5": "1e5bae58bb7ebcb91a0c236e8c96e37e"
+    },
+    "Y": {
+     "z_valence": 11.0,
+     "ecut_ha": 36.0,
+     "md5": "28b7a77fe5d3539441de961898735449"
+    },
+    "Zn": {
+     "z_valence": 20.0,
+     "ecut_ha": 42.0,
+     "md5": "9b7be680307954c2706c150df658ede8"
+    },
+    "Zr": {
+     "z_valence": 12.0,
+     "ecut_ha": 33.0,
+     "md5": "8ea2969ae37cb4187a0232e4a563b421"
+    }
+   }
+  }
+ },
+ "masses_amu": {
+  "Ag": 107.8682,
+  "Al": 26.9815,
+  "Ar": 39.948,
+  "As": 74.9216,
+  "Au": 196.9666,
+  "B": 10.811,
+  "Ba": 137.327,
+  "Be": 9.0122,
+  "Bi": 208.9804,
+  "Br": 79.904,
+  "C": 12.0107,
+  "Ca": 40.078,
+  "Cd": 112.411,
+  "Cl": 35.453,
+  "Co": 58.9332,
+  "Cr": 51.9961,
+  "Cs": 132.9055,
+  "Cu": 63.546,
+  "F": 18.9984,
+  "Fe": 55.845,
+  "Ga": 69.723,
+  "Ge": 72.64,
+  "H": 1.0079,
+  "He": 4.0026,
+  "Hf": 178.49,
+  "Hg": 200.59,
+  "I": 126.9045,
+  "In": 114.818,
+  "Ir": 192.217,
+  "K": 39.0983,
+  "Kr": 83.798,
+  "La": 138.9055,
+  "Li": 6.941,
+  "Lu": 174.967,
+  "Mg": 24.305,
+  "Mn": 54.938,
+  "Mo": 95.94,
+  "N": 14.0067,
+  "Na": 22.9898,
+  "Nb": 92.9064,
+  "Ne": 20.1797,
+  "Ni": 58.6934,
+  "O": 15.9994,
+  "Os": 190.23,
+  "P": 30.9738,
+  "Pb": 207.2,
+  "Pd": 106.42,
+  "Po": 210.0,
+  "Pt": 195.084,
+  "Rb": 85.4678,
+  "Re": 186.207,
+  "Rh": 102.9055,
+  "Rn": 220.0,
+  "Ru": 101.07,
+  "S": 32.065,
+  "Sb": 121.76,
+  "Sc": 44.9559,
+  "Se": 78.96,
+  "Si": 28.0855,
+  "Sn": 118.71,
+  "Sr": 87.62,
+  "Ta": 180.9479,
+  "Tc": 98.0,
+  "Te": 127.6,
+  "Ti": 47.867,
+  "Tl": 204.3833,
+  "V": 50.9415,
+  "W": 183.84,
+  "Xe": 131.293,
+  "Y": 88.9059,
+  "Zn": 65.409,
+  "Zr": 91.224
+ }
+}
