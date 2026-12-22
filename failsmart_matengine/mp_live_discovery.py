@@ -249,6 +249,113 @@ def _resolve_integer_oxidation_states(
     return None
 
 
+MP_SUMMARY_FIELDS = [
+    "material_id",
+    "formula_pretty",
+    "elements",
+    "symmetry",
+    "nsites",
+    "energy_above_hull",
+    "band_gap",
+    "is_gap_direct",
+    "theoretical",
+    "possible_species",
+    "structure",
+    "density",
+    "volume",
+]
+
+
+def _dielectric_from_mp_doc(dd: Any) -> Optional[Dict[str, float]]:
+    """Electronic and total dielectric constants (scalars in the API's documents), or None.
+
+    Near-metallic PBE gaps give meaningless values (CuGaSe2: 204), so anything above 50 is dropped.
+    The committed cache was fetched before 2026-12-22 by code that lost these values; only a
+    refresh with an API key fills them in.
+    """
+    e_inf, e_tot = dd.e_electronic, dd.e_total
+    if e_inf is None or e_tot is None or not 1.5 < e_inf <= 50.0 or e_tot <= e_inf:
+        return None
+    return {"eps_inf": round(float(e_inf), 2), "eps_static": round(float(e_tot), 2)}
+
+
+def _elasticity_from_mp_doc(ed: Any) -> Optional[Dict[str, float]]:
+    """Voigt-Reuss-Hill bulk and shear moduli, or None when missing or not above 1 GPa."""
+    try:
+        k_vrh = float(ed.bulk_modulus.vrh) if ed.bulk_modulus and ed.bulk_modulus.vrh else 0.0
+        g_vrh = float(ed.shear_modulus.vrh) if ed.shear_modulus and ed.shear_modulus.vrh else 0.0
+        if k_vrh > 1.0 and g_vrh > 1.0:
+            return {"k_vrh_gpa": round(k_vrh, 1), "g_vrh_gpa": round(g_vrh, 1)}
+    except Exception:
+        pass
+    return None
+
+
+def _single_valued_species(possible_species: List[str], stoich: Dict[str, int]) -> Optional[Dict[str, int]]:
+    """Oxidation states from Materials Project's species list, if one per element and neutral."""
+    states: Dict[str, int] = {}
+    for sp in possible_species:
+        el = "".join(ch for ch in sp if ch.isalpha())
+        digits = "".join(ch for ch in sp if ch.isdigit())
+        if el in states or not (sp.endswith("+") or sp.endswith("-")):
+            return None
+        states[el] = (int(digits) if digits else 1) * (-1 if sp.endswith("-") else 1)
+    if set(states) != set(stoich) or sum(stoich[e] * states[e] for e in stoich) != 0:
+        return None
+    return states
+
+
+def _mp_docs_to_record(
+    d: Any,
+    dielectric: Optional[Dict[str, float]],
+    elasticity: Optional[Dict[str, float]],
+    allow_mp_oxidation_states: bool = False,
+) -> Optional[Dict[str, Any]]:
+    """One Materials Project summary document (plus dielectric and elastic data) as a cache record.
+
+    Returns None when no neutral integer oxidation states are found or two atoms are closer than
+    1.75 angstrom. allow_mp_oxidation_states also accepts the database's own species for elements
+    that are missing from PREFERRED_OX_STATES (used for named entries only).
+    """
+    st: Structure = d.structure
+    raw_comp = {el.symbol: int(round(cnt)) for el, cnt in st.composition.reduced_composition.items()}
+    # Order stoichiometry keys: cations first (alphabetical), anions second in ANION_ORDER
+    cations = sorted([e for e in raw_comp if e not in ANION_ORDER])
+    anions = [e for e in ANION_ORDER if e in raw_comp]
+    ordered_stoich = {e: raw_comp[e] for e in cations + anions}
+    ox_states = _resolve_integer_oxidation_states(ordered_stoich, list(d.possible_species or []))
+    if not ox_states and allow_mp_oxidation_states:
+        ox_states = _single_valued_species(list(d.possible_species or []), ordered_stoich)
+    if not ox_states:
+        return None
+    try:
+        verify_charge_neutrality(ordered_stoich, ox_states)
+    except ValueError:
+        return None
+
+    if _compute_min_periodic_distance_pbc(st) < 1.75:
+        return None
+
+    return {
+        "mp_id": str(d.material_id),
+        "formula_pretty": str(d.formula_pretty),
+        "stoichiometry": ordered_stoich,
+        "oxidation_states": ox_states,
+        "energy_above_hull_mev": round(float(d.energy_above_hull or 0.0) * 1000.0, 2),
+        "dft_pbe_band_gap_ev": round(float(d.band_gap or 0.0), 3),
+        "dft_is_gap_direct": bool(d.is_gap_direct),
+        "is_experimentally_known": not bool(d.theoretical),
+        "nsites": int(len(st)),
+        "density_g_cm3": round(float(d.density or 5.5), 3),
+        "volume_ang3": round(float(d.volume or st.volume), 2),
+        "sg_symbol_mp": str(d.symmetry.symbol) if d.symmetry else "P1",
+        "sg_number_mp": int(d.symmetry.number) if d.symmetry else 1,
+        "dfpt_dielectric": dielectric,
+        "dft_elasticity": elasticity,
+        "structure_dict": st.as_dict(),
+    }
+
+
 def fetch_live_mp_semiconductors(
     cache_path: Optional[Path] = None,
     refresh: bool = False,
@@ -286,21 +393,7 @@ def fetch_live_mp_semiconductors(
                 band_gap=(0.12, 2.05),
                 num_sites=(1, 48),
                 theoretical=None,
-                fields=[
-                    "material_id",
-                    "formula_pretty",
-                    "elements",
-                    "symmetry",
-                    "nsites",
-                    "energy_above_hull",
-                    "band_gap",
-                    "is_gap_direct",
-                    "theoretical",
-                    "possible_species",
-                    "structure",
-                    "density",
-                    "volume",
-                ],
+                fields=MP_SUMMARY_FIELDS,
             )
             for d in docs:
                 mid = str(d.material_id)
@@ -332,71 +425,61 @@ def fetch_live_mp_semiconductors(
             material_ids=mids, fields=["material_id", "bulk_modulus", "shear_modulus"]
         )
 
-    diel_map: Dict[str, Dict[str, float]] = {}
-    for dd in diel_docs:
-        mid = str(dd.material_id)
-        try:
-            e_inf = float(np.mean(np.diag(dd.e_electronic))) if dd.e_electronic else 0.0
-            e_tot = float(np.mean(np.diag(dd.e_total))) if dd.e_total else 0.0
-            if e_inf > 1.5 and e_tot > e_inf:
-                diel_map[mid] = {"eps_inf": round(e_inf, 2), "eps_static": round(e_tot, 2)}
-        except Exception:
-            continue
-
-    elas_map: Dict[str, Dict[str, float]] = {}
-    for ed in elas_docs:
-        mid = str(ed.material_id)
-        try:
-            k_vrh = float(ed.bulk_modulus.vrh) if ed.bulk_modulus and ed.bulk_modulus.vrh else 0.0
-            g_vrh = float(ed.shear_modulus.vrh) if ed.shear_modulus and ed.shear_modulus.vrh else 0.0
-            if k_vrh > 1.0 and g_vrh > 1.0:
-                elas_map[mid] = {"k_vrh_gpa": round(k_vrh, 1), "g_vrh_gpa": round(g_vrh, 1)}
-        except Exception:
-            continue
+    diel_map = {str(dd.material_id): v for dd in diel_docs if (v := _dielectric_from_mp_doc(dd))}
+    elas_map = {str(ed.material_id): v for ed in elas_docs if (v := _elasticity_from_mp_doc(ed))}
 
     records: List[Dict[str, Any]] = []
     for mid, d in sorted(docs_by_id.items(), key=lambda kv: (float(kv[1].energy_above_hull or 0.0), kv[0])):
-        st: Structure = d.structure
-        raw_comp = {el.symbol: int(round(cnt)) for el, cnt in st.composition.reduced_composition.items()}
-        # Order stoichiometry keys: cations first (alphabetical), anions second in ANION_ORDER
-        cations = sorted([e for e in raw_comp if e not in ANION_ORDER])
-        anions = [e for e in ANION_ORDER if e in raw_comp]
-        ordered_stoich = {e: raw_comp[e] for e in cations + anions}
-        ox_states = _resolve_integer_oxidation_states(ordered_stoich, list(d.possible_species or []))
-        if not ox_states:
-            continue
-        try:
-            verify_charge_neutrality(ordered_stoich, ox_states)
-        except ValueError:
-            continue
-
-        min_dist = _compute_min_periodic_distance_pbc(st)
-        if min_dist < 1.75:
-            continue
-
-        rec = {
-            "mp_id": mid,
-            "formula_pretty": str(d.formula_pretty),
-            "stoichiometry": ordered_stoich,
-            "oxidation_states": ox_states,
-            "energy_above_hull_mev": round(float(d.energy_above_hull or 0.0) * 1000.0, 2),
-            "dft_pbe_band_gap_ev": round(float(d.band_gap or 0.0), 3),
-            "dft_is_gap_direct": bool(d.is_gap_direct),
-            "is_experimentally_known": not bool(d.theoretical),
-            "nsites": int(len(st)),
-            "density_g_cm3": round(float(d.density or 5.5), 3),
-            "volume_ang3": round(float(d.volume or st.volume), 2),
-            "sg_symbol_mp": str(d.symmetry.symbol) if d.symmetry else "P1",
-            "sg_number_mp": int(d.symmetry.number) if d.symmetry else 1,
-            "dfpt_dielectric": diel_map.get(mid),
-            "dft_elasticity": elas_map.get(mid),
-            "structure_dict": st.as_dict(),
-        }
-        records.append(rec)
+        rec = _mp_docs_to_record(d, diel_map.get(mid), elas_map.get(mid))
+        if rec is not None:
+            records.append(rec)
 
     cpath.parent.mkdir(parents=True, exist_ok=True)
     cpath.write_text(json.dumps(records, indent=2), encoding="utf-8")
     return records[:max_candidates]
+
+
+def fetch_mp_records_by_id(ids: List[str]) -> List[Dict[str, Any]]:
+    """Records for named Materials Project entries, in the order given (needs MP_API_KEY).
+
+    Uses the same document-to-record helper as fetch_live_mp_semiconductors but none of its
+    element or chemistry filters, so known absorbers outside the search space can be fetched.
+    Writes nothing. Raises if an entry is missing or cannot be turned into a record.
+    """
+    api_key = _get_mp_api_key()
+    if not api_key:
+        raise RuntimeError("MP_API_KEY not found in environment or .env")
+    from mp_api.client import MPRester
+
+    with MPRester(api_key) as mpr:
+        docs = {str(d.material_id): d for d in mpr.materials.summary.search(
+            material_ids=list(ids), fields=MP_SUMMARY_FIELDS)}
+        diel_docs = mpr.materials.dielectric.search(
+            material_ids=list(ids), fields=["material_id", "e_electronic", "e_total"])
+        elas_docs = mpr.materials.elasticity.search(
+            material_ids=list(ids), fields=["material_id", "bulk_modulus", "shear_modulus"])
+    diel_map = {str(dd.material_id): _dielectric_from_mp_doc(dd) for dd in diel_docs}
+    elas_map = {str(ed.material_id): _elasticity_from_mp_doc(ed) for ed in elas_docs}
+    return mp_docs_to_records_by_id(ids, docs, diel_map, elas_map)
+
+
+def mp_docs_to_records_by_id(
+    ids: List[str], docs: Dict[str, Any], diel_map: Dict[str, Any], elas_map: Dict[str, Any]
+) -> List[Dict[str, Any]]:
+    """Turn already fetched documents into records, one per id, or raise naming the ids that failed."""
+    records: List[Dict[str, Any]] = []
+    failed: List[str] = []
+    for mid in ids:
+        rec = None
+        if mid in docs:
+            rec = _mp_docs_to_record(docs[mid], diel_map.get(mid), elas_map.get(mid), allow_mp_oxidation_states=True)
+        if rec is None:
+            failed.append(mid)
+        else:
+            records.append(rec)
+    if failed:
+        raise RuntimeError(f"no record could be built for: {failed}")
+    return records
 
 
 def compute_covalent_dimensionality_from_structure(struct: Structure) -> str:

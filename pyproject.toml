@@ -27,6 +27,14 @@ dev = [
     "pytest>=9.0.0",
     "pytest-xdist>=3.8.0",
 ]
+# Machine-learned potential screen (failsmart_matengine/ml_screen.py). Install a CUDA build of
+# torch first, or pip will fetch the CPU build on Windows.
+ml = [
+    "torch>=2.14",
+    "mace-torch>=0.3.17",
+    "phonopy>=4.14.0",
+    "ase>=3.29.0",
+]
 
 [project.scripts]
 failsmart-audit = "failsmart_matengine.repo_auditor:main"

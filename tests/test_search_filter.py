@@ -58,3 +58,14 @@ def test_committed_ranking_test_matches_the_benchmark():
     for name, pred in preds.items():
         got = mod["enrichment"](pred, y, 0.20)
         assert committed["enrichment"]["window 0.20 eV wide"][name]["value"] == pytest.approx(got, abs=0.006), name
+
+
+@pytest.mark.parametrize("e_inf,e_tot,expected", [
+    (8.0, 20.0, {"eps_inf": 8.0, "eps_static": 20.0}), (None, None, None), (204.0, 210.0, None), (9.0, 8.0, None),
+])
+def test_scalar_dielectric_values_are_read(e_inf, e_tot, expected):
+    from types import SimpleNamespace
+
+    from failsmart_matengine.mp_live_discovery import _dielectric_from_mp_doc
+
+    assert _dielectric_from_mp_doc(SimpleNamespace(e_electronic=e_inf, e_total=e_tot)) == expected

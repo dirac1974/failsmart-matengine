@@ -153,3 +153,8 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 
 **What happened:** `python scripts/x.py` in a second worktree imported the package from the main checkout, so a result came from old code and data.
 **Check that would have caught it:** run with `PYTHONPATH` set to the worktree and print `failsmart_matengine.__file__`.
+
+### L26. Test a screen for misses, not only for false alarms
+
+**What happened:** a phonon check passed its control test on stable compounds, yet did not see a distortion that is known to exist, and flagged known and theoretical phases at about the same rate.
+**Check that would have caught it:** include controls that must fail, test numerical convergence before fixing the pass rule, and compare flag rates between groups with known answers.

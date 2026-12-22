@@ -234,7 +234,6 @@ def test_g5_dft_kit_collects_results_that_the_pipeline_uses(tmp_path):
     assert any(p.suffix == ".in" for p in plan["files"])
 
 
-@pytest.mark.xfail(strict=True, reason=f"G6 {OPEN}")
 def test_g6_gpu_ml_screen_is_optional_and_tagged():
     """G6: the GPU screen imports without torch, picks a device, and tags outputs as MLIP."""
     from failsmart_matengine.schemas import ProvenanceTag

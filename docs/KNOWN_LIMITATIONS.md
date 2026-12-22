@@ -35,3 +35,15 @@ Found by the literature check of 2026-12-22 (`data/literature_checks.json`); not
 - mp-1208730 (Sr3Sn2S7) is a predicted structure; a 2026 synthesis found another one.
 - The Cu3SbS3 entry is the form stable below -9 C. The measured 1.7 eV belongs to the room-temperature form.
 - BiSI is used at 1.67 eV, from a film that was 87% BiSI. A phase-pure film gave 1.57 eV.
+
+## The modelled-absorption flag does not separate good from bad
+
+`LOW_MODELLED_ABSORPTION` fires on 10 of 11 proven absorbers, including CdTe and CuInSe2 (`scripts/run_positive_controls.py`). It never rejects. Ignore it when choosing materials.
+
+## The phonon check is weak evidence and is not part of the ranking
+
+A machine-learned potential flags 6 of 58 known phases and 8 of 47 theoretical ones as dynamically unstable (Fisher p = 0.39), so it does not tell them apart. It caught the known distortion of BaTiS3 and missed the ferroelectric one of SbSI. It fails for AgBiS2, a known compound. Results are in `data/phonon_candidates.json`. Of the entries that have no literature check, treat a flag as a reason to look, not to drop.
+
+## Missing dielectric data
+
+Materials Project has dielectric constants for 29 of the 117 compounds, but the committed cache has none because of a parsing bug, fixed on 2026-12-22. A refresh needs an API key. The gap estimate is not affected: its dielectric term is fitted to zero.
