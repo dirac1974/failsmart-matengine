@@ -1488,7 +1488,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         + 0.20 * r_front_by_angle[45]
         + 0.10 * r_front_by_angle[60]
     )
-    iam_60 = (100.0 - r_front_by_angle[60]) / max(1.0e-9, 100.0 - r_front_by_angle[0])
+    front_transmittance_ratio_60 = (100.0 - r_front_by_angle[60]) / max(1.0e-9, 100.0 - r_front_by_angle[0])
 
     # Section 9.3.2: Field Operating Temperature Coefficient (25 C -> 45 C -> 65 C)
     gamma_top = -0.00440 / (eg_ind_1 ** 0.65)
@@ -1580,7 +1580,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         "pce_4t_30deg_25c_percent": round(pce_4t_by_angle[30], 2),
         "pce_4t_45deg_25c_percent": round(pce_4t_by_angle[45], 2),
         "pce_4t_60deg_25c_percent": round(pce_4t_by_angle[60], 2),
-        "iam_60deg_ratio": round(iam_60, 4),
+        "front_transmittance_ratio_60deg": round(front_transmittance_ratio_60, 4),
         "pce_4t_noct_45c_percent": round(eta_4t_45, 2),
         "pce_4t_desert_65c_percent": round(eta_4t_65, 2),
         "temp_coeff_rel_pct_per_k": round(beta_4t_rel, 4),
