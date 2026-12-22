@@ -1018,6 +1018,66 @@
       "opened": true,
       "note": "Own room-temperature diffuse reflectance; P4/nmm stated. No Materials Project entry, so not in the fit.",
       "other_measured_values": []
+    },
+    "mp-12181": {
+      "formula": "BaSnS2",
+      "value_before_ev": null,
+      "value_now_ev": 2.4,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "A direct bandgap of 2.4 eV is obtained from diffuse reflectance and photoluminescence spectroscopy.",
+      "url": "https://par.nsf.gov/servlets/purl/10329579",
+      "opened": true,
+      "note": "Added by the literature check of the queue. Same paper: \"Phase-pure BaSnS2 , with space group P21 /c, is synthesized\".",
+      "other_measured_values": []
+    },
+    "mp-1078366": {
+      "formula": "Bi2OS2",
+      "value_before_ev": null,
+      "value_now_ev": 1.0,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "The optical reflectance spectra of Bi2OS2 and LaOBiS2 showed optical band gaps of ~1.0 eV",
+      "url": "https://arxiv.org/pdf/1508.01635",
+      "opened": true,
+      "note": "Added by the literature check of the queue. Same paper: main peaks indexed in P4/nmm; the sample held 5.5 mass percent Bi2S3 and 5.4 mass percent Bi.",
+      "other_measured_values": []
+    },
+    "mp-1192595": {
+      "formula": "Ba2SnSe4",
+      "value_before_ev": null,
+      "value_now_ev": 1.9,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Monoclinic P21/c 1.9 0 614 UV-vis-NIR diffuse reflectance spectroscopy 298",
+      "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ba2snse4-3707",
+      "opened": true,
+      "note": "Added by the literature check of the queue. Database compilation. The abstract of 10.1039/c5dt03215f gives 1.90 eV for this compound; its deposited structure (COD 7036957) is P21/c. Full text not opened.",
+      "other_measured_values": []
+    },
+    "mp-1202711": {
+      "formula": "BaSn2S5",
+      "value_before_ev": null,
+      "value_now_ev": 2.35,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "Orthorhombic Pccn 2.35 0 433 UV-vis-NIR diffuse reflectance spectroscopy",
+      "url": "https://demo.mdi.ruhr-uni-bochum.de/object/basn2s5-3419",
+      "opened": true,
+      "note": "Added by the literature check of the queue. Database compilation. The abstract of 10.1007/s12648-014-0605-4 also cites 2.35 eV as experimental. Primary full text (10.1021/ic301804n) not opened.",
+      "other_measured_values": []
+    },
+    "mp-607291": {
+      "formula": "Cu3BiS3",
+      "value_before_ev": null,
+      "value_now_ev": 1.47,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "possess a direct band gap of 1.47 eV",
+      "url": "https://par.nsf.gov/servlets/purl/10327562",
+      "opened": true,
+      "note": "Added by the literature check of the queue. Same paper: \"crystallizes in the P212121 space group\".",
+      "other_measured_values": []
     }
   }
 }
