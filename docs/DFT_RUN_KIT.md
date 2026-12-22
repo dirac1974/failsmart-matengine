@@ -34,7 +34,29 @@ With fewer than three, the pipeline keeps its assumed 0.25 eV.
 
 ## The exchange mesh matters most
 
-@@SCAN@@
+A hybrid calculation sums over a second mesh (`nqx1`, `nqx2`, `nqx3`). Too coarse, and the gap is far too large.
+Silicon, hybrid without spin-orbit, on a 6 x 6 x 6 k-mesh:
+
+| Exchange mesh | Hybrid gap (eV) | Hybrid minus PBEsol, same mesh (eV) |
+|---|---|---|
+| 1 x 1 x 1 | 2.576 | 1.986 |
+| 2 x 2 x 2 | 1.727 | 1.136 |
+| 3 x 3 x 3 | 1.357 | 0.767 |
+| 6 x 6 x 6 | 1.282 | 0.691 |
+
+What the best-gap rule uses is the last column, and it hardly depends on the k-mesh once the exchange mesh is fine enough:
+
+| Material | Mesh for k and exchange | Hybrid minus PBEsol (eV) |
+|---|---|---|
+| Silicon | 4 x 4 x 4 | 0.704 |
+| Silicon | 6 x 6 x 6 | 0.691 |
+| ZnS | 4 x 4 x 4 | 1.368 |
+| ZnS | 6 x 6 x 6 | 1.372 |
+
+So the kit uses one mesh for both, with a spacing of 0.51 per angstrom (4 x 4 x 4 for silicon and ZnS). That costs about 0.01 eV in these two tests.
+Lowering the exchange cutoff `ecutfock` from twice `ecutwfc` to `ecutwfc` changed both gaps by less than 0.001 eV and halved the time for ZnS.
+
+The older decks in `outputs/mp_live_qe_decks/` use a mesh of 1 or 2 in every direction. For small cells that is not enough.
 
 ## Set up
 

@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
         case: ${{ fromJSON(needs.plan.outputs.cases) }}
     name: ${{ matrix.case }}
