@@ -56,6 +56,25 @@ MULLIKEN_CHI_EV: Dict[str, float] = {
 }
 
 
+def estimate_band_edges(stoich: Dict[str, int], gap_ev: float) -> Tuple[float, float]:
+    """HEURISTIC conduction- and valence-band edges (cbm, vbm) in eV relative to vacuum (negative).
+
+    Geometric mean of the elements' absolute electronegativities as mid-gap, raised by
+    1.65 eV times the Bi + Sb atomic fraction, then plus and minus half the gap.
+    Raises KeyError for an element missing from MULLIKEN_CHI_EV: there is no default value.
+    The measured error of this estimate is in data/band_edge_model.json.
+    """
+    n_tot = sum(stoich.values())
+    chi_comp = math.exp(
+        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
+    )
+    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
+
+    cbm = -chi_comp + lp_shift + 0.5 * gap_ev
+    vbm = -chi_comp + lp_shift - 0.5 * gap_ev
+    return cbm, vbm
+
+
 def load_mp_thermo_interface_cache() -> Dict[str, Any]:
     """Load cached live Materials Project DFT PhaseDiagram & InterfacialReactivity entries."""
     cache_path = Path(__file__).resolve().parent.parent / "data" / "mp_thermo_interface_cache.json"
@@ -158,13 +177,7 @@ def evaluate_phase11a_synthesis_and_contacts(
     rxn_tio2 = float(tco_rxn["TiO2"]["worst_rxn_energy_mev_per_atom"])
     dom_in2o3_rxn = str(tco_rxn["In2O3"]["dominant_interface_reaction"])
 
-    chi_comp = math.exp(
-        sum(cnt * math.log(MULLIKEN_CHI_EV[el]) for el, cnt in stoich.items()) / float(n_tot)
-    )
-    lp_shift = 1.65 * (float(stoich.get("Bi", 0) + stoich.get("Sb", 0)) / float(n_tot))
-
-    cbm = -chi_comp + lp_shift + 0.5 * eg_ind
-    vbm = -chi_comp + lp_shift - 0.5 * eg_ind
+    cbm, vbm = estimate_band_edges(stoich, eg_ind)
 
     cbo_tio2 = -4.20 - cbm
     cbo_sno2 = -4.35 - cbm
