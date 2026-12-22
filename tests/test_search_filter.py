@@ -43,3 +43,18 @@ def test_every_cached_compound_passes_the_filter_and_is_screened():
     assert [r["mp_id"] for r in fetch_live_mp_semiconductors()] == [r["mp_id"] for r in records]
     for r in records:
         assert excluded_anion_chemistry(Structure.from_dict(r["structure_dict"])) is None, r["mp_id"]
+
+
+def test_committed_ranking_test_matches_the_benchmark():
+    """The README quotes this result, so it must belong to the current benchmark and gap model."""
+    import runpy
+
+    root = CACHE.parents[1]
+    mod = runpy.run_path(str(root / "scripts" / "retrospective_ranking_test.py"))
+    committed = json.loads(mod["OUT"].read_text(encoding="utf-8"))
+    preds = mod["predictions"]()
+    y = preds.pop("measured")
+    assert committed["n_compounds"] == len(y)
+    for name, pred in preds.items():
+        got = mod["enrichment"](pred, y, 0.20)
+        assert committed["enrichment"]["window 0.20 eV wide"][name]["value"] == pytest.approx(got, abs=0.006), name

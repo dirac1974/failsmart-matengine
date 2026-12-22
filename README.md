@@ -35,6 +35,20 @@ Only a hull distance above 50 meV per atom, or a measured or computed gap outsid
 
 `E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)` with c0 = 1.2381, c1 = 0.0, c2 = 2.9331, fitted to 50 measured gaps. Leave-one-out error: MAE 0.37 eV, RMSE 0.44 eV. With an error bar of 0.44 eV, even a perfectly placed estimate has at most a 0.18 chance of being inside the top window and 0.14 inside the bottom window.
 
+**Does the ranking work?** (`python scripts/retrospective_ranking_test.py`)
+
+50 compounds with measured gaps were ranked with each one left out of the fit. The table shows how many times more in-window compounds the first 10 contain than a random pick. 1.0 means no better than random.
+
+| Ranking | window 0.20 eV wide (95% interval) | window 0.45 eV wide (95% interval) |
+|---|---|---|
+| calibrated, compound left out | 1.45 (0.81 to 2.44) | 1.50 (0.93 to 2.33) |
+| calibrated, family left out | 1.42 (0.58 to 2.13) | 1.53 (0.84 to 2.10) |
+| PBE plus constant shift | 1.65 (0.80 to 2.46) | 1.69 (1.01 to 2.32) |
+| raw PBE | 1.43 (0.66 to 2.06) | 1.38 (0.75 to 1.90) |
+| perfect knowledge | 5.00 | 4.27 |
+
+The calibrated ranking is **not shown to beat random order** and **not shown to beat** adding one constant to the PBE gap, although its gap error is smaller (0.44 against 0.63 eV).
+
 **Not excluded, with a measured or computed gap**
 
 | ID | Formula | Layer | Gap (eV) | Basis | P(window) | Made before | Flags |

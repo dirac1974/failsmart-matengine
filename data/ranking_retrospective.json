@@ -1,0 +1,112 @@
+{
+  "method": "Each benchmark compound has a measured gap. Its gap is predicted with that compound (or its whole chemical family) left out of the fit, compounds are ranked by the predicted chance of lying in a window, and the ranking is scored on the measured gaps. Compared with: random order, ranking on the raw PBE gap, and PBE plus one constant shift fitted the same way.",
+  "n_compounds": 50,
+  "top_n": 10,
+  "resamples": 1000,
+  "enrichment": {
+    "window 0.20 eV wide": {
+      "calibrated, compound left out": {
+        "value": 1.45,
+        "interval_95": [
+          0.81,
+          2.44
+        ],
+        "minus_constant_shift_95": [
+          -0.84,
+          0.99
+        ]
+      },
+      "calibrated, family left out": {
+        "value": 1.42,
+        "interval_95": [
+          0.58,
+          2.13
+        ],
+        "minus_constant_shift_95": [
+          -0.97,
+          0.56
+        ]
+      },
+      "PBE plus constant shift": {
+        "value": 1.65,
+        "interval_95": [
+          0.8,
+          2.46
+        ],
+        "minus_constant_shift_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw PBE": {
+        "value": 1.43,
+        "interval_95": [
+          0.66,
+          2.06
+        ],
+        "minus_constant_shift_95": [
+          -1.28,
+          0.78
+        ]
+      },
+      "perfect knowledge": {
+        "value": 5.0
+      }
+    },
+    "window 0.45 eV wide": {
+      "calibrated, compound left out": {
+        "value": 1.5,
+        "interval_95": [
+          0.93,
+          2.33
+        ],
+        "minus_constant_shift_95": [
+          -0.68,
+          0.74
+        ]
+      },
+      "calibrated, family left out": {
+        "value": 1.53,
+        "interval_95": [
+          0.84,
+          2.1
+        ],
+        "minus_constant_shift_95": [
+          -0.7,
+          0.47
+        ]
+      },
+      "PBE plus constant shift": {
+        "value": 1.69,
+        "interval_95": [
+          1.01,
+          2.32
+        ],
+        "minus_constant_shift_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw PBE": {
+        "value": 1.38,
+        "interval_95": [
+          0.75,
+          1.9
+        ],
+        "minus_constant_shift_95": [
+          -1.25,
+          0.51
+        ]
+      },
+      "perfect knowledge": {
+        "value": 4.27
+      }
+    }
+  },
+  "rmse_ev": {
+    "calibrated, compound left out": 0.436,
+    "calibrated, family left out": 0.489,
+    "PBE plus constant shift": 0.628,
+    "raw PBE": 0.893
+  }
+}

@@ -1,4 +1,4 @@
-"""Results shown in the README, rendered from the pipeline summary and from nothing else.
+"""Results shown in the README, rendered from the pipeline summary and the committed ranking test.
 
     python -m failsmart_matengine.report_blocks --write    # rewrite the block in README.md
 
@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 SUMMARY_JSON = _REPO_ROOT / "outputs" / "live_mp_discovery_summary.json"
+RANKING_JSON = _REPO_ROOT / "data" / "ranking_retrospective.json"
 README = _REPO_ROOT / "README.md"
 BEGIN = "<!-- BEGIN GENERATED RESULTS -->\n"
 END = "<!-- END GENERATED RESULTS -->"
@@ -45,8 +46,36 @@ def _polymorph(row: Dict[str, Any]) -> str:
     return f"{row['measured_polymorph_gap_ev']:.2f} eV ({row['measured_polymorph_mp_id']})"
 
 
+def _ranking_test() -> List[str]:
+    """What the ranking is worth, from scripts/retrospective_ranking_test.py."""
+    res = json.loads(RANKING_JSON.read_text(encoding="utf-8"))
+    out = [
+        "**Does the ranking work?** (`python scripts/retrospective_ranking_test.py`)",
+        "",
+        f"{res['n_compounds']} compounds with measured gaps were ranked with each one left out of the fit. The table "
+        f"shows how many times more in-window compounds the first {res['top_n']} contain than a random pick. "
+        "1.0 means no better than random.",
+        "",
+    ]
+    names = list(next(iter(res["enrichment"].values())))
+    cell = lambda e: f"{e['value']:.2f}" + (f" ({e['interval_95'][0]:.2f} to {e['interval_95'][1]:.2f})" if "interval_95" in e else "")
+    out += _table(["Ranking"] + [f"{w} (95% interval)" for w in res["enrichment"]],
+                  [[n] + [cell(t[n]) for t in res["enrichment"].values()] for n in names])
+    ours = [t["calibrated, compound left out"] for t in res["enrichment"].values()]
+    beats_random = all(e["interval_95"][0] > 1.0 for e in ours)
+    beats_shift = all(e["minus_constant_shift_95"][0] > 0.0 for e in ours)
+    out += [
+        "The calibrated ranking is " + ("better than random" if beats_random else "**not shown to beat random order**")
+        + " and " + ("better than" if beats_shift else "**not shown to beat**")
+        + " adding one constant to the PBE gap, although its gap error is smaller "
+        f"({res['rmse_ev']['calibrated, compound left out']:.2f} against {res['rmse_ev']['PBE plus constant shift']:.2f} eV).",
+        "",
+    ]
+    return out
+
+
 def render_results_block(summary: Dict[str, Any]) -> str:
-    """Markdown for the generated README block. Uses the summary only; no inline math."""
+    """Markdown for the generated README block. Uses committed results only; no inline math."""
     counts, shortlist, model = summary["funnel_counts"], summary["ranked_shortlist"], summary["gap_model"]
     rows = {r["candidate_id"]: r for r in shortlist["not_excluded"]}
     ceiling = shortlist["max_window_probability_for_estimated_gap"]
@@ -72,6 +101,7 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         f"and {ceiling['BOTTOM_IR_075EV']:.2f} inside the bottom window.",
         "",
     ]
+    out += _ranking_test()
     settled = [r for r in shortlist["not_excluded"] if r["gap_basis"] != "HEURISTIC"]
     if settled:
         out += ["**Not excluded, with a measured or computed gap**", ""]
