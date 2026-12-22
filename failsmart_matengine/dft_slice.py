@@ -65,8 +65,9 @@ _RY_EV = 13.605693
 # Numerical settings (ASSUMED defaults; converge them for each material before relying on 0.05 eV).
 SCF_SPACING = 0.25      # 1/angstrom, including 2 pi
 DENSE_SPACING = 0.15
-HYBRID_SPACING = 0.35
-HYBRID_Q_SPACING = 0.75
+# Hybrid runs use one mesh for k and for the exchange sum. A coarse exchange mesh is the largest
+# numerical error of the whole kit: see the silicon scan in docs/DFT_RUN_KIT.md.
+HYBRID_SPACING = 0.51
 ECUT_MARGIN = 1.0       # multiplies the PseudoDojo "normal" cutoff hint
 
 
@@ -125,7 +126,7 @@ def k_mesh(lattice: Sequence[Sequence[float]], spacing: float, even: bool = True
     return tuple(out)  # type: ignore[return-value]
 
 
-def q_mesh(lattice: Sequence[Sequence[float]], k: Sequence[int], spacing: float = HYBRID_Q_SPACING) -> Tuple[int, int, int]:
+def q_mesh(lattice: Sequence[Sequence[float]], k: Sequence[int], spacing: float = HYBRID_SPACING) -> Tuple[int, int, int]:
     """Smallest exchange mesh that divides the k-mesh and is at least as fine as ``spacing``."""
     out = []
     for b, n in zip(_reciprocal_lengths(lattice), k):
@@ -265,7 +266,7 @@ def prepare(
             steps.append((name, _pseudo_set(lv)))
 
         if level == "hse_nosoc":
-            mesh = tuple(k or k_mesh(s["lattice"], HYBRID_SPACING))
+            mesh = tuple(k or k_mesh(s["lattice"], HYBRID_SPACING, even=False))
             q = tuple(nq or q_mesh(s["lattice"], mesh))
             add("pbesol_nosoc", "scf", mesh)
             add("hse_nosoc", "scf", mesh, q)
