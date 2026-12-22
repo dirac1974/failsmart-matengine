@@ -328,11 +328,6 @@
       "soc_included": false,
       "database_file": "Cu1Sb1Se2_238476.json"
     },
-    "mp-22982": {
-      "gap_ev": 1.2862,
-      "soc_included": false,
-      "database_file": "Bi1Cu1S2_171052.json"
-    },
     "mp-4840": {
       "gap_ev": 1.0768,
       "soc_included": false,
@@ -403,21 +398,6 @@
       "soc_included": false,
       "database_file": "Bi1I1Te1_10500.json"
     },
-    "mp-22995": {
-      "gap_ev": 1.5183,
-      "soc_included": false,
-      "database_file": "Ag3I1S1_159858.json"
-    },
-    "mp-1105645": {
-      "gap_ev": 1.0051,
-      "soc_included": false,
-      "database_file": "Ag3Br1S1_174097.json"
-    },
-    "mp-578882": {
-      "gap_ev": 2.4838,
-      "soc_included": false,
-      "database_file": "I3Pb2S2Sb1_418344.json"
-    },
     "mp-561134": {
       "gap_ev": 1.1484,
       "soc_included": false,
@@ -427,11 +407,6 @@
       "gap_ev": 1.6343,
       "soc_included": false,
       "database_file": "Bi1Cl2Cu1S1_413289.json"
-    },
-    "mp-556094": {
-      "gap_ev": 1.9951,
-      "soc_included": false,
-      "database_file": "Ag1Bi1Cl2S1_413290.json"
     },
     "mp-2242": {
       "gap_ev": 1.7653,

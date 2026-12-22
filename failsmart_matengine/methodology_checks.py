@@ -97,7 +97,7 @@ GATE_REGISTRY: Dict[str, Dict[str, Any]] = {
     # when the gap behind it is the calibrated estimate (gap_basis == HEURISTIC).
     "BANDGAP_OUT_OF_WINDOW_ESTIMATED": {
         "tier": T1, "may_reject": False, "replace_with": "LOW_WINDOW_PROBABILITY", "owner": "V2",
-        "basis": "calibrated estimate with a 0.44 eV error bar, more than one error bar outside "
+        "basis": "calibrated estimate with its own error bar, more than one error bar outside "
                  "the window. Such an entry still has up to a 0.09 chance of being inside, against "
                  "0.18 for the best-placed estimate: lower priority, not grounds to reject.",
     },

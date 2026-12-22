@@ -4,9 +4,9 @@
 
 | Option | Top window (eV) | Meaning | Shortlisted compounds inside (with a measured gap) | Best possible chance of being inside, for an estimate / a hybrid calculation / a measurement | Benchmark compounds with a measured gap inside |
 |---|---|---|---|---|---|
-| A | 1.75 to 1.95 | Keep as is | 8 (0) | 0.18 / 0.22 / 0.68 | 4: BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87) |
-| B | 1.49 to 1.95 | Within 1 point of the best for an ideal top cell | 23 (3) | 0.40 / 0.48 / 0.98 | 17: Cu2ZnSnS4 (1.50), CdTe (1.50), Sn2SbS2I3 (1.50), CuSbS2 (1.52), CuInS2 (1.55), GeS (1.60), CuBiS2 (1.65), CuGaSe2 (1.66), BiSI (1.67), Sb2S3 (1.70), BiSBr (1.71), CdSe (1.73), SbSeI (1.74), BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87) |
-| C | 1.61 to 2.24 | Within 1 point of the best for a top cell at 75% of its limit | 42 (5) | 0.53 / 0.62 / 1.00 | 14: CuBiS2 (1.65), CuGaSe2 (1.66), BiSI (1.67), Sb2S3 (1.70), BiSBr (1.71), CdSe (1.73), SbSeI (1.74), BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87), Sb2S2O (2.04), SbSI (2.05), Pb2SbS2I3 (2.19) |
+| A | 1.75 to 1.95 | Keep as is | 6 (0) | 0.18 / 0.22 / 0.68 | 4: BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87) |
+| B | 1.49 to 1.95 | Within 1 point of the best for an ideal top cell | 25 (2) | 0.41 / 0.48 / 0.98 | 16: Cu2ZnSnS4 (1.50), CdTe (1.50), Sn2SbS2I3 (1.50), CuSbS2 (1.52), CuInS2 (1.55), GeS (1.60), CuGaSe2 (1.66), BiSI (1.67), Sb2S3 (1.70), BiSBr (1.71), CdSe (1.73), SbSeI (1.74), BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87) |
+| C | 1.61 to 2.24 | Within 1 point of the best for a top cell at 75% of its limit | 41 (4) | 0.54 / 0.62 / 1.00 | 12: CuGaSe2 (1.66), BiSI (1.67), Sb2S3 (1.70), BiSBr (1.71), CdSe (1.73), SbSeI (1.74), BaZrS3 (1.78), BiOI (1.80), AgGaSe2 (1.80), AgInS2 (1.87), Sb2S2O (2.04), SbSI (2.05) |
 
 The best gap depends on how good the top cell is, in an idealised two-layer model (the shape is informative, the values are not):
 
