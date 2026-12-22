@@ -222,3 +222,47 @@ def test_committed_control_results_follow_from_the_committed_outputs(tmp_path):
     pairs = [(f, i) for i in committed["results"] for f in sorted((tmp_path / i).iterdir())]
     again = dft.collect([f for f, _ in pairs], tmp_path / "again.json", [i for _, i in pairs])
     assert json.loads(json.dumps(again)) == committed
+
+
+@pytest.fixture()
+def silicon_runs(tmp_path):
+    """The four real silicon runs, unpacked so that a test can damage one of them."""
+    import zipfile
+
+    with zipfile.ZipFile(ROOT / "data" / "dft_control_runs.zip") as z:
+        z.extractall(tmp_path, [n for n in z.namelist() if n.startswith("mp-149/")])
+    return {p.name: p for p in (tmp_path / "mp-149").rglob("*.out")}
+
+
+def _collect_silicon(runs, tmp_path):
+    files = sorted(runs.values())
+    return dft.collect(files, tmp_path / "r.json", ["mp-149"] * len(files))["results"]["mp-149"]
+
+
+def test_undamaged_silicon_runs_give_a_gap(silicon_runs, tmp_path):
+    assert _collect_silicon(silicon_runs, tmp_path)["usable_as_candidate_gap"] is True
+
+
+@pytest.mark.parametrize("name,old,new", [
+    ("hse_nosoc.scf.out", "EXX self-consistency reached", "x"),
+    ("hse_nosoc.scf.out", "02fab3f35e82123ef5bf1cb05d5b1a5e", "0" * 32),
+])
+def test_damaged_hybrid_run_gives_no_gap(silicon_runs, tmp_path, name, old, new):
+    """Unconverged exchange, or a pseudopotential that is not on file."""
+    p = silicon_runs[name]
+    text = p.read_text(encoding="utf-8")
+    assert old in text
+    p.write_text(text.replace(old, new), encoding="utf-8")
+    assert _collect_silicon(silicon_runs, tmp_path)["usable_as_candidate_gap"] is False
+
+
+def test_reference_run_on_another_mesh_gives_no_gap(silicon_runs, tmp_path):
+    p = silicon_runs["pbesol_nosoc.scf.out"]
+    assert dft.parse_pw_output(p)["k_points"] != dft.parse_pw_output(FIXTURE)["k_points"]
+    p.write_bytes(FIXTURE.read_bytes())
+    assert _collect_silicon(silicon_runs, tmp_path)["usable_as_candidate_gap"] is False
+
+
+def test_band_run_without_its_self_consistent_run_is_refused(silicon_runs, tmp_path):
+    del silicon_runs["pbesol_soc.scf.out"]
+    assert _collect_silicon(silicon_runs, tmp_path)["usable_as_candidate_gap"] is False

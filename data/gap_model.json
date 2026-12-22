@@ -1,46 +1,46 @@
 {
   "form": "E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)",
   "coefficients": {
-    "c0": 1.224,
+    "c0": 1.2195,
     "c1": 0.0,
-    "c2": 2.9994
+    "c2": 2.9882
   },
   "n_benchmark": 49,
   "benchmark_file": "data/gap_benchmark.csv",
   "in_sample": {
-    "mae_ev": 0.3439,
-    "rmse_ev": 0.4124,
-    "bias_ev": 0.0,
-    "max_abs_ev": 0.934
+    "mae_ev": 0.3461,
+    "rmse_ev": 0.4137,
+    "bias_ev": -0.0,
+    "max_abs_ev": 0.9299
   },
   "leave_one_out": {
-    "mae_ev": 0.3578,
-    "rmse_ev": 0.4286,
+    "mae_ev": 0.3601,
+    "rmse_ev": 0.43,
     "bias_ev": 0.002,
-    "max_abs_ev": 0.9777
+    "max_abs_ev": 0.9734
   },
   "leave_one_family_out": {
-    "mae_ev": 0.41,
-    "rmse_ev": 0.483,
-    "bias_ev": -0.018,
-    "max_abs_ev": 0.9967
+    "mae_ev": 0.4125,
+    "rmse_ev": 0.4846,
+    "bias_ev": -0.0182,
+    "max_abs_ev": 0.9922
   },
   "leave_one_out_cu_ag": {
-    "mae_ev": 0.3345,
-    "rmse_ev": 0.4078,
-    "bias_ev": -0.2824,
-    "max_abs_ev": 0.8058
+    "mae_ev": 0.3445,
+    "rmse_ev": 0.4151,
+    "bias_ev": -0.2775,
+    "max_abs_ev": 0.8088
   },
   "leave_one_out_no_cu_ag": {
-    "mae_ev": 0.3671,
-    "rmse_ev": 0.4367,
-    "bias_ev": 0.1158,
-    "max_abs_ev": 0.9777
+    "mae_ev": 0.3663,
+    "rmse_ev": 0.4358,
+    "bias_ev": 0.1138,
+    "max_abs_ev": 0.9734
   },
   "raw_pbe": {
-    "mae_ev": 0.7416,
-    "rmse_ev": 0.8837,
-    "bias_ev": -0.631,
+    "mae_ev": 0.7394,
+    "rmse_ev": 0.8818,
+    "bias_ev": -0.6287,
     "max_abs_ev": 1.6878
   },
   "sigma_ev": 0.43,

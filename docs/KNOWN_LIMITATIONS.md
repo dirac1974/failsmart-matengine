@@ -47,3 +47,15 @@ A machine-learned potential flags 6 of 58 known phases and 8 of 47 theoretical o
 ## Missing dielectric data
 
 Materials Project has dielectric constants for 29 of the 117 compounds, but the committed cache has none because of a parsing bug, fixed on 2026-12-22. A refresh needs an API key. The gap estimate is not affected: its dielectric term is fitted to zero.
+
+## The database query rejects on a raw PBE gap
+
+The committed cache holds only compounds with a PBE gap between 0.12 and 2.05 eV and a hull distance up to 50 meV per atom. PBE gaps are far too small, so this drops real candidates before the screen sees them, mostly for the bottom cell. Cu2ZnSnS4 (PBE 0.09 eV, measured 1.50 eV) and Cu2ZnSnSe4 (0.00 and 1.00 eV) would be lost. It conflicts with rule R10. The query now asks for 0.02 to 2.50 eV, which takes effect at the next refresh; entries that PBE calls metallic would still be missed.
+
+## Benchmark values that differ slightly from their quote
+
+Cu2ZnSnS4, CdTe, Sn2SbS2I3, AgInS2, CdSe and ZnTe hold values within 0.05 eV of the quoted value or inside a quoted range, not the exact quoted number.
+
+## The queue favours cheap calculations
+
+See the ranking test in the README. The first ten entries are no likelier than average to be in the window.

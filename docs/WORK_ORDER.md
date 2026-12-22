@@ -1,6 +1,6 @@
 # Work Order
 
-**This is the plan.** It says where the project stands, what to do next, and in what order. The detailed steps for each task are in the task files linked below. Updated 2026-11-16.
+**This is the plan.** It says where the project stands, what to do next, and in what order. The detailed steps for each task are in the task files linked below. Updated 2026-12-22.
 
 If you are a coding agent: read `AGENTS.md`, then this file, then the task file for the task you are about to do. Do not work from `docs/PLAN.md`; that file is the original design target and is kept for history.
 
@@ -15,12 +15,19 @@ If you are a coding agent: read `AGENTS.md`, then this file, then the task file 
 | Failure-evidence module, scorecards, evaluation rules | Done |
 | Methodology review, gate audit, queue and window analysis | Done |
 | Reconciling `main` with the reviewed work | Done on branch `integrate-main`; **waiting for the owner to merge it** (M1) |
-| Phase-2 gaps G1 to G9 | **Not started** |
-| Failure-data tasks F1 to F5 | Not started |
-| Methodology tasks V2 to V10 | Not started |
-| Any first-principles calculation | None has been run |
+| Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done on 2026-12-22 on branch `overnight/2026-12-22`; **waiting for the owner to merge it** |
+| **V4** top window | **Open: owner decision**, see `WINDOW_DECISION_BRIEF.md` |
+| **F4** device records | **Reopened**: alkaline-earth and zirconium tin sulfides have no fabricated device on record |
+| First-principles calculations | 8 compounds with a usable hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`) |
 
-What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. In the current run, 68 of 70 rejections rest on rules of thumb (see `METHODOLOGY_REVIEW_2026-11-15.md`); task V2 changes that.
+What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. All rejections now rest on measured gaps. Section 3 below is kept as the record of the order that was followed.
+
+### Next steps, in order
+
+1. Owner: merge, and answer the window brief.
+2. Refresh the Materials Project cache with an API key. The current cache was fetched with a PBE gap between 0.12 and 2.05 eV and with a formula filter that dropped iron compounds and bismuth oxyhalides, so it misses known absorbers.
+3. More controls for the run kit, first copper and antimony compounds, until there are ten.
+4. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
 
 ---
 

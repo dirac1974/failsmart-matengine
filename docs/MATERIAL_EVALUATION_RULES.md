@@ -120,7 +120,7 @@ All are judgement calls (`ASSUMED`), kept in one dictionary, `RULES`, in `failur
 
 ## 6. What a card cannot tell you yet
 
-- Whether the gap is right. Until the run kit produces computed gaps, the best window probability is about 0.18.
+- Whether the gap is right. Two candidates have a computed gap. For an estimated gap the best window probability is about 0.18.
 - Whether carriers survive. Defect and lifetime physics is what limits this family; the cards only carry the relatives' known problems.
 - Whether a thin-film route exists. Recipe statistics describe powder synthesis.
 

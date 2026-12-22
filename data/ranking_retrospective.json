@@ -6,32 +6,32 @@
   "enrichment": {
     "window 0.20 eV wide": {
       "calibrated, compound left out": {
-        "value": 1.95,
+        "value": 1.86,
         "interval_95": [
-          1.11,
-          2.82
+          1.04,
+          2.75
         ],
         "minus_constant_shift_95": [
-          -0.21,
-          1.53
+          -0.33,
+          1.44
         ]
       },
       "calibrated, family left out": {
-        "value": 1.7,
+        "value": 1.62,
         "interval_95": [
-          0.92,
-          2.45
+          0.85,
+          2.31
         ],
         "minus_constant_shift_95": [
-          -0.37,
-          1.17
+          -0.47,
+          1.03
         ]
       },
       "PBE plus constant shift": {
         "value": 1.41,
         "interval_95": [
-          0.65,
-          2.02
+          0.71,
+          2.03
         ],
         "minus_constant_shift_95": [
           0.0,
@@ -39,14 +39,14 @@
         ]
       },
       "raw PBE": {
-        "value": 1.35,
+        "value": 1.34,
         "interval_95": [
-          0.59,
-          2.02
+          0.6,
+          2.0
         ],
         "minus_constant_shift_95": [
           -1.07,
-          0.93
+          0.91
         ]
       },
       "perfect knowledge": {
@@ -55,32 +55,32 @@
     },
     "window 0.45 eV wide": {
       "calibrated, compound left out": {
-        "value": 1.73,
+        "value": 1.7,
         "interval_95": [
-          1.13,
-          2.53
+          1.09,
+          2.52
         ],
         "minus_constant_shift_95": [
-          -0.36,
-          1.1
+          -0.46,
+          1.06
         ]
       },
       "calibrated, family left out": {
-        "value": 1.58,
+        "value": 1.55,
         "interval_95": [
-          1.01,
-          2.31
+          0.97,
+          2.29
         ],
         "minus_constant_shift_95": [
-          -0.48,
-          0.84
+          -0.58,
+          0.78
         ]
       },
       "PBE plus constant shift": {
-        "value": 1.45,
+        "value": 1.49,
         "interval_95": [
-          0.91,
-          2.05
+          0.94,
+          2.09
         ],
         "minus_constant_shift_95": [
           0.0,
@@ -88,25 +88,25 @@
         ]
       },
       "raw PBE": {
-        "value": 1.22,
+        "value": 1.23,
         "interval_95": [
           0.7,
-          1.81
+          1.8
         ],
         "minus_constant_shift_95": [
-          -1.09,
-          0.6
+          -1.11,
+          0.57
         ]
       },
       "perfect knowledge": {
-        "value": 4.22
+        "value": 4.24
       }
     }
   },
   "rmse_ev": {
-    "calibrated, compound left out": 0.429,
-    "calibrated, family left out": 0.483,
-    "PBE plus constant shift": 0.632,
-    "raw PBE": 0.884
+    "calibrated, compound left out": 0.43,
+    "calibrated, family left out": 0.485,
+    "PBE plus constant shift": 0.631,
+    "raw PBE": 0.882
   }
 }

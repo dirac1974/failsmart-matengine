@@ -1024,7 +1024,8 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The 1.5 eV sample is ultrathin nanosheets whose gap the authors compare with a calculated trilayer, so it is not a bulk value and no benchmark row was added. Photodetectors are reported, but none was opened."
+      "note": "The 1.5 eV sample is ultrathin nanosheets whose gap the authors compare with a calculated trilayer, so it is not a bulk value and no benchmark row was added. Photodetectors are reported, but none was opened.",
+      "not_used_because": "ultrathin nanosheets, not bulk"
     },
     "mp-23318": {
       "formula": "BiSCl",

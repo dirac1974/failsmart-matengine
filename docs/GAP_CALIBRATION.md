@@ -131,14 +131,14 @@ Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-
 | Order | `gap_basis` | Source | Error bar (eV) |
 | :---: | :--- | :--- | :--- |
 | 1 | `LITERATURE` | measured optical gap for the same `mp_id` in `data/gap_benchmark.csv`, verified rows only | `0.10` (`ASSUMED`) |
-| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | from the control compounds, else `0.25` (`ASSUMED`) |
+| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | `0.36` (`LITERATURE`) until there are ten control compounds |
 | 3 | `HEURISTIC` | calibrated correction above | `0.43` |
 
 ### 6.3 Gate, layer and ranking
 
 - **Layer:** the candidate is assigned to the layer whose window its gap is more likely to be in.
 - **Gate:** keep the candidate if the window lies within one error bar of the gap.
-- **Optical thresholds:** they are a deterministic function of the gap, so they reject only when the gap is measured or computed. Applied to an estimate they would re-impose a hard window at a point value.
+- **Optical thresholds:** they are a deterministic function of the gap, so they never reject; they flag when the gap is measured or computed. Applied to an estimate they would re-impose a hard window at a point value.
 - **Ranking:** the shortlist is ordered by window probability. With an estimated gap that probability cannot exceed `0.18` (top window) or `0.14` (bottom window).
 
 ### 6.4 Result on the cached Materials Project records

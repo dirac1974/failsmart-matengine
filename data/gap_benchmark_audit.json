@@ -104,13 +104,13 @@
     "mp-4468": {
       "formula": "CuSbS2",
       "value_before_ev": 1.52,
-      "value_now_ev": 1.52,
-      "verdict": "CONFIRMED",
+      "value_now_ev": 1.41,
+      "verdict": "WRONG_VALUE",
       "in_benchmark": true,
       "quote": "By UV-VIS-NIR spectroscopy the optical band gap was determined to be 1.41 eV",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9181617/fullTextXML",
       "opened": true,
-      "note": "The source cited before (Dufton 2012) could not be opened. The value 1.52 is kept because it lies inside the opened measurements, 1.41 (Pnma powder, the quote) to 1.60 eV (film); no opened page gives exactly 1.52 for a confirmed Pnma sample.",
+      "note": "Corrected on 2026-12-22 after a second review: 1.52 was in no opened source. 1.41 eV is the quoted value for a Pnma powder. Films are reported at 1.58 to 1.60 eV.",
       "other_measured_values": [
         {
           "gap_ev": 1.41,

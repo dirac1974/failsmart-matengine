@@ -390,7 +390,8 @@ def fetch_live_mp_semiconductors(
                 elements=pair,
                 num_elements=(3, 5),
                 energy_above_hull=(0.0, 0.050),
-                band_gap=(0.12, 2.05),
+                # Was (0.12, 2.05) for the committed cache, which lost real candidates: Cu2ZnSnS4 has PBE 0.09 eV
+                band_gap=(0.02, 2.50),
                 num_sites=(1, 48),
                 theoretical=None,
                 fields=MP_SUMMARY_FIELDS,
@@ -1342,7 +1343,6 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
             "id": r["candidate_id"],
             "f": r["formula_reduced"],
             "role": r["target_layer"],
-            "sps": "not evaluated" if r["synthesis_practicality_score_100"] is None else f"{r['synthesis_practicality_score_100']:.2f}",
             "hull": "not evaluated" if r["mp_gga_hull_mev_per_atom"] is None else f"{r['mp_gga_hull_mev_per_atom']:.2f} meV",
             "win": (
                 "not evaluated"
@@ -1354,7 +1354,7 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
                 if r["rxn_sno2_mev_per_atom"] is None
                 else f"{r['rxn_sno2_mev_per_atom']:.2f} / {r['rxn_in2o3_mev_per_atom']:.2f} / {r['rxn_tio2_mev_per_atom']:.2f}"
             ),
-            "etl": (
+            "etl": f"{r['contact_alignment_class']}: " + (
                 "not evaluated"
                 if r["best_cbo_ev"] is None
                 else f"{r['recommended_etl_barrier']} ({r['best_cbo_ev']:+.2f} eV)"
@@ -1425,7 +1425,7 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
     <div class="subtitle">Generated directly from <code>outputs/live_mp_discovery_summary.json</code></div>
   </div>
   <div class="notice">
-    Provenance notice: Crystal structures and convex-hull energies are <code>MP_DFT</code>; band-gap shifts, pair-spring Gamma frequencies, ion-migration barriers, and defect depths are <code>HEURISTIC</code> estimates (hybrid DFT, phonons, NEB, and charged defect supercells not run).
+    Provenance notice: Crystal structures and convex-hull energies are <code>MP_DFT</code>; band-gap shifts, pair-spring Gamma frequencies, ion-migration barriers, and defect depths are <code>HEURISTIC</code> estimates (phonons are machine-learned; hybrid DFT for a few compounds only; NEB and charged defect supercells not run). Efficiencies and costs come from an idealised model, not from devices.
   </div>
   <div class="kpi-grid">
     <div class="kpi-card">
@@ -1460,8 +1460,8 @@ function switchTab(tab, btn) {{
     P11B.forEach(r => {{ h += `<tr><td><strong>${{r.stack}}</strong><br/><span class="mono">${{r.ids}}</span></td><td class="mono">${{r.rad}}</td><td class="mono">${{r.mono_tiers}}</td><td class="mono">${{r.p2}}</td><td class="mono">${{r.p2_lcoe}}</td><td class="mono">${{r.p1}}</td><td class="mono">${{r.flags}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
     c.innerHTML = h + '</tbody></table>';
   }} else if (tab === 'P11A') {{
-    let h = '<table><thead><tr><th>Formula (MP ID)</th><th>Layer</th><th>SPS (/100)</th><th>MP Hull</th><th>Window (Anion / Cation)</th><th>TCO Rxn SnO2 / In2O3 / TiO2 (meV/at)</th><th>ETL &amp; CBO</th><th>Penalties (Contact / Antisite)</th><th>Digest</th></tr></thead><tbody>';
-    P11A.forEach(r => {{ h += `<tr><td><strong>${{r.f}}</strong> <span class="mono">(${{r.id}})</span></td><td>${{r.role}}</td><td class="mono">${{r.sps}}</td><td class="mono">${{r.hull}}</td><td class="mono">${{r.win}}</td><td class="mono">${{r.rxn}}</td><td class="mono">${{r.etl}}</td><td class="mono">${{r.pen}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
+    let h = '<table><thead><tr><th>Formula (MP ID)</th><th>Layer</th><th>MP Hull</th><th>Window (Anion / Cation)</th><th>TCO Rxn SnO2 / In2O3 / TiO2 (meV/at)</th><th>Contact estimate (0.59 eV error, cannot rank contacts)</th><th>Penalties (Contact / Antisite)</th><th>Digest</th></tr></thead><tbody>';
+    P11A.forEach(r => {{ h += `<tr><td><strong>${{r.f}}</strong> <span class="mono">(${{r.id}})</span></td><td>${{r.role}}</td><td class="mono">${{r.hull}}</td><td class="mono">${{r.win}}</td><td class="mono">${{r.rxn}}</td><td class="mono">${{r.etl}}</td><td class="mono">${{r.pen}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
     c.innerHTML = h + '</tbody></table>';
   }} else {{
     let h = '<table><thead><tr><th>MP ID</th><th>Formula</th><th>M_FU</th><th>10 mmol Mass</th><th>Anneal</th><th>Neutral Vacancy Supercell</th><th>Vacancy</th><th>Point-Charge Image Est (q=1 / q=2)</th><th>Digest</th></tr></thead><tbody>';

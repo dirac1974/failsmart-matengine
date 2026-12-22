@@ -20,7 +20,7 @@ All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 
 | Sb2S3 | 1.23 | not run | not run | none | 1.70 |  |
 | SnS | 0.97 | 0.77 | 1.39 | 1.19 | 1.28 | -0.09 |
 
-- The error bar from the 5 benchmark controls is **0.17 eV**, against 0.43 eV for the calibrated estimate and 0.25 eV assumed before.
+- The error bar from the 5 benchmark controls is **0.17 eV** (the screen uses 0.36 eV until there are ten controls, decision D29), against 0.43 eV for the calibrated estimate and 0.25 eV assumed before.
 - All 5 benchmark gaps come out too low; the mean error is -0.16 eV. The kit does not correct for this.
 - 5 controls is a small set, and none contains copper or antimony. The error bar may be too small for such candidates.
 - The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
@@ -32,7 +32,7 @@ What failed or is incomplete:
 - **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
 - **AgGaS2** stopped with the same error at first and finished after the fix.
 
-Two candidates from the queue were also run. They are not in `data/dft_results.json`, because adding them changes the pipeline's outputs, which must be regenerated in the same commit:
+Two candidates from the queue were also run. Both are in `data/dft_results.json` and feed the screen:
 
 | Candidate | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ If any of the three gaps is zero or negative, the rule does not apply and the ki
 
 The error bar of the computed gaps is the typical error (RMSE) of the controls against their measured gaps.
 It needs at least three benchmark controls. Silicon is reported but not counted, because it is an easy case.
-With fewer than three, the pipeline keeps its assumed 0.25 eV.
+With fewer than ten, the pipeline uses the published error of 0.36 eV if that is larger.
 
 ## The exchange mesh matters most
 

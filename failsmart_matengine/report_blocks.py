@@ -25,7 +25,7 @@ END = "<!-- END GENERATED RESULTS -->"
 _LAYER = {"TOP_ACTIVE_GLASS_185EV": "top", "BOTTOM_IR_075EV": "bottom"}
 _COUNT_LABELS = (
     ("stage1_live_mp_ingested", "compounds screened"),
-    ("stage2_hull_stable", "within 50 meV per atom of the convex hull"),
+    ("stage2_hull_stable", "within 50 meV per atom of the convex hull (the database query already asks for this)"),
     ("stage4_5_prescreen_finalists", "not excluded by strong evidence"),
     ("top_active_glass_finalists", "of those, closer to the top-cell window"),
     ("bottom_ir_scavenger_finalists", "of those, closer to the bottom-cell window"),
@@ -49,10 +49,11 @@ def _literature_gap(row: Dict[str, Any], checks: Dict[str, Any]) -> str:
     if c.get("measured_gap_ev") is None:
         return "-"
     phase = {True: "same phase", False: "other phase", None: "phase not stated"}[c.get("gap_phase_matches_entry")]
-    return f"{c['measured_gap_ev']:.2f} eV ({phase})"
+    reason = c.get("not_used_because")
+    return f"{c['measured_gap_ev']:.2f} eV ({phase}{', ' + reason if reason else ''})"
 
 
-def _ranking_test() -> List[str]:
+def _ranking_test(rows: Dict[str, Any], queue: Sequence[str]) -> List[str]:
     """What the ranking is worth, from scripts/retrospective_ranking_test.py."""
     res = json.loads(RANKING_JSON.read_text(encoding="utf-8"))
     out = [
@@ -79,6 +80,16 @@ def _ranking_test() -> List[str]:
         f"({res['rmse_ev']['calibrated, compound left out']:.2f} against {res['rmse_ev']['PBE plus constant shift']:.2f} eV).",
         "",
     ]
+    # The queue is ordered by class and cost as well, which this test does not cover
+    mean = lambda ids: sum(rows[c]["window_probability"] for c in ids) / len(ids)
+    by_p = sorted(queue, key=lambda c: -rows[c]["window_probability"])
+    out += [
+        "**This tests the gap ranking, not the queue below.** The queue also sorts by class and computing cost. Its first "
+        f"10 have a mean chance of {mean(queue[:10]):.2f} of being in the window, all {len(queue)} have {mean(queue):.2f}, "
+        f"and the 10 most likely have {mean(by_p[:10]):.2f}: the order favours cheap calculations on known phases, "
+        "not likely hits.",
+        "",
+    ]
     return out
 
 
@@ -96,8 +107,8 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         "**What the screen did**",
         "",
         *_table(("Count", "Meaning"), [(counts[k], label) for k, label in _COUNT_LABELS]),
-        "Only a hull distance above 50 meV per atom, or a measured or computed gap outside the window, "
-        "rejects a compound. Everything else is a flag.",
+        "Only a hull distance above 50 meV per atom, or a measured or computed gap more than one error bar "
+        "outside the window, rejects a compound. Everything else is a flag.",
         "",
         "**Gap estimate** (used where no measured or computed gap exists)",
         "",
@@ -110,7 +121,7 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         f"and {ceiling['BOTTOM_IR_075EV']:.2f} inside the bottom window.",
         "",
     ]
-    out += _ranking_test()
+    out += _ranking_test(rows, shortlist["dft_queue"])
     settled = [r for r in shortlist["not_excluded"] if r["gap_basis"] != "HEURISTIC"]
     if settled:
         out += ["**Not excluded, with a measured or computed gap**", ""]
