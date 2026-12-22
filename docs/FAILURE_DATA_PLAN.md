@@ -21,10 +21,10 @@ Barely, until now. The data was in the repository; one slice acted as a blunt fi
 
 Two facts about the recipe data limit what it can do for this project:
 
-- **Coverage is thin.** Of the 100 candidates, 48 have no recipes for their chemical system, 30 have one to four, and 22 have five or more. On the 30-entry shortlist only 4 have five or more.
-- **It describes a different process.** The chalcogenide recipes (3,307 of them, 36% impure) have a median reported temperature of 800 C. The target is thin-film growth below 500 C on glass.
+- **Coverage is thin.** Of the 100 candidates, 47 have no recipes for their chemical system, 31 have one to four, and 22 have five or more. On the 30-entry shortlist only 4 have five or more.
+- **It describes a different process.** The chalcogenide recipes (7,119 of them, 23% with a reported impurity) have a median reported temperature of 800 C; 912 of the 5,392 with a temperature are at or below 500 C (29% impure, against 23% for the hotter ones). The target is thin-film growth below 500 C on glass.
 
-The file also holds 34,639 recipes, not the 80,806 its header and the README state (task F3).
+**Correction, 2026-12-22 (task F3).** The file used to hold 34,639 recipes under a header of 80,806. The missing rows were not random. The old file kept a chemical system only if all its elements were in a list of 21, or if it had at least two of them and at least one impure recipe. So 5,732 systems (9,570 recipes) with two or more listed elements were dropped because nothing went wrong in them, and the impurity rate looked higher than it is: 29% overall and 36% for chalcogenides, against 24% and 23% in the full data. `scripts/build_negative_synthesis_priors.py` now rebuilds the file from the source with no selection on outcome. It holds 76,935 recipes in 17,551 systems; the other 3,871 of the 80,806 published recipes have a target whose elements the source could not parse. "Pure" means that no impurity was reported, and temperatures belong to the paper rather than the single recipe.
 
 ---
 
@@ -34,14 +34,14 @@ Rule R8 says a data source must earn its place. `python -m failsmart_matengine.f
 
 | Scope | Systems | Improvement in Brier score over the global rate | 95% interval |
 |---|---|---|---|
-| All chemistries | 1239 | 19.8% | 12.0% to 27.1% |
-| Chalcogenides only | 142 | 12.1% | -12.5% to 31.3% |
+| All chemistries | 2774 | 17.4% | 13.2% to 21.2% |
+| Chalcogenides only | 269 | 13.7% | -1.0% to 27.4% |
 
 Reading:
 
 - Across all chemistries, related-system recipe outcomes carry real predictive information.
-- The benefit is **not established for chalcogenides**: the interval includes zero. There are too few chalcogenide systems with enough recipes.
-- Using the chalcogenide class average is worse than the global rate for chalcogenide systems, so "it is a chalcogenide, expect 36% impure" is not a useful prior on its own.
+- The benefit is **not established for chalcogenides**: the interval includes zero. It only just does so since the rebuild (it was -12.5% to 31.3% on the old, biased file). Keeping one recipe per paper does not change this.
+- The chalcogenide class average (23%) is almost the same as the global rate (24%) and predicts no better, so "it is a chalcogenide" is not a useful prior on its own. The earlier figure of 36% came from the biased file.
 
 Conclusion: recipe failure data is worth keeping as **context for the person planning a synthesis** (expected impurity phases, how often related chemistries go wrong). It is not strong enough to rank or reject candidates in this chemical space.
 
@@ -54,7 +54,7 @@ Conclusion: recipe failure data is worth keeping as **context for the person pla
 | Fitting the band gap | None | Synthesis outcomes carry no information about gaps |
 | Rejecting candidates on recipe impurity rate | Negative | The current rule rejects CuSbS2 and SbSI, which are routinely made; and the ablation does not support it for chalcogenides |
 | Flagging likely impurity phases for a planned synthesis | Moderate, cheap | Named phases are directly useful at the diffractometer |
-| Ranking synthesizability across the shortlist | Small today | Thin coverage; could grow with task F3 |
+| Ranking synthesizability across the shortlist | Small today | Thin coverage; the full dataset (task F3) added recipes for only 1 more candidate |
 | Device-failure records for related materials | Highest for the stated goal | Voltage loss and deep defects, not synthesis, are what limit this family (records DF01 to DF09) |
 | The project's own failures, kept between runs | Unknown until there are any | Needs the run kit to produce real outcomes first |
 

@@ -206,7 +206,6 @@ def test_f2_recipe_statistics_never_reject_a_candidate():
     assert len(with_evidence) >= 40
 
 
-@pytest.mark.xfail(strict=True, reason=f"F3 {OPEN_F}")
 def test_f3_recipe_totals_match_their_header():
     raw = json.loads((ROOT / "data" / "negative_synthesis_priors.json").read_text(encoding="utf-8"))
     rows = sum(int(v.get("pure_count") or 0) + int(v.get("impure_count") or 0) for v in raw["chemsys_impurity_priors"].values())
