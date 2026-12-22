@@ -213,7 +213,6 @@ def test_f4_device_table_covers_the_shortlist_families():
     assert uncovered == [], f"no analog device records for: {uncovered}"
 
 
-@pytest.mark.xfail(strict=True, reason=f"F5 {OPEN_F}")
 def test_f5_top_of_queue_has_a_literature_check():
     checks = json.loads((ROOT / "data" / "literature_checks.json").read_text(encoding="utf-8"))["checks"]
     for c in fe.build_scorecards(_summary()):
