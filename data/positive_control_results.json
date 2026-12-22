@@ -1,0 +1,144 @@
+{
+  "generated_on": "2026-12-22",
+  "results": {
+    "mp-2809": {
+      "formula": "Sb2S3",
+      "structural_dimensionality": "1D-Chain",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": null,
+      "screening_flags": [
+        "HEAVY_CARRIER_MASS_HEURISTIC",
+        "LOW_DIMENSIONAL_ORIENTATION_REQUIRED",
+        "LOW_MODELLED_ABSORPTION",
+        "SOFT_LATTICE"
+      ],
+      "stage_reached": 5,
+      "reason": null
+    },
+    "mp-2160": {
+      "formula": "Sb2Se3",
+      "structural_dimensionality": "1D-Chain",
+      "target_layer": "BOTTOM_IR_075EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "HEAVY_CARRIER_MASS_HEURISTIC",
+        "LOW_DIMENSIONAL_ORIENTATION_REQUIRED",
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.18 +/- 0.10 eV (LITERATURE; MP PBE = 0.76 eV, P_win = 0.001) misses BOTTOM_IR_075EV 1-sigma window [0.60, 0.95] eV"
+    },
+    "mp-406": {
+      "formula": "CdTe",
+      "structural_dimensionality": "3D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION",
+        "TOXIC_ELEMENT"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.10 eV (LITERATURE; MP PBE = 0.59 eV, P_win = 0.006) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.65, 2.05] eV"
+    },
+    "mp-22811": {
+      "formula": "InCuSe2",
+      "structural_dimensionality": "3D",
+      "target_layer": "BOTTOM_IR_075EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.04 +/- 0.10 eV (LITERATURE; MP PBE = 0.00 eV, P_win = 0.028) misses BOTTOM_IR_075EV 1-sigma window [0.60, 0.95] eV"
+    },
+    "mp-4840": {
+      "formula": "GaCuSe2",
+      "structural_dimensionality": "3D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": null,
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 5,
+      "reason": null
+    },
+    "mp-1079541": {
+      "formula": "ZnCu2SnS4",
+      "structural_dimensionality": "3D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.10 eV (LITERATURE; MP PBE = 0.09 eV, P_win = 0.006) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.65, 2.05] eV"
+    },
+    "mp-1078918": {
+      "formula": "ZnCu2SnSe4",
+      "structural_dimensionality": "3D",
+      "target_layer": "BOTTOM_IR_075EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.00 +/- 0.10 eV (LITERATURE; MP PBE = 0.00 eV, P_win = 0.066) misses BOTTOM_IR_075EV 1-sigma window [0.60, 0.95] eV"
+    },
+    "mp-2231": {
+      "formula": "SnS",
+      "structural_dimensionality": "Quasi-2D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.28 +/- 0.10 eV (LITERATURE; MP PBE = 0.91 eV, P_win = 0.000) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.65, 2.05] eV"
+    },
+    "mp-4468": {
+      "formula": "CuSbS2",
+      "structural_dimensionality": "Quasi-2D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.52 +/- 0.10 eV (LITERATURE; MP PBE = 0.72 eV, P_win = 0.011) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.65, 2.05] eV"
+    },
+    "mp-20331": {
+      "formula": "CuSbSe2",
+      "structural_dimensionality": "Quasi-2D",
+      "target_layer": "BOTTOM_IR_075EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
+      "screening_flags": [
+        "LOW_MODELLED_ABSORPTION"
+      ],
+      "stage_reached": 4,
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.10 +/- 0.10 eV (LITERATURE; MP PBE = 0.50 eV, P_win = 0.006) misses BOTTOM_IR_075EV 1-sigma window [0.60, 0.95] eV"
+    },
+    "mp-22987": {
+      "formula": "BiIO",
+      "structural_dimensionality": "Quasi-2D",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "gap_basis": "LITERATURE",
+      "primary_failure_mode": null,
+      "screening_flags": [
+        "HEAVY_CARRIER_MASS_HEURISTIC",
+        "SOFT_LATTICE"
+      ],
+      "stage_reached": 5,
+      "reason": null
+    }
+  }
+}

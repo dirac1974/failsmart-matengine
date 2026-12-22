@@ -31,7 +31,7 @@ For an engineer or coding agent picking this up cold. Findings are in [`AUDIT_20
 | G3 | Flag measured polymorph gaps | done 2026-12-22 |  |
 | G4 | Heuristics flag, never reject | done 2026-12-22 | strong inputs reject under *_COMPUTED names |
 | G5 | DFT run kit | todo | HUMAN GATE before long runs |
-| G6 | GPU screen with machine-learned potentials | todo | |
+| G6 | GPU screen with machine-learned potentials | done 2026-12-22 | validated against silicon; flags not wired in (decision D27) |
 | G7 | Continuous integration | done 2026-12-22 | constraints-ci.txt pins versions |
 | G8 | Quarantine the v2 pilot | done 2026-12-22 |  |
 | G9 | Ledger persists between runs | done 2026-12-22 | similarity score uses literature seeds only (decision D7) |

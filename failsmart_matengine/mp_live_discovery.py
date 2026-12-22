@@ -267,20 +267,16 @@ MP_SUMMARY_FIELDS = [
 
 
 def _dielectric_from_mp_doc(dd: Any) -> Optional[Dict[str, float]]:
-    """Mean of the diagonal of the electronic and total dielectric tensors, or None.
+    """Electronic and total dielectric constants (scalars in the API's documents), or None.
 
-    KNOWN LIMIT: the API's dielectric documents give e_electronic and e_total as scalars, for
-    which np.diag raises, so this returns None for them (all 117 records in the committed cache
-    have dfpt_dielectric null). Behaviour is kept because the committed cache must not change.
+    Near-metallic PBE gaps give meaningless values (CuGaSe2: 204), so anything above 50 is dropped.
+    The committed cache was fetched before 2026-12-22 by code that lost these values; only a
+    refresh with an API key fills them in.
     """
-    try:
-        e_inf = float(np.mean(np.diag(dd.e_electronic))) if dd.e_electronic else 0.0
-        e_tot = float(np.mean(np.diag(dd.e_total))) if dd.e_total else 0.0
-        if e_inf > 1.5 and e_tot > e_inf:
-            return {"eps_inf": round(e_inf, 2), "eps_static": round(e_tot, 2)}
-    except Exception:
-        pass
-    return None
+    e_inf, e_tot = dd.e_electronic, dd.e_total
+    if e_inf is None or e_tot is None or not 1.5 < e_inf <= 50.0 or e_tot <= e_inf:
+        return None
+    return {"eps_inf": round(float(e_inf), 2), "eps_static": round(float(e_tot), 2)}
 
 
 def _elasticity_from_mp_doc(ed: Any) -> Optional[Dict[str, float]]:
