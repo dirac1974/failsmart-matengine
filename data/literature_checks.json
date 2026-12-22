@@ -1198,10 +1198,26 @@
           "says": "Paraphrase of the database record: Ba2SnSe4, P 1 21/c 1, 2015, 293 K (same paper).",
           "opened": true,
           "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.cgd.3c00575",
+          "title": "Halide-Induced Band Gap Enhancement from Ba2SnSe4 to KBa2SnSe4Cl",
+          "says": "\"The introduction of KCl provides a significant increase in the band gap from Ba 2 SnSe 4 (1.79 eV) to KBa 2 SnSe 4 Cl (2.37 eV).\"",
+          "doi": "10.1021/acs.cgd.3c00575",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/4000612.cif",
+          "title": "COD structure file 4000612",
+          "says": "Paraphrase of the structure file: formula Ba7 Se13 Sn3, P n m a, 2005 (10.1021/cm050787y). It is NOT Ba2SnSe4.",
+          "doi": "10.1021/cm050787y",
+          "opened": true,
+          "read": "database record"
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The space group comes from the deposited structure of the same paper and the database entry, not from the abstract. A second form (P n m a, COD 4000612) exists."
+      "note": "The space group comes from the deposited structure of the same paper and the database entry, not from the abstract. A 2023 abstract (10.1021/acs.cgd.3c00575) gives 1.79 eV without saying whether it is measured, calculated or quoted; 1.90 eV is kept. An earlier note called COD 4000612 a second form of this compound; that entry is Ba7Sn3Se13."
     },
     "mp-29284": {
       "formula": "Ca2Sb2S5",
@@ -1831,6 +1847,1160 @@
       ],
       "checked_on": "2026-12-22",
       "note": "The orthorhombic compound has been made by quenching, with mixed Bi and Sb sites; the entry is an ordered model cell. Its instability at room temperature is a warning for this queue entry."
+    },
+    "mp-1199946": {
+      "formula": "Ba2FeSbS5",
+      "phase_synthesised": true,
+      "measured_gap_ev": 0.95,
+      "gap_method": "UV-vis-NIR optical absorption, as cited by a later paper on the same compound; the primary full text was not opened",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Ba2FeSbS5",
+        "Ba2BiFeS5 Ba2SbFeS5 optical band gap experimental",
+        "\"Ba2SbFeS5\" 1.34 eV band gap",
+        "(Ba2FeBiS5 OR Ba2FeSbS5) AND (photovoltaic OR solar cell)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11632765/fullTextXML",
+          "title": "Contrasting Magnetic Structures in the Quaternary Sulfides Ba2FeMS5 (M = Sb, Bi)",
+          "says": "\"UV–vis–NIR optical absorption measurements revealed that these quaternary sulfides are semiconductors with band gaps of 0.95 and 1.28 eV for Ba2FeSbS5 and Ba2FeBiS5 respectively.\" (citing its reference 6)",
+          "doi": "10.1021/acs.inorgchem.4c03770",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.1021/ic102597y%22",
+          "title": "Syntheses, crystal and electronic structures, and characterizations of quaternary antiferromagnetic sulfides: Ba2MFeS5 (M = Sb, Bi).",
+          "says": "\"Two new quaternary sulfides, Ba(2)SbFeS(5) and Ba(2)BiFeS(5), were synthesized by using a conventional high-temperature solid-state reaction method in closed silica tubes at 1123 K. The two compounds both crystallize in the orthorhombic space group Pnma\". The abstract's gaps, 0.93 and 1.22 eV, are calculated.",
+          "doi": "10.1021/ic102597y",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/4324722.html",
+          "title": "Syntheses, Crystal and Electronic Structures, and Characterizations of Quaternary Antiferromagnetic Sulfides: Ba2MFeS5 (M = Sb, Bi)",
+          "says": "Paraphrase of the database record: Ba2FeSbS5, P n m a, 2011, 293 K (same paper).",
+          "doi": "10.1021/ic102597y",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://demo.mdi.ruhr-uni-bochum.de/file/propertiestabletocsv/5163",
+          "title": "Bandgap database table (page headed Ba2LaGaSe5)",
+          "says": "\"Orthorhombic Ba2SbFeS5 Pnma 1.34 0 1014 UV-vis diffuse reflectance spectroscopy\"",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1737069",
+          "title": "Materials Data on Ba2FeSbS5 by Materials Project",
+          "says": "\"Ba2SbFeS5 crystallizes in the orthorhombic Pnma space group.\" (computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1737069",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Conflict: a gap database lists 1.34 eV, but on a page headed with a different compound (Ba2LaGaSe5) and with an untraced reference, so it was not used. The 0.95 eV is second-hand. No device was found."
+    },
+    "mp-1195713": {
+      "formula": "Ba3FeS4Br",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.71,
+      "gap_method": "UV-visible diffuse reflectance (Kubelka-Munk) of powder at room temperature",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Ba3FeS4Br OR Ba3(FeS4)Br"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4630630/fullTextXML",
+          "title": "Antiperovskite Chalco-Halides Ba3(FeS4)Cl, Ba3(FeS4)Br, and Ba3(FeSe4)Br with Spin Super-Super Exchange",
+          "says": "\"the final band gap energies obtained using the extrapolation method are 1.65 and 1.71 eV from the main absorption edges of Ba3(FeS4)Cl and Ba3(FeS4)Br, respectively.\"",
+          "doi": "10.1038/srep15910",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1548473.html",
+          "title": "Antiperovskite Chalco-Halides Ba3(FeS4)Cl, Ba3(FeS4)Br, and Ba3(FeSe4)Br with Spin Super-Super Exchange",
+          "says": "Paraphrase of the database record: Ba3BrFeS4, P n m a, 2015, 295 K (same paper).",
+          "doi": "10.1038/srep15910",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The space group is taken from the deposited structure of the same paper. The paper suggests photovoltaic use but the passages read describe no device, and the searches found none."
+    },
+    "mp-1202506": {
+      "formula": "Ba2FeBiS5",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.28,
+      "gap_method": "UV-vis-NIR optical absorption, as cited by a later paper on the same compound; the primary full text was not opened",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Ba2FeBiS5 OR Ba2BiFeS5",
+        "Ba2BiFeS5 Ba2SbFeS5 optical band gap experimental",
+        "(Ba2FeBiS5 OR Ba2FeSbS5) AND (photovoltaic OR solar cell)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11632765/fullTextXML",
+          "title": "Contrasting Magnetic Structures in the Quaternary Sulfides Ba2FeMS5 (M = Sb, Bi)",
+          "says": "\"UV–vis–NIR optical absorption measurements revealed that these quaternary sulfides are semiconductors with band gaps of 0.95 and 1.28 eV for Ba2FeSbS5 and Ba2FeBiS5 respectively.\" (citing its reference 6)",
+          "doi": "10.1021/acs.inorgchem.4c03770",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.1021/ic102597y%22",
+          "title": "Syntheses, crystal and electronic structures, and characterizations of quaternary antiferromagnetic sulfides: Ba2MFeS5 (M = Sb, Bi).",
+          "says": "\"Two new quaternary sulfides, Ba(2)SbFeS(5) and Ba(2)BiFeS(5), were synthesized by using a conventional high-temperature solid-state reaction method in closed silica tubes at 1123 K. The two compounds both crystallize in the orthorhombic space group Pnma\". The abstract's gaps, 0.93 and 1.22 eV, are calculated.",
+          "doi": "10.1021/ic102597y",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/4324723.html",
+          "title": "Syntheses, Crystal and Electronic Structures, and Characterizations of Quaternary Antiferromagnetic Sulfides: Ba2MFeS5 (M = Sb, Bi)",
+          "says": "Paraphrase of the database record: Ba2FeBiS5, P n m a, 2011, 293 K (same paper).",
+          "doi": "10.1021/ic102597y",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The 1.28 eV is second-hand; the original 2011 abstract gives only the calculated 1.22 eV. No device was found."
+    },
+    "mp-1200177": {
+      "formula": "Cu2SnSe3",
+      "phase_synthesised": true,
+      "measured_gap_ev": 0.49,
+      "gap_method": "Spectroscopic ellipsometry at room temperature, Tauc-Lorentz model, direct gap",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "thin-film solar cell (glass/ITO/CdS/Cu2SnSe3/Ag)",
+        "efficiency_percent": 1.17,
+        "source": "https://link.springer.com/article/10.1007/s42452-021-04267-3",
+        "other_reported_percent": 0.079,
+        "other_source": "https://link.springer.com/article/10.1007/s42452-021-04267-3"
+      },
+      "search_terms": [
+        "Cu2SnSe3 monoclinic Cc thin film optical band gap",
+        "Cu2SnSe3 absorber thin film solar cell fabricated device",
+        "Basak Cu2SnSe3 solar cell 1.17%",
+        "\"Cu2SnSe3\" AND \"band gap\" AND monoclinic"
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1063/1.4907202",
+          "title": "Optical function spectra and bandgap energy of Cu2SnSe3",
+          "says": "\"obtain the direct-bandgap energy of 0.49 ± 0.02 eV, which is much smaller than the previously known value of 0.84 eV for the monoclinic-phase Cu2SnSe3.\"",
+          "doi": "10.1063/1.4907202",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.1021/ic301141w%22",
+          "title": "Synthesis of Cu2SnSe3 nanocrystals for solution processable photovoltaic cells.",
+          "says": "\"the nanocrystals were found to be monoclinic Cu(2)SnSe(3) with an optical energy band gap of 1.3 eV\"",
+          "doi": "10.1021/ic301141w",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=core&query=DOI:%2210.1107/S0108270110014034%22",
+          "title": "Monoclinic Cu2Se3Sn.",
+          "says": "\"The Cu(2)Se(3)Sn structure investigated in this paper (96 atoms per unit cell [...]) is a superstructure of the reported cubic [...] and monoclinic (24 atoms per unit cell [...]) modifications.\"",
+          "doi": "10.1107/S0108270110014034",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2017655.html",
+          "title": "Monoclinic Cu2Se3Sn",
+          "says": "Paraphrase of the database record: Cu2SnSe3, C 1 c 1, 2010, 295 K, a = 6.9612, b = 12.043, c = 26.481 (same paper).",
+          "doi": "10.1107/S0108270110014034",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s42452-021-04267-3",
+          "title": "Design and simulation of a high-performance Cd-free Cu2SnSe3 solar cells with SnS electron-blocking hole transport layer and TiO2 electron transport layer by SCAPS-1D",
+          "says": "\"solar cells of (glass/ITO/CdS/CTSe/Ag) structure, with the highest PCE of 1.17%, fabricated through a combination of chemical bath deposition and Doctor Blade technique, is reported by Basak et al.\"",
+          "doi": "10.1007/s42452-021-04267-3",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1654821",
+          "title": "Materials Data on Cu2SnSe3 by Materials Project",
+          "says": "\"Cu2SnSe3 is Enargite-like structured and crystallizes in the monoclinic Cc space group. [...] there are eight inequivalent Cu1+ sites.\" (computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1654821",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Measured gaps conflict: 0.49 eV (ellipsometry), 0.84 eV (older monoclinic value quoted in the same abstract) and 1.3 eV (monoclinic nanocrystals). The 0.49 eV abstract does not state its sample's form. Three Cc cells exist (24, 48 and 96 atoms); eight inequivalent Cu sites suggest this entry is the 96-atom one, which is an inference. Device efficiencies are second-hand and their crystal form is not stated. No benchmark row recommended."
+    },
+    "mp-1225180": {
+      "formula": "FeCu2Sn3S8",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.46,
+      "gap_method": "Optical gap of annealed pulsed-laser-deposited films, 1.46-1.52 eV; low end recorded; the abstract does not name the method",
+      "gap_phase_matches_entry": false,
+      "reported_device": null,
+      "search_terms": [
+        "Cu2FeSn3S8 rhombohedral thiospinel synthesis optical band gap",
+        "Cu2FeSn3S8 OR FeCu2Sn3S8",
+        "Cu2FeSn3S8 R-3m crystal structure",
+        "Cu2FeSn3S8 AND solar cell"
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1088/1361-648x/ae7cce",
+          "title": "Crystallinity and optical properties of Cu2FeSn3S8 thin films prepared by pulsed laser deposition",
+          "says": "\"partially crystalline films described by thiospinel structure (Fd3̄m space group)\"; \"the optical bandgap within the range of 1.46–1.52 eV\"",
+          "doi": "10.1088/1361-648x/ae7cce",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1186/s11671-017-2029-5",
+          "title": "Mechanochemical Solvent-Free Synthesis of Quaternary Semiconductor Cu-Fe-Sn-S Nanocrystals",
+          "says": "\"the main phase component is stannite with 76% of weight content, while only 24% of rhodostannite content was estimated\"; Cu2FeSn3S8 is indexed as \"I41/a space group\"",
+          "doi": "10.1186/s11671-017-2029-5",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1690557",
+          "title": "Materials Data on FeCu2Sn3S8 by Materials Project",
+          "says": "\"Cu2FeSn3S8 is Spinel-derived structured and crystallizes in the trigonal R-3m space group.\" (computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1690557",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The composition has been made as cubic Fd-3m thiospinel and as tetragonal I41/a rhodostannite. No R-3m sample was found; the entry looks like an ordered cell of the spinel (inference). The 1.25 eV of the 2017 paper belongs to a mostly Cu2FeSnS4 mixture and was not used. COD has no record for this formula. No device was found."
+    },
+    "mp-1225965": {
+      "formula": "Cu2SnS3",
+      "phase_synthesised": null,
+      "measured_gap_ev": 0.88,
+      "gap_method": "Direct optical gap of solution-processed orthorhombic Cmc2_1 film",
+      "gap_phase_matches_entry": false,
+      "reported_device": {
+        "type": "thin-film solar cell of the same composition; crystal form not stated",
+        "efficiency_percent": 3.68,
+        "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9106720/fullTextXML"
+      },
+      "search_terms": [
+        "orthorhombic Cu2SnS3 Fdd2 new polymorph band gap thin film solar cell",
+        "\"Cu2SnS3\" AND orthorhombic AND \"Fdd2\"",
+        "Cu2SnS3 orthorhombic crystal structure"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9558449/fullTextXML",
+          "title": "Polymorphic Control of Solution-Processed Cu2SnS3 Films with Thiol-Amine Ink Formulation.",
+          "says": "\"The p-type tetragonal and orthorhombic Cu2SnS3 films possess similar experimental direct optical band gaps of 0.94 and 0.88 eV, respectively\"; the orthorhombic form is \"(Cmc21)\"",
+          "opened": true,
+          "read": "full text (relevant passages)",
+          "doi": "10.1021/acs.chemmater.2c01612"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9106720/fullTextXML",
+          "title": "Effect of the stacking order, annealing temperature and atmosphere on crystal phase and optical properties of Cu2SnS3",
+          "says": "\"Films annealed for 20 min showed the best structural, morphological and compositional properties leading to a solar cell device with a PCE of 3.68%.\"; CTS \"crystallizes in three structures: cubic (Eg = 0.96 eV), monoclinic (Eg = 0.94 eV), and tetragonal\"",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1526187.html",
+          "title": "Crystal structure and twinning of monoclinic Cu2 Sn S3",
+          "says": "Paraphrase of the database record: Cu2SnS3, C 1 c 1, 2000.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1691167",
+          "title": "Materials Data on Cu2SnS3 by Materials Project",
+          "says": "\"Cu2SnS3 is Enargite-like structured and crystallizes in the orthorhombic Fdd2 space group.\" (computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1691167",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No Fdd2 sample was found; the forms found are cubic, monoclinic Cc, tetragonal I-42m and orthorhombic Cmc2_1, so the gap belongs to another form. The 3.68 percent device is second-hand and its crystal form is not stated in the passage; it is evidence for the composition, not for this entry."
+    },
+    "mp-556507": {
+      "formula": "Sr2FeBrO3",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sr2FeO3Br Sr2FeO3Cl oxyhalide optical band gap UV-vis diffuse reflectance",
+        "Sr2FeO3Br OR Sr2FeBrO3"
+      ],
+      "sources": [
+        {
+          "url": "https://eprints.soton.ac.uk/19518",
+          "title": "Structural and Mössbauer study of Sr2FeO3X (X = F, Cl, Br) and the magnetic structure of Sr2FeO3F",
+          "says": "\"The structures of Sr2FeO3F, Sr2FeO3Cl and Sr2FeO3Br have been investigated using powder neutron diffraction (PND). All three ferrates crystallise in the primitive tetragonal space group P4/nmm\"",
+          "doi": "10.1039/b008321f",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/7221295.html",
+          "title": "Structural and Mossbauer study of Sr2 Fe O3 X (X = F, Cl, Br) and the magnetic structure of Sr2 Fe O3 F",
+          "says": "Paraphrase of the database record: Sr2FeO3Br, P 4/n m m, 2001 (same paper).",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found for the bromide. A search result gives about 2.1 eV for the related chloride Sr2FeO3Cl; that is another compound and is not used."
+    },
+    "mp-556428": {
+      "formula": "Ba3Fe2Br2O5",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Ba3Fe2O5Br2 OR Ba3Fe2O5Cl2 I213 oxyhalide band gap optical properties",
+        "Ba3Fe2O5Br2 OR Ba3Fe2Br2O5",
+        "Ba3Fe2O5Cl2"
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1002/zaac.19855210207",
+          "title": "Ein neuer Bautyp der Oxohalogenoferrate: Ba3Fe2O5Cl2 und Ba3Fe2O5Br2",
+          "says": "\"Die bisher unbekannten Verbindungen Ba3Fe2O5Cl2 (A) und Ba3Fe2O5Br2 (B) wurden in einkristalliner Form dargestellt\"; \"Beide Verbindungen kristallisieren mit kubischer Symmetrie\"",
+          "doi": "10.1002/zaac.19855210207",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2002343.html",
+          "title": "Ein neuer Bautyp der Oxohalogenferrate: Ba3 Fe2 O5 Cl2 und Ba3 Fe2 O5 Br2",
+          "says": "Paraphrase of the database record: Ba3Fe2O5Br2, I 21 3, 1985 (same paper).",
+          "doi": "10.1002/zaac.19855210207",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found. OSTI also lists a separate Materials Project entry of this formula in space group 199 (mp-565905)."
+    },
+    "mp-3519": {
+      "formula": "ZrSO",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "ZrOS cubic P213 zirconium oxysulfide measured optical band gap",
+        "ZrOS zirconium oxysulfide optical absorption band gap experimental solar cell buffer layer",
+        "\"ZrOS\" AND (solar cell OR photovoltaic)"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2506.16695",
+          "title": "Crystal Growth of Chalcogenides and Oxy-Chalcogenides Using Chloride Exchange Reaction",
+          "says": "\"ZrOS crystallizes in cubic P213 space group\"; \"PL measurements were performed using a 375 nm pulsed laser excitation on ZrOS, and a clean peak was observed around 2.48 eV\"",
+          "opened": true,
+          "read": "full text (relevant passages)"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s10971-014-3331-7",
+          "title": "Sol–gel synthesis, optical and structural characterization of ZrOS nanopowder",
+          "says": "\"The tetragonal t-ZrOS structure with space group P4/nmm\"; \"High indirect and direct optical band gap of ~2.0 and 2.50 eV\"",
+          "doi": "10.1007/s10971-014-3331-7",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9009070.html",
+          "title": "Crystal Structures (Wyckoff, second edition)",
+          "says": "Paraphrase of the database record: ZrOS, P 21 3, 1963.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1206946",
+          "title": "Materials Data on ZrSO by Materials Project",
+          "says": "\"ZrOS crystallizes in the cubic P2_13 space group.\" (computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1206946",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured absorption gap was found for the cubic form. Its 2.48 eV figure is a luminescence peak (also seen under X-ray excitation), which the authors only compare qualitatively with the expected gap. The ~2.0 and 2.50 eV optical gaps belong to the tetragonal P4/nmm form. No device was found."
+    },
+    "mp-30130": {
+      "formula": "Bi4O5I2",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.39,
+      "gap_method": "UV-vis diffuse reflectance, Tauc plot (indirect), powder",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "photoelectrochemical photodetector",
+        "efficiency_percent": null,
+        "responsivity_a_per_w": 0.0194,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1021/acs.cgd.3c00036"
+      },
+      "search_terms": [
+        "TITLE:\"Bi4O5I2\"",
+        "Bi4O5I2 crystal structure P21 optical band gap",
+        "\"Bi4O5I2\" AND \"solar cell\"",
+        "Bi4O5I2 self-powered photodetector",
+        "Bi4O5I2 solar cell photoanode OR absorber"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/8104103.html",
+          "title": "The crystal structure of Bi4 O5 I2 and its relation to the structure of Bi4 O5 Br2",
+          "says": "Paraphrase of the database record: Bi4O5I2, P 1 21 1, a 14.944, b 5.6983, c 11.263, beta 99.81, 2002.",
+          "doi": "10.1524/zkri.217.6.256.22811",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1524/zkri.217.6.256.22811",
+          "title": "The crystal structure of Bi4O5I2 and its relation to the structure of Bi4O5Br2",
+          "says": "\"The crystal structure of Bi4O5I2 has been solved from a 3:1 twinned crystal\"",
+          "doi": "10.1524/zkri.217.6.256.22811",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9060602/fullTextXML",
+          "title": "Multifunctional property exploration: Bi4O5I2 with high visible light photocatalytic performance and a large nonlinear optical effect",
+          "says": "\"noncentrosymmetric monoclinic space group P21\" ... \"the band gap energies for BiOI and Bi4O5I2 samples are found to be 1.83 and 2.39 eV, respectively.\"",
+          "doi": "10.1039/c8ra08984a",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7581276/fullTextXML",
+          "title": "Co3O4/Bi4O5I2/Bi5O7I C-Scheme Heterojunction for Degradation of Organic Pollutants by Light-Emitting Diode Irradiation",
+          "says": "\"the Eg values for Bi4O5I2, Bi5O7I, and Co3O4 were determined to be 2.28, 2.79, and 1.68 eV, respectively.\" ... \"indexed to the orthorhombic phase of Bi5O7I (ICDD PDF no. 40-0548)\"",
+          "doi": "10.1021/acsomega.0c03881",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.cgd.3c00036",
+          "title": "Highly Sensitive and Stable Visible-Light Self-Power Photodetectors Based on Solution-Processed Bi4O5I2",
+          "says": "\"photoelectrochemical (PEC)-type photodetectors were fabricated and exhibited excellent photodetection performance with the highest responsivity of 19.4 mA/W\"",
+          "doi": "10.1021/acs.cgd.3c00036",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The gap paper states P21 for the compound and compares its calculated 2.34 eV with the measured 2.39 eV. A second paper gives 2.28 eV, but its Bi4O5I2 was a minor part of a Bi4O5I2/Bi5O7I mixture. The device is a photodetector in an electrolyte; no solar cell with a stated efficiency was found."
+    },
+    "mp-29447": {
+      "formula": "Bi3O4Br",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.38,
+      "gap_method": "UV-vis diffuse reflectance, Kubelka-Munk (Tauc) plot, nanosheet powder",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "TITLE:\"Bi3O4Br\"",
+        "Bi3O4Br orthorhombic Pnan band gap JCPDS 84-0793",
+        "\"Bi3O4Br\" AND (\"Pnan\" OR \"Pnna\" OR \"84-0793\")",
+        "Bi3O4Cl or Bi3O4Br solar cell OR photovoltaic device"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/1529574.html",
+          "title": "Crystal structure of Nd Bi5 O8 Cl2. Single crystal investigations on Bi3 O4 Br and Bi12 O17 Cl2",
+          "says": "Paraphrase of the database record: Bi3O4Br, P n a n (number 52, another setting of Pnna), 1984.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1203837",
+          "title": "Materials Data on Bi3BrO4 by Materials Project",
+          "says": "\"Bi3O4Br crystallizes in the orthorhombic Pnna space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1203837",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13202528/fullTextXML",
+          "title": "Bi3O4Br nanosheets immobilized in chitosan microspheres as efficient and recyclable hybrid catalysts for water treatment",
+          "says": "\"orthorhombic Bi3O4Br\" ... \"the estimated band gap is approximately 2.38 eV.\"",
+          "doi": "10.1039/d6ra02619b",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11848554/fullTextXML",
+          "title": "Construction of Full-Spectrum-Response Bi3O4Br:Er3+@Bi2O3-x S-Scheme Heterojunction (Advanced Science, title shortened)",
+          "says": "\"can be assigned to the orthorhombic phase of Bi3O4Br (JCPDS No. 84–0793)\" ... \"the bandgap energies (Eg ) of the BOBE and BO samples were calculated to be 2.34 and 1.52 eV, respectively.\" (from Tauc plots; BOBE is Er-doped Bi3O4Br, so this is not the pure compound)",
+          "doi": "10.1002/advs.202412214",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6599015/fullTextXML",
+          "title": "Isolated single atom cobalt in Bi3O4Br atomic layers to trigger efficient CO2 photoreduction",
+          "says": "\"The corresponding bandgap energy of Bi3O4Br and Co–Bi3O4Br-1 are calculated to be 2.29 and 2.21 eV, respectively (Supplementary Fig. 11b).\" ... \"UV–vis diffuse reflection spectra of the Bi3O4Br and Co–Bi3O4Br samples were recorded\"",
+          "doi": "10.1038/s41467-019-10392-w",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Measured gaps 2.29-2.38 eV; the 2.34 eV sample is Er-doped. The 2.29 eV paper says \"calculated\", but it recorded diffuse reflectance of the samples; its supplementary figure was not opened. The samples are orthorhombic, and the only orthorhombic structure found is Pnan (= Pnna), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found."
+    },
+    "mp-29558": {
+      "formula": "Bi3O4Cl",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.67,
+      "gap_method": "UV-vis diffuse reflectance, Tauc plot (indirect), powder",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "TITLE:\"Bi3O4Cl\"",
+        "Bi3O4Cl single crystal structure C2/c band gap UV-vis",
+        "\"Bi3O4Cl\" AND \"C2/c\"",
+        "Bi3O4Cl or Bi3O4Br solar cell OR photovoltaic device"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/8101670.html",
+          "title": "Crystal structure of tribismuth tetraoxide chloride, Bi3O4Cl",
+          "says": "Paraphrase of the database record: Bi3O4Cl, I 1 2/a 1 (number 15, another setting of C2/c), 293 K, 1998.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1204013",
+          "title": "Materials Data on Bi3ClO4 by Materials Project",
+          "says": "\"Bi3O4Cl crystallizes in the monoclinic C2/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1204013",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8911787/fullTextXML",
+          "title": "Z-Scheme Heterojunction of 3-Dimensional Hierarchical Bi3O4Cl/Bi5O7I for a Significant Enhancement in the Photocatalytic Degradation of Organic Pollutants (RhB and BPA)",
+          "says": "\"The XRD pattern of the prepared BOC was well matched with the monoclinic characteristic of BOC (PDF#36-0760)\" ... \"the XRD pattern of the prepared BOI was the same as the orthorhombic phase of BOI (PDF#040-0548)\" ... \"The obtained band gaps were 2.67 eV and 3.07 eV for BOC and BOI, respectively.\" (BOC is Bi3O4Cl, BOI is Bi5O7I)",
+          "doi": "10.3390/nano12050767",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9089448/fullTextXML",
+          "title": "Visible-light-driven Ag/Bi3O4Cl nanocomposite photocatalyst with enhanced photocatalytic activity for degradation of tetracycline",
+          "says": "\"the characteristic peaks could be indexed to the monoclinic phase of Bi3O4Cl (JCPDF No. 36-0760)\" ... \"the band gap energy of the semiconductor (2.78 eV)\"",
+          "doi": "10.1039/c8ra07482h",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11679700/fullTextXML",
+          "title": "Photocatalytic Depolymerization of Lignin: C-O Bond Cleavage in beta-O-4 Models Using S-Doped Ultra-Thin Bi3O4Cl Nanosheets",
+          "says": "\"The band gaps of BOC and BOC-3 were calculated to be 2.86 eV and 2.64 eV, respectively, using a Kubelka–Munk plot\" (BOC is undoped Bi3O4Cl)",
+          "doi": "10.3390/molecules29245979",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10289886/fullTextXML",
+          "title": "Preparation and application of Ag plasmon Bi3O4Cl photocatalyst for removal of emerging contaminants under visible light",
+          "says": "\"the band gap of the Bi3O4Cl photocatalyst was determined to be 2.38 eV\"",
+          "doi": "10.3389/fmicb.2023.1210790",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Measured gaps disagree: 2.38, 2.67, 2.78 and 2.86 eV for undoped samples. 2.67 eV is a middle value from a paper that states both the phase and the method, not a consensus. The samples are monoclinic and the only monoclinic structure found is I2/a (= C2/c), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found."
+    },
+    "mp-540977": {
+      "formula": "Bi5O7I",
+      "phase_synthesised": true,
+      "measured_gap_ev": 3.07,
+      "gap_method": "UV-vis diffuse reflectance, Tauc plot (indirect), powder",
+      "gap_phase_matches_entry": false,
+      "reported_device": {
+        "type": "photoelectrochemical cell with iodide/triiodide electrolyte (film matched to the orthorhombic card, not this entry's form)",
+        "efficiency_percent": 0.0001,
+        "source": "https://link.springer.com/article/10.1007/s42452-021-04153-y"
+      },
+      "search_terms": [
+        "TITLE:\"Bi5O7I\"",
+        "\"Bi5O7I\" AND \"solar cell\"",
+        "beta-Bi5O7I C2/m monoclinic band gap",
+        "\"Bi5O7I\" AND monoclinic AND (\"38-0669\" OR \"C2/m\")"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/8104436.html",
+          "title": "Crystal structure of bismuth oxide iodide, beta-Bi5 O7 I",
+          "says": "Paraphrase of the database record: beta-Bi5O7I, C 1 2/m 1, a 18.387, b 4.2497, c 13.254, beta 108.1, 1985.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/8104133.html",
+          "title": "The crystal structure of alpha-Bi5 O7 I",
+          "says": "Paraphrase of the database record: alpha-Bi5O7I, I b c a, a 16.265, b 5.3439, c 23.02, 2001.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8911787/fullTextXML",
+          "title": "Z-Scheme Heterojunction of 3-Dimensional Hierarchical Bi3O4Cl/Bi5O7I for a Significant Enhancement in the Photocatalytic Degradation of Organic Pollutants (RhB and BPA)",
+          "says": "\"The XRD pattern of the prepared BOC was well matched with the monoclinic characteristic of BOC (PDF#36-0760)\" ... \"the XRD pattern of the prepared BOI was the same as the orthorhombic phase of BOI (PDF#040-0548)\" ... \"The obtained band gaps were 2.67 eV and 3.07 eV for BOC and BOI, respectively.\" (BOC is Bi3O4Cl, BOI is Bi5O7I)",
+          "doi": "10.3390/nano12050767",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7581276/fullTextXML",
+          "title": "Co3O4/Bi4O5I2/Bi5O7I C-Scheme Heterojunction for Degradation of Organic Pollutants by Light-Emitting Diode Irradiation",
+          "says": "\"the Eg values for Bi4O5I2, Bi5O7I, and Co3O4 were determined to be 2.28, 2.79, and 1.68 eV, respectively.\" ... \"indexed to the orthorhombic phase of Bi5O7I (ICDD PDF no. 40-0548)\"",
+          "doi": "10.1021/acsomega.0c03881",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s42452-021-04153-y",
+          "title": "Annealing effects on structural and photovoltaic properties of the dip-SILAR-prepared bismuth oxyhalides (BiOI, Bi7O9I3, Bi5O7I) films",
+          "says": "\"1.95 eV for 300 °C and 2.96 eV for 400 °C, respectively\" ... \"at 400 °C, we observed the minimum Jsc, Voc, and efficiency, which is 0.01 mA/cm2, 0.04 V and 0.0001%, respectively.\"",
+          "doi": "10.1007/s42452-021-04153-y",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.inorgchem.9b00858",
+          "title": "Ultrathin Nanotubes of Bi5O7I with a Reduced Band Gap as a High-Performance Photocatalyst",
+          "says": "\"The resultant band gap of 2.39 eV (as compared to 3.20 eV for the nanobelts)\"",
+          "doi": "10.1021/acs.inorgchem.9b00858",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9590270/fullTextXML",
+          "title": "Dynamic Active Sites in Bi5O7I Promoted by Surface Tensile Strain Enable Selective Visible Light CO2 Photoreduction",
+          "says": "\"The bandgaps of the BOI-T and BOI-P were estimated to be 1.65 and 1.82 eV, respectively\"",
+          "doi": "10.34133/2022/9818792",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.frontiersin.org/articles/10.3389/fchem.2020.00773/full",
+          "title": "Fabrication of Er3+/Yb3+ Co-Doped Bi5O7I Microsphere With Upconversion Luminescence and Enhanced Photocatalytic Activity for Bisphenol A Degradation",
+          "says": "\"the Bi5O7I synthesized without any doping corresponds with orthorhombic phase Bi5O7I (JCPDS 40-0548)\" ... \"monoclinic phase (JCPDS 38-0669) Bi5O7I\"",
+          "doi": "10.3389/fchem.2020.00773",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The entry is the beta form. The 3.07 eV belongs to the orthorhombic (alpha) form; no gap of the monoclinic form was found. Other values: 2.79, 2.96 and 3.20 eV; nanotubes 2.39 eV and strained nanostructures 1.65-1.82 eV are lower. The cell film was matched to cards 40-0548 and 38-0669 together, so its phase is not clean; the first card is the orthorhombic form and its Bi/I ratio was 13.3, not 5. The efficiency is effectively zero."
+    },
+    "mp-2756056": {
+      "formula": "Bi3O4Cl",
+      "phase_synthesised": null,
+      "measured_gap_ev": 2.67,
+      "gap_method": "UV-vis diffuse reflectance, Tauc plot (indirect), powder of the monoclinic form",
+      "gap_phase_matches_entry": false,
+      "reported_device": null,
+      "search_terms": [
+        "TITLE:\"Bi3O4Cl\"",
+        "Bi3O4Cl single crystal structure C2/c band gap UV-vis",
+        "\"Bi3O4Cl\" AND \"C2/c\"",
+        "Bi3O4Cl or Bi3O4Br solar cell OR photovoltaic device",
+        "\"Bi3O4Cl\" AND \"P4/mmm\"",
+        "Bi3O4Br OR Bi3O4Cl tetragonal P4/mmm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/8101670.html",
+          "title": "Crystal structure of tribismuth tetraoxide chloride, Bi3O4Cl",
+          "says": "Paraphrase of the database record: Bi3O4Cl, I 1 2/a 1 (number 15, another setting of C2/c), 293 K, 1998.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8911787/fullTextXML",
+          "title": "Z-Scheme Heterojunction of 3-Dimensional Hierarchical Bi3O4Cl/Bi5O7I for a Significant Enhancement in the Photocatalytic Degradation of Organic Pollutants (RhB and BPA)",
+          "says": "\"The XRD pattern of the prepared BOC was well matched with the monoclinic characteristic of BOC (PDF#36-0760)\" ... \"the XRD pattern of the prepared BOI was the same as the orthorhombic phase of BOI (PDF#040-0548)\" ... \"The obtained band gaps were 2.67 eV and 3.07 eV for BOC and BOI, respectively.\" (BOC is Bi3O4Cl, BOI is Bi5O7I)",
+          "doi": "10.3390/nano12050767",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9089448/fullTextXML",
+          "title": "Visible-light-driven Ag/Bi3O4Cl nanocomposite photocatalyst with enhanced photocatalytic activity for degradation of tetracycline",
+          "says": "\"the characteristic peaks could be indexed to the monoclinic phase of Bi3O4Cl (JCPDF No. 36-0760)\" ... \"the band gap energy of the semiconductor (2.78 eV)\"",
+          "doi": "10.1039/c8ra07482h",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11679700/fullTextXML",
+          "title": "Photocatalytic Depolymerization of Lignin: C-O Bond Cleavage in beta-O-4 Models Using S-Doped Ultra-Thin Bi3O4Cl Nanosheets",
+          "says": "\"The band gaps of BOC and BOC-3 were calculated to be 2.86 eV and 2.64 eV, respectively, using a Kubelka–Munk plot\" (BOC is undoped Bi3O4Cl)",
+          "doi": "10.3390/molecules29245979",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10289886/fullTextXML",
+          "title": "Preparation and application of Ag plasmon Bi3O4Cl photocatalyst for removal of emerging contaminants under visible light",
+          "says": "\"the band gap of the Bi3O4Cl photocatalyst was determined to be 2.38 eV\"",
+          "doi": "10.3389/fmicb.2023.1210790",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No synthesis of a tetragonal P4/mmm Bi3O4Cl was found; the known compound is monoclinic (mp-29558) and the gap belongs to that form (range 2.38-2.86 eV). No separate database record of this entry was opened."
+    },
+    "mp-866311": {
+      "formula": "Bi3O4Br",
+      "phase_synthesised": null,
+      "measured_gap_ev": 2.38,
+      "gap_method": "UV-vis diffuse reflectance, Kubelka-Munk (Tauc) plot, powder of the orthorhombic form",
+      "gap_phase_matches_entry": false,
+      "reported_device": null,
+      "search_terms": [
+        "TITLE:\"Bi3O4Br\"",
+        "Bi3O4Br orthorhombic Pnan band gap JCPDS 84-0793",
+        "\"Bi3O4Br\" AND (\"Pnan\" OR \"Pnna\" OR \"84-0793\")",
+        "Bi3O4Cl or Bi3O4Br solar cell OR photovoltaic device",
+        "Bi3O4Br OR Bi3O4Cl tetragonal P4/mmm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1311552",
+          "title": "Materials Data on Bi3BrO4 by Materials Project",
+          "says": "\"Bi3O4Br is alpha bismuth trifluoride-derived structured and crystallizes in the monoclinic Cm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1311552",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1529574.html",
+          "title": "Crystal structure of Nd Bi5 O8 Cl2. Single crystal investigations on Bi3 O4 Br and Bi12 O17 Cl2",
+          "says": "Paraphrase of the database record: Bi3O4Br, P n a n (number 52, another setting of Pnna), 1984.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13202528/fullTextXML",
+          "title": "Bi3O4Br nanosheets immobilized in chitosan microspheres as efficient and recyclable hybrid catalysts for water treatment",
+          "says": "\"orthorhombic Bi3O4Br\" ... \"the estimated band gap is approximately 2.38 eV.\"",
+          "doi": "10.1039/d6ra02619b",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11848554/fullTextXML",
+          "title": "Construction of Full-Spectrum-Response Bi3O4Br:Er3+@Bi2O3-x S-Scheme Heterojunction (Advanced Science, title shortened)",
+          "says": "\"can be assigned to the orthorhombic phase of Bi3O4Br (JCPDS No. 84–0793)\" ... \"the bandgap energies (Eg ) of the BOBE and BO samples were calculated to be 2.34 and 1.52 eV, respectively.\" (from Tauc plots; BOBE is Er-doped Bi3O4Br, so this is not the pure compound)",
+          "doi": "10.1002/advs.202412214",
+          "opened": true,
+          "read": "full text"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6599015/fullTextXML",
+          "title": "Isolated single atom cobalt in Bi3O4Br atomic layers to trigger efficient CO2 photoreduction",
+          "says": "\"The corresponding bandgap energy of Bi3O4Br and Co–Bi3O4Br-1 are calculated to be 2.29 and 2.21 eV, respectively (Supplementary Fig. 11b).\" ... \"UV–vis diffuse reflection spectra of the Bi3O4Br and Co–Bi3O4Br samples were recorded\"",
+          "doi": "10.1038/s41467-019-10392-w",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No synthesis of a tetragonal P4/mmm Bi3O4Br was found; the known compound is orthorhombic (mp-29447) and the gap belongs to that form (range 2.29-2.38 eV). The 2020 OSTI record for this same id calls the structure monoclinic Cm, not P4/mmm."
+    },
+    "mp-1227238": {
+      "formula": "CaBiO2I",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "\"CaBiO2I\" (Europe PMC, 0 hits)",
+        "CaBiO2I Sillen layered oxyiodide band gap",
+        "Ba2CuO2I OR CaBiO2I band gap measured"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/1533331.html",
+          "title": "A reinvestigation of quaternary layered bismuth oxyhalides of the Sillen X1 type",
+          "says": "Paraphrase of the database record: CaBiO2I, I 4/m m m, a 4.01943, c 13.2144, 2003, Ca and Bi on one shared site.",
+          "doi": "10.1016/s0022-4596(03)00297-4",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1651642",
+          "title": "Materials Data on CaBiIO2 by Materials Project",
+          "says": "\"CaBiO2I crystallizes in the tetragonal I4mm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1651642",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The compound has been made, but as I4/mmm with Ca and Bi mixed on one site; the entry is an ordered I4mm model cell, for which no synthesis was found. No measured gap or device was found."
+    },
+    "mp-561179": {
+      "formula": "Ba2CuO2I",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "\"Ba2CuO2I\" (Europe PMC, 0 hits)",
+        "Ba2CuO2I oxocuprate(I) iodide synthesis crystal structure band gap",
+        "Ba2CuO2I OR CaBiO2I solar cell OR photocatalyst band gap measured"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/2002477.html",
+          "title": "Ba2 Cu O2 I: Eine Verbindung mit neuem Strukturtyp und ein Beitrag ueber Ba2 Cu O2 Br mit Ba2 Cu O2 Cl-Struktur",
+          "says": "Paraphrase of the database record: Ba2CuO2I, P 1 21/m 1, a 11.04, b 4.37, c 13.98, beta 91.29, 1990, residual factor 0.055.",
+          "doi": "10.1016/0022-5088(90)90066-S",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1271897",
+          "title": "Materials Data on Ba2CuIO2 by Materials Project",
+          "says": "\"Ba2CuO2I crystallizes in the monoclinic P2_1/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1271897",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Made in 1990 in the same space group as the entry. No measured gap or device was found. The original paper was not opened."
+    },
+    "mp-1228061": {
+      "formula": "Ba4Cu2O4IBr",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Ba4Cu2O4IBr (Crossref, 0 hits)",
+        "Ba4Cu2O4IBr OR Ba2CuO2(Br,I) oxocuprate(I) mixed halide",
+        "crystallography.net element search Ba Cu Br I O"
+      ],
+      "sources": [
+        {
+          "url": "https://www.crystallography.net/cod/2002481.html",
+          "title": "Zur Kenntnis von Ba2 Cu O2 Br0.5 I0.5",
+          "says": "Paraphrase of the database record: Ba2CuO2Br0.5I0.5, R -3 m, a 4.294, c 29.973, 1990, Journal of the Less-Common Metals 158, L33-L35.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1744908",
+          "title": "Materials Data on Ba4Cu2IBrO4 by Materials Project",
+          "says": "\"Ba4Cu2O4IBr crystallizes in the monoclinic P2/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1744908",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The composition was made in 1990 (Ba2CuO2Br0.5I0.5), but in R-3m, with Br and I mixed; the entry is an ordered P2/m model cell, for which no synthesis was found. No measured gap or device was found."
+    },
+    "mp-556291": {
+      "formula": "Ba3Sn2S7",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.3,
+      "gap_method": "Optical absorption of a polycrystalline sample, direct gap, 2.3(1) eV; the abstract does not name the exact technique",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "photovoltaic characterisation of a polycrystalline Ba3Sn2S7 sample; cell type and the role of Ba3Sn2S7 in it are not stated in the abstract",
+        "efficiency_percent": null,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1039/d5dt01399b"
+      },
+      "search_terms": [
+        "\"Ba3Sn2S7\" (Europe PMC)",
+        "Ba3Sn2S7 band gap eV diffuse reflectance",
+        "Swati Ba3Sn2S7 Ba3Sn2Se7 polycrystalline optical bandgap",
+        "\"Ba3Sn2S7\" photovoltaic power conversion efficiency"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1269275",
+          "title": "Materials Data on Ba3Sn2S7 by Materials Project",
+          "says": "\"Ba3Sn2S7 crystallizes in the monoclinic P2_1/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1269275",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1039/d5dt01399b",
+          "title": "Two ternary chalcostannates Ba3Sn2Q7 (Q = S and Se): syntheses, crystal structures, and photovoltaic studies",
+          "says": "\"Optical bandgap studies of polycrystalline Ba3Sn2Q7 samples confirm their semiconducting nature with the direct bandgap values of 2.3(1) eV (Q = S) and 1.9(1) eV (Q = Se).\" \"Photovoltaic characterization of the polycrystalline Ba3Sn2S7 sample reveals a 23.7% increase in power conversion efficiency, attributed to a reduced electron-hole recombination rate.\"",
+          "doi": "10.1039/d5dt01399b",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1537473.html",
+          "title": "Etude structurale de thiocomposes a groupements anioniques de type -pyro-, Na6 X2 S7 (X= Ge, Sn) et Ba3 Sn2 S7",
+          "says": "Paraphrase of the database record: Ba3Sn2S7, P 1 21/c 1, 1974.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The 23.7% is an INCREASE in efficiency, not an efficiency. No absolute efficiency or baseline is in the abstract, and Ba3Sn2S7 may not be the main absorber. Form match is inferred: the abstract states P21/c for the selenide and calls it similar to the sulfide structure; the sulfide space group comes from the 1974 deposited structure. The publisher page refused automated access (HTTP 403). Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-866503": {
+      "formula": "Ca2SnS4",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.32,
+      "gap_method": "UV-vis-NIR diffuse reflectance on single-crystal material, as listed by a band-gap database; the primary paper was not opened",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "\"Ca2SnS4\" (Europe PMC)",
+        "Ca2SnS4 synthesis phosphor band gap Pnma olivine",
+        "Ca2SnS4 CaS-SnS2 system",
+        "Ca2SnS4: Crystal structure, optical property, and electronic structure"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1311583",
+          "title": "Materials Data on Ca2SnS4 by Materials Project",
+          "says": "\"Ca2SnS4 is Spinel-like structured and crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1311583",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ca2sns4-3712",
+          "title": "Bandgap database entry Ca2SnS4",
+          "says": "\"Orthorhombic olivine Pnma 2.32 0 616 UV-vis-NIR diffuse reflectance spectroscopy. Single crystal\" (the 0 marks a value that is not calculated; the calculated value is listed separately as 2.72)",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.jcrysgro.2015.10.032",
+          "title": "Ca2SnS4: Crystal structure, optical property, and electronic structure",
+          "says": "Paraphrase: record confirms the paper cited by the band-gap database; it carries no abstract.",
+          "doi": "10.1016/j.jcrysgro.2015.10.032",
+          "opened": true,
+          "read": "title record only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Synthesis and gap rest on the database entry citing Zhou et al.; no abstract or full text could be opened (publisher HTTP 403). Several computed Pnma entries of Ca2SnS4 exist (also mp-866474, mp-866496, mp-866539). The match to mp-866503 is inferred from its description (CaS6 octahedra and SnS4 tetrahedra), which fits the olivine type; lattice constants were not compared. No device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-30294": {
+      "formula": "Sr2SnS4",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "\"Sr2SnS4\" (Europe PMC)",
+        "Sr2SnS4 Ama2 optical band gap measured diffuse reflectance",
+        "\"Sr2SnS4\" band gap eV experimental strontium tin sulfide",
+        "Crossref: thiostannates Eu2SnS4 and Sr2SnS4"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1204718",
+          "title": "Materials Data on Sr2SnS4 by Materials Project",
+          "says": "\"Sr2SnS4 crystallizes in the orthorhombic Ama2 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1204718",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/zaac.200300091",
+          "title": "Crystal Structures and Properties of the Thiostannates Eu2SnS4 and Sr2SnS4 and the Selenogermanate γ-Sr2GeSe4",
+          "says": "\"Eu2SnS4, Sr2SnS4, and Sr2GeSe4 have been synthesized by heating the elements or binary precursors at 1073 K and their crystal structures were determined by single crystal methods.\"",
+          "doi": "10.1002/zaac.200300091",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1536641.html",
+          "title": "Crystal structures and properties of the thiostannates Eu2 Sn S4 and Sr2 Sn S4 and the selenogermanate gamma-(Sr2 Ge Se4)",
+          "says": "Paraphrase of the database record: Sr2SnS4, A m a 2, 2003.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap and no device found. The compound is not listed in the Ruhr band-gap database ternary list. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-552934": {
+      "formula": "Ba2CuO2Br",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "\"Ba2CuO2Br\" OR \"Ba2CuO2Cl\" (Europe PMC)",
+        "Ba2CuO2Cl Ba2CuO2Br Cu(I) oxyhalide R-3m optical band gap measured",
+        "\"Ba2CuO2Cl\" OR \"Ba2CuO2Br\" synthesis color optical properties",
+        "Crossref: Ba2CuO2Cl Ba2CuO2Br band gap optical oxyhalide"
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1002/chin.199023035",
+          "title": "ChemInform Abstract: Ba2CuO2I: A Compound with a New Structure Type and a Communication on Ba2CuO2Br with Ba2CuO2Cl-Structure.",
+          "says": "\"Ba2CuO2I (I) and Ba2CuO2Br (II) are prepared by heating mixtures of BaO and CuI (CuBr) at 700 °C (750 °C) for 36 h\"",
+          "doi": "10.1002/chin.199023035",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2002478.html",
+          "title": "Ba2 Cu O2 I: Eine Verbindung mit neuem Strukturtyp und ein Beitrag ueber Ba2 Cu O2 Br mit Ba2 Cu O2 Cl-Struktur",
+          "says": "Paraphrase of the database record: Ba2CuO2Br, R -3 m :H, 1990 (10.1016/0022-5088(90)90066-S).",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1267588",
+          "title": "Materials Data on Ba2CuBrO2 by Materials Project",
+          "says": "\"Ba2CuO2Br crystallizes in the trigonal R3m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1267588",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap and no device found. The OSTI text for mp-552934 says R3m, not the R-3m given for the entry; the experimental structure is R-3m. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-551456": {
+      "formula": "Ba2CuO2Cl",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "\"Ba2CuO2Br\" OR \"Ba2CuO2Cl\" (Europe PMC)",
+        "Ba2CuO2Cl Ba2CuO2Br Cu(I) oxyhalide R-3m optical band gap measured",
+        "\"Ba2CuO2Cl\" OR \"Ba2CuO2Br\" synthesis color optical properties",
+        "Crossref: Ba2CuO2Cl Ba2CuO2Br band gap optical oxyhalide"
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.1002/zaac.19774300124",
+          "title": "Über Oxocuprate. XIX. Ein Oxohalogenocuprat(I): Ba2CuO2Cl",
+          "says": "\"Ba2CuO2Cl wurde neu dargestellt und an Einkristallen röntgenographisch untersucht\" (German: newly prepared and examined on single crystals by X-ray)",
+          "doi": "10.1002/zaac.19774300124",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2002176.html",
+          "title": "Ein Oxohalogenocuprat(I): Ba2 Cu O2 Cl",
+          "says": "Paraphrase of the database record: Ba2CuO2Cl, R -3 m :H, 1977.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/1267495",
+          "title": "Materials Data on Ba2CuClO2 by Materials Project",
+          "says": "\"Ba2CuO2Cl crystallizes in the trigonal R-3m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1267495",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap and no device found. A web search summary mentioned a computed gap of about 2.37 eV on Materials Cloud; that page was not opened successfully and a computed gap is not a measurement. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-548469": {
+      "formula": "BaZnSO",
+      "phase_synthesised": true,
+      "measured_gap_ev": 3.9,
+      "gap_method": "Diffuse reflectance, direct gap, 3.9(3) eV",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "\"BaZnSO\" OR \"BaZnOS\" (Europe PMC)",
+        "BaZnOS oxysulfide Cmcm optical band gap diffuse reflectance",
+        "Crossref: BaZnOS BaZnSO oxysulfide band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1267327",
+          "title": "Materials Data on BaZnSO by Materials Project",
+          "says": "\"BaZnOS crystallizes in the orthorhombic Cmcm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1267327",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/ic051240o",
+          "title": "Vertex-Linked ZnO2S2 Tetrahedra in the Oxysulfide BaZnOS: a New Coordination Environment for Zinc in a Condensed Solid",
+          "says": "\"Diffuse-reflectance spectroscopy measurements reveal a direct band gap of 3.9(3) eV, consistent with the white color and the results of band structure calculations.\" \"Attempts to dope this compound electronically have so far not proved possible.\"",
+          "doi": "10.1021/ic051240o",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13857968/fullTextXML",
+          "title": "Experimental and Computational Identification of Wide-Gap Quaternary Oxychalcogenides BaZn2OS2 and SrZn2OSe2",
+          "says": "\"When we synthesized BaZnOS as the main target, a single-phase sample was obtained at a lower temperature (800 °C).\" It also quotes BaZnOS as 3.9(3) eV.",
+          "doi": "10.1021/jacs.6c17075",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://demo.mdi.ruhr-uni-bochum.de/object/baznos-2932",
+          "title": "Bandgap database entry BaZnOS",
+          "says": "\"Orthorhombic Cmcm 298 3.9 0 183 Direct\" (the 0 marks a value that is not calculated)",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/4310117.html",
+          "title": "Vertex-Linked ZnO2S2 Tetrahedra in the Oxysulfide BaZnOS: a New Coordination Environment for Zinc in a Condensed Solid",
+          "says": "Paraphrase of the database record: BaZnOS, C m c m, 2005, 240 K.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "White, wide-gap compound: far too wide for a sunlight absorber. The stated uncertainty is large (0.3 eV). Known otherwise as a phosphor and mechanoluminescence host. No photovoltaic device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
     }
   }
 }

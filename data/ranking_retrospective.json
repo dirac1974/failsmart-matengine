@@ -1,37 +1,37 @@
 {
   "method": "Each benchmark compound has a measured gap. Its gap is predicted with that compound (or its whole chemical family) left out of the fit, compounds are ranked by the predicted chance of lying in a window, and the ranking is scored on the measured gaps. Compared with: random order, ranking on the raw PBE gap, and PBE plus one constant shift fitted the same way.",
-  "n_compounds": 49,
+  "n_compounds": 54,
   "top_n": 10,
   "resamples": 1000,
   "enrichment": {
     "window 0.20 eV wide": {
       "calibrated, compound left out": {
-        "value": 1.86,
+        "value": 1.98,
         "interval_95": [
-          1.04,
-          2.75
+          1.08,
+          2.86
         ],
         "minus_constant_shift_95": [
-          -0.33,
-          1.44
+          -0.43,
+          1.48
         ]
       },
       "calibrated, family left out": {
-        "value": 1.62,
+        "value": 1.88,
         "interval_95": [
-          0.85,
-          2.31
+          1.0,
+          2.53
         ],
         "minus_constant_shift_95": [
           -0.47,
-          1.03
+          1.25
         ]
       },
       "PBE plus constant shift": {
-        "value": 1.41,
+        "value": 1.55,
         "interval_95": [
-          0.71,
-          2.03
+          0.75,
+          2.31
         ],
         "minus_constant_shift_95": [
           0.0,
@@ -39,48 +39,48 @@
         ]
       },
       "raw PBE": {
-        "value": 1.34,
+        "value": 1.1,
         "interval_95": [
-          0.6,
-          2.0
+          0.58,
+          1.97
         ],
         "minus_constant_shift_95": [
-          -1.07,
+          -1.35,
           0.91
         ]
       },
       "perfect knowledge": {
-        "value": 4.9
+        "value": 5.4
       }
     },
     "window 0.45 eV wide": {
       "calibrated, compound left out": {
-        "value": 1.7,
+        "value": 1.82,
         "interval_95": [
-          1.09,
-          2.52
+          1.13,
+          2.64
         ],
         "minus_constant_shift_95": [
           -0.46,
-          1.06
+          1.09
         ]
       },
       "calibrated, family left out": {
-        "value": 1.55,
+        "value": 1.75,
         "interval_95": [
-          0.97,
-          2.29
+          1.05,
+          2.47
         ],
         "minus_constant_shift_95": [
-          -0.58,
-          0.78
+          -0.52,
+          0.91
         ]
       },
       "PBE plus constant shift": {
-        "value": 1.49,
+        "value": 1.54,
         "interval_95": [
-          0.94,
-          2.09
+          1.02,
+          2.2
         ],
         "minus_constant_shift_95": [
           0.0,
@@ -88,25 +88,25 @@
         ]
       },
       "raw PBE": {
-        "value": 1.23,
+        "value": 1.19,
         "interval_95": [
-          0.7,
-          1.8
+          0.74,
+          1.75
         ],
         "minus_constant_shift_95": [
-          -1.11,
-          0.57
+          -1.2,
+          0.48
         ]
       },
       "perfect knowledge": {
-        "value": 4.24
+        "value": 4.48
       }
     }
   },
   "rmse_ev": {
-    "calibrated, compound left out": 0.43,
-    "calibrated, family left out": 0.485,
-    "PBE plus constant shift": 0.631,
-    "raw PBE": 0.882
+    "calibrated, compound left out": 0.436,
+    "calibrated, family left out": 0.482,
+    "PBE plus constant shift": 0.63,
+    "raw PBE": 0.89
   }
 }

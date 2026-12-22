@@ -152,6 +152,10 @@ LIVE_MP_SEARCH_PAIRS: List[List[str]] = [
     ["Sn", "Se"],
     ["Cu", "S"],
     ["Cu", "Se"],
+    # Oxyhalides (BiOI). Without these three pairs no query could return one.
+    ["O", "Cl"],
+    ["O", "Br"],
+    ["O", "I"],
 ]
 
 # Standard preferred formal oxidation states for inorganic chalcohalides/oxychalcogenides

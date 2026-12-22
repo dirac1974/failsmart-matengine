@@ -20,7 +20,7 @@ All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 
 | Sb2S3 | 1.23 | not run | not run | none | 1.70 |  |
 | SnS | 0.97 | 0.77 | 1.39 | 1.19 | 1.28 | -0.09 |
 
-- The error bar from the 5 benchmark controls is **0.17 eV** (the screen uses 0.36 eV until there are ten controls, decision D29), against 0.43 eV for the calibrated estimate and 0.25 eV assumed before.
+- The error bar from the 5 benchmark controls is **0.17 eV** (the screen uses 0.36 eV until there are ten controls, decision D29), against 0.44 eV for the calibrated estimate and 0.25 eV assumed before.
 - All 5 benchmark gaps come out too low; the mean error is -0.16 eV. The kit does not correct for this.
 - 5 controls is a small set, and none contains copper or antimony. The error bar may be too small for such candidates.
 - The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.

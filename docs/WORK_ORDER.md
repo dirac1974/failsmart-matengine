@@ -25,7 +25,7 @@ What the pipeline can and cannot say today: it produces a queue of candidates fo
 ### Next steps, in order
 
 1. Owner: merge, and answer the window brief.
-2. Refresh the Materials Project cache with an API key. The current cache was fetched with a PBE gap between 0.12 and 2.05 eV and with a formula filter that dropped iron compounds and bismuth oxyhalides, so it misses known absorbers.
+2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33).
 3. More controls for the run kit, first copper and antimony compounds, until there are ten.
 4. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
 

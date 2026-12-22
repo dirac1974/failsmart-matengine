@@ -1823,7 +1823,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertIn(el["gap_basis"], ("HEURISTIC", "LITERATURE", "COMPUTED_HERE"))
             if el["gap_basis"] == "HEURISTIC":
                 # sigma is the leave-one-out RMSE in data/gap_model.json
-                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.43, places=2)  # 0.44 before the audit of 2026-12-22
+                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.44, places=2)  # leave-one-out RMSE of 54 rows; 0.43 with the 49 rows before the data refresh
                 self.assertLessEqual(el["window_probability"], 0.185)  # ceiling: 0.180 at 0.44 eV, 0.184 at 0.43 eV
             self.assertGreater(el["window_probability"], 0.0)
 
