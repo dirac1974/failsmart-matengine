@@ -1,0 +1,130 @@
+{
+  "status": "selected before any phonon calculation on these compounds",
+  "selection_rule": [
+    "in data/gap_benchmark.csv with a matched Materials Project id",
+    "not one of the 13 compounds of the first set",
+    "the Materials Project entry is tagged experimental, ordered, and at most 50 meV/atom above the hull (the pipeline's own stability limit)",
+    "all elements in the pipeline's allowed list (ALLOWED_ROHS_CLEAN_ELEMENTS)",
+    "not in the exclusion list below",
+    "every compound that meets these conditions is used; ordered by cell size, then id"
+  ],
+  "excluded": {
+    "mp-23041": {
+      "formula": "SbSI",
+      "reason": "excluded by task V10: structural transition near room temperature"
+    },
+    "mp-23514": {
+      "formula": "BiSI",
+      "reason": "excluded by task V10: structural transition near room temperature"
+    },
+    "mp-7073": {
+      "formula": "BaTiS3",
+      "reason": "the entry's space group P6_3/mmc is not the room-temperature structure",
+      "source_url": "https://arxiv.org/pdf/2207.11622",
+      "quote": "A hexagonal array of reflection spots is observed at room temperature consistent with P63cm space group (a = b = 11.7 Å, c = 5.83 Å).",
+      "opened_on": "2026-12-22"
+    }
+  },
+  "decision_rule": "15 angstrom supercells, all other settings as in the first set. Fraction unstable, lowest frequency at or below the threshold, must be at most 0.125. A control without a result (relaxation not converged, calculation failed) counts as unstable, is reported as such, and is not replaced.",
+  "imaginary_threshold_thz": -0.5,
+  "phonon_min_supercell_angstrom": 15.0,
+  "model": "MACE-MP-0b3 (medium)",
+  "controls": [
+    {
+      "mp_id": "mp-1190",
+      "formula": "ZnSe",
+      "space_group": "F-43m",
+      "nsites": 2
+    },
+    {
+      "mp_id": "mp-10695",
+      "formula": "ZnS",
+      "space_group": "F-43m",
+      "nsites": 2
+    },
+    {
+      "mp_id": "mp-541837",
+      "formula": "Bi2Se3",
+      "space_group": "R-3m",
+      "nsites": 5
+    },
+    {
+      "mp_id": "mp-22939",
+      "formula": "BiClO",
+      "space_group": "P4/nmm",
+      "nsites": 6
+    },
+    {
+      "mp_id": "mp-2242",
+      "formula": "GeS",
+      "space_group": "Pnma",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-5342",
+      "formula": "GaAgS2",
+      "space_group": "I-42d",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-5518",
+      "formula": "GaAgSe2",
+      "space_group": "I-42d",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-19833",
+      "formula": "InAgS2",
+      "space_group": "I-42d",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-20554",
+      "formula": "InAgSe2",
+      "space_group": "I-42d",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-22736",
+      "formula": "InCuS2",
+      "space_group": "I-42d",
+      "nsites": 8
+    },
+    {
+      "mp_id": "mp-554238",
+      "formula": "CuBiSCl2",
+      "space_group": "Cmcm",
+      "nsites": 10
+    },
+    {
+      "mp_id": "mp-556094",
+      "formula": "AgBiSCl2",
+      "space_group": "Cmcm",
+      "nsites": 10
+    },
+    {
+      "mp_id": "mp-23324",
+      "formula": "BiSBr",
+      "space_group": "Pnma",
+      "nsites": 12
+    },
+    {
+      "mp_id": "mp-22982",
+      "formula": "CuBiS2",
+      "space_group": "Pnma",
+      "nsites": 16
+    },
+    {
+      "mp_id": "mp-28711",
+      "formula": "Sb2S2O",
+      "space_group": "P-1",
+      "nsites": 20
+    },
+    {
+      "mp_id": "mp-540771",
+      "formula": "BaZrS3",
+      "space_group": "Pnma",
+      "nsites": 20
+    }
+  ]
+}

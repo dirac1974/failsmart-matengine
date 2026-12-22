@@ -1,12 +1,18 @@
 """Phonon checks with the machine-learned potential (task V10). Run in this order:
 
     python scripts/run_phonon_checks.py silicon        # machinery and model against a measurement
-    python scripts/run_phonon_checks.py controls       # known phases; applies the decision rule
+    python scripts/run_phonon_checks.py controls       # first control set, 10 angstrom supercells
     python scripts/run_phonon_checks.py convergence    # numerical settings on one control
-    python scripts/run_phonon_checks.py candidates     # refused unless the controls passed
+    python scripts/run_phonon_checks.py sensitivity    # first set again, 15 angstrom (exploratory)
+    python scripts/run_phonon_checks.py select-second  # second control set by a fixed rule
+    python scripts/run_phonon_checks.py controls-second  # second set, 15 angstrom; decides
+    python scripts/run_phonon_checks.py candidates     # refused unless the second set passed
 
-The control list is fixed below, before any of them was run: every entry named in task V3 (13 ids).
-None may be removed after seeing a result.
+History. The first set (every entry named in task V3, 13 ids) FAILED the decision rule with the
+task's 10 angstrom supercells: 2 of 13 known phases came out unstable. The convergence check then
+showed that 10 angstrom is not converged. Those 13 had been seen, so they could not also approve a
+larger supercell; the project lead asked for a second, fresh set, selected and committed before it
+was run. No compound may be removed or replaced after a result is known.
 """
 
 from __future__ import annotations
@@ -21,6 +27,7 @@ from typing import Any, Dict
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import numpy as np  # noqa: E402
 from pymatgen.core import Lattice, Structure  # noqa: E402
@@ -33,6 +40,7 @@ CONTROL_IDS = [
     "mp-2809", "mp-2160", "mp-406", "mp-22811", "mp-4840", "mp-1079541", "mp-1078918",
     "mp-2231", "mp-22856", "mp-4468", "mp-20331", "mp-29678", "mp-22987",
 ]
+FIRST_SET_SUPERCELL = 10.0
 CONVERGENCE_ID = "mp-2231"  # SnS: layered, low symmetry, small enough for a large supercell
 
 # Crystalline silicon, first-order Raman line at room temperature (zone-centre optical phonon)
@@ -51,7 +59,7 @@ def header() -> Dict[str, Any]:
             "device": ml_screen.select_device(), "provenance": "MLIP"}
 
 
-def write(name: str, content: Dict[str, Any]) -> None:
+def write(name: str, content: Any) -> None:
     (DATA / name).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -115,16 +123,119 @@ def silicon() -> None:
 
 
 def controls() -> None:
+    # The first run of this used RULES_V's value at the time, 10 angstrom.
     records = structures("positive_controls_cache.json")
     results: Dict[str, Any] = {}
     for mid in CONTROL_IDS:
-        results[mid] = timed(records[mid])
+        results[mid] = timed(records[mid], min_supercell_angstrom=FIRST_SET_SUPERCELL)
         r = results[mid]
         print(mid, r["formula"], r["lowest_frequency_thz"], r["stable"], r["relaxation"]["volume_change_percent"],
               (r["phonons"] or {}).get("supercell_atoms"), r["wall_seconds"], flush=True)
     summary = phonon_check.summarise_controls(results)
     write("phonon_controls.json", {
-        **header(), "supercell_rule": phonon_check.SUPERCELL_RULE,
+        **header(), "supercell_rule": phonon_check.supercell_rule(FIRST_SET_SUPERCELL),
+        "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"], **summary, "results": results})
+    print(json.dumps(summary, indent=2))
+
+
+def sensitivity(min_length: float = 15.0) -> None:
+    """All controls again (not only the failures) with supercell vectors of at least 15 angstrom.
+
+    Added AFTER the control result was known, to learn whether the failures are numerical. It does
+    not replace data/phonon_controls.json and does not unlock the candidates.
+    """
+    records = structures("positive_controls_cache.json")
+    results: Dict[str, Any] = {}
+    for mid in CONTROL_IDS:
+        relaxed_cell = Structure.from_dict(records[mid]["structure_dict"])
+        results[mid] = timed(records[mid], supercell=ml_screen.supercell_for(relaxed_cell, min_length))
+        r = results[mid]
+        print(mid, r["formula"], r["lowest_frequency_thz"], r["stable"],
+              (r["phonons"] or {}).get("supercell"), r["wall_seconds"], flush=True)
+        done = phonon_check.summarise_controls(results)
+        done.pop("candidates_allowed")
+        write("phonon_controls_sensitivity.json", {
+            **header(), "min_supercell_angstrom": min_length, "status": "EXPLORATORY: run after the result of the first set was known; decides nothing",
+            "supercell_note": "repeats are taken from the unrelaxed cell",
+            "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"], **done, "results": results})
+
+
+SECOND_LIST = "phonon_controls_second_list.json"
+SECOND_CACHE = "phonon_controls_second_cache.json"
+# Excluded before any calculation, each for a documented reason
+SECOND_EXCLUDED = {
+    "mp-23041": {"formula": "SbSI", "reason": "excluded by task V10: structural transition near room temperature"},
+    "mp-23514": {"formula": "BiSI", "reason": "excluded by task V10: structural transition near room temperature"},
+    "mp-7073": {
+        "formula": "BaTiS3",
+        "reason": "the entry's space group P6_3/mmc is not the room-temperature structure",
+        "source_url": "https://arxiv.org/pdf/2207.11622",
+        "quote": "A hexagonal array of reflection spots is observed at room temperature consistent with P63cm "
+                 "space group (a = b = 11.7 \u00c5, c = 5.83 \u00c5).",
+        "opened_on": "2026-12-22",
+    },
+}
+
+
+def select_second(download_dir: Path) -> None:
+    """Every compound in data/gap_benchmark.csv that meets the rule below. No cut-off, no choice."""
+    import csv
+
+    import build_positive_controls_cache as public
+
+    from failsmart_matengine.mp_live_discovery import ALLOWED_ROHS_CLEAN_ELEMENTS
+
+    with (DATA / "gap_benchmark.csv").open(encoding="utf-8", newline="") as f:
+        ids = [r["mp_id"] for r in csv.DictReader(f) if r["mp_id"].startswith("mp-")]
+    ids = [i for i in dict.fromkeys(ids) if i not in CONTROL_IDS]
+    records = [r for r in public.fetch_public_records(ids, download_dir)
+               if r["is_experimentally_known"] and r["energy_above_hull_mev"] <= 50.0
+               and set(r["stoichiometry"]) <= ALLOWED_ROHS_CLEAN_ELEMENTS
+               and Structure.from_dict(r["structure_dict"]).is_ordered
+               and r["mp_id"] not in SECOND_EXCLUDED]
+    records.sort(key=lambda r: (r["nsites"], int(r["mp_id"][3:])))
+    write(SECOND_CACHE, records)
+    write(SECOND_LIST, {
+        "status": "selected before any phonon calculation on these compounds",
+        "selection_rule": [
+            "in data/gap_benchmark.csv with a matched Materials Project id",
+            "not one of the 13 compounds of the first set",
+            "the Materials Project entry is tagged experimental, ordered, and at most 50 meV/atom above the hull "
+            "(the pipeline's own stability limit)",
+            "all elements in the pipeline's allowed list (ALLOWED_ROHS_CLEAN_ELEMENTS)",
+            "not in the exclusion list below",
+            "every compound that meets these conditions is used; ordered by cell size, then id",
+        ],
+        "excluded": SECOND_EXCLUDED,
+        "decision_rule": "15 angstrom supercells, all other settings as in the first set. Fraction unstable, lowest "
+                         "frequency at or below the threshold, must be at most 0.125. A control without a result "
+                         "(relaxation not converged, calculation failed) counts as unstable, is reported as such, "
+                         "and is not replaced.",
+        "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"],
+        "phonon_min_supercell_angstrom": RULES_V["phonon_min_supercell_angstrom"],
+        "model": ml_screen.model_info()["model_name"],
+        "controls": [{"mp_id": r["mp_id"], "formula": r["formula_pretty"], "space_group": r["sg_symbol_mp"],
+                      "nsites": r["nsites"]} for r in records]})
+    for r in records:
+        print(r["mp_id"], r["formula_pretty"], r["sg_symbol_mp"], r["nsites"])
+
+
+def controls_second() -> None:
+    listed = json.loads((DATA / SECOND_LIST).read_text(encoding="utf-8"))
+    records = structures(SECOND_CACHE)
+    results: Dict[str, Any] = {}
+    for entry in listed["controls"]:
+        mid = entry["mp_id"]
+        try:
+            results[mid] = timed(records[mid])
+        except Exception as exc:
+            results[mid] = {"formula": entry["formula"], "nsites": entry["nsites"], "stable": None,
+                            "lowest_frequency_thz": None, "error": f"{type(exc).__name__}: {exc}"[:300]}
+        r = results[mid]
+        print(mid, r["formula"], r["lowest_frequency_thz"], r["stable"], r.get("wall_seconds"), flush=True)
+    summary = phonon_check.summarise_controls(results)
+    write("phonon_controls_second.json", {
+        **header(), "supercell_rule": phonon_check.supercell_rule(),
         "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"], **summary, "results": results})
     print(json.dumps(summary, indent=2))
 
@@ -143,7 +254,7 @@ def convergence() -> None:
     }
     rows = {}
     for name, settings in variants.items():
-        r = timed(rec, **settings)
+        r = timed(rec, min_supercell_angstrom=FIRST_SET_SUPERCELL, **settings)
         rows[name] = {"settings": settings, "converged": r["relaxation"]["converged"],
                       "lowest_frequency_thz": r["lowest_frequency_thz"],
                       "lowest_optical_at_centre_thz": r["phonons"] and r["phonons"]["gamma_frequencies_thz"][3],
@@ -156,8 +267,9 @@ def convergence() -> None:
                                       "results": rows})
 
 
-def candidates(limit: int) -> None:
-    gate = json.loads((DATA / "phonon_controls.json").read_text(encoding="utf-8"))
+def candidates(limit: int, minutes: float) -> None:
+    started = time.monotonic()
+    gate = json.loads((DATA / "phonon_controls_second.json").read_text(encoding="utf-8"))
     if not gate["candidates_allowed"] or gate["model"] != ml_screen.model_info()["model_name"]:
         raise SystemExit("the controls did not pass with this model: candidates are not run (task V10 step 5)")
     queue = json.loads(subprocess.run([sys.executable, "-m", "failsmart_matengine.methodology_checks", "queue"],
@@ -170,6 +282,9 @@ def candidates(limit: int) -> None:
         mid = row["candidate_id"]
         if mid in results:
             continue
+        if time.monotonic() - started > 60 * minutes:
+            print("time limit reached")
+            break
         try:
             results[mid] = timed(records[mid])
         except Exception as exc:  # recorded as not computed
@@ -178,7 +293,7 @@ def candidates(limit: int) -> None:
         r = results[mid]
         print(mid, r["formula"], r["nsites"], r["lowest_frequency_thz"], r["stable"], r.get("wall_seconds"), flush=True)
         write("phonon_candidates.json", {
-            **header(), "supercell_rule": phonon_check.SUPERCELL_RULE,
+            **header(), "supercell_rule": phonon_check.supercell_rule(),
             "imaginary_threshold_thz": RULES_V["phonon_imaginary_threshold_thz"],
             "queue_length": len(queue), "n_run": len(results),
             "not_run": [q["candidate_id"] for q in order if q["candidate_id"] not in results],
@@ -188,13 +303,19 @@ def candidates(limit: int) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["silicon", "controls", "convergence", "candidates"])
+    ap.add_argument("what", choices=["silicon", "controls", "convergence", "sensitivity", "select-second",
+                                     "controls-second", "candidates"])
     ap.add_argument("--limit", type=int, default=1000, help="candidates: how many, smallest cells first")
+    ap.add_argument("--minutes", type=float, default=60.0, help="candidates: start no new one after this long")
+    ap.add_argument("--download-dir", type=Path, help="select-second: see build_positive_controls_cache.py")
     args = ap.parse_args()
     if args.what == "candidates":
-        candidates(args.limit)
+        candidates(args.limit, args.minutes)
+    elif args.what == "select-second":
+        select_second(args.download_dir)
     else:
-        {"silicon": silicon, "controls": controls, "convergence": convergence}[args.what]()
+        {"silicon": silicon, "controls": controls, "convergence": convergence, "sensitivity": sensitivity,
+         "controls-second": controls_second}[args.what]()
     return 0
 
 
