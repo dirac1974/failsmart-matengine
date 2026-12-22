@@ -241,7 +241,6 @@ def test_v2_no_candidate_is_rejected_on_weak_evidence():
         assert one_d["promoted"] > 0, "ribbon structures must be able to reach the shortlist"
 
 
-@pytest.mark.xfail(strict=True, reason=f"V3 {OPEN_V}")
 def test_v3_positive_controls_survive_every_gate_that_may_not_reject():
     controls = _rows("positive_controls.csv")
     assert len(controls) >= 10
