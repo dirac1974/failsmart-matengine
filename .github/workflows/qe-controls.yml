@@ -34,6 +34,11 @@ jobs:
         run: |
           "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy
           echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - name: Keep the pseudopotential archives between jobs
+        uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
       - name: Run case
         env:
           CASE: ${{ matrix.case }}
@@ -44,8 +49,8 @@ jobs:
         run: |
           mkdir -p results
           { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt
-          python -m failsmart_matengine.dft_slice pseudos --out "$RUNNER_TEMP/pseudos"
-          export PSEUDO_ROOT="$RUNNER_TEMP/pseudos"
+          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+          export PSEUDO_ROOT=~/pseudo_archives
           s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
           bash "$s"
       - name: Drop wavefunctions

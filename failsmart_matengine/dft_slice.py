@@ -579,8 +579,15 @@ def fetch_pseudos(out_dir: str | Path) -> List[Path]:
         folder.mkdir(parents=True, exist_ok=True)
         archive = out / s["archive"]
         if not archive.exists():
-            with urllib.request.urlopen(s["url"], timeout=120) as resp:
-                archive.write_bytes(resp.read())
+            for attempt in range(4):
+                try:
+                    with urllib.request.urlopen(s["url"], timeout=60) as resp:
+                        archive.write_bytes(resp.read())
+                    break
+                except OSError:
+                    if attempt == 3:
+                        raise
+                    time.sleep(10 * (attempt + 1))
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         if digest != s["sha256"]:
             raise RuntimeError(f"{archive.name}: SHA-256 {digest} is not the recorded {s['sha256']}")
