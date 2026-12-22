@@ -34,6 +34,7 @@ from .independent_verifier import (
     independently_verify_phase11b_realistic_commercialization,
 )
 from .kinetics_and_optics import _AM15G_PIN_MW_CM2, _solve_cell_iv
+from .methodology_checks import classify_band_offset
 from .schemas import (
     Phase10BifacialLossAndStringDossier,
     Phase11ASynthesisContactDossier,
@@ -84,6 +85,12 @@ def estimate_band_edges(stoich: Dict[str, int], gap_ev: float) -> Tuple[float, f
     return cbm, vbm
 
 
+def load_band_edge_rmse_ev() -> float:
+    """Measured error of estimate_band_edges (scripts/benchmark_band_edges.py writes the file)."""
+    path = Path(__file__).resolve().parent.parent / "data" / "band_edge_model.json"
+    return float(json.loads(path.read_text(encoding="utf-8"))["rmse_ev"])
+
+
 def load_mp_thermo_interface_cache() -> Dict[str, Any]:
     """Load cached live Materials Project DFT PhaseDiagram & InterfacialReactivity entries."""
     cache_path = Path(__file__).resolve().parent.parent / "data" / "mp_thermo_interface_cache.json"
@@ -103,6 +110,10 @@ def evaluate_phase11a_synthesis_and_contacts(
     stoich: Dict[str, int] = {str(k): int(v) for k, v in cand["stoichiometry"].items()}
     dim = str(cand["structural_dimensionality"])
     eg_ind = float(elec["gap_est_indirect_ev"])
+
+    # Surface terminations of low-dimensional structures shift band edges by more than the
+    # acceptable offset range (RULES_V["facet_band_edge_spread_ev"]). A flag; it changes no score.
+    contact_flags = ["FACET_DEPENDENT_BAND_EDGES"] if dim in ("1D-Chain", "Quasi-2D") else []
 
     n_tot = sum(stoich.values())
     if len(stoich) >= 4 and ("Cu" in stoich) and ("Sn" in stoich):
@@ -161,6 +172,8 @@ def evaluate_phase11a_synthesis_and_contacts(
             critical_mineral_index=round(s_crit, 4),
             has_critical_mineral=has_crit,
             synthesis_practicality_score_100=None,
+            contact_alignment_class="NOT_EVALUATED",
+            contact_flags=contact_flags,
             redundancy_verified=True,
             sha256_digest=sig_hex,
         )
@@ -263,6 +276,8 @@ def evaluate_phase11a_synthesis_and_contacts(
         critical_mineral_index=round(s_crit, 4),
         has_critical_mineral=has_crit,
         synthesis_practicality_score_100=round(sps, 2),
+        contact_alignment_class=classify_band_offset(round(best_cbo, 4), load_band_edge_rmse_ev()),
+        contact_flags=contact_flags,
         redundancy_verified=verif_ok,
         sha256_digest=str(blind_11a["sha256_digest"]),
     )
