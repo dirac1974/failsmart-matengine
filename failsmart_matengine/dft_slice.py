@@ -195,7 +195,7 @@ def pw_input(
         q = nq or q_mesh(struct["lattice"], k)
         if any(n % d for n, d in zip(k, q)):
             raise ValueError("the exchange mesh must divide the k-mesh")
-        lines += ["  input_dft = 'hse'", f"  ecutfock = {2 * ecut:.1f}", f"  nqx1 = {q[0]}, nqx2 = {q[1]}, nqx3 = {q[2]}"]
+        lines += ["  input_dft = 'hse'", f"  ecutfock = {ecut:.1f}", f"  nqx1 = {q[0]}, nqx2 = {q[1]}, nqx3 = {q[2]}"]
     lines += ["/", "&ELECTRONS", "  conv_thr = 1.0d-8", "  mixing_beta = 0.4", "  electron_maxstep = 200", "/", "ATOMIC_SPECIES"]
     masses = pseudo_table()["masses_amu"]
     lines += [f"  {e}  {masses[e]:.4f}  {e}.upf" for e in species]

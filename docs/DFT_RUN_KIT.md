@@ -1,0 +1,100 @@
+# DFT run kit
+
+This kit calculates band gaps from first principles with Quantum ESPRESSO (`pw.x`) and feeds them back to the pipeline.
+It writes the inputs, you run them, it reads the outputs. It never starts a calculation unless you ask it to.
+
+Ask before any run longer than an hour, and before every run on someone else's computer.
+
+## What has been run
+
+@@RESULTS@@
+
+## How a gap is made
+
+One number needs three calculations per material:
+
+| Folder (level) | What it calculates | Why |
+|---|---|---|
+| `pbesol_soc` | PBEsol gap with spin-orbit coupling, on a dense k-mesh | Finds the band edges and the effect of heavy atoms |
+| `hse_nosoc` | Screened hybrid (HSE) gap without spin-orbit, and the PBEsol gap on the same mesh | Corrects the PBEsol gap, which is too small |
+
+`best gap = hybrid(no SOC) - (PBEsol(no SOC) - PBEsol(SOC))`
+
+The hybrid run and the PBEsol run without spin-orbit must use the same k-points. The kit checks this.
+If any of the three gaps is zero or negative, the rule does not apply and the kit gives no number.
+
+**A PBEsol gap alone is not a prediction.** The kit stores it, but the pipeline cannot use it:
+
+- For a candidate, `best_gap_ev` stays empty until all three parts exist.
+- For a control (a compound with a measured gap), `best_gap_ev` holds the best value available, labelled `SEMILOCAL_ONLY` and `usable_as_candidate_gap: false`. `gap_model.dft_gap_table` drops every entry with that label.
+
+The error bar of the computed gaps is the typical error (RMSE) of the controls against their measured gaps.
+It needs at least three benchmark controls. Silicon is reported but not counted, because it is an easy case.
+With fewer than three, the pipeline keeps its assumed 0.25 eV.
+
+## The exchange mesh matters most
+
+@@SCAN@@
+
+## Set up
+
+### Windows
+
+1. In an administrator PowerShell: `wsl --install -d Ubuntu-24.04`, then restart.
+2. Create `C:\Users\<you>\.wslconfig` with about 80% of your memory and your core count, then run `wsl --shutdown`:
+
+   ```
+   [wsl2]
+   memory=51GB
+   processors=16
+   ```
+3. For a GPU, install only the normal NVIDIA driver for Windows. Do not install a Linux driver inside WSL.
+
+### Quantum ESPRESSO on the CPU
+
+Inside Ubuntu, with conda or miniforge:
+
+```
+conda create -n qe --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy
+conda activate qe
+```
+
+This is the build used for the runs above. If `pw.x` stops with `UCX ERROR ... Address not valid`, run
+`export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,sm` first. Some of the cloud machines needed it.
+
+### Quantum ESPRESSO on an NVIDIA GPU (not tried here)
+
+Install the NVIDIA HPC SDK and build with CMake. Version 7.6 removed the old options `QE_ENABLE_CUDA` and
+`QE_ENABLE_OPENACC`; the replacement is `-DQE_GPU="openacc;cuda"`. Follow the
+[CMake page of the Quantum ESPRESSO wiki](https://gitlab.com/QEF/q-e/-/wikis/Developers/CMake-build-system).
+
+## Use
+
+Run these from the repository folder.
+
+```
+python -m failsmart_matengine.dft_slice pseudos --out runs/pseudos       # download and check pseudopotentials
+python -m failsmart_matengine.dft_slice benchmark --ranks 4 8            # time silicon, then Sb2S3 (30 min limit per run)
+python -m failsmart_matengine.dft_slice queue                            # what the pipeline wants calculated
+python -m failsmart_matengine.dft_slice prepare mp-1218912 --level pbesol_soc
+python -m failsmart_matengine.dft_slice prepare mp-1218912 --level hse_nosoc
+PSEUDO_ROOT=runs/pseudos NP=8 NK=4 bash runs/mp-1218912_hse_nosoc/run.sh --start
+python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbesol_soc mp-1218912=runs/mp-1218912_hse_nosoc
+```
+
+- `run.sh` without `--start` only prints its plan.
+- `NP` is the number of MPI ranks, `NK` the number of k-point pools; `NP` must be a multiple of `NK`. More pools are faster and use more memory.
+- On Intel chips with two kinds of cores, compare 6, 8 and 16 ranks with `benchmark` before a long run.
+- `collect` writes `data/dft_results.json` from scratch, so list every folder you want in it, controls included.
+- After `collect`, rerun the pipeline. Candidates with a usable gap then show `COMPUTED_HERE`.
+
+**On another PC:** copy the run folders and `runs/pseudos`, install `pw.x` as above, start `run.sh`, and copy the folders back.
+
+**On GitHub, free:** list cases in `.github/qe/cases.json` and push to `wip/dft`. The workflow `qe-controls` runs each one for up to 55 minutes on 4 cores and keeps the outputs for 30 days. A case is a script name in `.github/qe/`, or `<id>_<level>`.
+
+## Limits
+
+- Structures are not relaxed. Controls that are not in the pipeline's cache use experimental structures from the Crystallography Open Database; the others use Materials Project geometries.
+- Meshes and cutoffs are defaults. Converge them for a material before trusting differences below about 0.1 eV.
+- Optical gaps are measured at room temperature and include exciton effects; the calculation has neither.
+- Pseudopotentials are the PseudoDojo v0.4 standard sets. Source, SHA-256 and MD5 are in `data/dft_pseudopotentials.json`. The files are downloaded, not redistributed: the pages opened on 2026-12-22 state no licence for them.
