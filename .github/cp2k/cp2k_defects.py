@@ -17,7 +17,7 @@ def bulk(entry="mp-1192595", reps=(2, 2, 1), root=None):
     return L * np.array(reps)[:, None], atoms
 
 def text(L, atoms, name, run="ENERGY", charge=0, uks=False, mult=None, basis="DZVP", cutoff=400, rel=50, solver="OT",
-         maxiter=60, hse=False, sn="q4", extra_mos=0, max_force=4.5e-4, kpts=None, cube=False, restart=None, walltime=None, val=VAL):
+         maxiter=60, hse=False, schwarz=1e-6, initp=False, aux='dzp', sn="q4", extra_mos=0, max_force=4.5e-4, kpts=None, cube=False, restart=None, walltime=None, val=VAL):
     val = dict(val); 
     if sn == "q14": val["Sn"] = 14
     ne = sum(val[a[0]] for a in atoms if not a[0].startswith("X")) - charge
@@ -38,7 +38,7 @@ def text(L, atoms, name, run="ENERGY", charge=0, uks=False, mult=None, basis="DZ
     L_ += ["  &END SCF", "  &XC"]
     if hse:
         L_ += ["   &XC_FUNCTIONAL", "    &PBE", "     SCALE_X 0.0", "     SCALE_C 1.0", "    &END", "    &XWPBE", "     SCALE_X -0.25", "     SCALE_X0 1.0", "     OMEGA 0.11", "    &END", "   &END",
-               "   &HF", "    FRACTION 0.25", "    &SCREENING", "     EPS_SCHWARZ 1.0E-6", "     SCREEN_ON_INITIAL_P FALSE", "    &END", "    &INTERACTION_POTENTIAL", "     POTENTIAL_TYPE SHORTRANGE", "     OMEGA 0.11", "    &END", "    &MEMORY", "     MAX_MEMORY 2600", "     EPS_STORAGE_SCALING 0.1", "    &END", "   &END"]
+               "   &HF", "    FRACTION 0.25", "    &SCREENING", f"     EPS_SCHWARZ {schwarz:.1E}", f"     SCREEN_ON_INITIAL_P {str(initp).upper()}", "    &END", "    &INTERACTION_POTENTIAL", "     POTENTIAL_TYPE SHORTRANGE", "     OMEGA 0.11", "    &END", "    &MEMORY", "     MAX_MEMORY 2600", "     EPS_STORAGE_SCALING 0.1", "    &END", "   &END"]
     else: L_ += ["   &XC_FUNCTIONAL PBE", "   &END"]
     L_ += ["  &END XC"]
     if hse: L_ += ["  &AUXILIARY_DENSITY_MATRIX_METHOD", "   METHOD BASIS_PROJECTION", "   ADMM_PURIFICATION_METHOD NONE", "   EXCH_CORRECTION_FUNC PBEX", "  &END"]
@@ -48,7 +48,7 @@ def text(L, atoms, name, run="ENERGY", charge=0, uks=False, mult=None, basis="DZ
     L_ += ["   %s %s" % (a, " ".join(f"{x:.9f}" for x in p)) for a, p in atoms] + ["  &END"]
     for e in sorted({a[0] for a in atoms}):
         q = val[e]
-        L_ += [f"  &KIND {e}", f"   BASIS_SET ORB {basis}-MOLOPT-PBE-GTH-q{q}"] + ([f"   BASIS_SET AUX_FIT admm-dzp-q{q}"] if hse else []) + [f"   POTENTIAL GTH-PBE-q{q}", "  &END"]
+        L_ += [f"  &KIND {e}", f"   BASIS_SET ORB {basis}-MOLOPT-PBE-GTH-q{q}"] + ([f"   BASIS_SET AUX_FIT admm-{aux}-q{q}"] if hse else []) + [f"   POTENTIAL GTH-PBE-q{q}", "  &END"]
     L_ += [" &END SUBSYS"] 
     if run == "CELL_OPT": L_ += [" STRESS_TENSOR ANALYTICAL"]
     L_ += ["&END FORCE_EVAL"]

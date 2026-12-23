@@ -10,10 +10,12 @@ def cells(eid, minlen):
     r = tuple(int(np.ceil(minlen / x - 0.02)) for x in perp)
     return s, r, L * np.array(r)[:, None], [(x[0], (np.array(x[1:]) + [i, j, k]) / r) for i in range(r[0]) for j in range(r[1]) for k in range(r[2]) for x in s["sites"]]
 if __name__ == "__main__":
-    eid, out = sys.argv[1], Path(sys.argv[2]); m = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0; out.mkdir(exist_ok=True, parents=True)
+    case, out = sys.argv[1], Path(sys.argv[2]); m = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
+    # A case is an id, optionally followed by the auxiliary basis and the integral threshold: mp-2231_dz_1e-5
+    eid, aux, thr = (case.split("_") + ["dz", "1e-5"][len(case.split("_")) - 1:])[:3]; out.mkdir(exist_ok=True, parents=True)
     s, r, L, a = cells(eid, m); cut = 600 if {"O","Cu","Zn","Ag","Ga","Fe","In"} & {x[0] for x in a} else 400
     for h in (0, 1):
-        n = f"{eid}_{'hse' if h else 'pbe'}"
-        t = text(L, a, n, basis="TZVP", val=Q, hse=bool(h), cutoff=cut, restart=f"{eid}_pbe-RESTART.wfn" if h else None)
+        n = f"{case}_{'hse' if h else 'pbe'}"
+        t = text(L, a, n, basis="TZVP", val=Q, hse=bool(h), aux=aux, schwarz=float(thr), initp=True, cutoff=cut, restart=f"{case}_pbe-RESTART.wfn" if h else None)
         t = t.replace("EPS_DEFAULT 1.0E-11", "EPS_DEFAULT 1.0E-12"); (out / f"{n}.inp").write_text(t, newline="\n")
-    print(eid, s["formula"], r, len(a), "atoms", "electrons", sum(Q[x[0]] for x in a), "perp", np.round(1 / np.linalg.norm(np.linalg.inv(L), axis=0), 1))
+    print(case, s["formula"], r, len(a), "atoms", "electrons", sum(Q[x[0]] for x in a), "perp", np.round(1 / np.linalg.norm(np.linalg.inv(L), axis=0), 1))

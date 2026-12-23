@@ -49,7 +49,7 @@ jobs:
           export CP2K_DATA_DIR="$RUNNER_TEMP/cp/share/cp2k/data"
           PYTHONPATH=. python .github/cp2k/hyb.py "$CASE" work $OPTS
           cd work; lscpu | grep "Model name"; free -g | head -2
-          for f in pbe hse; do timeout 5400 mpirun --oversubscribe -np 4 cp2k.psmp -i "${CASE}_$f.inp" -o "${CASE}_$f.out"; rc=$?; done
+          for f in pbe hse; do timeout 6000 mpirun --oversubscribe -np 4 cp2k.psmp -i "${CASE}_$f.inp" -o "${CASE}_$f.out"; rc=$?; done
           grep -E "HOMO|ENERGY\||PROGRAM (START|END)ED AT" "$CASE"_*.out
           rm -f *.wfn* *.bak*; gzip -9 *.cube 2>/dev/null || true; exit $rc
       - uses: actions/upload-artifact@v4
