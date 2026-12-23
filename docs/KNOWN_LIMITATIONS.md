@@ -80,6 +80,6 @@ The estimates were made with the model as it stood before the refresh; the measu
 | Ba3Sn2S7 | 2.19 | 3.22 | 2.3 | +0.92 |
 | Ca2SnS4 (form inferred) | 2.30 | 3.35 | 2.32 | +1.03 |
 
-RMSE 0.55 eV, against 0.43 eV quoted at the time. The estimate is good for bismuth oxyhalides and far too high for two tin(IV) sulfides, whose measured gaps lie close to the PBE value. Ba2SnSe4 does not share this (estimate 1.98, measured 1.90 eV). The estimates for other tin(IV) sulfides, such as SrSnS3 (1.86 eV) and BaSnS3 (1.88 eV), may therefore be too high.
+RMSE 0.55 eV, against 0.43 eV quoted at the time. The estimate is good for bismuth oxyhalides and far too high for two tin(IV) sulfides, whose measured gaps lie close to the PBE value. Ba2SnSe4 does not share this (estimate 1.98, measured 1.90 eV). The estimates for other tin(IV) sulfides, such as SrSnS3 (1.86 eV) and BaSnS3 (1.88 eV), may therefore be too high. A faster hybrid calculation on 2026-12-23 gave 1.60 and 1.59 eV for these two, but that method missed its accuracy limit and is not used (decision D45, `CP2K_RUN_KIT.md`). It also gave 3.18 eV for Ba3Sn2S7, so the measured 2.3 eV needs a check in the full paper.
 
 Five of the nine then joined the fit, and a gap-source error was fixed (decision D39), so the present error bar of 0.42 eV is not a blind result.

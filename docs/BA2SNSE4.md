@@ -1,4 +1,4 @@
-# Ba2SnSe4 (mp-1192595): what is known, 2026-12-22
+# Ba2SnSe4 (mp-1192595): what is known, 2026-12-23
 
 The best lead of the screen. Nothing here shows that it works in a solar cell.
 
@@ -12,7 +12,10 @@ The best lead of the screen. Nothing here shows that it works in a solar cell.
 | Electron mass | 0.26 to 0.28 | COMPUTED_HERE, PBEsol |
 | Hole mass | 0.63 to 0.82, strongly direction-dependent (0.3 to 2.1) | COMPUTED_HERE, PBEsol |
 | Stability | On the hull; 15.5 meV per atom better than its competitors | MP_DFT, Ba-Sn-Se entries of database version 2026.09.28 |
-| Defects, mobility, lifetime, films, air stability | Unknown | Nothing found in the literature; not calculated |
+| Hybrid gap, no spin-orbit | 1.98 eV on the database geometry, 1.85 eV after relaxing the atoms | COMPUTED_HERE, `CP2K_RUN_KIT.md`. That method failed its general accuracy test (0.39 eV error); for this compound it agrees with the measurement |
+| Dielectric constants | 5.2 to 5.8 electronic, 13.5 to 15.6 static | COMPUTED_HERE, PBE, finite field |
+| Native defects | See below | COMPUTED_HERE, PBE, levels partly with the hybrid |
+| Mobility, lifetime, films, air stability | Unknown | Nothing found in the literature; not calculated |
 
 ## Carrier masses
 
@@ -22,17 +25,66 @@ Limits: no spin-orbit coupling, which matters most for the holes of a selenide; 
 
 ## Growth window
 
-From the same database entries at 0 K, relative to the pure elements:
+The range of selenium chemical potential in which the compound is stable, at 0 K, relative to solid selenium:
 
-- The selenium chemical potential must lie between -0.66 and -0.90 eV. With more selenium, Ba2SnSe5 forms; with less, Ba6Sn6Se13.
-- So selenium-rich growth, the usual way to avoid selenium vacancies, leads to a different compound. That could make selenium vacancies hard to avoid. It is a reason to calculate them first, not a finding.
+| Source | From (Ba6Sn6Se13 forms below) | To (Ba2SnSe5 forms above) |
+|---|---|---|
+| Our PBE energies | -0.28 eV | -0.20 eV |
+| Database energies | -0.90 eV | -0.66 eV |
 
-## Why the defects were not calculated
+The two differ mainly because the database adds an empirical correction to selenides. Both say the same thing: the window is narrow, and selenium-rich growth, the usual way to avoid selenium vacancies, leads to Ba2SnSe5 instead.
 
-A 28-atom cell needs about 11 seconds per k-point and iteration on a free GitHub machine (18 minutes for the charge density). A 112-atom defect cell scales by about 64. With some 300 iterations to relax one defect in one charge state, that is about 60 hours, more memory than the 16 GB available, and jobs there stop after 6 hours at most. A useful set is about 10 defects in 2 or 3 charge states. It needs a workstation with a GPU, or a cluster.
+## Native defects
+
+Method: 112-atom cell, atoms relaxed with PBE, charge corrections with the calculated dielectric tensor (`CP2K_RUN_KIT.md`). Formation energies are the range over the corners of the growth window, at the Fermi level of the pure material at 900 K (an assumed growth temperature). `V` is a vacancy, `i` an interstitial, `Sn_Ba` tin on a barium site; the number tells inequivalent sites apart.
+
+| Defect | Formation energy (eV) | Main charge | Levels above the valence band, PBE (eV) | Same, hybrid (eV) |
+|---|---|---|---|---|
+| Sn_Ba2 | 0.48 to 0.67 | 0 | 0/+2: -0.03 | no result |
+| V_Se4 | 0.58 to 0.66 | 0 | 0/+1: 0.01, 0/+2: 0.10, +1/+2: 0.18 | 0/+2: 0.50 |
+| Sn_Ba1 | 0.61 to 0.81 | 0 | 0/+2: -0.09 | no result |
+| V_Se1 | 0.93 to 1.01 | 0 | 0/+1: 0.16, 0/+2: 0.10, +1/+2: 0.04 | 0/+2: 0.41 |
+| V_Se2 | 0.97 to 1.05 | 0 | 0/+1: 0.13 | no result |
+| Se_Sn1 | 1.06 to 1.29 | 0 | -2/0: 1.12 | -2/0: 1.96 |
+| V_Se3 | 1.18 to 1.26 | 0 | 0/+1: 0.05, 0/+2: 0.03, +1/+2: -0.00 | 0/+2: 0.38 |
+| V_Ba2 | 1.21 to 1.24 | -2 | - | no result |
+| Se_i2 | 1.23 to 1.31 | 0 | -2/0: 1.20 | no result |
+| V_Ba1 | 1.30 to 1.33 | -2 | -2/-1: 0.26, -2/0: 0.19, -1/0: 0.12 | no result |
+| Sn_i1 | 1.81 to 1.97 | 0 | 0/+2: 0.37, 0/+4: 0.07, +2/+4: -0.23 | 0/+2: 0.64 |
+| Sn_i2 | 1.99 to 2.16 | +2 | +2/+4: -0.24 | no result |
+| Ba_Sn1 | 2.30 to 2.49 | 0 | -2/0: 0.68 | no result |
+| V_Sn1 | 2.31 to 2.48 | -2 | -4/-2: 1.05 | no result |
+| Ba_i2 | 2.61 to 2.63 | +2 | - | no result |
+| Ba_i1 | 3.22 to 3.24 | +2 | - | no result |
+
+Some runs were cut off by the time limit: the neutral tin vacancy, the selenium interstitial Se_i1, V_Se2 (+2), V_Ba2 (0 and -1) and a few others. They are not in the table. Upper bounds for them are listed in `data/ba2snse4_defects.json`.
+
+What this suggests:
+
+- **Selenium vacancies form easily**, at 0.6 eV on the easiest of four sites. That is of the order of 10^18 per cm3 at 900 K. No growth condition inside the window raises it much.
+- **They are electrically neutral in pure material.** Their charge level is 0.4 to 0.5 eV above the valence band in a gap of 1.85 eV with the hybrid, and about 0.1 eV with PBE. That is not the middle of the gap, where a defect does most harm, but with the hybrid it is not harmless either: the vacancy could trap holes.
+- **Tin on barium sites is just as common** and also neutral. With PBE its charge level lies at the edge of the valence band, so it stays neutral at any Fermi level in the gap. The hybrid check of this did not finish.
+- **The pure material should be nearly insulating.** The charged defects (barium vacancies) cost 1.2 eV or more, so few carriers come from defects.
+- **Strong p-type doping looks hard**, because selenium vacancies turn positive near the valence band and cancel added holes.
+
+This is a reason to continue with the compound, not evidence that it works. Capture rates, which decide how harmful a level is, were not calculated.
+
+### How far to trust it
+
+- PBE makes the gap too small (1.07 eV after relaxation, measured 1.90 eV). Formation energies of neutral defects are typically good to a few tenths of an eV, which is a factor of 10 to 100 in concentration.
+- Hybrid levels use PBE geometries and PBE alignment. They were calculated only for the defects shown.
+- A 56-atom cell gives 1.13 eV (neutral) and 1.01 eV (+2) for V_Se1, against 1.21 and 1.01 eV in the 112-atom cell. So the cell size matters by less than 0.1 eV there.
+- Potential alignment scatters by 0.02 to 0.15 eV for charged defects, and by 0.21 eV for the tin vacancy. This error counts once per unit of charge.
+- One starting geometry per defect was tried. A lower-energy arrangement may have been missed.
+- No spin-orbit coupling, no vibrations, no defect pairs.
+
+Run `python scripts/ba2snse4_defects.py` to recompute everything from `data/ba2snse4_defect_runs.zip`.
+
+An earlier version of this file said that one charge state needs about 60 hours. That was for a plane-wave code. CP2K needs 1 to 3 hours on the same free machines (decision D42).
 
 ## Next
 
 1. Get the full papers (both DOIs above).
-2. Selenium vacancy, tin-on-barium and barium-on-tin first, on suitable hardware.
-3. A hybrid gap with spin-orbit coupling, which also corrects the masses.
+2. Carrier capture rates of the selenium vacancy: they decide whether it limits the voltage.
+3. The runs that were cut off.
+4. A hybrid gap with spin-orbit coupling, which also corrects the masses.

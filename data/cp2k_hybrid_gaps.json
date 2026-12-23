@@ -1,0 +1,266 @@
+{
+ "note": "COMPUTED_HERE with CP2K 2026.2 (screened hybrid with 25% exact exchange, gamma point of a supercell, auxiliary density matrix method), no spin-orbit coupling. gap_ev = database PBE gap + cell_hybrid_ev - cell_pbe_ev.",
+ "test": {
+  "controls": 11,
+  "controls_planned": 13,
+  "rmse_ev": 0.417,
+  "mean_error_ev": -0.002,
+  "largest_error_ev": 0.883,
+  "simple_estimate_rmse_ev": 0.52,
+  "first_nine": {
+   "controls": 9,
+   "rmse_ev": 0.387,
+   "simple_estimate_rmse_ev": 0.498
+  },
+  "accepted": false
+ },
+ "gaps": {
+  "mp-10695": {
+   "formula": "ZnS",
+   "atoms": 128,
+   "database_pbe_ev": 2.0186,
+   "cell_pbe_ev": 2.052,
+   "cell_hybrid_ev": 3.001,
+   "gap_ev": 2.968,
+   "measured_ev": 3.6,
+   "error_ev": -0.632,
+   "estimate_error_ev": -0.456
+  },
+  "mp-1183370": {
+   "formula": "BaSnS3",
+   "atoms": 120,
+   "database_pbe_ev": 0.856,
+   "cell_pbe_ev": 0.985,
+   "cell_hybrid_ev": 1.717,
+   "gap_ev": 1.588,
+   "simple_estimate_ev": 1.88
+  },
+  "mp-1190": {
+   "formula": "ZnSe",
+   "atoms": 128,
+   "database_pbe_ev": 1.1687,
+   "cell_pbe_ev": 1.246,
+   "cell_hybrid_ev": 2.043,
+   "gap_ev": 1.966,
+   "measured_ev": 2.7,
+   "error_ev": -0.734,
+   "estimate_error_ev": -0.704
+  },
+  "mp-1192595": {
+   "formula": "Ba2SnSe4",
+   "atoms": 112,
+   "database_pbe_ev": 1.263,
+   "cell_pbe_ev": 1.397,
+   "cell_hybrid_ev": 2.117,
+   "gap_ev": 1.983,
+   "measured_ev": 1.9,
+   "error_ev": 0.083,
+   "estimate_error_ev": 0.077
+  },
+  "mp-1194265": {
+   "formula": "Mg2SnSe4",
+   "atoms": 112,
+   "database_pbe_ev": 1.348,
+   "cell_pbe_ev": 1.335,
+   "cell_hybrid_ev": 2.217,
+   "gap_ev": 2.23,
+   "simple_estimate_ev": 2.06
+  },
+  "mp-1202711": {
+   "formula": "BaSn2S5",
+   "atoms": 64,
+   "database_pbe_ev": 1.545,
+   "cell_pbe_ev": 1.703,
+   "cell_hybrid_ev": 2.555,
+   "gap_ev": 2.397,
+   "measured_ev": 2.35,
+   "error_ev": 0.047,
+   "estimate_error_ev": 0.193
+  },
+  "mp-1205419": {
+   "formula": "SrSnS3",
+   "atoms": 120,
+   "database_pbe_ev": 0.834,
+   "cell_pbe_ev": 1.055,
+   "cell_hybrid_ev": 1.819,
+   "gap_ev": 1.598,
+   "simple_estimate_ev": 1.86
+  },
+  "mp-1208730": {
+   "formula": "Sr3Sn2S7",
+   "atoms": 72,
+   "database_pbe_ev": 0.395,
+   "cell_pbe_ev": 0.402,
+   "cell_hybrid_ev": 1.233,
+   "gap_ev": 1.226,
+   "simple_estimate_ev": 1.44
+  },
+  "mp-12181": {
+   "formula": "BaSnS2",
+   "atoms": 64,
+   "database_pbe_ev": 1.628,
+   "cell_pbe_ev": 1.866,
+   "cell_hybrid_ev": 2.498,
+   "gap_ev": 2.26,
+   "measured_ev": 2.4,
+   "error_ev": -0.14,
+   "estimate_error_ev": 0.227
+  },
+  "mp-12364": {
+   "formula": "BaCu2SnSe4",
+   "atoms": 64,
+   "database_pbe_ev": 0.453,
+   "cell_pbe_ev": 0.345,
+   "cell_hybrid_ev": 1.122,
+   "gap_ev": 1.23,
+   "simple_estimate_ev": 1.22
+  },
+  "mp-16988": {
+   "formula": "SrCu2SnS4",
+   "atoms": 96,
+   "database_pbe_ev": 0.403,
+   "cell_pbe_ev": 0.354,
+   "cell_hybrid_ev": 1.202,
+   "gap_ev": 1.251,
+   "simple_estimate_ev": 1.47
+  },
+  "mp-17322": {
+   "formula": "SrCu2SnS4",
+   "atoms": 96,
+   "database_pbe_ev": 0.403,
+   "cell_pbe_ev": 0.35,
+   "cell_hybrid_ev": 1.196,
+   "gap_ev": 1.249,
+   "simple_estimate_ev": 1.47
+  },
+  "mp-17324": {
+   "formula": "ZrSnS3",
+   "atoms": 120,
+   "database_pbe_ev": 0.994,
+   "cell_pbe_ev": 1.126,
+   "cell_hybrid_ev": 1.727,
+   "gap_ev": 1.595,
+   "simple_estimate_ev": 2.02
+  },
+  "mp-17954": {
+   "formula": "BaCu2SnS4",
+   "atoms": 96,
+   "database_pbe_ev": 0.384,
+   "cell_pbe_ev": 0.332,
+   "cell_hybrid_ev": 1.173,
+   "gap_ev": 1.225,
+   "simple_estimate_ev": 1.45
+  },
+  "mp-2231": {
+   "formula": "SnS",
+   "atoms": 72,
+   "database_pbe_ev": 0.9048,
+   "cell_pbe_ev": 0.862,
+   "cell_hybrid_ev": 1.363,
+   "gap_ev": 1.406,
+   "measured_ev": 1.28,
+   "error_ev": 0.126,
+   "estimate_error_ev": 0.477
+  },
+  "mp-2242": {
+   "formula": "GeS",
+   "atoms": 72,
+   "database_pbe_ev": 1.2368,
+   "cell_pbe_ev": 1.067,
+   "cell_hybrid_ev": 1.755,
+   "gap_ev": 1.925,
+   "measured_ev": 1.6,
+   "error_ev": 0.325,
+   "estimate_error_ev": 0.812
+  },
+  "mp-27802": {
+   "formula": "BaSn2S3",
+   "atoms": 72,
+   "database_pbe_ev": 1.304,
+   "cell_pbe_ev": 1.574,
+   "cell_hybrid_ev": 2.173,
+   "gap_ev": 1.903,
+   "simple_estimate_ev": 2.25
+  },
+  "mp-2809": {
+   "formula": "Sb2S3",
+   "atoms": 60,
+   "database_pbe_ev": 1.2866,
+   "cell_pbe_ev": 1.408,
+   "cell_hybrid_ev": 1.961,
+   "gap_ev": 1.84,
+   "measured_ev": 1.7,
+   "error_ev": 0.14,
+   "estimate_error_ev": 0.501
+  },
+  "mp-28711": {
+   "formula": "Sb2OS2",
+   "atoms": 80,
+   "database_pbe_ev": 1.2432,
+   "cell_pbe_ev": 1.213,
+   "cell_hybrid_ev": 1.866,
+   "gap_ev": 1.896,
+   "measured_ev": 2.04,
+   "error_ev": -0.144,
+   "estimate_error_ev": 0.108
+  },
+  "mp-30294": {
+   "formula": "Sr2SnS4",
+   "atoms": 56,
+   "database_pbe_ev": 2.478,
+   "cell_pbe_ev": 2.578,
+   "cell_hybrid_ev": 3.63,
+   "gap_ev": 3.53,
+   "simple_estimate_ev": 3.53
+  },
+  "mp-4468": {
+   "formula": "CuSbS2",
+   "atoms": 96,
+   "database_pbe_ev": 0.7227,
+   "cell_pbe_ev": 0.853,
+   "cell_hybrid_ev": 1.568,
+   "gap_ev": 1.438,
+   "measured_ev": 1.41,
+   "error_ev": 0.028,
+   "estimate_error_ev": 0.314
+  },
+  "mp-541832": {
+   "formula": "Ba2SnS4",
+   "atoms": 112,
+   "database_pbe_ev": 1.955,
+   "cell_pbe_ev": 2.07,
+   "cell_hybrid_ev": 2.986,
+   "gap_ev": 2.871,
+   "simple_estimate_ev": 3.01
+  },
+  "mp-556291": {
+   "formula": "Ba3Sn2S7",
+   "atoms": 96,
+   "database_pbe_ev": 2.192,
+   "cell_pbe_ev": 2.283,
+   "cell_hybrid_ev": 3.274,
+   "gap_ev": 3.183,
+   "measured_ev": 2.3,
+   "error_ev": 0.883,
+   "estimate_error_ev": 0.966
+  },
+  "mp-866503": {
+   "formula": "Ca2SnS4",
+   "atoms": 112,
+   "database_pbe_ev": 2.304,
+   "cell_pbe_ev": 2.421,
+   "cell_hybrid_ev": 3.385,
+   "gap_ev": 3.268,
+   "simple_estimate_ev": 3.36
+  },
+  "mp-866818": {
+   "formula": "Ca2SnS4",
+   "atoms": 84,
+   "database_pbe_ev": 1.086,
+   "cell_pbe_ev": 1.109,
+   "cell_hybrid_ev": 1.953,
+   "gap_ev": 1.93,
+   "simple_estimate_ev": 2.14
+  }
+ }
+}

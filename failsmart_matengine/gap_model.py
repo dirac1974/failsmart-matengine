@@ -39,6 +39,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK_CSV = _REPO_ROOT / "data" / "gap_benchmark.csv"
 MODEL_JSON = _REPO_ROOT / "data" / "gap_model.json"
 DFT_RESULTS_JSON = _REPO_ROOT / "data" / "dft_results.json"
+SUPERCELL_HYBRID_JSON = _REPO_ROOT / "data" / "cp2k_hybrid_gaps.json"
 
 # Target windows (eV)
 WINDOWS: Dict[str, Tuple[float, float]] = {
@@ -233,6 +234,21 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def supercell_hybrid_table() -> Dict[str, Dict[str, Any]]:
+    """Hybrid gaps of larger cells from CP2K, keyed by id (COMPUTED_HERE, no spin-orbit coupling).
+
+    Empty unless the method passed the test that was fixed before it was run (decisions D43 and D44)."""
+    if not SUPERCELL_HYBRID_JSON.exists():
+        return {}
+    data = json.loads(SUPERCELL_HYBRID_JSON.read_text(encoding="utf-8"))
+    if data["test"]["accepted"] is not True:
+        return {}
+    floor = 0.0 if data["test"]["controls"] >= MIN_CONTROLS_TO_TRUST_KIT_SIGMA else SIGMA_DFT_DEFAULT_EV
+    sigma = max(floor, float(data["test"]["rmse_ev"]))
+    return {k: {"gap_ev": float(v["gap_ev"]), "sigma_ev": sigma} for k, v in data["gaps"].items() if v["gap_ev"] > 0}
+
+
+@lru_cache(maxsize=1)
 def measured_polymorph_table() -> Dict[str, Tuple[str, float]]:
     """Measured gaps keyed by reduced formula, so a different polymorph can be flagged.
 
@@ -258,6 +274,7 @@ def measured_polymorph(mp_id: str, stoich: Dict[str, float]) -> Optional[Tuple[s
 def clear_caches() -> None:
     load_model.cache_clear()
     measured_polymorph_table.cache_clear()
+    supercell_hybrid_table.cache_clear()
     measured_gap_table.cache_clear()
     dft_gap_table.cache_clear()
 
@@ -288,6 +305,16 @@ def resolve_gap(mp_id: str, pbe_gap_ev: float, stoich: Dict[str, float], eps_inf
             sigma_ev=float(dft["sigma_ev"]),
             basis="COMPUTED_HERE",
             source=str(dft.get("method", "dft_slice")),
+        )
+        return out
+
+    hybrid = supercell_hybrid_table().get(mp_id)
+    if hybrid:
+        out.update(
+            gap_ev=round(hybrid["gap_ev"], 2),
+            sigma_ev=round(hybrid["sigma_ev"], 3),
+            basis="COMPUTED_HERE",
+            source="database PBE gap plus hybrid shift from one supercell (cp2k_slice), no spin-orbit coupling",
         )
         return out
 
