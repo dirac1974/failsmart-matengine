@@ -38,7 +38,7 @@ def text(L, atoms, name, run="ENERGY", charge=0, uks=False, mult=None, basis="DZ
     L_ += ["  &END SCF", "  &XC"]
     if hse:
         L_ += ["   &XC_FUNCTIONAL", "    &PBE", "     SCALE_X 0.0", "     SCALE_C 1.0", "    &END", "    &XWPBE", "     SCALE_X -0.25", "     SCALE_X0 1.0", "     OMEGA 0.11", "    &END", "   &END",
-               "   &HF", "    FRACTION 0.25", "    &SCREENING", "     EPS_SCHWARZ 1.0E-6", "     SCREEN_ON_INITIAL_P FALSE", "    &END", "    &INTERACTION_POTENTIAL", "     POTENTIAL_TYPE SHORTRANGE", "     OMEGA 0.11", "    &END", "    &MEMORY", "     MAX_MEMORY 12000", "     EPS_STORAGE_SCALING 0.1", "    &END", "   &END"]
+               "   &HF", "    FRACTION 0.25", "    &SCREENING", "     EPS_SCHWARZ 1.0E-6", "     SCREEN_ON_INITIAL_P FALSE", "    &END", "    &INTERACTION_POTENTIAL", "     POTENTIAL_TYPE SHORTRANGE", "     OMEGA 0.11", "    &END", "    &MEMORY", "     MAX_MEMORY 2600", "     EPS_STORAGE_SCALING 0.1", "    &END", "   &END"]
     else: L_ += ["   &XC_FUNCTIONAL PBE", "   &END"]
     L_ += ["  &END XC"]
     if hse: L_ += ["  &AUXILIARY_DENSITY_MATRIX_METHOD", "   METHOD BASIS_PROJECTION", "   ADMM_PURIFICATION_METHOD NONE", "   EXCH_CORRECTION_FUNC PBEX", "  &END"]

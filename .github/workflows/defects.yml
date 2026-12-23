@@ -45,12 +45,13 @@ jobs:
           CASE: ${{ matrix.case }}
           OPTS: ${{ needs.plan.outputs.opts }}
         run: |
+          set +e
           export CP2K_DATA_DIR="$RUNNER_TEMP/cp/share/cp2k/data"
           PYTHONPATH=. python .github/cp2k/cases.py "$CASE" work $OPTS
           cd work; lscpu | grep "Model name"; free -g | head -2
           timeout 11000 mpirun --oversubscribe -np 4 cp2k.psmp -i "$CASE.inp" -o "$CASE.out"; rc=$?
           grep -E "ENERGY\||HOMO|Max. gradient|OPTIMIZATION COMPLETED|PROGRAM (START|END)ED AT" "$CASE.out" | tail -20
-          rm -f *.wfn* *.bak*; gzip -9 *.cube 2>/dev/null; exit $rc
+          rm -f *.wfn* *.bak*; gzip -9 *.cube 2>/dev/null || true; exit $rc
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "${{ matrix.case }}", path: work, retention-days: 30}
