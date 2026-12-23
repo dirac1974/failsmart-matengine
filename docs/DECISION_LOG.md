@@ -55,3 +55,11 @@ The owner supplied a Materials Project key and asked for the refresh and then th
 | D38 | No correction was added for tin(IV) sulfides, although the estimate runs 0.9 to 1.0 eV high for two of them | Fitting a term to a handful of compounds seen today would be tuning to the answer. The bias is recorded in `KNOWN_LIMITATIONS.md`, with the queue entries it affects | A hybrid calculation on SrSnS3, or five or more measured tin(IV) compounds |
 | D39 | Gaps that Materials Project calculated with a meta-GGA functional are replaced by its own PBE gaps (PBEsol for two entries without one), and each record names its functional | Eight of the 162 cached gaps were labelled PBE but were not, and seven of them were 0.35 to 0.6 eV wider; the PBE correction was then added on top. It was found because our PBEsol gap of Ba2SnSe4 (1.30 eV) disagreed with the database's "PBE" gap (1.76 eV; true PBE 1.26 eV). The fix moved the error of the estimate from 0.44 to 0.42 eV, and the ranking now beats chance for families left out of the fit (1.87, interval 1.13 to 2.49, for the wider window) | - |
 | D40 | Carrier masses of Ba2SnSe4 were calculated on GitHub's free runners; its defects were not | The masses took about 2.4 runner-hours. One defect in one charge state would take about 60 hours and more memory than those machines have (`BA2SNSE4.md`) | A workstation with a GPU, or cluster time |
+
+## 2026-12-23, second night
+
+The owner offered this computer's graphics card and asked for the work to continue.
+
+| # | Decision | Why | What would change it |
+|---|---|---|---|
+| D41 | Nine control compounds were chosen before any of their gaps was calculated: ZnSe, GeS, PbS, CuGaSe2, CuSbS2, AgGaSe2, SbSI, Cu2ZnSnS4 and BiSeI | The kit needs ten controls, including copper and antimony compounds, before its own error bar may be used (D29). All results count, including failures. CuSbSe2 and BiCuSeO were wanted too, but no structure file could be fetched for them | - |
