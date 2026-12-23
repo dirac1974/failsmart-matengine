@@ -1,0 +1,56 @@
+# Defect calculations with CP2K on GitHub-hosted runners. Runs the cases listed in .github/cp2k/cases.json.
+# A push that does not touch that file starts nothing.
+name: defects
+on:
+  push:
+    branches: [wip/defects]
+    paths: [".github/cp2k/cases.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cases: ${{ steps.read.outputs.cases }}
+      opts: ${{ steps.read.outputs.opts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: |
+          echo "cases=$(jq -c .cases .github/cp2k/cases.json)" >> "$GITHUB_OUTPUT"
+          echo "opts=$(jq -r .opts .github/cp2k/cases.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    name: ${{ matrix.case }}
+    env:
+      OMPI_MCA_pml: ob1
+      OMPI_MCA_btl: self,sm
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CP2K
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/cp" --override-channels -c conda-forge "cp2k=2026.2=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/cp/bin" >> "$GITHUB_PATH"
+      - name: Run
+        env:
+          CASE: ${{ matrix.case }}
+          OPTS: ${{ needs.plan.outputs.opts }}
+        run: |
+          export CP2K_DATA_DIR="$RUNNER_TEMP/cp/share/cp2k/data"
+          PYTHONPATH=. python .github/cp2k/cases.py "$CASE" work $OPTS
+          cd work; lscpu | grep "Model name"; free -g | head -2
+          timeout 11000 mpirun --oversubscribe -np 4 cp2k.psmp -i "$CASE.inp" -o "$CASE.out"; rc=$?
+          grep -E "ENERGY\||HOMO|Max. gradient|OPTIMIZATION COMPLETED|PROGRAM (START|END)ED AT" "$CASE.out" | tail -20
+          rm -f *.wfn* *.bak*; gzip -9 *.cube 2>/dev/null; exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.case }}", path: work, retention-days: 30}
