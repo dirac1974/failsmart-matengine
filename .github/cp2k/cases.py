@@ -24,14 +24,14 @@ def voids(L, atoms, n=6):
         if len(out) == n: break
     return out
 
-def build(case):
+def build(case, reps=(2, 2, 1)):
     """Returns lattice, atoms, charge, label site (fractional) for e.g. V_Se1_q+2, Sn_Ba2_q0, Se_i1_q-2."""
-    L, atoms = bulk()
+    L, atoms = bulk(reps=reps)
     m = re.fullmatch(r"([A-Z][a-z]?)_([A-Za-z]+\d)_q([+-]?\d)", case)
     new, site, q = m[1], m[2], int(m[3])
     if site.startswith("i"):
         L0, a0 = bulk(reps=(1, 1, 1))
-        v = voids(L0, a0)[int(site[1:]) - 1][0] / np.array([2, 2, 1])
+        v = voids(L0, a0)[int(site[1:]) - 1][0] / np.array(reps)
         atoms = atoms + [(new, v)]; c = v
     else:
         i = SITE[site]; c = atoms[i][1]
@@ -53,19 +53,20 @@ def phase(mpid, minlen=11.0):
 def write(case, out, basis="TZVP", sn="q14", **kw):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     kw = dict(basis=basis, sn=sn, **kw)
+    small = re.match(r"s(\d)(\d)(\d)_", case); reps = tuple(map(int, small.groups())) if small else (2, 2, 1); core = case[5:] if small else case
     if case.startswith("mp-"):
         L, a, s = phase(case, 9.0 if case == "mp-1196224" else 11.0)
         metal = s["formula"] in ("Ba", "Sn")
         t = text(L, a, case, run="GEO_OPT", solver="SMEAR" if metal else "OT", **kw)
-    elif case == "bulk":
-        L, a = bulk(); t = text(L, a, case, run="GEO_OPT", cube=True, **kw)
+    elif core == "bulk":
+        L, a = bulk(reps=reps); t = text(L, a, case, run="GEO_OPT", cube=True, **kw)
     elif case.startswith("field"):
         L, a = bulk(); t = text(L, a, case, run="GEO_OPT", **kw)
         ax = ["1 0 0", "0 1 0", "0 0 1"]["xyz".index(case[-1])]
         t = t.replace("  &SCF\n", f"  &PERIODIC_EFIELD\n   INTENSITY 0.0010\n   POLARISATION {ax}\n  &END\n  &SCF\n", 1)
         t = t.replace("  &PRINT\n", "  &PRINT\n   &MOMENTS\n    PERIODIC .TRUE.\n    REFERENCE ZERO\n   &END\n", 1)
     else:
-        L, a, q, c = build(case); t = text(L, a, case, run="GEO_OPT", charge=q, cube=True, **kw)
+        L, a, q, c = build(core, reps); t = text(L, a, case, run="GEO_OPT", charge=q, cube=True, **kw)
         (out / f"{case}.json").write_text(json.dumps({"case": case, "charge": q, "site_frac": list(map(float, c))}))
     (out / f"{case}.inp").write_text(t, newline="\n")
     print(case, len(a), "atoms", L.diagonal().round(1))

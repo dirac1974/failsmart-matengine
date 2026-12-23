@@ -12,10 +12,15 @@ def cells(eid, minlen):
 if __name__ == "__main__":
     case, out = sys.argv[1], Path(sys.argv[2]); m = float(sys.argv[3]) if len(sys.argv) > 3 else 10.0
     # A case is an id, optionally followed by the auxiliary basis and the integral threshold: mp-2231_dz_1e-5
-    eid, aux, thr = (case.split("_") + ["dz", "1e-5"][len(case.split("_")) - 1:])[:3]; out.mkdir(exist_ok=True, parents=True)
-    s, r, L, a = cells(eid, m); cut = 600 if {"O","Cu","Zn","Ag","Ga","Fe","In"} & {x[0] for x in a} else 400
+    eid, aux, thr = (case.split("_") + ["dzp", "1e-5"][len(case.split("_")) - 1:])[:3]; out.mkdir(exist_ok=True, parents=True)
+    q = 0
+    if case.startswith("rx-"):   # relaxed defect cell: rx-V_Se1_q+2
+        g = json.loads((Path(__file__).parent / "relaxed.json").read_text())[case[3:]]; aux, thr, q = "dzp", "1e-5", g["charge"]
+        s, r, L, a = {"formula": "defect cell"}, (2, 2, 1), np.array(g["lattice"]), [(x[0], np.array(x[1:])) for x in g["sites"]]
+    else: s, r, L, a = cells(eid, m)
+    cut = 600 if {"O","Cu","Zn","Ag","Ga","Fe","In"} & {x[0] for x in a} else 400
     for h in (0, 1):
         n = f"{case}_{'hse' if h else 'pbe'}"
-        t = text(L, a, n, basis="TZVP", val=Q, hse=bool(h), aux=aux, schwarz=float(thr), initp=True, cutoff=cut, restart=f"{case}_pbe-RESTART.wfn" if h else None)
+        t = text(L, a, n, basis="TZVP", val=Q, charge=q, cube=case.startswith('rx-'), hse=bool(h), aux=aux, schwarz=float(thr), initp=True, cutoff=cut, restart=f"{case}_pbe-RESTART.wfn" if h else None)
         t = t.replace("EPS_DEFAULT 1.0E-11", "EPS_DEFAULT 1.0E-12"); (out / f"{n}.inp").write_text(t, newline="\n")
     print(case, s["formula"], r, len(a), "atoms", "electrons", sum(Q[x[0]] for x in a), "perp", np.round(1 / np.linalg.norm(np.linalg.inv(L), axis=0), 1))
