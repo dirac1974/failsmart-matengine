@@ -54,7 +54,7 @@ def write(case, out, basis="TZVP", sn="q14", **kw):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     kw = dict(basis=basis, sn=sn, **kw)
     if case.startswith("mp-"):
-        L, a, s = phase(case)
+        L, a, s = phase(case, 9.0 if case == "mp-1196224" else 11.0)
         metal = s["formula"] in ("Ba", "Sn")
         t = text(L, a, case, run="GEO_OPT", solver="SMEAR" if metal else "OT", **kw)
     elif case == "bulk":
