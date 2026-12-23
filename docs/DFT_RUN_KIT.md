@@ -7,7 +7,7 @@ Ask before any run longer than an hour, and before every run on someone else's c
 
 ## What has been run
 
-All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 7.6). Gaps in eV:
+All runs were made on 2026-12-22 and 2026-12-23 on free GitHub machines (4 virtual cores, pw.x 7.6). The last nine compounds were chosen before their gaps were calculated (decision D41). Gaps in eV:
 
 | Control | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
 |---|---|---|---|---|---|---|
@@ -19,10 +19,20 @@ All runs were made on 2026-12-22 on free GitHub machines (4 virtual cores, pw.x 
 | AgGaS2 | 1.27 | 1.26 | 2.54 | 2.53 | 2.65 | -0.12 |
 | Sb2S3 | 1.23 | not run | not run | none | 1.70 |  |
 | SnS | 0.97 | 0.77 | 1.39 | 1.19 | 1.28 | -0.09 |
+| ZnSe | 1.16 | 1.04 | 2.46 | 2.35 | 2.70 | -0.35 |
+| GeS | 1.02 | 1.02 | 1.61 | 1.62 | 1.60 | +0.02 |
+| PbS | 0.25 | 0.19 | 0.70 | 0.64 | 0.41 | +0.23 |
+| CuSbS2 | 0.82 | 0.65 | 1.64 | 1.47 | 1.41 | +0.06 |
+| AgGaSe2 | 0.41 | 0.38 | 1.55 | 1.51 | 1.80 | -0.29 |
+| SbSI | 1.68 | 1.37 | 2.37 | 2.05 | 2.05 | 0.00 |
+| BiSeI | 1.48 | 0.86 | 2.06 | 1.45 | 1.29 | +0.16 |
+| CuGaSe2 | not run | 0.11 | not finished | none | 1.66 |  |
+| Cu2ZnSnS4 | 0.22 | 0.21 | not finished | none | 1.50 |  |
 
-- The error bar from the 5 benchmark controls is **0.17 eV** (the screen uses 0.36 eV until there are ten controls, decision D29), against 0.42 eV for the calibrated estimate and 0.25 eV assumed before.
-- All 5 benchmark gaps come out too low; the mean error is -0.16 eV. The kit does not correct for this.
-- 5 controls is a small set, and none contains copper or antimony. The error bar may be too small for such candidates.
+- The error bar from the 12 benchmark controls is **0.19 eV**, against 0.42 eV for the calibrated estimate. With at least ten controls the screen now uses it in place of the published 0.36 eV (decision D29).
+- The mean error is -0.08 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
+- Only one of the 12 contains copper (CuSbS2). The runs of the other two copper compounds did not finish, so the error bar is weakest there.
+- For CuSbS2 and SbSI the spin-orbit gap comes from the coarser mesh, because the run on the dense mesh did not finish.
 - The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
 
 What failed or is incomplete:
@@ -30,6 +40,7 @@ What failed or is incomplete:
 - **CdTe** has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Cadmium compounds need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
 - **Sb2S3** (20 atoms) was run only at PBEsol without SOC, in 23 minutes. Its hybrid run needs a bigger computer.
 - **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
+- **CuGaSe2 and Cu2ZnSnS4**: the hybrid runs were cut off after 3 hours. For Cu2ZnSnS4 the last step gives 1.44 eV without spin-orbit coupling, but the run had not reported convergence, so the kit refuses it and it is not counted.
 - **AgGaS2** stopped with the same error at first and finished after the fix.
 
 Two candidates from the queue were also run. Both are in `data/dft_results.json` and feed the screen:
@@ -159,7 +170,7 @@ python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbeso
 
 **On another PC:** copy the run folders and `runs/pseudos`, install `pw.x` as above, start `run.sh`, and copy the folders back.
 
-**On GitHub, free:** list cases in `.github/qe/cases.json` and push to `wip/dft`. The workflow `qe-controls` runs each one for up to 55 minutes on 4 cores and keeps the outputs for 30 days. A case is a script name in `.github/qe/`, or `<id>_<level>`.
+**On GitHub, free:** list cases in `.github/qe/cases.json` and push to `wip/dft`. The workflow `qe-controls` runs each one for up to 200 minutes on 4 cores and keeps the outputs for 30 days. A case is a script name in `.github/qe/`, or `<id>_<level>`.
 
 ## Limits
 

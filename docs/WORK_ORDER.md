@@ -18,7 +18,7 @@ If you are a coding agent: read `AGENTS.md`, then this file, then the task file 
 | Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done on 2026-12-22 on branch `overnight/2026-12-22`; **waiting for the owner to merge it** |
 | **V4** top window | **Open: owner decision**, see `WINDOW_DECISION_BRIEF.md` |
 | **F4** device records | **Reopened**: alkaline-earth and zirconium tin sulfides have no fabricated device on record |
-| First-principles calculations | 8 compounds with a usable hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`) |
+| First-principles calculations | 15 compounds with a usable plane-wave hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`); a second method for larger cells (`CP2K_RUN_KIT.md`); native defects of Ba2SnSe4 (`BA2SNSE4.md`) |
 
 What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. All rejections now rest on measured gaps. Section 3 below is kept as the record of the order that was followed.
 
@@ -26,8 +26,8 @@ What the pipeline can and cannot say today: it produces a queue of candidates fo
 
 1. Owner: merge, and answer the window brief.
 2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33).
-3. More controls for the run kit, first copper and antimony compounds, until there are ten.
-4. Ba2SnSe4: read the full papers and calculate its defects on suitable hardware (`BA2SNSE4.md`). Its carrier masses are done.
+3. More controls for the run kit until there are ten: done on 2026-12-23 (12). Copper compounds are still thin: one of the 12.
+4. Ba2SnSe4: read the full papers. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
 5. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
 
 ---
