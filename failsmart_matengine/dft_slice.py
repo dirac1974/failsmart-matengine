@@ -95,6 +95,13 @@ def _cache_entries() -> Dict[str, Dict[str, Any]]:
 
 def load_structure(entry_id: str) -> Dict[str, Any]:
     """Lattice (angstrom) and fractional sites for a cached entry or a control compound."""
+    # Controls first: their runs used the experimental structure, and a control (BiOI) can also be a candidate.
+    ctrl = json.loads(CONTROLS_JSON.read_text(encoding="utf-8"))["structures"].get(entry_id)
+    if ctrl is not None:
+        return {
+            "id": entry_id, "formula": ctrl["formula"], "lattice": ctrl["lattice"], "sites": ctrl["sites"],
+            "source": f"Crystallography Open Database {ctrl['cod_id']} (LITERATURE, experimental geometry)",
+        }
     rec = _cache_entries().get(entry_id)
     if rec is not None:
         sd = rec["structure_dict"]
@@ -108,12 +115,6 @@ def load_structure(entry_id: str) -> Dict[str, Any]:
         return {
             "id": entry_id, "formula": rec["formula_pretty"], "lattice": sd["lattice"]["matrix"], "sites": sites,
             "source": "Materials Project structure from data/mp_live_candidates_cache.json (MP_DFT relaxed geometry)",
-        }
-    ctrl = json.loads(CONTROLS_JSON.read_text(encoding="utf-8"))["structures"].get(entry_id)
-    if ctrl is not None:
-        return {
-            "id": entry_id, "formula": ctrl["formula"], "lattice": ctrl["lattice"], "sites": ctrl["sites"],
-            "source": f"Crystallography Open Database {ctrl['cod_id']} (LITERATURE, experimental geometry)",
         }
     raise KeyError(f"{entry_id}: no structure in {CACHE_JSON.name} or {CONTROLS_JSON.name}")
 

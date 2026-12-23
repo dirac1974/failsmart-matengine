@@ -46,11 +46,15 @@ A machine-learned potential flags 6 of 58 known phases and 8 of 47 theoretical o
 
 ## Missing dielectric data
 
-Materials Project has dielectric constants for 29 of the 117 compounds, but the committed cache has none because of a parsing bug, fixed on 2026-12-22. A refresh needs an API key. The gap estimate is not affected: its dielectric term is fitted to zero.
+Materials Project has usable dielectric constants for only some of the 162 compounds; the rest use an uncalibrated estimate. The gap estimate is not affected: its dielectric term is fitted to zero.
 
 ## The database query rejects on a raw PBE gap
 
-The committed cache holds only compounds with a PBE gap between 0.12 and 2.05 eV and a hull distance up to 50 meV per atom. PBE gaps are far too small, so this drops real candidates before the screen sees them, mostly for the bottom cell. Cu2ZnSnS4 (PBE 0.09 eV, measured 1.50 eV) and Cu2ZnSnSe4 (0.00 and 1.00 eV) would be lost. It conflicts with rule R10. The query now asks for 0.02 to 2.50 eV, which takes effect at the next refresh; entries that PBE calls metallic would still be missed.
+The cache, refreshed on 2026-12-22, holds only compounds with a PBE gap between 0.02 and 2.50 eV and a hull distance up to 50 meV per atom. PBE gaps are far too small, so entries that PBE calls metallic are lost before the screen sees them, mostly for the bottom cell: Cu2ZnSnSe4 (PBE 0.00 eV, measured 1.00 eV) is one. This conflicts with rule R10.
+
+The record builder also drops 18 entries that pass the query because it finds no simple oxidation states for them, among them Ba2SnSe5, BaBiSe3 and Ba3Sb2Se7 (selenium-selenium bonds).
+
+The new iron compounds are magnetic. The gap benchmark contains only two iron compounds, so the error of their estimated gaps is poorly known.
 
 ## Benchmark values that differ slightly from their quote
 
@@ -59,3 +63,23 @@ Cu2ZnSnS4, CdTe, Sn2SbS2I3, AgInS2, CdSe and ZnTe hold values within 0.05 eV of 
 ## The queue favours cheap calculations
 
 See the ranking test in the README. The first ten entries are no likelier than average to be in the window.
+
+## Blind test of the gap estimate, 2026-12-22
+
+The estimates were made with the model as it stood before the refresh; the measurements were looked up afterwards.
+
+| Compound | PBE (eV) | Estimate (eV) | Measured (eV) | Error (eV) |
+|---|---|---|---|---|
+| Bi4O5I2 | 2.24 | 2.36 | 2.39 | -0.03 |
+| Bi3O4Cl (form likely, not stated) | 2.31 | 2.63 | 2.67 | -0.04 |
+| Bi3O4Br (form likely, not stated) | 2.32 | 2.56 | 2.38 | +0.18 |
+| Ba3FeS4Br | 0.50 | 1.56 | 1.71 | -0.15 |
+| Ba2FeBiS5 | 0.63 | 1.52 | 1.28 | +0.24 |
+| Ba2FeSbS5 (1.34 eV also reported) | 0.53 | 1.60 | 0.95 | +0.65 |
+| BaZnOS | 2.24 | 3.37 | 3.9 | -0.53 |
+| Ba3Sn2S7 | 2.19 | 3.22 | 2.3 | +0.92 |
+| Ca2SnS4 (form inferred) | 2.30 | 3.35 | 2.32 | +1.03 |
+
+RMSE 0.55 eV, against 0.43 eV quoted at the time. The estimate is good for bismuth oxyhalides and far too high for two tin(IV) sulfides, whose measured gaps lie close to the PBE value. Ba2SnSe4 does not share this (estimate 1.98, measured 1.90 eV). The estimates for other tin(IV) sulfides, such as SrSnS3 (1.86 eV) and BaSnS3 (1.88 eV), may therefore be too high.
+
+Five of the nine then joined the fit, and a gap-source error was fixed (decision D39), so the present error bar of 0.42 eV is not a blind result.

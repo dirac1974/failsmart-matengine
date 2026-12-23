@@ -1,49 +1,49 @@
 {
   "form": "E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)",
   "coefficients": {
-    "c0": 1.2195,
+    "c0": 1.2336,
     "c1": 0.0,
-    "c2": 2.9882
+    "c2": 3.0095
   },
-  "n_benchmark": 49,
+  "n_benchmark": 54,
   "benchmark_file": "data/gap_benchmark.csv",
   "in_sample": {
-    "mae_ev": 0.3461,
-    "rmse_ev": 0.4137,
+    "mae_ev": 0.3306,
+    "rmse_ev": 0.4054,
     "bias_ev": -0.0,
-    "max_abs_ev": 0.9299
+    "max_abs_ev": 0.9433
   },
   "leave_one_out": {
-    "mae_ev": 0.3601,
-    "rmse_ev": 0.43,
-    "bias_ev": 0.002,
-    "max_abs_ev": 0.9734
+    "mae_ev": 0.3427,
+    "rmse_ev": 0.42,
+    "bias_ev": 0.0017,
+    "max_abs_ev": 0.9817
   },
   "leave_one_family_out": {
-    "mae_ev": 0.4125,
-    "rmse_ev": 0.4846,
-    "bias_ev": -0.0182,
-    "max_abs_ev": 0.9922
+    "mae_ev": 0.3855,
+    "rmse_ev": 0.4624,
+    "bias_ev": -0.0121,
+    "max_abs_ev": 0.9983
   },
   "leave_one_out_cu_ag": {
-    "mae_ev": 0.3445,
-    "rmse_ev": 0.4151,
-    "bias_ev": -0.2775,
-    "max_abs_ev": 0.8088
+    "mae_ev": 0.3362,
+    "rmse_ev": 0.4053,
+    "bias_ev": -0.2645,
+    "max_abs_ev": 0.7949
   },
   "leave_one_out_no_cu_ag": {
-    "mae_ev": 0.3663,
-    "rmse_ev": 0.4358,
-    "bias_ev": 0.1138,
-    "max_abs_ev": 0.9734
+    "mae_ev": 0.345,
+    "rmse_ev": 0.425,
+    "bias_ev": 0.0949,
+    "max_abs_ev": 0.9817
   },
   "raw_pbe": {
-    "mae_ev": 0.7394,
-    "rmse_ev": 0.8818,
-    "bias_ev": -0.6287,
+    "mae_ev": 0.7594,
+    "rmse_ev": 0.9,
+    "bias_ev": -0.659,
     "max_abs_ev": 1.6878
   },
-  "sigma_ev": 0.43,
+  "sigma_ev": 0.42,
   "sigma_basis": "leave-one-out RMSE",
   "provenance": "COMPUTED_HERE (fit) on MP_DFT (PBE gaps) and LITERATURE (measured gaps)"
 }

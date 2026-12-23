@@ -69,3 +69,27 @@ def test_scalar_dielectric_values_are_read(e_inf, e_tot, expected):
     from failsmart_matengine.mp_live_discovery import _dielectric_from_mp_doc
 
     assert _dielectric_from_mp_doc(SimpleNamespace(e_electronic=e_inf, e_total=e_tot)) == expected
+
+
+def test_gap_is_taken_from_pbe_and_not_from_r2scan():
+    """Materials Project served r2SCAN gaps for eight cached compounds until 2026-12-22 (Ba2SnSe4: 1.75, PBE 1.26 eV)."""
+    from failsmart_matengine.mp_live_discovery import pick_semilocal_gap
+
+    rows = [("a", "r2SCAN", "Structure Optimization", 1.755), ("b", "PBEsol", "Structure Optimization", 1.19),
+            ("c", "GGA", "Structure Optimization", 1.260), ("d", "GGA", "Static", 1.263)]
+    assert pick_semilocal_gap(rows) == (1.263, "GGA")
+    assert pick_semilocal_gap(rows[:2]) == (1.19, "PBEsol")
+    assert pick_semilocal_gap(rows[:1]) is None
+    assert pick_semilocal_gap([("e", "GGA", "Static", None)]) is None
+
+
+def test_cached_gaps_name_a_semilocal_functional():
+    import json
+    from pathlib import Path
+
+    from failsmart_matengine.mp_live_discovery import SEMILOCAL_RUN_TYPES
+
+    path = Path(__file__).resolve().parent.parent / "data" / "mp_live_candidates_cache.json"
+    records = {r["mp_id"]: r for r in json.loads(path.read_text(encoding="utf-8"))}
+    assert {r["dft_gap_functional"] for r in records.values()} <= set(SEMILOCAL_RUN_TYPES)
+    assert records["mp-1192595"]["dft_pbe_band_gap_ev"] < 1.4

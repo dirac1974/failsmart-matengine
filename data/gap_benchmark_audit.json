@@ -1078,6 +1078,66 @@
       "opened": true,
       "note": "Added by the literature check of the queue. Same paper: \"crystallizes in the P212121 space group\".",
       "other_measured_values": []
+    },
+    "mp-1195713": {
+      "formula": "Ba3FeS4Br",
+      "value_before_ev": null,
+      "value_now_ev": 1.71,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "the final band gap energies obtained using the extrapolation method are 1.65 and 1.71 eV from the main absorption edges of Ba3(FeS4)Cl and Ba3(FeS4)Br, respectively.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4630630/fullTextXML",
+      "opened": true,
+      "note": "Added 2026-12-22 after the data refresh (read: full text (relevant passages)). The space group is taken from the deposited structure of the same paper. The paper suggests photovoltaic use but the passages read describe no device, and the searches found none.",
+      "other_measured_values": []
+    },
+    "mp-30130": {
+      "formula": "Bi4O5I2",
+      "value_before_ev": null,
+      "value_now_ev": 2.39,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "noncentrosymmetric monoclinic space group P21\" ... \"the band gap energies for BiOI and Bi4O5I2 samples are found to be 1.83 and 2.39 eV, respectively.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9060602/fullTextXML",
+      "opened": true,
+      "note": "Added 2026-12-22 after the data refresh (read: full text). The gap paper states P21 for the compound and compares its calculated 2.34 eV with the measured 2.39 eV. A second paper gives 2.28 eV, but its Bi4O5I2 was a minor part of a Bi4O5I2/Bi5O7I mixture. The device is a photodetector in an electrolyte; no solar cell with a stated efficiency was found.",
+      "other_measured_values": []
+    },
+    "mp-548469": {
+      "formula": "BaZnOS",
+      "value_before_ev": null,
+      "value_now_ev": 3.9,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "Diffuse-reflectance spectroscopy measurements reveal a direct band gap of 3.9(3) eV, consistent with the white color and the results of band structure calculations.\" \"Attempts to dope this compound electronically have so far not proved possible.",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1021/ic051240o",
+      "opened": true,
+      "note": "Added 2026-12-22 after the data refresh (read: abstract only). White, wide-gap compound: far too wide for a sunlight absorber. The stated uncertainty is large (0.3 eV). Known otherwise as a phosphor and mechanoluminescence host. No photovoltaic device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used.",
+      "other_measured_values": []
+    },
+    "mp-556291": {
+      "formula": "Ba3Sn2S7",
+      "value_before_ev": null,
+      "value_now_ev": 2.3,
+      "verdict": "CONFIRMED",
+      "in_benchmark": true,
+      "quote": "Optical bandgap studies of polycrystalline Ba3Sn2Q7 samples confirm their semiconducting nature with the direct bandgap values of 2.3(1) eV (Q = S) and 1.9(1) eV (Q = Se).\" \"Photovoltaic characterization of the polycrystalline Ba3Sn2S7 sample reveals a 23.7% increase in power conversion efficiency, attributed to a reduced electron-hole recombination rate.",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1039/d5dt01399b",
+      "opened": true,
+      "note": "Added 2026-12-22 after the data refresh (read: abstract only). The 23.7% is an INCREASE in efficiency, not an efficiency. No absolute efficiency or baseline is in the abstract, and Ba3Sn2S7 may not be the main absorber. Form match is inferred: the abstract states P21/c for the selenide and calls it similar to the sulfide structure; the sulfide space group comes from the 1974 deposited structure. The publisher page refused automated access (HTTP 403). Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used.",
+      "other_measured_values": []
+    },
+    "mp-1202506": {
+      "formula": "Ba2FeBiS5",
+      "value_before_ev": null,
+      "value_now_ev": 1.28,
+      "verdict": "SECOND_HAND",
+      "in_benchmark": true,
+      "quote": "UV–vis–NIR optical absorption measurements revealed that these quaternary sulfides are semiconductors with band gaps of 0.95 and 1.28 eV for Ba2FeSbS5 and Ba2FeBiS5 respectively.\" (citing its reference 6)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11632765/fullTextXML",
+      "opened": true,
+      "note": "Added 2026-12-22 after the data refresh (read: full text (relevant passages)). The 1.28 eV is second-hand; the original 2011 abstract gives only the calculated 1.22 eV. No device was found.",
+      "other_measured_values": []
     }
   }
 }

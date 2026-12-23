@@ -1,7 +1,7 @@
 ! FailSmart-MatEngine Neutral Vacancy Supercell QE Deck (3x2x2)
 ! Candidate: mp-556094 (AgBiSCl2) | Removed Species: Cl | Label: V_Cl (resonant/shallow donor, ns2 antibonding) at frac=(0.21978, 0.15933, 0.28120)
 ! Supercell sites (with neutral vacancy): 119 (host=120) | d_perp_min = 11.737 A
-! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0521 eV, E_pc(|q|=2) = 0.2083 eV
+! Point-Charge Image Estimate: E_pc(|q|=1) = 0.0124 eV, E_pc(|q|=2) = 0.0496 eV
 ! Lab Synthesis Batch (10.0 mmol): Target Mass = 4.1982 g at T = 335.0 C
 ! Not run. Scalar-relativistic PseudoDojo files as used by dft_slice (docs/DFT_RUN_KIT.md); cutoff not converged.
 &CONTROL
