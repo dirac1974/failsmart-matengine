@@ -1,0 +1,64 @@
+# Runs pw.x (Quantum ESPRESSO, conda-forge) on GitHub-hosted runners for the DFT run kit (task G5).
+# Runs the cases listed in .github/qe/cases.json. A push that does not touch that file or this one starts nothing.
+name: qe-controls
+on:
+  push:
+    branches: [wip/dft]
+    paths: [".github/qe/cases.json", ".github/workflows/qe-controls.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cases: ${{ steps.read.outputs.cases }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: read
+        run: echo "cases=$(jq -c . .github/qe/cases.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    name: ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pw.x
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - name: Keep the pseudopotential archives between jobs
+        uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
+      - name: Run case
+        env:
+          CASE: ${{ matrix.case }}
+          MPIRUN: mpirun --oversubscribe
+          # Some runners expose a network device that Open MPI's UCX layer cannot open; use shared memory only.
+          OMPI_MCA_pml: ob1
+          OMPI_MCA_btl: self,sm
+        run: |
+          mkdir -p results
+          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt
+          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+          export PSEUDO_ROOT=~/pseudo_archives
+          s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
+          bash "$s"
+      - name: Drop wavefunctions
+        if: always()
+        run: find results -type d \( -name 'tmp_*' -o -name out -o -name 'pseudo_oncv_fr' \) -prune -exec rm -rf {} +
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.case }}
+          path: results
+          retention-days: 30

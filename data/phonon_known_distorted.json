@@ -1,0 +1,199 @@
+{
+  "model": "MACE-MP-0b3 (medium)",
+  "model_version": {
+    "mace-torch": "0.3.17",
+    "torch": "2.14.1+cu130",
+    "phonopy": "4.14.0",
+    "ase": "3.30.0"
+  },
+  "device": "cuda",
+  "provenance": "MLIP",
+  "supercell_rule": "smallest whole-number repeats of the relaxed input cell whose three lattice vectors are all at least 15 angstrom",
+  "imaginary_threshold_thz": -0.5,
+  "n_cases": 2,
+  "missed": [
+    "mp-23041"
+  ],
+  "results": {
+    "mp-7073": {
+      "why_unstable": "P6_3/mmc averages over a distortion: the crystal is P6_3cm at room temperature and distorts further on cooling",
+      "source_url": "https://arxiv.org/pdf/2207.11622",
+      "formula": "BaTiS3",
+      "nsites": 10,
+      "space_group": "P6_3/mmc",
+      "lowest_frequency_thz": -3.0313,
+      "stable": false,
+      "relaxation": {
+        "converged": true,
+        "steps": 15,
+        "fmax_target_ev_per_angstrom": 0.0001,
+        "largest_generalised_force_ev_per_angstrom": 3.337964016559573e-05,
+        "volume_change_percent": -0.461,
+        "lattice_change_percent": [
+          0.445,
+          0.445,
+          -1.341
+        ],
+        "energy_above_relaxed_mev_per_atom": 1.307,
+        "space_group_before": "P6_3/mmc",
+        "space_group_after": "P6_3/mmc",
+        "provenance": "MLIP"
+      },
+      "phonons": {
+        "min_frequency_thz": -3.0313,
+        "min_frequency_qpoint": [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        "gamma_frequencies_thz": [
+          -2.9695,
+          -2.9695,
+          -0.8024,
+          -0.0,
+          -0.0,
+          0.0,
+          0.9941,
+          1.1905,
+          1.2831,
+          1.565,
+          1.565,
+          1.9514,
+          1.9514,
+          2.4704,
+          4.3334,
+          4.3334,
+          4.8401,
+          4.8401,
+          5.4153,
+          5.4153,
+          5.4829,
+          5.4829,
+          7.8743,
+          7.8743,
+          7.9399,
+          8.4222,
+          8.4222,
+          8.5739,
+          10.292,
+          10.941
+        ],
+        "max_frequency_thz": 10.941,
+        "imaginary_modes_on_mesh": 794,
+        "modes_on_mesh": 15360,
+        "imaginary_threshold_thz": -0.5,
+        "supercell": [
+          3,
+          3,
+          3
+        ],
+        "supercell_atoms": 270,
+        "displacements": 4,
+        "displacement_angstrom": 0.01,
+        "mesh": [
+          8,
+          8,
+          8
+        ],
+        "largest_residual_force_ev_per_angstrom": 1.4871556832940502e-05,
+        "provenance": "MLIP"
+      },
+      "provenance": "MLIP",
+      "wall_seconds": 36.9
+    },
+    "mp-23041": {
+      "why_unstable": "Pnma is the paraelectric phase; the ferroelectric phase is Pna2_1",
+      "source_url": "https://arxiv.org/pdf/2412.12985",
+      "quote": "The FE distortion can not be reproduced by means of DFT within the standard GGA functional because the structural optimization tends to converge to the PE structure",
+      "consequence": "the potential was trained on that kind of calculation, so a miss here is expected",
+      "formula": "SbSI",
+      "nsites": 12,
+      "space_group": "Pnma",
+      "lowest_frequency_thz": -0.0,
+      "stable": true,
+      "relaxation": {
+        "converged": true,
+        "steps": 73,
+        "fmax_target_ev_per_angstrom": 0.0001,
+        "largest_generalised_force_ev_per_angstrom": 1.2858906599455921e-05,
+        "volume_change_percent": 11.532,
+        "lattice_change_percent": [
+          0.324,
+          -0.981,
+          12.274
+        ],
+        "energy_above_relaxed_mev_per_atom": 6.508,
+        "space_group_before": "Pnma",
+        "space_group_after": "Pnma",
+        "provenance": "MLIP"
+      },
+      "phonons": {
+        "min_frequency_thz": -0.0,
+        "min_frequency_qpoint": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gamma_frequencies_thz": [
+          -0.0,
+          -0.0,
+          0.0,
+          0.3062,
+          0.703,
+          0.7571,
+          1.0438,
+          1.1813,
+          1.2371,
+          1.2514,
+          1.2845,
+          1.3413,
+          1.4515,
+          1.4747,
+          1.5487,
+          1.5798,
+          1.5907,
+          1.6138,
+          2.7131,
+          3.1008,
+          3.1082,
+          3.1426,
+          3.7955,
+          3.9414,
+          4.5874,
+          4.6075,
+          5.5984,
+          5.6399,
+          6.1792,
+          6.2453,
+          6.8005,
+          6.9894,
+          8.5228,
+          8.5966,
+          8.7263,
+          8.7291
+        ],
+        "max_frequency_thz": 8.7906,
+        "imaginary_modes_on_mesh": 0,
+        "modes_on_mesh": 18432,
+        "imaginary_threshold_thz": -0.5,
+        "supercell": [
+          4,
+          2,
+          2
+        ],
+        "supercell_atoms": 192,
+        "displacements": 12,
+        "displacement_angstrom": 0.01,
+        "mesh": [
+          8,
+          8,
+          8
+        ],
+        "largest_residual_force_ev_per_angstrom": 7.746434181749029e-06,
+        "provenance": "MLIP"
+      },
+      "provenance": "MLIP",
+      "wall_seconds": 45.7
+    }
+  }
+}

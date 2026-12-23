@@ -1,0 +1,1836 @@
+{
+  "checks": {
+    "mp-23324": {
+      "formula": "BiSBr",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.71,
+      "gap_method": "Indirect optical gap quoted by a review for the end member of the BiSBr(1-x)I(x) series; the primary paper was not opened",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "photoelectrochemical cell with iodide/triiodide electrolyte",
+        "efficiency_percent": 1.4,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1002/smll.202306964"
+      },
+      "search_terms": [
+        "BiSBr solar cell efficiency",
+        "BiSBr band gap Pnma"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199429",
+          "title": "Materials Data on BiSBr by Materials Project",
+          "says": "\"BiSBr crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199429",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/smll.202306964",
+          "title": "Growth of BiSBr Microsheet Arrays for Enhanced Photovoltaics Performance",
+          "says": "\"demonstrated a power conversation efficiency of 1.40%\"",
+          "doi": "10.1002/smll.202306964",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+          "title": "The Rise of Chalcohalide Solar Cells: Comprehensive Insights From Materials to Devices",
+          "says": "\"the indirect bandgap decreased from 1.71 to 1.51 eV as x increased from 0 to 1\"",
+          "doi": "10.1002/advs.202413131",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML",
+          "title": "Ribbons of Light: Emerging (Sb,Bi)(S,Se)(Br,I) Van der Waals Chalcohalides for Next‐Generation Energy Applications",
+          "says": "Paraphrase of the materials table: experimental BiSBr, orthorhombic Pnma, gap 1.7-1.91 eV.",
+          "doi": "10.1002/smll.202505430",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1535795.html",
+          "title": "Ueber Thiohalogenide des dreiwertigen Antimons und Wismuts",
+          "says": "Paraphrase of the database record: BiSBr, P n a m (another setting of Pnma), 1950.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Already a benchmark row (1.71 eV). The space group is stated by the review table for BiSX as a group."
+    },
+    "mp-23514": {
+      "formula": "BiSI",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.57,
+      "gap_method": "Optical transition of a phase-pure film",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "solar cell",
+        "efficiency_percent": 1.32,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1021/acsaem.9b00544"
+      },
+      "search_terms": [
+        "BiSI solar cell orthorhombic thin film",
+        "BiSI band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199562",
+          "title": "Materials Data on BiSI by Materials Project",
+          "says": "\"BiSI crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199562",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acsaem.9b00544",
+          "title": "Photovoltaic Performance of Phase-Pure Orthorhombic BiSI Thin-Films",
+          "says": "\"display a sharp optical transition corresponding to a bandgap of 1.57 eV\" ... \"showing record conversion efficiency of 1.32% under AM 1.5 illumination\"",
+          "doi": "10.1021/acsaem.9b00544",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10232605/fullTextXML",
+          "title": "Bismuth sulfoiodide (BiSI) nanorods: synthesis, characterization, and photodetector application",
+          "says": "\"major orthorhombic BiSI phase (87%) and a minor amount of hexagonal Bi13S18I2 phase (13%)\" ... \"The direct energy band gap of 1.67(1) eV was determined for BiSI film\"",
+          "doi": "10.1038/s41598-023-35899-7",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1535800.html",
+          "title": "Ueber Thiohalogenide des dreiwertigen Antimons und Wismuts",
+          "says": "Paraphrase of the database record: BiSI, P n a m, 1950.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The existing benchmark row uses 1.67 eV from a film that was 87 percent BiSI. The phase-pure Pnam film gives 1.57 eV. The benchmark row was not changed here."
+    },
+    "mp-28711": {
+      "formula": "Sb2OS2",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.04,
+      "gap_method": "Bulk optical gap (abstract does not name the method)",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "photodetector",
+        "efficiency_percent": null,
+        "responsivity_a_per_w": 1.7,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1088/2053-1583/adeabd"
+      },
+      "search_terms": [
+        "Sb2S2O kermesite band gap photodetector"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1202780",
+          "title": "Materials Data on Sb2S2O by Materials Project",
+          "says": "\"Sb2S2O crystallizes in the triclinic P-1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1202780",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1088/2053-1583/adeabd",
+          "title": "Structural and optoelectronic properties of Sb2S2O based photodetectors",
+          "says": "\"determined Sb2S2O bandgap of 2.04 eV\" ... \"relatively high at 1.7 A/W\"",
+          "doi": "10.1088/2053-1583/adeabd",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2602.08622",
+          "title": "First-principles discovery of stable, anisotropic, semiconducting Sb2X2O (X = S, Se) and Janus Sb2SSeO nanosheets for optoelectronics and photocatalysis",
+          "says": "\"experimental bulk band gap of 2.04 eV\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.48550/arXiv.2602.08622"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9009342.html",
+          "title": "Structure refinement of kermesite: symmetry, twinning, and comparison with stibnite Locality: Braunsdorf, Czechoslovakia",
+          "says": "Paraphrase of the database record: Sb2S2O, P -1, 1987.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Already a benchmark row, which cites the theory paper; the measurement itself is 10.1088/2053-1583/adeabd. The abstract does not state the space group; kermesite is the known P-1 mineral."
+    },
+    "mp-1205419": {
+      "formula": "SnSrS3",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SrSnS3 synthesis band gap",
+        "SrSnS3 solar cell experimental",
+        "SrSnS3 BaSnS3 NH4CdCl3 type Pnma"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1736534",
+          "title": "Materials Data on SrSnS3 by Materials Project",
+          "says": "\"SrSnS3 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1736534",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+          "title": "Crystal structures and electronic structures of SrSiSe 3 and BaGeSe 3",
+          "says": "\"SrSnS3 Pnma (no. 62)NH4CdCl3 48\" (table row; 48 is the cited structure reference)",
+          "doi": "10.1039/d6ra08053g",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1016/0025-5408(70)90093-0",
+          "title": "Preparations of BaSnS3, SrSnS3 and PbSnS3 at high pressure",
+          "says": "\"Preparations of BaSnS3, SrSnS3 and PbSnS3 at high pressure\" (title only; 1970, no abstract available)",
+          "doi": "10.1016/0025-5408(70)90093-0",
+          "opened": true,
+          "read": "bibliographic record only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found."
+    },
+    "mp-1183370": {
+      "formula": "BaSnS3",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "BaSnS3 synthesis band gap",
+        "BaSnS3 photodetector",
+        "SrSnS3 BaSnS3 NH4CdCl3 type Pnma"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1718066",
+          "title": "Materials Data on BaSnS3 by Materials Project",
+          "says": "\"BaSnS3 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1718066",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+          "title": "Crystal structures and electronic structures of SrSiSe 3 and BaGeSe 3",
+          "says": "\"BaSnS3 Pnma (no. 62)NH4CdCl3 48\" (table row; 48 is the cited structure reference)",
+          "doi": "10.1039/d6ra08053g",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1016/0025-5408(70)90093-0",
+          "title": "Preparations of BaSnS3, SrSnS3 and PbSnS3 at high pressure",
+          "says": "\"Preparations of BaSnS3, SrSnS3 and PbSnS3 at high pressure\" (title only; 1970, no abstract available)",
+          "doi": "10.1016/0025-5408(70)90093-0",
+          "opened": true,
+          "read": "bibliographic record only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found."
+    },
+    "mp-973217": {
+      "formula": "SbSI",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SbSI polymorph P212121 antiferroelectric",
+        "SbSI second orthorhombic phase"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1314048",
+          "title": "Materials Data on SbSI by Materials Project",
+          "says": "\"SbSI crystallizes in the orthorhombic P2_12_12_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1314048",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML",
+          "title": "Ribbons of Light: Emerging (Sb,Bi)(S,Se)(Br,I) Van der Waals Chalcohalides for Next‐Generation Energy Applications",
+          "says": "\"a second orthorhombic Pnma phase was found to be energetically competitive\" (calculated)",
+          "doi": "10.1002/smll.202505430",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2412.12985",
+          "title": "Bulk photovoltaic effect in ferroelectric and antiferroelectric phases of antimony sulphoiodide investigated by means of ab-initio simulations",
+          "says": "\"AFE (space group P21 21 21 ) phases\" (first-principles study)",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.48550/arXiv.2412.12985"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "This cell does not match the ordinary SbSI structure (pymatgen StructureMatcher). The entry is labelled Pnma in the cache and P2_12_12_1 in its own description. No synthesis of this structure was found."
+    },
+    "mp-17324": {
+      "formula": "SnZrS3",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.15,
+      "gap_method": "UV-Vis spectroscopy",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "nanowire photodetector",
+        "efficiency_percent": null,
+        "responsivity_a_per_w": 0.05,
+        "source": "https://arxiv.org/pdf/2608.22700"
+      },
+      "search_terms": [
+        "SnZrS3 ZrSnS3 optical band gap experimental",
+        "ZrSnS3 nanowire photodetector"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192450",
+          "title": "Materials Data on ZrSnS3 by Materials Project",
+          "says": "\"ZrSnS3 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192450",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1088/1402-4896/aebb02",
+          "title": "Study on synthesis, growth mechanism, and optoelectronic properties of SnZrS 3 semiconductor",
+          "says": "\"UV–Vis spectroscopy gives an experimental optical band gap of 1.15 eV\"",
+          "doi": "10.1088/1402-4896/aebb02",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2608.22700",
+          "title": "Chiral Phonons and Giant Anisotropic Photoresponse in Quasi-1D van der Waals Semiconductor ZrSnS3",
+          "says": "\"orthorhombic structure with a space group of Pnma (62)\" ... \"demonstrating a photoresponsivity of 50 mA/W under 520 nm laser excitation (1 mW/cm2)\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.48550/arXiv.2608.22700"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2001131.html",
+          "title": "Structure determination of SnZrS~3~",
+          "says": "Paraphrase of the database record: ZrSnS3, P n m a, 1993, 295 K.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The abstract with the 1.15 eV gap does not state the space group, so the match is left open. The value is far below the pipeline estimate for this entry."
+    },
+    "mp-17835": {
+      "formula": "Sb2Sn2S5",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.5,
+      "gap_method": "Optical gap of evaporated films; 1.72 to 1.5 eV with increasing thickness, thickest-film value recorded",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "thin-film heterojunction solar cell with CdS",
+        "efficiency_percent": 0.04,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1515/zna-2020-0166"
+      },
+      "search_terms": [
+        "Sn2Sb2S5 thin film band gap",
+        "Sn2Sb2S5 solar cell"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192723",
+          "title": "Materials Data on Sn2Sb2S5 by Materials Project",
+          "says": "\"Sn2Sb2S5 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192723",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/crat.201400170",
+          "title": "Effect of thickness on structural and optical properties of vacuum‐deposited Sn2Sb2S5 thin films",
+          "says": "\"polycrystalline in nature having orthorhombic structure\" ... \"optical band gap was found to decrease from 1.72 to 1.5eV when the thickness of films increases\"",
+          "doi": "10.1002/crat.201400170",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1515/zna-2020-0166",
+          "title": "Influence of deposition time and annealing treatments on the properties of chemically deposited Sn2Sb2S5 thin films and photovoltaic behavior of Sn2Sb2S5-based solar cells",
+          "says": "\"direct energy bandgap with values in the range 1.30 to 1.48 eV\" ... \"a solar conversion efficiency of 0.04%\"",
+          "doi": "10.1515/zna-2020-0166",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The composition has been made as orthorhombic films; the space group is not stated, so neither synthesis of the Pnma entry nor the gap match is confirmed."
+    },
+    "mp-17691": {
+      "formula": "Cu3SbS3",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.7,
+      "gap_method": "UV-Vis (Tauc) on milled nanocrystals",
+      "gap_phase_matches_entry": false,
+      "reported_device": null,
+      "search_terms": [
+        "Cu3SbS3 band gap",
+        "Cu3SbS3 solar cell",
+        "Cu3SbS3 orthorhombic P212121 low temperature"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192634",
+          "title": "Materials Data on Cu3SbS3 by Materials Project",
+          "says": "\"Cu3SbS3 crystallizes in the orthorhombic P2_12_12_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192634",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/6000640.html",
+          "title": "Disorder of Cu+ in Cu3SbS3: structural investigations of the high- and low-temperature modification",
+          "says": "Paraphrase of the database record: Cu3SbS3, P 21 21 21, 1998, measured at 223 K.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1557/mre.2018.10",
+          "title": "Copper—antimony and copper—bismuth chalcogenides—Research opportunities and review for solar photovoltaics",
+          "says": "\"undergoing a transition from monoclinic to orthorhombic at -9 °C, which probably rules it out for PV applications in some climates\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1557/mre.2018.10"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9822502/fullTextXML",
+          "title": "Nanocrystalline Skinnerite (Cu3SbS3) Prepared by High-Energy Milling in a Laboratory and an Industrial Mill and Its Optical and Optoelectrical Properties",
+          "says": "\"pure monoclinic skinnerite prepared in the laboratory mill\"",
+          "doi": "10.3390/molecules28010326",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1016/j.mssp.2020.105123",
+          "title": "Solar cell fabrication from semiconducting Cu3SbS3 on n-Si: Parameters evolution",
+          "says": "Paraphrase: a paper with this title exists; no abstract was available, so no efficiency or phase is recorded.",
+          "doi": "10.1016/j.mssp.2020.105123",
+          "opened": true,
+          "read": "bibliographic record only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The entry is the low-temperature form. At room temperature the material is monoclinic, and the measured 1.7 eV belongs to that phase."
+    },
+    "mp-23041": {
+      "formula": "SbSI",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.05,
+      "gap_method": "Optical gap quoted by a review for the SbSI end of the Sb(S,Se)I series; the primary paper was not opened",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "solar cell",
+        "efficiency_percent": 3.05,
+        "source": "https://api.openalex.org/works/https://doi.org/10.1002/aenm.201701901"
+      },
+      "search_terms": [
+        "SbSI solar cell efficiency",
+        "SbSI band gap Pnma"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199188",
+          "title": "Materials Data on SbSI by Materials Project",
+          "says": "\"SbSI crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199188",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/aenm.201701901",
+          "title": "Efficient Solar Cells Based on Light‐Harvesting Antimony Sulfoiodide",
+          "says": "\"exhibit a power conversion efficiency of 3.05% under standard illumination conditions of 100 mW cm−2\"",
+          "doi": "10.1002/aenm.201701901",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+          "title": "The Rise of Chalcohalide Solar Cells: Comprehensive Insights From Materials to Devices",
+          "says": "\"The bandgap gradually decreased from 2.05 to 1.69 eV\"",
+          "doi": "10.1002/advs.202413131",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML",
+          "title": "Ribbons of Light: Emerging (Sb,Bi)(S,Se)(Br,I) Van der Waals Chalcohalides for Next‐Generation Energy Applications",
+          "says": "Paraphrase of the materials table: SbSI on mesoporous TiO2, 2.15 eV, photovoltaic efficiency 3.05 percent.",
+          "doi": "10.1002/smll.202505430",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Already a benchmark row (2.05 eV). The review table assigns SbSX to Pnma as a group."
+    },
+    "mp-22982": {
+      "formula": "BiCuS2",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "solar cell",
+        "efficiency_percent": 0.62,
+        "source": "https://link.springer.com/article/10.1557/mre.2018.10"
+      },
+      "search_terms": [
+        "CuBiS2 solar cell efficiency",
+        "CuBiS2 emplectite band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199137",
+          "title": "Materials Data on CuBiS2 by Materials Project",
+          "says": "\"CuBiS2 is Chalcostibite structured and crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199137",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1557/mre.2018.10",
+          "title": "Copper—antimony and copper—bismuth chalcogenides—Research opportunities and review for solar photovoltaics",
+          "says": "\"CuBiS2 0.62%\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1557/mre.2018.10"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9003581.html",
+          "title": "Crystal structures of chalcostibite (CuSbS2) and emplectite (CuBiS2): Structural relationship of stereochemical activity between chalcostibite and emplectite",
+          "says": "Paraphrase of the database record: CuBiS2, P n m a, 2005.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page."
+    },
+    "mp-1191223": {
+      "formula": "Sb4SnS7",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.45,
+      "gap_method": "Optical gap of evaporated films, 1.45-1.80 eV with substrate temperature; low end recorded",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SnSb4S7 crystal structure",
+        "SnSb4S7 thin film band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1730687",
+          "title": "Materials Data on SnSb4S7 by Materials Project",
+          "says": "\"SnSb4S7 is Stibnite-derived structured and crystallizes in the monoclinic P2_1/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1730687",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.3749/canmin.48.5.1119",
+          "title": "THE CRYSTAL STRUCTURE OF SnSb4S7, A NEW MEMBER OF THE MENEGHINITE HOMOLOGOUS SERIES",
+          "says": "\"synthesized at 600°C by reacting simple sulfides of Sn and Sb. It crystallizes in the monoclinic system, space group P 2 1 / m\"",
+          "doi": "10.3749/canmin.48.5.1119",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://eld.bl.uk/catalog/100057430019_0x000001",
+          "title": "The effect of substrate temperature on the optical properties of SnSb4S7 thin films",
+          "says": "\"direct band gap in the range 1.45–1.80 eV\"",
+          "opened": true,
+          "read": "abstract only",
+          "doi": "10.1016/j.materresbull.2014.10.047"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s00339-017-0879-4",
+          "title": "Fabrication and characterization of 150 nm tin antimony sulfide thin films, a promising window layer material for homojunction solar cells",
+          "says": "\"calculated band gap (2.3–2.85 eV)\"",
+          "opened": true,
+          "read": "abstract only",
+          "doi": "10.1007/s00339-017-0879-4"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9015820.html",
+          "title": "The crystal structure of SnSb4S7, a new member of the meneghinite homologous series",
+          "says": "Paraphrase of the database record: SnSb4S7, P 1 21/m 1, 2010.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Film gaps from different groups disagree widely (1.45-1.80 and 2.3-2.85 eV). The film papers say monoclinic at most, with no space group, so no benchmark row."
+    },
+    "mp-607291": {
+      "formula": "BiCu3S3",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.47,
+      "gap_method": "Direct optical gap of solution-processed film",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "dye-cell type device with iodide electrolyte",
+        "efficiency_percent": 1.28,
+        "source": "https://link.springer.com/article/10.1557/mre.2018.10",
+        "other_reported_percent": 0.17,
+        "other_source": "https://www.nature.com/articles/s41467-021-24060-5"
+      },
+      "search_terms": [
+        "Cu3BiS3 band gap P212121",
+        "Cu3BiS3 solar cell efficiency record"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1277550",
+          "title": "Materials Data on Cu3BiS3 by Materials Project",
+          "says": "\"Cu3BiS3 crystallizes in the orthorhombic P2_12_12_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1277550",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://par.nsf.gov/servlets/purl/10327562",
+          "title": "Solution Processing Cu3BiS3 Absorber Layers with a Thiol-Amine Solvent Mixture",
+          "says": "\"crystallizes in the P212121 space group\" ... \"possess a direct band gap of 1.47 eV\"",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1557/mre.2018.10",
+          "title": "Copper—antimony and copper—bismuth chalcogenides—Research opportunities and review for solar photovoltaics",
+          "says": "\"Yin268 reports 1.28% (I2/KI with Pt sensitized electrode)\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1557/mre.2018.10"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41467-021-24060-5",
+          "title": "Wittichenite semiconductor of Cu3BiS3 films for efficient hydrogen evolution from solar driven photoelectrochemical water splitting",
+          "says": "\"The best conversion efficiency achieved by a Cu3BiS3-based solar cell is 0.17% (0.11 cm2 active area)\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1038/s41467-021-24060-5"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9007578.html",
+          "title": "The crystal structure of wittichenite, Cu3BiS3",
+          "says": "Paraphrase of the database record: Cu3BiS3, P 21 21 21, 1973.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The space group and the gap are stated in the same paper. The two device records conflict because the 1.28 percent device is an electrolyte cell."
+    },
+    "mp-1195160": {
+      "formula": "Al2Bi2Cu2S3Cl8",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.6,
+      "gap_method": "Diffuse reflectance",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Cu2Bi2S3(AlCl4)2 crystal structure optical band gap",
+        "Al2Bi2Cu2S3Cl8"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1683202",
+          "title": "Materials Data on Al2Cu2Bi2S3Cl8 by Materials Project",
+          "says": "\"Cu2Al2Bi2S3Cl8 crystallizes in the hexagonal P6_3/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1683202",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://cris.fau.de/publications/292686567",
+          "title": "Bi2S3Bipyramids in Layered SulfidesM2Bi2S3(AlCl4)2(M= Ag, Cu)",
+          "says": "\"Optical bandgaps of 1.6 eV (M = Cu) and 2.2 eV (M = Ag) were deduced from diffuse reflectance measurements.\"",
+          "opened": true,
+          "read": "abstract only",
+          "doi": "10.1002/zaac.201400522"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The same abstract reports two polytypes, R-3c (6R) and P6_3/m, and does not say which one the 1.6 eV belongs to. The phase could not be settled, so no benchmark row. Earlier project notes calling the gap unmeasured are wrong for the compound."
+    },
+    "mp-28397": {
+      "formula": "Bi6Sr4Se13",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sr4Bi6Se13 crystal structure band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1202516",
+          "title": "Materials Data on Sr4Bi6Se13 by Materials Project",
+          "says": "\"Sr4Bi6Se13 crystallizes in the monoclinic P2_1/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1202516",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/chin.198621036",
+          "title": "ChemInform Abstract: Preparation and Crystal Structure of the New Compound Sr4Bi6Se13.",
+          "says": "\"prepared directly from the elements\"",
+          "doi": "10.1002/chin.198621036",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1518086.html",
+          "title": "Preparation and crystal structure of the new compound Sr4Bi6Se13",
+          "says": "Paraphrase of the database record: Sr4Bi6Se13, P 1 21/m 1, 1985.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found."
+    },
+    "mp-540644": {
+      "formula": "Sn4SI6",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sn4SI6 crystal structure band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1264499",
+          "title": "Materials Data on Sn4SI6 by Materials Project",
+          "says": "\"Sn4SI6 crystallizes in the monoclinic C2/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1264499",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1515/znb-1978-0503",
+          "title": "Die Kristallstruktur des Zinnsulfidiodids Sn4SI6 / The Crystal Structure of Sn4SI6",
+          "says": "\"space group C2/m (No. 12), Z = 4\"",
+          "doi": "10.1515/znb-1978-0503",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/7221344.html",
+          "title": "Die Kristallstruktur des Zinnsulfidiodids Sn4 S I6",
+          "says": "Paraphrase of the database record: Sn4SI6, C 1 2/m 1, 1978.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found."
+    },
+    "mp-1095595": {
+      "formula": "SbSI",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SbSI ferroelectric Pna21 band gap",
+        "SbSI phase transition Pnam Pna21"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1651908",
+          "title": "Materials Data on SbSI by Materials Project",
+          "says": "\"SbSI crystallizes in the orthorhombic Pna2_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1651908",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2205.10960",
+          "title": "Charge carrier coupling to the soft phonon mode in a ferroelectric semiconductor",
+          "says": "\"(Pnam) paraelectric phase at ~290 K\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.48550/arXiv.2205.10960"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.3390/nano9040580",
+          "title": "A Ferroelectric-Photovoltaic Effect in SbSI Nanowires",
+          "says": "\"EgIf = 1.862 (1) eV and Curie temperature TC = 291 (2) K of SbSI nanowires have been determined\"",
+          "doi": "10.3390/nano9040580",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "This is the ferroelectric form that exists below about 290 K; near room temperature SbSI turns into the Pnam form. The 1.862 eV nanowire value is not assigned to a phase in the abstract. Devices are listed under mp-23041."
+    },
+    "mp-16988": {
+      "formula": "Cu2SnSrS4",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.98,
+      "gap_method": "Tauc analysis of ellipsometry on a film; other reported optical values run up to 2.09 eV",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "thin-film solar cell",
+        "efficiency_percent": 0.59,
+        "source": "https://www.helmholtz-berlin.de/pubbin/oai_publication?VT=1&ID=101425"
+      },
+      "search_terms": [
+        "Cu2SrSnS4 thin film solar cell efficiency",
+        "Cu2SrSnS4 trigonal space group band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192271",
+          "title": "Materials Data on SrCu2SnS4 by Materials Project",
+          "says": "\"SrCu2SnS4 crystallizes in the trigonal P3_121 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192271",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.helmholtz-berlin.de/pubbin/oai_publication?VT=1&ID=101425",
+          "title": "Wide Band Gap Cu2SrSnS4 Solar Cells from Oxide Precursors",
+          "says": "\"CSTS (space group P 31 , collection code 356)\" ... \"of 0.59% are fabricated\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsaem.9b01322"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2008.11838",
+          "title": "Experimental and First-Principles Spectroscopy of Cu2SrSnS4 and Cu2BaSnS4 Photoabsorbers",
+          "says": "\"Both CSTS and CBTS belong to space group P31\" ... \"with 0.6% as the highest single-junction cell efficiency\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsami.0c14578"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_121. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs."
+    },
+    "mp-17322": {
+      "formula": "Cu2SnSrS4",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.98,
+      "gap_method": "Tauc analysis of ellipsometry on a film; other reported optical values run up to 2.09 eV",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "thin-film solar cell",
+        "efficiency_percent": 0.59,
+        "source": "https://www.helmholtz-berlin.de/pubbin/oai_publication?VT=1&ID=101425"
+      },
+      "search_terms": [
+        "Cu2SrSnS4 thin film solar cell efficiency",
+        "Cu2SrSnS4 trigonal space group band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192448",
+          "title": "Materials Data on SrCu2SnS4 by Materials Project",
+          "says": "\"SrCu2SnS4 crystallizes in the trigonal P3_221 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192448",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.helmholtz-berlin.de/pubbin/oai_publication?VT=1&ID=101425",
+          "title": "Wide Band Gap Cu2SrSnS4 Solar Cells from Oxide Precursors",
+          "says": "\"CSTS (space group P 31 , collection code 356)\" ... \"of 0.59% are fabricated\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsaem.9b01322"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2008.11838",
+          "title": "Experimental and First-Principles Spectroscopy of Cu2SrSnS4 and Cu2BaSnS4 Photoabsorbers",
+          "says": "\"Both CSTS and CBTS belong to space group P31\" ... \"with 0.6% as the highest single-junction cell efficiency\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsami.0c14578"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_221. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs."
+    },
+    "mp-17954": {
+      "formula": "BaCu2SnS4",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.01,
+      "gap_method": "Optical gap of solution-processed trigonal film",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "thin-film solar cell, pure sulfide",
+        "efficiency_percent": 2.03,
+        "source": "https://www.osti.gov/servlets/purl/1903134",
+        "other_reported_percent": 1.72,
+        "other_source": "https://api.openalex.org/works/https://doi.org/10.1021/acsaem.8b00514"
+      },
+      "search_terms": [
+        "Cu2BaSnS4 solar cell efficiency",
+        "BaCu2SnS4 crystal structure P3221"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1192796",
+          "title": "Materials Data on BaCu2SnS4 by Materials Project",
+          "says": "\"Cu2BaSnS4 crystallizes in the trigonal P3_121 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1192796",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acsaem.8b00514",
+          "title": "Solution-Processed Trigonal Cu2BaSnS4 Thin-Film Solar Cells",
+          "says": "\"trigonal structure with band gap of 2.01 eV\" ... \"power conversion efficiency (PCE) of 1.72%\"",
+          "doi": "10.1021/acsaem.8b00514",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.osti.gov/servlets/purl/1903134",
+          "title": "Spiers Memorial Lecture: Next generation chalcogenide-based absorbers for thin-film solar cells",
+          "says": "\"The maximum PCE of 2.03% is achieved using 3% O2 content\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1039/D2FD00132B"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2008.11838",
+          "title": "Experimental and First-Principles Spectroscopy of Cu2SrSnS4 and Cu2BaSnS4 Photoabsorbers",
+          "says": "\"have reached 2.0% efficiency with a pure sulfide absorber15 and 5.2% with Se alloying\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsami.0c14578"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/7228409.html",
+          "title": "BaCu2MIVQ4 (MIV = Si, Ge, and Sn; Q = S, Se): synthesis, crystal structures, optical performances and theoretical calculations",
+          "says": "Paraphrase of the database record: BaCu2SnS4, P 32 2 1, 2017, 293 K; mirror image of the P3_121 entry.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The sources with a measured gap say trigonal or P3_1, not P3_121, so there is no benchmark row. The 2017 single-crystal paper may settle this; its publisher page refused access."
+    },
+    "mp-27802": {
+      "formula": "BaSn2S3",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "BaSn2S3 crystal structure band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1201980",
+          "title": "Materials Data on BaSn2S3 by Materials Project",
+          "says": "\"BaSn2S3 crystallizes in the monoclinic P2_1/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1201980",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2106925.html",
+          "title": "Etude du systeme Sn S - Ba S: Structure de Ba Sn2 S3",
+          "says": "Paraphrase of the database record: BaSn2S3, P 1 21/m 1, 1980.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found."
+    },
+    "mp-27891": {
+      "formula": "Bi2O2S",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.5,
+      "gap_method": "Room-temperature optical gap of nanosheet powder",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Bi2O2S band gap Pnnm",
+        "Bi2O2S photodetector"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1202053",
+          "title": "Materials Data on Bi2SO2 by Materials Project",
+          "says": "\"Bi2O2S crystallizes in the orthorhombic Pnnm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1202053",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11095514/fullTextXML",
+          "title": "Mild chemistry synthesis of ultrathin Bi 2 O 2 S nanosheets exhibiting 2D-ferroelectricity at room temperature",
+          "says": "\"pure phase synthesis of Bi2O2S nanosheets with an orthorhombic structure (space group Pnnm)\" ... \"The room temperature band gap of Bi2O2S was measured to be ∼1.5 eV\"",
+          "doi": "10.1039/d4sc00067f",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/am5092159",
+          "title": "Thermal Decomposition of Bismuth Oxysulfide from Photoelectric Bi2O2S to Superconducting Bi4O4S3",
+          "says": "\"Nanoscale Bi2O2S crystals with an indirect band gap of 1.12 eV are synthesized\"",
+          "doi": "10.1021/am5092159",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13466206/fullTextXML",
+          "title": "Recent Advances in Two-Dimensional Bismuth Oxysulfide",
+          "says": "\"With a reported bandgap ranging from 1.1 to 1.5 eV\"",
+          "doi": "10.3390/ijms27156607",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://par.nsf.gov/biblio/10176277",
+          "title": "Bi2O2S photodetector",
+          "says": "Search snippet only, page not opened: photodetectors with responsivity of about 4 A/W.",
+          "opened": false
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The 1.5 eV sample is ultrathin nanosheets whose gap the authors compare with a calculated trilayer, so it is not a bulk value and no benchmark row was added. Photodetectors are reported, but none was opened.",
+      "not_used_because": "ultrathin nanosheets, not bulk"
+    },
+    "mp-23318": {
+      "formula": "BiSCl",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.08,
+      "gap_method": "UV-visible on solution-grown film of one of two polymorphs (the other gives 1.81 eV)",
+      "gap_phase_matches_entry": null,
+      "reported_device": {
+        "type": "photoelectrochemical cell with iodide/triiodide electrolyte",
+        "efficiency_percent": 1.36,
+        "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+      },
+      "search_terms": [
+        "BiSCl band gap polymorph",
+        "BiSCl solar cell"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199425",
+          "title": "Materials Data on BiSCl by Materials Project",
+          "says": "\"BiSCl crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199425",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.jpclett.4c01923",
+          "title": "van der Waals Stacking-Determined Polymorphs of Quasi-One-Dimensional BiSCl Grown by Chemical Vapor Deposition",
+          "says": "\"2.08 eV (y-BiSCl) and 1.81 eV (r-BiSCl)\"",
+          "doi": "10.1021/acs.jpclett.4c01923",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+          "title": "The Rise of Chalcohalide Solar Cells: Comprehensive Insights From Materials to Devices",
+          "says": "\"synthesized the first BiSCl solar cell\" ... \"which showed a PCE of 1.36%\"",
+          "doi": "10.1002/advs.202413131",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/8103601.html",
+          "title": "The crystal structure of the paraelectric bismuth thiochloride Bi S Cl",
+          "says": "Paraphrase of the database record: BiSCl, P n m a, 1980.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Two polymorphs with different gaps are reported and the abstract does not name their space groups, so the match is open."
+    },
+    "mp-12364": {
+      "formula": "BaCu2SnSe4",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.72,
+      "gap_method": "Value cited second-hand by a computational paper; the primary measurement was not opened",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Cu2BaSnSe4 band gap Ama2",
+        "BaCu2SnSe4 solar cell"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1188732",
+          "title": "Materials Data on BaCu2SnSe4 by Materials Project",
+          "says": "\"BaCu2SnSe4 crystallizes in the orthorhombic Ama2 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1188732",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.osti.gov/servlets/purl/1485482",
+          "title": "Distant-atom Mutation for Better Earth-abundant Light Absorbers: A Case Study of Cu2BaSnSe4",
+          "says": "\"CBTSe crystallizes in space group Ama2\" ... \"slightly smaller than the reported experimental value (1.72 eV)\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1021/acsenergylett.6b00577"
+        },
+        {
+          "url": "https://www.osti.gov/pages/servlets/purl/1903148",
+          "title": "Top Stack Optimization for Cu2BaSn(S, Se)4 Photovoltaic Cell Leads to Improved Device Power Conversion Efficiency beyond 6%",
+          "says": "\"PCE of 6.17% over all devices (Table 1) represent the highest reported values for the CBTSSe absorber system\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1002/aenm.202201602"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/7228408.html",
+          "title": "BaCu2MIVQ4 (MIV = Si, Ge, and Sn; Q = S, Se): synthesis, crystal structures, optical performances and theoretical calculations",
+          "says": "Paraphrase of the database record: BaCu2SnSe4, A m a 2, 2017, 293 K.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The 6.17 percent device uses a mixed sulfide-selenide absorber, not this pure selenide, so no device is recorded. No benchmark row because the gap is second-hand."
+    },
+    "mp-1078366": {
+      "formula": "Bi2OS2",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.0,
+      "gap_method": "Optical reflectance of powder",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Bi2OS2 optical band gap P4/nmm",
+        "Bi2OS2 solar cell OR photodetector"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1695371",
+          "title": "Materials Data on Bi2S2O by Materials Project",
+          "says": "\"Bi2OS2 crystallizes in the tetragonal P4/nmm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1695371",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://arxiv.org/pdf/1508.01635",
+          "title": "Structures and optical absorption of Bi2OS2 and LaOBiS2",
+          "says": "\"The optical reflectance spectra of Bi2OS2 and LaOBiS2 showed optical band gaps of ~1.0 eV\" ... \"Main peaks were indexed as tetragonal cells with the space group P4/nmm\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1016/j.ssc.2015.11.016"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The sample held 5.5 mass percent Bi2S3 and 5.4 mass percent Bi. Titles found report Bi2OS2 only as an additive in other absorbers."
+    },
+    "mp-1192595": {
+      "formula": "Ba2SnSe4",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.9,
+      "gap_method": "UV-vis-NIR diffuse reflectance at 298 K",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "Ba2SnSe4 band gap diffuse reflectance",
+        "Ba2SnSe4 photodetector OR photovoltaic"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1700835",
+          "title": "Materials Data on Ba2SnSe4 by Materials Project",
+          "says": "\"Ba2SnSe4 crystallizes in the monoclinic P2_1/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1700835",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1039/c5dt03215f",
+          "title": "An investigation of new infrared nonlinear optical material: BaCdSnSe 4 , and three new related centrosymmetric compounds: Ba 2 SnSe 4 , Mg 2 GeSe 4 , and Ba 2 Ge 2 S 6",
+          "says": "\"The experimental band gaps of compounds 1, 2, 3 and were determined to be 1.79, 1.90, and 2.02 eV, respectively.\"",
+          "doi": "10.1039/c5dt03215f",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ba2snse4-3707",
+          "title": "Bandgap database entry Ba2SnSe4",
+          "says": "\"Monoclinic P21/c 1.9 0 614 UV-vis-NIR diffuse reflectance spectroscopy 298\"",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/7036957.html",
+          "title": "An investigation of new infrared nonlinear optical material: BaCdSnSe4, and three new related centrosymmetric compounds: Ba2SnSe4, Mg2GeSe4, and Ba2Ge2S6.",
+          "says": "Paraphrase of the database record: Ba2SnSe4, P 1 21/c 1, 2015, 293 K (same paper).",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The space group comes from the deposited structure of the same paper and the database entry, not from the abstract. A second form (P n m a, COD 4000612) exists."
+    },
+    "mp-29284": {
+      "formula": "Ca2Sb2S5",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Ca2Sb2S5 crystal structure band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1203652",
+          "title": "Materials Data on Ca2Sb2S5 by Materials Project",
+          "says": "\"Ca2Sb2S5 crystallizes in the monoclinic P2_1/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1203652",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/chin.198142005",
+          "title": "ChemInform Abstract: CALCIUM THIOANTIMONATE (CA2SB2S5)‐A NEW ALKALINE EARTH THIOANTIMONATE(III) WITH THIOANTIMONATE (SB2S4) FOUR‐MEMBERED RINGS",
+          "says": "\"kristallisiert in der Raumgruppe P21/c mit Z=4\"",
+          "doi": "10.1002/chin.198142005",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1529775.html",
+          "title": "Ca2 Sb2 S5 - ein neues erdalkalithioantimonat(III) mit Sb2 S4-vierringen",
+          "says": "Paraphrase of the database record: Ca2Sb2S5, P 1 21/c 1, 1981.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found."
+    },
+    "mp-1103194": {
+      "formula": "SbSBr",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SbSBr ferroelectric Pna21 22.8 K",
+        "SbSBr band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1752810",
+          "title": "Materials Data on SbSBr by Materials Project",
+          "says": "\"SbSBr crystallizes in the orthorhombic Pna2_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1752810",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1521208.html",
+          "title": "X-ray study of crystal structure and diffuse scattering spectra of ferroelectric Sb S Br having pseudo-Jahn-Teller phase transition",
+          "says": "Paraphrase of the database record: SbSBr, P n a m, 1999.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://vufind-test.katalog.k.utb.cz/SummonRecord/FETCH-LOGICAL-c336t-9a239c8350e9178ea18e633b9c6bcc91ede0b9f3fc1f9087eda91e2db5aa5b903",
+          "title": "X-ray study of crystal structure and diffuse scattering spectra of ferroelectric SbSBr",
+          "says": "Search snippet only, page not opened: a transition from Pnam to Pna21 at 22.8 K.",
+          "opened": false
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "If the snippet is right this phase exists only below about 23 K and is not usable in a device. The page did not open, so synthesis is left null."
+    },
+    "mp-22971": {
+      "formula": "SbSBr",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SbSBr band gap measured",
+        "SbSBr solar cell OR photodetector"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1199127",
+          "title": "Materials Data on SbSBr by Materials Project",
+          "says": "\"SbSBr crystallizes in the orthorhombic Pna2_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1199127",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1521208.html",
+          "title": "X-ray study of crystal structure and diffuse scattering spectra of ferroelectric Sb S Br having pseudo-Jahn-Teller phase transition",
+          "says": "Paraphrase of the database record: SbSBr, P n a m, 1999.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+          "title": "The Rise of Chalcohalide Solar Cells: Comprehensive Insights From Materials to Devices",
+          "says": "\"SbSX (I, Br)\" (Paraphrase of the row: orthorhombic Pnma, experimental gap 2.11-2.31 eV for the group; the SbSBr value of 2.15 eV is in the theory column.)",
+          "doi": "10.1002/advs.202413131",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12444836/fullTextXML",
+          "title": "Ribbons of Light: Emerging (Sb,Bi)(S,Se)(Br,I) Van der Waals Chalcohalides for Next‐Generation Energy Applications",
+          "says": "Paraphrase of the materials table: SbSBr has only a theoretical row, 1.69-2.06 eV.",
+          "doi": "10.1002/smll.202505430",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap specific to SbSBr was opened. The group range in the review does not say which value is SbSBr."
+    },
+    "mp-12181": {
+      "formula": "BaSnS2",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.4,
+      "gap_method": "Diffuse reflectance and photoluminescence, direct gap",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "BaSnS2 band gap P21/c",
+        "BaSnS2 photodetector OR solar cell"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1188641",
+          "title": "Materials Data on BaSnS2 by Materials Project",
+          "says": "\"BaSnS2 crystallizes in the monoclinic P2_1/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1188641",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://par.nsf.gov/servlets/purl/10329579",
+          "title": "Synthesis, Crystal Structure, and Physical Properties of BaSnS2",
+          "says": "\"Phase-pure BaSnS2 , with space group P21 /c, is synthesized\" ... \"A direct bandgap of 2.4 eV is obtained from diffuse reflectance and photoluminescence spectroscopy.\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1002/pssr.202100624"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/2106986.html",
+          "title": "A variant of the Na Cl structure type: Ba Sn S2",
+          "says": "Paraphrase of the database record: BaSnS2, P 1 21/c 1, 1973.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No device was found."
+    },
+    "mp-1194265": {
+      "formula": "Mg2SnSe4",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Mg2SnSe4 synthesis",
+        "Mg2SnSe4 photodetector OR photovoltaic device"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1709551",
+          "title": "Materials Data on Mg2SnSe4 by Materials Project",
+          "says": "\"Mg2SnSe4 is Spinel-like structured and crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1709551",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No experimental paper on this compound was found. Only the computed entry was opened."
+    },
+    "mp-29573": {
+      "formula": "Sb4S5Cl2",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sb4S5Cl2 crystal structure band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1204025",
+          "title": "Materials Data on Sb4S5Cl2 by Materials Project",
+          "says": "\"Sb4S5Cl2 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1204025",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1524/zkri.1980.152.14.47",
+          "title": "Die Kristallstruktur des Antimon-Sulfid-Chlorids Sb4S5Cl2",
+          "says": "Paraphrase: crystal structure paper on Sb4S5Cl2, 1980; title only.",
+          "doi": "10.1524/zkri.1980.152.14.47",
+          "opened": true,
+          "read": "bibliographic record only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/8103590.html",
+          "title": "Die Kristallstruktur des Antimon-Sulfid-Chlorids Sb4 S5 Cl2",
+          "says": "Paraphrase of the database record: Sb4S5Cl2, P n m a, 1980.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No measured gap or device was found."
+    },
+    "mp-541832": {
+      "formula": "Ba2SnS4",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Ba2SnS4 band gap",
+        "Ba2SnS4 photodetector",
+        "Ba-Sn-S thin film synthesis"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1266261",
+          "title": "Materials Data on Ba2SnS4 by Materials Project",
+          "says": "\"SnBa2S4 crystallizes in the monoclinic P2_1/c space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1266261",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/1528105.html",
+          "title": "Ternary sulfide compounds A B2 S4: the crystal structures of Ge Pb2 S4 and Sn Ba2 S4",
+          "says": "Paraphrase of the database record: Ba2SnS4, P n a 21, 1971; not the P2_1/c entry.",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1039/d3ta04431a",
+          "title": "Stability and synthesis across barium tin sulfide material space",
+          "says": "Paraphrase: Ba2SnS4 crystallised in combinatorial sputtering; the space group is not in the abstract.",
+          "doi": "10.1039/d3ta04431a",
+          "opened": true,
+          "read": "bibliographic record only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Ba2SnS4 has been made, but the structure found is Pna2_1. No source for a P2_1/c sample was opened."
+    },
+    "mp-1202711": {
+      "formula": "BaSn2S5",
+      "phase_synthesised": true,
+      "measured_gap_ev": 2.35,
+      "gap_method": "UV-vis-NIR diffuse reflectance",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "BaSn2S5 band gap Pccn",
+        "BaSn2S5 device"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1725387",
+          "title": "Materials Data on BaSn2S5 by Materials Project",
+          "says": "\"BaSn2S5 crystallizes in the orthorhombic Pccn space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1725387",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://demo.mdi.ruhr-uni-bochum.de/object/basn2s5-3419",
+          "title": "Bandgap database entry BaSn2S5",
+          "says": "\"Orthorhombic Pccn 2.35 0 433 UV-vis-NIR diffuse reflectance spectroscopy\"",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://link.springer.com/article/10.1007/s12648-014-0605-4",
+          "title": "Electronic properties of orthorhombic BaSn2S5 single crystal",
+          "says": "\"very close agreement with the experimental energy gap (2.35 eV)\"",
+          "opened": true,
+          "read": "abstract only",
+          "doi": "10.1007/s12648-014-0605-4"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/4331672.html",
+          "title": "Syntheses, Characterization, and Optical Properties of Ternary Ba-Sn-S System Compounds: Acentric Ba7Sn5S15, Centric BaSn2S5, and Centric Ba6Sn7S20",
+          "says": "Paraphrase of the database record: BaSn2S5, P c c n, 2013, 293 K.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Two independent secondary sources give 2.35 eV; the full text of the primary paper (10.1021/ic301804n) was not opened."
+    },
+    "mp-1208730": {
+      "formula": "Sn2Sr3S7",
+      "phase_synthesised": false,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sr3Sn2S7 synthesis Pbam"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1727621",
+          "title": "Materials Data on Sr3Sn2S7 by Materials Project",
+          "says": "\"Sr3Sn2S7 crystallizes in the orthorhombic Pbam space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1727621",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.inorgchem.6c04188",
+          "title": "Investigation into the Existence of Sr3Sn2S7 via Exploratory Synthesis",
+          "says": "\"Sr3Sn2S7 adopts the monoclinic C2/m space group\" ... \"rather than the predicted Pbam space group\"",
+          "doi": "10.1021/acs.inorgchem.6c04188",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The composition was made, but in another structure than this entry. The abstract infers a gap of 1.8-2.0 eV from the red colour, which is not a measurement."
+    },
+    "mp-1228961": {
+      "formula": "AlCuSnS4",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.42,
+      "gap_method": "Transmittance and reflectance of deposited films, 1.42 to 1.31 eV with thickness",
+      "gap_phase_matches_entry": false,
+      "reported_device": null,
+      "search_terms": [
+        "CuAlSnS4 thin film band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1652491",
+          "title": "Materials Data on AlCuSnS4 by Materials Project",
+          "says": "\"CuAlSnS4 is Spinel-derived structured and crystallizes in the orthorhombic Imma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1652491",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1149/2162-8777/ad3366",
+          "title": "Structural, Optical and Optoelectrical Properties of CuAlSnS4 Thin Films",
+          "says": "\"CATS4 films having a cubic crystal structure\" ... \"between 1.42 and 1.31 eV\"",
+          "doi": "10.1149/2162-8777/ad3366",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The films are cubic; the entry is an ordered orthorhombic Imma cell."
+    },
+    "mp-1227486": {
+      "formula": "BiSbS3",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.22,
+      "gap_method": "Optical gap of chemical-bath films, 1.38 to 1.22 eV with thickness; thickest-film value recorded",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "BiSbS3 thin film band gap",
+        "(Bi,Sb)2S3 solid solution structure"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1739573",
+          "title": "Materials Data on BiSbS3 by Materials Project",
+          "says": "\"(Bi0.5Sb0.5)2S3 is Stibnite-derived structured and crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1739573",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.physb.2021.413655",
+          "title": "Structural and optical studies of the novel BiSbS3 thin films prepared by chemical bath deposition technique",
+          "says": "\"values from 1.38 to 1.22 eV\"",
+          "doi": "10.1016/j.physb.2021.413655",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9003468.html",
+          "title": "Structural variations induced by difference of the inert pair effect in the stibnite-bismuthinite solid solution series (Sb,Bi)2S3 Sample: Sb.910Bi1.090S3",
+          "says": "Paraphrase of the database record: Bi1.09Sb0.91S3, P n m a, 2004, a solid solution.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Real samples are solid solutions with mixed Bi and Sb sites; the entry is an ordered model cell."
+    },
+    "mp-1218912": {
+      "formula": "SnSSe",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "SnSSe band gap crystal",
+        "SnS2-SnSe2 alloy band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1742747",
+          "title": "Materials Data on SnSeS by Materials Project",
+          "says": "\"SnSSe is trigonal omega-derived structured and crystallizes in the trigonal P3m1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1742747",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.nature.com/articles/srep17109",
+          "title": "Ternary SnS2–xSex Alloys Nanosheets and Nanosheet Assemblies with Tunable Chemical Compositions and Band Gaps for Photodetector Applications",
+          "says": "\"the band gaps can be discretely modulated from 2.23 to 1.29 eV with the increase of Se content\"",
+          "opened": true,
+          "read": "full text searched",
+          "doi": "10.1038/srep17109"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Alloys near this composition have been made, with random S and Se. The entry is an ordered P3m1 cell, for which no synthesis was found. The alloy range is not a gap for this phase."
+    },
+    "mp-861911": {
+      "formula": "Sb2OS2",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sb2S2O monoclinic C2/m"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1309309",
+          "title": "Materials Data on Sb2S2O by Materials Project",
+          "says": "\"Sb2S2O crystallizes in the monoclinic C2/m space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1309309",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.crystallography.net/cod/9009342.html",
+          "title": "Structure refinement of kermesite: symmetry, twinning, and comparison with stibnite Locality: Braunsdorf, Czechoslovakia",
+          "says": "Paraphrase of the database record: Sb2S2O, P -1, 1987; not the C2/m entry.",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The compound known from experiment is triclinic (mp-28711). No C2/m sample was found."
+    },
+    "mp-866818": {
+      "formula": "Ca2SnS4",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Ca2SnS4 synthesis band gap",
+        "Ca2SnS4 photodetector OR photovoltaic device"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1311696",
+          "title": "Materials Data on Ca2SnS4 by Materials Project",
+          "says": "\"Ca2SnS4 crystallizes in the orthorhombic Cmmm space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1311696",
+          "opened": true,
+          "read": "database record"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No experimental paper on this phase was found. Only the computed entry was opened."
+    },
+    "mp-1225738": {
+      "formula": "Bi5CuS8",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "CuBi5S8 crystal structure",
+        "Cu-Bi-S pavonite"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1675504",
+          "title": "Materials Data on CuBi5S8 by Materials Project",
+          "says": "\"CuBi5S8 crystallizes in the monoclinic C2 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1675504",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1524/zkri.1973.137.16.422",
+          "title": "The crystal structure of synthetic CuBi5S8",
+          "says": "\"are distributed statistically in the fourfold position\"",
+          "doi": "10.1524/zkri.1973.137.16.422",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.2465/minerj.10.57",
+          "title": "Crystal chemical studies on some compounds in the Cu2S-Bi2S3 system.",
+          "says": "\"the obtained chemical formula is Cu1.57Bi4.57S8\"",
+          "doi": "10.2465/minerj.10.57",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The real compound is disordered and has a different composition; the entry is an ordered C2 model."
+    },
+    "mp-1218960": {
+      "formula": "Sn2SSe",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "Sn2SSe SnS0.5Se0.5 band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1667147",
+          "title": "Materials Data on Sn2SeS by Materials Project",
+          "says": "\"Sn2SeS crystallizes in the orthorhombic Pmc2_1 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1667147",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://mdpi.com/2504-5377/9/3/37",
+          "title": "Composition-Dependent Optical Behavior of SnS1−xSex Nanosheet Arrays Films",
+          "says": "Paraphrase: orthorhombic SnS1-xSex films were made; gaps are given only for the end members.",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "No gap for the half-half composition and no ordered Pmc2_1 sample was found."
+    },
+    "mp-1229027": {
+      "formula": "AlCuSnSe4",
+      "phase_synthesised": null,
+      "measured_gap_ev": 1.874,
+      "gap_method": "Optical absorption of single crystals at 286 K",
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "CuAlSnSe4 single crystal energy gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1664906",
+          "title": "Materials Data on AlCuSnSe4 by Materials Project",
+          "says": "\"CuAlSnSe4 crystallizes in the tetragonal I-4 space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1664906",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1063/1.358634",
+          "title": "Optical properties of undoped and Co-doped CuAlGeSe4 and CuAlSnSe4 single crystals",
+          "says": "\"These single crystals had a defect chalcopyrite structure and a direct band structure. Optical energy gaps at 286 K were found to be 2.394, 1.874, 2.302, and 1.794 eV\"",
+          "doi": "10.1063/1.358634",
+          "opened": true,
+          "read": "abstract only"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "Defect chalcopyrite is consistent with I-4, but the abstract states no space group and the entry is an ordered cell. No benchmark row."
+    },
+    "mp-1227508": {
+      "formula": "BiSbSe3",
+      "phase_synthesised": null,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "BiSbSe3 orthorhombic",
+        "BiSbSe3 thin film band gap"
+      ],
+      "sources": [
+        {
+          "url": "https://www.osti.gov/biblio/1746770",
+          "title": "Materials Data on BiSbSe3 by Materials Project",
+          "says": "\"BiSbSe3 crystallizes in the orthorhombic Pnma space group.\" (description of a computed database entry; not evidence of synthesis)",
+          "doi": "10.17188/1746770",
+          "opened": true,
+          "read": "database record"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42574319&format=json&resultType=core",
+          "title": "Optimizing Thermoelectric Performance in Phase‐Stabilized n‐Type BiSbSe 3",
+          "says": "\"orthorhombic BiSbSe3 is stable only at high temperatures but thermodynamically unstable at room temperature\"",
+          "opened": true,
+          "read": "abstract only",
+          "doi": "10.1002/smll.75143"
+        }
+      ],
+      "checked_on": "2026-12-22",
+      "note": "The orthorhombic compound has been made by quenching, with mixed Bi and Sb sites; the entry is an ordered model cell. Its instability at room temperature is a warning for this queue entry."
+    }
+  }
+}

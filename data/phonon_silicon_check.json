@@ -1,0 +1,71 @@
+{
+  "model": "MACE-MP-0b3 (medium)",
+  "model_version": {
+    "mace-torch": "0.3.17",
+    "torch": "2.14.1+cu130",
+    "phonopy": "4.14.0",
+    "ase": "3.30.0"
+  },
+  "device": "cuda",
+  "provenance": "MLIP",
+  "measured_cm1": 520.5,
+  "measured_thz": 15.604,
+  "source_url": "https://arxiv.org/pdf/0912.2945",
+  "quote": "For silicon (Si), a 4 cm−1 broad symmetric Raman line-shape centered at 520.5 cm−1 is observed at room temperature.",
+  "opened_on": "2026-12-22",
+  "results": [
+    {
+      "model": "medium-0b3",
+      "supercell": [
+        3,
+        3,
+        3
+      ],
+      "lattice_constant_angstrom": 5.471,
+      "optical_phonon_thz": 14.6578,
+      "optical_phonon_thz_frozen_phonon": 14.6571,
+      "error_against_measured_percent": -6.07,
+      "lowest_frequency_thz": 0.0
+    },
+    {
+      "model": "medium-0b3",
+      "supercell": [
+        5,
+        5,
+        5
+      ],
+      "lattice_constant_angstrom": 5.471,
+      "optical_phonon_thz": 14.6578,
+      "optical_phonon_thz_frozen_phonon": 14.6571,
+      "error_against_measured_percent": -6.07,
+      "lowest_frequency_thz": -0.0
+    },
+    {
+      "model": "medium-mpa-0",
+      "supercell": [
+        3,
+        3,
+        3
+      ],
+      "lattice_constant_angstrom": 5.4674,
+      "optical_phonon_thz": 12.6787,
+      "optical_phonon_thz_frozen_phonon": 12.6854,
+      "error_against_measured_percent": -18.75,
+      "lowest_frequency_thz": -0.0
+    },
+    {
+      "model": "medium-mpa-0",
+      "supercell": [
+        5,
+        5,
+        5
+      ],
+      "lattice_constant_angstrom": 5.4674,
+      "optical_phonon_thz": 12.6788,
+      "optical_phonon_thz_frozen_phonon": 12.6854,
+      "error_against_measured_percent": -18.75,
+      "lowest_frequency_thz": -0.0
+    }
+  ],
+  "reading": "The two routes to the frequency share only the potential, so their agreement tests the phonon code. The remaining difference from the measurement is the potential's own error (plus room-temperature softening, which is not in a harmonic calculation)."
+}

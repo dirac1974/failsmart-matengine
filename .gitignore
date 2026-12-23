@@ -4,5 +4,8 @@ __pycache__/
 .pytest_cache/
 .env
 *.env
-.licenses/
 *.egg-info/
+build/
+dist/
+.licenses/
+runs/

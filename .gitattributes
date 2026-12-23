@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.db binary
+*.png binary
+*.zip binary
+# Real program outputs: keep the bytes, their hashes are recorded.
+tests/fixtures/qe/* -text

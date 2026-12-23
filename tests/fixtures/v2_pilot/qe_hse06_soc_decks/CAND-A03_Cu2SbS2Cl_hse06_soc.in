@@ -1,0 +1,66 @@
+! FailSmart-MatEngine Auto-Generated Quantum ESPRESSO HSE06+SOC Input Deck (not run)
+! Candidate: CAND-A03 (Cu2SbS2Cl) | Target: TOP_ACTIVE_GLASS_185EV
+! Space Group: Pnma (#62) | nat = 24
+&CONTROL
+  calculation = 'scf',
+  prefix = 'cu2sbs2cl',
+  outdir = './out/',
+  pseudo_dir = './pseudo_oncv_fr/',
+  tprnfor = .true.,
+  tstress = .true.,
+  etot_conv_thr = 1.0d-6,
+  forc_conv_thr = 1.0d-4,
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 24,
+  ntyp = 4,
+  ecutwfc = 70.0,
+  ecutfock = 140.0,
+  noncolin = .true.,
+  lspinorb = .true.,
+  input_dft = 'hse',
+  nqx1 = 2, nqx2 = 1, nqx3 = 1,
+  x_gamma_extrapolation = .true.,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.4,
+  adaptive_thr = .true.,
+/
+ATOMIC_SPECIES
+  Cu      63.5460  Cu_ONCV_PBE_FR-1.2.upf
+  Sb     121.7600  Sb_ONCV_PBE_FR-1.2.upf
+  S       32.0650  S_ONCV_PBE_FR-1.2.upf
+  Cl      35.4530  Cl_ONCV_PBE_FR-1.2.upf
+CELL_PARAMETERS (angstrom)
+     13.02018571      0.00000000      0.00000000
+      0.00000000      9.38185282      0.00000000
+      0.00000000      0.00000000      9.15444326
+ATOMIC_POSITIONS (crystal)
+  Cu     0.90783473    0.25000000    0.31216012
+  Cu     0.59216527    0.75000000    0.81216012
+  Cu     0.09216527    0.75000000    0.68783988
+  Cu     0.40783473    0.25000000    0.18783988
+  Cu     0.00000000    0.00000000    0.50000000
+  Cu     0.50000000    0.00000000    0.00000000
+  Cu     0.00000000    0.50000000    0.50000000
+  Cu     0.50000000    0.50000000    0.00000000
+  Sb     0.00000000    0.00000000    0.00000000
+  Sb     0.50000000    0.00000000    0.50000000
+  Sb     0.00000000    0.50000000    0.00000000
+  Sb     0.50000000    0.50000000    0.50000000
+  S      0.58923704    0.04046386    0.25201130
+  S      0.91076296    0.95953614    0.75201130
+  S      0.41076296    0.54046386    0.74798870
+  S      0.08923704    0.45953614    0.24798870
+  S      0.41076296    0.95953614    0.74798870
+  S      0.08923704    0.04046386    0.24798870
+  S      0.58923704    0.45953614    0.25201130
+  S      0.91076296    0.54046386    0.75201130
+  Cl     0.50018677    0.25000000    0.55975021
+  Cl     0.99981323    0.75000000    0.05975021
+  Cl     0.49981323    0.75000000    0.44024979
+  Cl     0.00018677    0.25000000    0.94024979
+K_POINTS automatic
+  2 3 3 0 0 0

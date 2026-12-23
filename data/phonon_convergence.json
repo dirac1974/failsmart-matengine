@@ -1,0 +1,149 @@
+{
+  "model": "MACE-MP-0b3 (medium)",
+  "model_version": {
+    "mace-torch": "0.3.17",
+    "torch": "2.14.1+cu130",
+    "phonopy": "4.14.0",
+    "ase": "3.30.0"
+  },
+  "device": "cuda",
+  "provenance": "MLIP",
+  "mp_id": "mp-2231",
+  "formula": "SnS",
+  "results": {
+    "default": {
+      "settings": {},
+      "converged": true,
+      "lowest_frequency_thz": -0.2423,
+      "lowest_optical_at_centre_thz": 0.8704,
+      "max_frequency_thz": 7.8668,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 29.1
+    },
+    "displacement_0.005": {
+      "settings": {
+        "displacement": 0.005
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.2422,
+      "lowest_optical_at_centre_thz": 0.8704,
+      "max_frequency_thz": 7.8667,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 5.8
+    },
+    "displacement_0.03": {
+      "settings": {
+        "displacement": 0.03
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.2433,
+      "lowest_optical_at_centre_thz": 0.8705,
+      "max_frequency_thz": 7.8685,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 5.7
+    },
+    "fmax_0.01": {
+      "settings": {
+        "fmax": 0.01
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.216,
+      "lowest_optical_at_centre_thz": 0.87,
+      "max_frequency_thz": 7.8792,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 4.4
+    },
+    "fmax_0.001": {
+      "settings": {
+        "fmax": 0.001
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.2428,
+      "lowest_optical_at_centre_thz": 0.8706,
+      "max_frequency_thz": 7.8672,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 5.3
+    },
+    "fmax_0.00001": {
+      "settings": {
+        "fmax": 1e-05
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.2421,
+      "lowest_optical_at_centre_thz": 0.8704,
+      "max_frequency_thz": 7.8668,
+      "supercell": [
+        3,
+        3,
+        1
+      ],
+      "supercell_atoms": 72,
+      "wall_seconds": 5.5
+    },
+    "supercell_4x4x2": {
+      "settings": {
+        "supercell": [
+          4,
+          4,
+          2
+        ]
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.0,
+      "lowest_optical_at_centre_thz": 0.8704,
+      "max_frequency_thz": 7.8773,
+      "supercell": [
+        4,
+        4,
+        2
+      ],
+      "supercell_atoms": 256,
+      "wall_seconds": 12.8
+    },
+    "supercell_5x5x2": {
+      "settings": {
+        "supercell": [
+          5,
+          5,
+          2
+        ]
+      },
+      "converged": true,
+      "lowest_frequency_thz": -0.0,
+      "lowest_optical_at_centre_thz": 0.8704,
+      "max_frequency_thz": 7.8776,
+      "supercell": [
+        5,
+        5,
+        2
+      ],
+      "supercell_atoms": 400,
+      "wall_seconds": 15.7
+    }
+  }
+}

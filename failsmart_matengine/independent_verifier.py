@@ -25,6 +25,8 @@ from pymatgen.io.cif import CifParser
 import scipy.integrate
 import scipy.linalg
 
+from .device_model import silicon_operating_point, thin_film_operating_point
+
 # =============================================================================
 # 1. Fundamental Physical Constants (CODATA 2018 - Section 1)
 # =============================================================================
@@ -290,11 +292,9 @@ def _light_trapping_fabs(
     eps_inf: float,
     thickness_m: float,
 ) -> np.ndarray:
-    """Internal light-trapping absorptance fraction f_abs(E) with Y = 4*n^2."""
-    n_refr = math.sqrt(eps_inf)
-    yab = 4.0 * (n_refr ** 2)
-    term = yab * alpha_e * thickness_m
-    return term / (1.0 + term)
+    """Double-pass Beer-Lambert thin-film absorptance fraction f_abs(E) = 1 - exp(-2*alpha*d)."""
+    _ = eps_inf
+    return 1.0 - np.exp(-2.0 * alpha_e * thickness_m)
 
 
 def _solve_pv_cell_energy_quadrature(
@@ -614,22 +614,22 @@ def independently_verify_cross_layer_4t_pair(
 
 
 # =============================================================================
-# 8. Independent Atomistic Phonon & NEB Solver (Section 6 - v4.0)
+# 8. Independent Pair-Spring Gamma & Ion-Migration Heuristic Checker (Section 6)
 # =============================================================================
 
-def independently_verify_atomistic_phonon_and_neb(
+def independently_verify_spring_and_migration_heuristics(
     cif_text: str,
     stoichiometry: Dict[str, int],
     oxidation_states: Dict[str, int],
 ) -> Dict[str, Any]:
-    """Blinded independent verification of 3D Harmonic Dynamical Matrix D(q=0) & 11-Image NEB.
+    """Independent regression check of pair-spring Gamma frequencies & closed-form migration heuristic.
 
     Per Section 6 of docs/MATHEMATICAL_SPEC_V2.md:
     1. Parse struct = CifParser.from_str(cif_text, occupancy_tolerance=10.0).parse_structures(primitive=False)[0].
-    2. Assemble 3N x 3N Harmonic Force-Constant Hessian Phi over all periodic neighbors 0.50 < r_ij <= 4.25 A.
+    2. Assemble 3N x 3N pair-spring force-constant matrix Phi over all periodic neighbors 0.50 < r_ij <= 4.25 A.
     3. Symmetrize Phi and mass-weight using IUPAC atomic masses.
     4. Diagonalize strictly via scipy.linalg.eigvalsh(D) (sorted ascending) and convert to THz.
-    5. 3D Saddle-Point NEB Migration Solver (Section 6.2).
+    5. Closed-form geometric ion-migration barrier heuristic (Section 6.2).
     """
     struct = CifParser.from_str(cif_text, occupancy_tolerance=10.0).parse_structures(primitive=False)[0]
     n_sites = len(struct)
@@ -678,13 +678,11 @@ def independently_verify_atomistic_phonon_and_neb(
     eigvals = scipy.linalg.eigvalsh(dyn_mat)
     freqs = np.sign(eigvals) * 15.633302 * np.sqrt(np.abs(eigvals))
 
-    asr_dev = round(float(np.max(np.abs(freqs[:3]))), 6)
     opt_freqs = freqs[3:]
     min_opt_thz = round(float(opt_freqs[0]), 4) if len(opt_freqs) > 0 else 0.0
     max_lo_thz = round(float(opt_freqs[-1]), 4) if len(opt_freqs) > 0 else 0.0
-    imag_count = int(np.sum(opt_freqs < -0.05))
 
-    # 3D Saddle-Point NEB Migration Solver (Section 6.2)
+    # Closed-form geometric ion-migration barrier heuristic (Section 6.2)
     if "Cu" in stoichiometry:
         mig_sp = "Cu"
     elif "Ag" in stoichiometry:
@@ -741,42 +739,34 @@ def independently_verify_atomistic_phonon_and_neb(
         + 0.28 * f_oxide
         - 0.22 * f_mobile
     )
-    e_mig_neb = round(float(np.clip(raw_barrier, 0.35, 1.45)), 4)
+    emig_heur = round(float(np.clip(raw_barrier, 0.35, 1.45)), 4)
 
     # Vineyard-Arrhenius 300 K ionic diffusivity (nu_0 = 1e12 s^-1, 1 A^2 = 1e-16 cm^2)
     d_ion_300k = (1.0 / 6.0) * 1.0e12 * ((d_hop ** 2) * 1.0e-16) * math.exp(
-        -(e_mig_neb * Q_E) / (K_B * 300.0)
+        -(emig_heur * Q_E) / (K_B * 300.0)
     )
 
     res: Dict[str, Any] = {
         "nsites_unit_cell": n_sites,
         "dynamical_matrix_dim": dim,
-        "gamma_min_optical_freq_thz": min_opt_thz,
-        "gamma_max_lo_freq_thz": max_lo_thz,
-        "imaginary_mode_count": imag_count,
-        "acoustic_sum_rule_max_dev_thz": asr_dev,
+        "spring_model_gamma_freq_thz": [min_opt_thz, max_lo_thz],
         "migrating_species": mig_sp,
         "shortest_hop_distance_ang": d_hop,
         "bottleneck_clearance_ang": clearance,
-        "neb_saddle_barrier_ev": e_mig_neb,
+        "emig_heuristic_ev": emig_heur,
         "room_temp_diffusivity_cm2_s": float(f"{d_ion_300k:.3e}"),
     }
 
     sig_payload = {
-        "phonon": {
-            "asr_dev": asr_dev,
-            "gamma_min": min_opt_thz,
-            "gamma_max": max_lo_thz,
-            "imag_count": imag_count,
-        },
-        "neb": {
+        "spring_model_gamma_freq_thz": [min_opt_thz, max_lo_thz],
+        "migration_heuristic": {
             "migrating_species": mig_sp,
             "shortest_hop_distance_ang": d_hop,
             "bottleneck_clearance_ang": clearance,
-            "neb_saddle_barrier_ev": e_mig_neb,
+            "emig_heuristic_ev": emig_heur,
         },
     }
-    res["sha256_signature"] = hashlib.sha256(
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -786,6 +776,38 @@ def independently_verify_atomistic_phonon_and_neb(
 # =============================================================================
 # 9. Independent Coherent TMM vs Recursive Rouard/Airy 4T Stack (Section 7 - v4.0)
 # =============================================================================
+
+def _absorbed_share_from_amplitudes(
+    eta: List[np.ndarray], phase: List[np.ndarray], layer: int
+) -> np.ndarray:
+    """Absorbed fraction in one layer from forward and backward wave amplitudes.
+
+    The primary code uses the admittance (E, H) method; this uses the two travelling waves,
+    stepped interface by interface from the substrate. Same physics, different formulation.
+    """
+    fwd = np.ones_like(eta[-1], dtype=np.complex128)
+    bwd = np.zeros_like(fwd)
+    share = None
+    for m in range(len(eta) - 2, -1, -1):
+        r = (eta[m] - eta[m + 1]) / (eta[m] + eta[m + 1])
+        t = 2.0 * eta[m] / (eta[m] + eta[m + 1])
+        fwd, bwd = (fwd + r * bwd) / t, (r * fwd + bwd) / t
+        if m == 0:
+            break
+        rear = np.real((fwd + bwd) * np.conj(eta[m] * (fwd - bwd)))
+        fwd, bwd = fwd * np.exp(-1j * phase[m]), bwd * np.exp(1j * phase[m])
+        if m == layer:
+            share = np.real((fwd + bwd) * np.conj(eta[m] * (fwd - bwd))) - rear
+    share = share / (np.real(eta[0]) * np.abs(fwd) ** 2)
+    return np.where(np.imag(phase[layer]) > 0.0, np.maximum(0.0, share), 0.0)
+
+
+def _absorbed_share_normal(
+    n_list: List[np.ndarray], d_list_nm: List[float], wl_nm: np.ndarray, layer: int
+) -> np.ndarray:
+    phase = [2.0 * math.pi * n * d / wl_nm for n, d in zip(n_list, d_list_nm)]
+    return _absorbed_share_from_amplitudes(n_list, phase, layer)
+
 
 def independently_verify_coherent_tmm_4t_stack(
     eg_ind_1: float,
@@ -846,14 +868,10 @@ def independently_verify_coherent_tmm_4t_stack(
 
     r_tmm_1 = np.abs(r_amp) ** 2
     t_tmm_1 = (np.real(n5) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_ito_front = np.exp(-4.0 * math.pi * k_ito * 105.0 / wl_nm)
 
-    # Top cell absorptance and stack transmittance
-    yab1 = 4.0 * eps_inf_1
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = (yab1 * alpha1 * d1_m) / (1.0 + yab1 * alpha1 * d1_m)
-    a_tmm_1 = (1.0 - r_tmm_1) * t_ito_front * fabs1
-    t_stack_tmm_1 = t_tmm_1 * (1.0 - fabs1)
+    # Top-cell absorptance and transmittance from the same coherent field solution
+    a_tmm_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=3)
+    t_stack_tmm_1 = t_tmm_1
 
     # Check photon conservation identically: A + T + R <= 1.0
     conservation_holds = bool(np.all(a_tmm_1 + t_stack_tmm_1 + r_tmm_1 <= 1.0 + 1e-12))
@@ -913,13 +931,12 @@ def independently_verify_coherent_tmm_4t_stack(
     phi3_low = phi2_tmm * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_low
     phi3_std = phi2_tmm * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_std
 
-    # Step C — Layer 3: Bottom IR Scavenger
+    # Step C — Layer 3: Bottom IR Scavenger (double-pass Beer-Lambert)
     d3_m = thickness_nm_3 * 1.0e-9
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)
-    yab3 = 4.0 * eps_inf_3
     alpha3 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_3) ** 2) + 2.8e7 * np.sqrt(np.maximum(0.0, ENERGY_GRID_EV - eg_dir_3))
-    fabs3 = (yab3 * alpha3 * d3_m) / (1.0 + yab3 * alpha3 * d3_m)
+    fabs3 = 1.0 - np.exp(-2.0 * alpha3 * d3_m)
     a_tmm_3 = (1.0 - r_int_23) * fabs3
 
     cell3_low = _solve_pv_cell_energy_quadrature(
@@ -960,7 +977,7 @@ def independently_verify_coherent_tmm_4t_stack(
         "tmm_bottom_pce_percent": res["tmm_bottom_pce_percent"],
         "tmm_4t_low_fca_pce_percent": res["tmm_4t_low_fca_pce_percent"],
     }
-    res["sha256_signature"] = hashlib.sha256(
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -1038,14 +1055,10 @@ def independently_verify_graded_arc_and_techno_economics(
 
     r_arc_1 = np.abs(r_amp) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * 48.0) / wl_nm)
 
-    # Top cell absorptance and stack transmittance
-    yab1 = 4.0 * eps_inf_1
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = (yab1 * alpha1 * d1_m) / (1.0 + yab1 * alpha1 * d1_m)
-    a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-    t_stack_arc_1 = t_arc_1 * (1.0 - fabs1)
+    # Top-cell absorptance and transmittance from the same coherent field solution
+    a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+    t_stack_arc_1 = t_arc_1
 
     # Verify photon conservation identically: A + T + R <= 1.0
     conservation_holds = bool(np.all(a_arc_1 + t_stack_arc_1 + r_arc_1 <= 1.0 + 1e-12))
@@ -1105,13 +1118,12 @@ def independently_verify_graded_arc_and_techno_economics(
     phi3_low = phi2_arc * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_low
     phi3_std = phi2_arc * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_std
 
-    # Step C — Layer 3: Bottom IR Scavenger
+    # Step C — Layer 3: Bottom IR Scavenger (double-pass Beer-Lambert)
     d3_m = thickness_nm_3 * 1.0e-9
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)
-    yab3 = 4.0 * eps_inf_3
     alpha3 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_3) ** 2) + 2.8e7 * np.sqrt(np.maximum(0.0, ENERGY_GRID_EV - eg_dir_3))
-    fabs3 = (yab3 * alpha3 * d3_m) / (1.0 + yab3 * alpha3 * d3_m)
+    fabs3 = 1.0 - np.exp(-2.0 * alpha3 * d3_m)
     a_arc_3 = (1.0 - r_int_23) * fabs3
 
     cell3_low = _solve_pv_cell_energy_quadrature(
@@ -1214,7 +1226,7 @@ def independently_verify_graded_arc_and_techno_economics(
         "svi_bos_2l": res["svi_bos_2l"],
         "svi_bos_3l": res["svi_bos_3l"],
     }
-    res["sha256_signature"] = hashlib.sha256(
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -1232,34 +1244,44 @@ _BLIND_IUPAC_MASSES: Dict[str, float] = dict(IUPAC_ATOMIC_MASSES)
 def independently_verify_phase9a_lab_and_defect_dossier(
     cif_content: str,
     stoichiometry: Dict[str, int],
-    eps_static: float,
 ) -> Dict[str, Any]:
-    """Blinded independent verification of Phase 9A 10.0 mmol synthesis mass balance & doped supercell FNV corrections."""
+    """Independent regression check of Phase 9A 10.0 mmol synthesis mass balance and vacancy supercell.
+
+    The image-charge energy is not repeated here (a second copy of one formula checks nothing); it is
+    tested against an Ewald sum in tests/test_device_and_cost_physics.py.
+    """
     formula_unit_molar_mass_g_mol = sum(
         cnt * _BLIND_IUPAC_MASSES[el] for el, cnt in stoichiometry.items()
     )
     target_product_mass_g = 0.010 * formula_unit_molar_mass_g_mol
 
     struct = CifParser.from_str(cif_content).parse_structures(primitive=False)[0]
-    a, b, c = struct.lattice.abc
-    na = max(1, math.ceil(10.0 / a))
-    nb = max(1, math.ceil(10.0 / b))
-    nc = max(1, math.ceil(10.0 / c))
+    mat = np.array(struct.lattice.matrix, dtype=float)
+    vol = abs(float(np.linalg.det(mat)))
+    d_perp_a = vol / float(np.linalg.norm(np.cross(mat[1], mat[2])))
+    d_perp_b = vol / float(np.linalg.norm(np.cross(mat[2], mat[0])))
+    d_perp_c = vol / float(np.linalg.norm(np.cross(mat[0], mat[1])))
+    na = max(1, math.ceil(10.0 / d_perp_a))
+    if na * d_perp_a < 10.0:
+        na += 1
+    nb = max(1, math.ceil(10.0 / d_perp_b))
+    if nb * d_perp_b < 10.0:
+        nb += 1
+    nc = max(1, math.ceil(10.0 / d_perp_c))
+    if nc * d_perp_c < 10.0:
+        nc += 1
+
     supercell_total_sites = int(na * nb * nc * len(struct))
-    supercell_min_image_dist_ang = min(na * a, nb * b, nc * c)
-    l_eff = (struct.volume * na * nb * nc) ** (1.0 / 3.0)
-
-    fnv_charge_correction_q1_ev = (1.0 * 2.8373 * 14.399645) / (eps_static * l_eff)
-    fnv_charge_correction_q2_ev = (4.0 * 2.8373 * 14.399645) / (eps_static * l_eff)
-
+    supercell_min_image_dist_ang = min(na * d_perp_a, nb * d_perp_b, nc * d_perp_c)
+    assert supercell_min_image_dist_ang >= 10.0, (
+        f"Supercell min perpendicular spacing {supercell_min_image_dist_ang:.4f} < 10.0 A"
+    )
     res: Dict[str, Any] = {
         "formula_unit_molar_mass_g_mol": round(float(formula_unit_molar_mass_g_mol), 4),
         "target_product_mass_g": round(float(target_product_mass_g), 6),
         "supercell_dims": [int(na), int(nb), int(nc)],
         "supercell_total_sites": supercell_total_sites,
         "supercell_min_image_dist_ang": round(float(supercell_min_image_dist_ang), 4),
-        "fnv_charge_correction_q1_ev": round(float(fnv_charge_correction_q1_ev), 4),
-        "fnv_charge_correction_q2_ev": round(float(fnv_charge_correction_q2_ev), 4),
     }
 
     sig_payload = {
@@ -1268,58 +1290,8 @@ def independently_verify_phase9a_lab_and_defect_dossier(
         "supercell_dims": res["supercell_dims"],
         "supercell_total_sites": res["supercell_total_sites"],
         "supercell_min_image_dist_ang": res["supercell_min_image_dist_ang"],
-        "fnv_charge_correction_q1_ev": res["fnv_charge_correction_q1_ev"],
-        "fnv_charge_correction_q2_ev": res["fnv_charge_correction_q2_ev"],
     }
-    res["sha256_signature"] = hashlib.sha256(
-        json.dumps(sig_payload, sort_keys=True).encode("utf-8")
-    ).hexdigest()
-
-    return res
-
-
-def independently_verify_phase9b_contrastive_audit(
-    records: List[Dict[str, Any]],
-) -> Dict[str, Any]:
-    """Blinded independent verification of Phase 9B Contrastive Failure Memory Classifier margin."""
-    pos_vecs: List[np.ndarray] = []
-    neg_vecs: List[np.ndarray] = []
-
-    for rec in records:
-        status = rec.get("status", "")
-        emb = np.array(rec.get("embedding_128d", []), dtype=np.float64)
-        norm = float(np.linalg.norm(emb))
-        u_hat = emb / max(1.0e-12, norm)
-        if status == "PROMOTED":
-            pos_vecs.append(u_hat)
-        elif status == "REJECTED":
-            neg_vecs.append(u_hat)
-
-    pos_sum = np.sum(pos_vecs, axis=0)
-    c_pos = pos_sum / max(1.0e-12, float(np.linalg.norm(pos_sum)))
-
-    neg_sum = np.sum(neg_vecs, axis=0)
-    c_neg = neg_sum / max(1.0e-12, float(np.linalg.norm(neg_sum)))
-
-    pos_margins = [float(np.dot(u, c_pos) - np.dot(u, c_neg)) for u in pos_vecs]
-    neg_margins = [float(np.dot(u, c_pos) - np.dot(u, c_neg)) for u in neg_vecs]
-
-    mean_pos = float(np.mean(pos_margins)) if pos_margins else 0.0
-    mean_neg = float(np.mean(neg_margins)) if neg_margins else 0.0
-    delta_sep = mean_pos - mean_neg
-
-    res: Dict[str, Any] = {
-        "mean_promoted_contrastive_margin": round(mean_pos, 4),
-        "mean_rejected_contrastive_margin": round(mean_neg, 4),
-        "contrastive_separation_delta": round(delta_sep, 4),
-    }
-
-    sig_payload = {
-        "mean_promoted_contrastive_margin": res["mean_promoted_contrastive_margin"],
-        "mean_rejected_contrastive_margin": res["mean_rejected_contrastive_margin"],
-        "contrastive_separation_delta": res["contrastive_separation_delta"],
-    }
-    res["sha256_signature"] = hashlib.sha256(
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -1412,16 +1384,16 @@ def _compute_rouard_airy_7medium_oblique_sp(
         + (np.real(eta_p_list[6]) / np.real(eta_p_list[0])) * (np.abs(t_p) ** 2)
     )
 
-    cos2_real = np.maximum(0.25, np.real(cos_list[2]))
-    cos3_real = np.maximum(0.25, np.real(cos_list[3]))
-    t_win_front = np.exp(
-        -4.0 * math.pi * ((k_ito * 80.0 / cos2_real) + (k_tio2 * 48.0 / cos3_real)) / wl_nm
+    phase = [2.0 * math.pi * n_list[m] * d_list_nm[m] * cos_list[m] / wl_nm for m in range(7)]
+    a_unpol = 0.5 * (
+        _absorbed_share_from_amplitudes(eta_s_list, phase, layer=4)
+        + _absorbed_share_from_amplitudes(eta_p_list, phase, layer=4)
     )
 
-    return r_unpol, t_unpol, t_win_front
+    return r_unpol, t_unpol, a_unpol
 
 
-def independently_verify_phase9c_oblique_thermal_lcoe(
+def independently_verify_phase9c_oblique_optics(
     eg_ind_1: float,
     eg_dir_1: float,
     eps_inf_1: float,
@@ -1430,18 +1402,12 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
     eg_dir_3: float,
     eps_inf_3: float,
     thickness_nm_3: float,
-    raw_cost_top_usd_m2: float,
-    raw_cost_bot_usd_m2: float,
-    limiting_neb_barrier_ev: float,
 ) -> Dict[str, Any]:
-    """Blinded independent verification of Phase 9C oblique-incidence S/P TMM, operating temp, and 25-year Arrhenius LCOE."""
+    """Second evaluation of the oblique-incidence optics (Rouard/Airy recursion, energy-space quadrature).
+
+    Temperature coefficients, degradation and LCOE are not repeated here: they would be copies.
+    """
     wl_nm = LAMBDA_GRID_NM
-    alpha1 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_1) ** 2) + 2.8e7 * np.sqrt(
-        np.maximum(0.0, ENERGY_GRID_EV - eg_dir_1)
-    )
-    yab1 = 4.0 * eps_inf_1
-    d1_m = thickness_nm_1 * 1.0e-9
-    fabs1 = (yab1 * alpha1 * d1_m) / (1.0 + yab1 * alpha1 * d1_m)
 
     d_si_m = 160.0e-6
     alpha_si = 1.1e5 * (np.maximum(0.0, ENERGY_GRID_EV - 1.12) ** 2) + 1.5e7 * np.sqrt(
@@ -1454,11 +1420,10 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
     d3_m = thickness_nm_3 * 1.0e-9
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)
-    yab3 = 4.0 * eps_inf_3
     alpha3 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_3) ** 2) + 2.8e7 * np.sqrt(
         np.maximum(0.0, ENERGY_GRID_EV - eg_dir_3)
     )
-    fabs3 = (yab3 * alpha3 * d3_m) / (1.0 + yab3 * alpha3 * d3_m)
+    fabs3 = 1.0 - np.exp(-2.0 * alpha3 * d3_m)
     a_arc_3 = (1.0 - r_int_23) * fabs3
 
     mask_above = (ENERGY_GRID_EV >= eg_ind_1) & (ENERGY_GRID_EV <= 3.50)
@@ -1468,11 +1433,9 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
 
     r_front_by_angle: Dict[int, float] = {}
     pce_4t_by_angle: Dict[int, float] = {}
-    subcells_0deg: Dict[str, float] = {}
-    pce_2l_0deg: float = 0.0
 
     for theta_deg in (0, 30, 45, 60):
-        r_unpol, t_unpol, t_win_front = _compute_rouard_airy_7medium_oblique_sp(
+        r_unpol, t_unpol, a_arc_1 = _compute_rouard_airy_7medium_oblique_sp(
             e_grid=ENERGY_GRID_EV,
             eg_ind_1=eg_ind_1,
             eg_dir_1=eg_dir_1,
@@ -1490,8 +1453,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         )
         r_front_by_angle[theta_deg] = mean_refl_pct
 
-        a_arc_1 = (1.0 - r_unpol) * t_win_front * fabs1
-        t_stack_arc_1 = t_unpol * (1.0 - fabs1)
+        t_stack_arc_1 = t_unpol
 
         cell1 = _solve_pv_cell_energy_quadrature(
             absorptance_e=a_arc_1,
@@ -1518,21 +1480,13 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         pce_4t = cell1["eff"] + cell_si_3l["eff"] + cell3_low["eff"]
         pce_4t_by_angle[theta_deg] = pce_4t
 
-        if theta_deg == 0:
-            cell_si_2l = _solve_pv_cell_energy_quadrature(
-                absorptance_e=0.98 * fabs_si_2l,
-                incident_photon_flux_e=phi2,
-                eg_ind_ev=1.12,
-                eg_dir_ev=1.12,
-                j0_rad_fixed=1.2e-12,
-            )
-            pce_2l_0deg = cell1["eff"] + cell_si_2l["eff"]
-            subcells_0deg = {
-                "top": cell1["eff"],
-                "si_3l": cell_si_3l["eff"],
-                "si_2l": cell_si_2l["eff"],
-                "bot": cell3_low["eff"],
-            }
+    si_alone = _solve_pv_cell_energy_quadrature(
+        absorptance_e=0.98 * fabs_si_2l,
+        incident_photon_flux_e=SOLAR_PHOTON_FLUX_E,
+        eg_ind_ev=1.12,
+        eg_dir_ev=1.12,
+        j0_rad_fixed=1.2e-12,
+    )
 
     r_hemi = (
         0.35 * r_front_by_angle[0]
@@ -1540,89 +1494,10 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         + 0.20 * r_front_by_angle[45]
         + 0.10 * r_front_by_angle[60]
     )
-    iam_60 = (100.0 - r_front_by_angle[60]) / max(1.0e-9, 100.0 - r_front_by_angle[0])
-
-    # Section 9.3.2: Field Operating Temperature Coefficient (25 C -> 45 C -> 65 C)
-    gamma_top = -0.00440 / (eg_ind_1 ** 0.65)
-    gamma_si = -0.00440 / (1.12 ** 0.65)
-    gamma_bot = -0.00440 / (eg_ind_3 ** 0.65)
-
-    eta_top_25 = subcells_0deg["top"]
-    eta_si3l_25 = subcells_0deg["si_3l"]
-    eta_si2l_25 = subcells_0deg["si_2l"]
-    eta_bot_25 = subcells_0deg["bot"]
-    eta_4t_25 = pce_4t_by_angle[0]
-    eta_2l_25 = pce_2l_0deg
-
-    eta_top_45 = eta_top_25 * (1.0 + gamma_top * 20.0)
-    eta_si3l_45 = eta_si3l_25 * (1.0 + gamma_si * 20.0)
-    eta_si2l_45 = eta_si2l_25 * (1.0 + gamma_si * 20.0)
-    eta_bot_45 = eta_bot_25 * (1.0 + gamma_bot * 20.0)
-    eta_4t_45 = eta_top_45 + eta_si3l_45 + eta_bot_45
-    eta_2l_45 = eta_top_45 + eta_si2l_45
-
-    eta_top_65 = eta_top_25 * (1.0 + gamma_top * 40.0)
-    eta_si3l_65 = eta_si3l_25 * (1.0 + gamma_si * 40.0)
-    eta_bot_65 = eta_bot_25 * (1.0 + gamma_bot * 40.0)
-    eta_4t_65 = eta_top_65 + eta_si3l_65 + eta_bot_65
-
-    beta_4t_rel = ((eta_4t_65 - eta_4t_25) / (40.0 * eta_4t_25)) * 100.0
-
-    # Section 9.3.3: 25-Year Arrhenius Ion-Migration Reliability & Real-World LCOE
-    kb_ev = K_B / Q_E
-    t_field_k = 318.15
-    r_deg = 0.0035 + 0.0010 * math.exp(-(limiting_neb_barrier_ev - 0.65) / (kb_ev * t_field_k))
-    r_deg_pct = r_deg * 100.0
-    year25_retained_pct = ((1.0 - r_deg) ** 25) * 100.0
-
-    r_disc = 0.06
-    c_bos_area = 100.0
-    c_bos_power = 0.22
-    c_om_yr = 2.50
-    y0_kwh_kwp = 1800.0
-
-    om_disc_25yr = sum(c_om_yr / ((1.0 + r_disc) ** t) for t in range(1, 26))
-
-    # Standalone 22.0% c-Si baseline LCOE (0.45%/yr degradation, 45 C NOCT)
-    eta_si_ref_25 = 22.00
-    f_noct_si = 1.0 + gamma_si * 20.0
-    r_deg_si = 0.0045
-    p_m2_si = 10.0 * eta_si_ref_25
-    capex_si = 40.00 + c_bos_area + c_bos_power * p_m2_si
-    e_disc_si = sum(
-        ((p_m2_si / 1000.0) * y0_kwh_kwp * f_noct_si * ((1.0 - r_deg_si) ** (t - 1)))
-        / ((1.0 + r_disc) ** t)
-        for t in range(1, 26)
-    )
-    lcoe_si_cents = 100.0 * (capex_si + om_disc_25yr) / e_disc_si
-
-    # 2-Layer (Top + c-Si) LCOE
-    c_mod_2l = 40.00 + float(raw_cost_top_usd_m2) + 6.50
-    p_m2_2l = 10.0 * round(eta_2l_25, 2)
-    f_noct_2l = eta_2l_45 / max(1.0e-9, eta_2l_25)
-    capex_2l = c_mod_2l + c_bos_area + c_bos_power * p_m2_2l
-    e_disc_2l = sum(
-        ((p_m2_2l / 1000.0) * y0_kwh_kwp * f_noct_2l * ((1.0 - r_deg) ** (t - 1)))
-        / ((1.0 + r_disc) ** t)
-        for t in range(1, 26)
-    )
-    lcoe_2l_cents = 100.0 * (capex_2l + om_disc_25yr) / e_disc_2l
-
-    # 3-Layer 4T (Top + c-Si + Bottom) LCOE
-    c_mod_3l = 40.00 + float(raw_cost_top_usd_m2) + float(raw_cost_bot_usd_m2) + 13.00
-    p_m2_3l = 10.0 * round(eta_4t_25, 2)
-    f_noct_3l = eta_4t_45 / max(1.0e-9, eta_4t_25)
-    capex_3l = c_mod_3l + c_bos_area + c_bos_power * p_m2_3l
-    e_disc_3l = sum(
-        ((p_m2_3l / 1000.0) * y0_kwh_kwp * f_noct_3l * ((1.0 - r_deg) ** (t - 1)))
-        / ((1.0 + r_disc) ** t)
-        for t in range(1, 26)
-    )
-    lcoe_3l_cents = 100.0 * (capex_3l + om_disc_25yr) / e_disc_3l
-
-    lcoe_red_pct = ((lcoe_si_cents - lcoe_3l_cents) / lcoe_si_cents) * 100.0
+    front_transmittance_ratio_60 = (100.0 - r_front_by_angle[60]) / max(1.0e-9, 100.0 - r_front_by_angle[0])
 
     res: Dict[str, Any] = {
+        "si_alone_radiative_pce_percent": round(si_alone["eff"], 2),
         "r_front_0deg_percent": round(r_front_by_angle[0], 2),
         "r_front_30deg_percent": round(r_front_by_angle[30], 2),
         "r_front_45deg_percent": round(r_front_by_angle[45], 2),
@@ -1632,17 +1507,7 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         "pce_4t_30deg_25c_percent": round(pce_4t_by_angle[30], 2),
         "pce_4t_45deg_25c_percent": round(pce_4t_by_angle[45], 2),
         "pce_4t_60deg_25c_percent": round(pce_4t_by_angle[60], 2),
-        "iam_60deg_ratio": round(iam_60, 4),
-        "pce_4t_noct_45c_percent": round(eta_4t_45, 2),
-        "pce_4t_desert_65c_percent": round(eta_4t_65, 2),
-        "temp_coeff_rel_pct_per_k": round(beta_4t_rel, 4),
-        "limiting_neb_barrier_ev": round(float(limiting_neb_barrier_ev), 4),
-        "annual_degradation_rate_pct_yr": round(r_deg_pct, 4),
-        "year25_retained_power_fraction_percent": round(year25_retained_pct, 2),
-        "lcoe_baseline_si_cents_kwh": round(lcoe_si_cents, 4),
-        "lcoe_2layer_cents_kwh": round(lcoe_2l_cents, 4),
-        "lcoe_3layer_4t_cents_kwh": round(lcoe_3l_cents, 4),
-        "lcoe_3layer_vs_si_reduction_percent": round(lcoe_red_pct, 2),
+        "front_transmittance_ratio_60deg": round(front_transmittance_ratio_60, 4),
     }
 
     sig_payload = {
@@ -1650,13 +1515,8 @@ def independently_verify_phase9c_oblique_thermal_lcoe(
         "r_front_60deg_percent": res["r_front_60deg_percent"],
         "pce_4t_0deg_25c_percent": res["pce_4t_0deg_25c_percent"],
         "pce_4t_60deg_25c_percent": res["pce_4t_60deg_25c_percent"],
-        "pce_4t_noct_45c_percent": res["pce_4t_noct_45c_percent"],
-        "lcoe_baseline_si_cents_kwh": res["lcoe_baseline_si_cents_kwh"],
-        "lcoe_2layer_cents_kwh": res["lcoe_2layer_cents_kwh"],
-        "lcoe_3layer_4t_cents_kwh": res["lcoe_3layer_4t_cents_kwh"],
-        "lcoe_3layer_vs_si_reduction_percent": res["lcoe_3layer_vs_si_reduction_percent"],
     }
-    res["sha256_signature"] = hashlib.sha256(
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -1680,12 +1540,10 @@ def independently_verify_phase10_bifacial_and_string_dossier(
     eg_dir_3: float,
     eps_inf_3: float,
     thickness_nm_3: float,
-    raw_cost_top_usd_m2: float,
-    raw_cost_bot_usd_m2: float,
-    limiting_neb_barrier_ev: float,
 ) -> Dict[str, Any]:
-    """Blinded independent verification of Phase 10A 2D thickness & ARC optimization,
-    Phase 10B bifacial ground-albedo harvesting, and Phase 10C SPICE subcell J-V string matching.
+    """Second evaluation of the Phase 10 optimum and bifacial power (Rouard/Airy, energy-space quadrature).
+
+    LCOE, operating point, string count and strip loss are not repeated here: they would be copies.
     """
     wl_nm = LAMBDA_GRID_NM
     wl_um = wl_nm / 1000.0
@@ -1716,19 +1574,18 @@ def independently_verify_phase10_bifacial_and_string_dossier(
     n6 = np.full_like(wl_nm, 1.520, dtype=np.complex128)
 
     n_list = [n0, n1, n2, n3, n4, n5, n6]
-    yab1 = 4.0 * eps_inf_1
 
     # Middle c-Si wafer and bottom IR properties
     d_si_m = 160.0e-6
     alpha_si = 1.1e5 * (np.maximum(0.0, _SIMP_E_EV - 1.12) ** 2) + 1.5e7 * np.sqrt(
         np.maximum(0.0, _SIMP_E_EV - 3.40)
     )
+    fabs_si_2l = (49.0 * alpha_si * d_si_m) / (1.0 + 49.0 * alpha_si * d_si_m)
     fabs_si_3l = (16.0 * alpha_si * d_si_m) / (1.0 + 16.0 * alpha_si * d_si_m)
     t_si_fca_low = np.exp(-0.08 * ((wl_nm / 1200.0) ** 2))
 
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)
-    yab3 = 4.0 * eps_inf_3
     alpha3 = 1.2e5 * (np.maximum(0.0, _SIMP_E_EV - eg_ind_3) ** 2) + 2.8e7 * np.sqrt(
         np.maximum(0.0, _SIMP_E_EV - eg_dir_3)
     )
@@ -1765,12 +1622,8 @@ def independently_verify_phase10_bifacial_and_string_dossier(
 
                 r_arc_1 = np.abs(r_amp) ** 2
                 t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-                t_win_front = np.exp(-4.0 * math.pi * (k_ito * 80.0 + k_tio2 * float(d_tio2)) / wl_nm)
-
-                d1_m = float(d_top) * 1.0e-9
-                fabs1 = (yab1 * alpha1 * d1_m) / (1.0 + yab1 * alpha1 * d1_m)
-                a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-                t_stack_1 = t_arc_1 * (1.0 - fabs1)
+                a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+                t_stack_1 = t_arc_1
 
                 if not bool(np.max(a_arc_1 + t_stack_1 + r_arc_1) <= 1.0 + 1e-9):
                     photon_conservation_holds = False
@@ -1782,6 +1635,13 @@ def independently_verify_phase10_bifacial_and_string_dossier(
                     eg_dir_ev=eg_dir_1,
                 )
                 phi2_front = _SIMP_PHI_SUN_E * t_stack_1
+                cell_si_2l_0 = _solve_pv_cell_energy_quadrature(
+                    absorptance_e=0.98 * fabs_si_2l,
+                    incident_photon_flux_e=phi2_front,
+                    eg_ind_ev=1.12,
+                    eg_dir_ev=1.12,
+                    j0_rad_fixed=1.2e-12,
+                )
                 cell_si_0 = _solve_pv_cell_energy_quadrature(
                     absorptance_e=0.98 * fabs_si_3l,
                     incident_photon_flux_e=phi2_front,
@@ -1793,7 +1653,7 @@ def independently_verify_phase10_bifacial_and_string_dossier(
 
                 for d_bot in d_bot_candidates:
                     d3_m = float(d_bot) * 1.0e-9
-                    fabs3 = (yab3 * alpha3 * d3_m) / (1.0 + yab3 * alpha3 * d3_m)
+                    fabs3 = 1.0 - np.exp(-2.0 * alpha3 * d3_m)
                     a_arc_3 = (1.0 - r_int_23) * fabs3
                     cell_bot_0 = _solve_pv_cell_energy_quadrature(
                         absorptance_e=a_arc_3,
@@ -1815,8 +1675,10 @@ def independently_verify_phase10_bifacial_and_string_dossier(
                             "fabs3_opt": fabs3,
                             "a_arc_3": a_arc_3,
                             "cell_top": cell_top,
+                            "cell_si_2l_0": cell_si_2l_0,
                             "cell_si_0": cell_si_0,
                             "cell_bot_0": cell_bot_0,
+                            "eta_2l_0": cell_top["eff"] + cell_si_2l_0["eff"],
                             "eta_4t_0": eta_4t_0,
                         }
 
@@ -1827,11 +1689,8 @@ def independently_verify_phase10_bifacial_and_string_dossier(
     fabs3_opt = opt_state["fabs3_opt"]
     a_arc_3_opt = opt_state["a_arc_3"]
     cell_top_opt = opt_state["cell_top"]
-    cell_si_0_opt = opt_state["cell_si_0"]
-    cell_bot_0_opt = opt_state["cell_bot_0"]
     eta_top_opt = cell_top_opt["eff"]
-    eta_si_0 = cell_si_0_opt["eff"]
-    eta_bot_0 = cell_bot_0_opt["eff"]
+    eta_2l_0 = opt_state["eta_2l_0"]
     eta_4t_0 = opt_state["eta_4t_0"]
 
     mask_above = (_SIMP_E_EV >= eg_ind_1) & (_SIMP_E_EV <= 3.50)
@@ -1847,7 +1706,7 @@ def independently_verify_phase10_bifacial_and_string_dossier(
         * 100.0
     )
 
-    # Section 10.2: Bifacial Ground-Albedo Harvesting (R_albedo = 0.20 and 0.30)
+    # Section 10.2: Bifacial Ground-Albedo Harvesting (R_albedo = 0.20 and 0.30, front-irradiance basis)
     bifacial_eta: Dict[float, float] = {}
     for r_alb in (0.20, 0.30):
         phi_rear = 0.78 * r_alb * _SIMP_PHI_SUN_E
@@ -1872,93 +1731,24 @@ def independently_verify_phase10_bifacial_and_string_dossier(
     eta_4t_20 = bifacial_eta[0.20]
     eta_4t_30 = bifacial_eta[0.30]
 
-    # Section 9.3 Discounted 25-year LCOE at 20% Albedo
-    p_m2 = 10.0 * round(eta_4t_20, 2)
-    c_top_opt = float(raw_cost_top_usd_m2) * (opt_top / float(thickness_nm_1))
-    c_bot_opt = float(raw_cost_bot_usd_m2) * (opt_bot / float(thickness_nm_3))
-    c_mod_3l = 40.0 + c_top_opt + c_bot_opt + 13.0
-
-    gamma_top = -0.00440 / (eg_ind_1 ** 0.65)
-    gamma_si = -0.00440 / (1.12 ** 0.65)
-    gamma_bot = -0.00440 / (eg_ind_3 ** 0.65)
-    f_noct_3l = (
-        eta_top_opt * (1.0 + gamma_top * 20.0)
-        + eta_si_0 * (1.0 + gamma_si * 20.0)
-        + eta_bot_0 * (1.0 + gamma_bot * 20.0)
-    ) / eta_4t_0
-
-    kb_ev = K_B / Q_E
-    t_field_k = 318.15
-    r_deg = 0.0035 + 0.0010 * math.exp(-(limiting_neb_barrier_ev - 0.65) / (kb_ev * t_field_k))
-
-    r_disc = 0.06
-    c_bos_area = 100.0
-    c_bos_power = 0.22
-    c_om_yr = 2.50
-    y0_kwh_kwp = 1800.0
-
-    om_disc_25yr = sum(c_om_yr / ((1.0 + r_disc) ** t) for t in range(1, 26))
-    capex_3l = c_mod_3l + c_bos_area + c_bos_power * p_m2
-    e_disc_3l = sum(
-        ((p_m2 / 1000.0) * y0_kwh_kwp * f_noct_3l * ((1.0 - r_deg) ** (t - 1)))
-        / ((1.0 + r_disc) ** t)
-        for t in range(1, 26)
-    )
-    bifacial_20pct_lcoe_cents_kwh = round(100.0 * (capex_3l + om_disc_25yr) / e_disc_3l, 4)
-
-    # Section 10.3: Subcell J-V Operating Point & Integer Parallel-String Voltage Matching
-    top_vmp_raw = cell_top_opt["voc"] - V_TH * math.log((cell_top_opt["voc"] / V_TH) + 0.72)
-    si_vmp_raw = cell_si_0_opt["voc"] - V_TH * math.log((cell_si_0_opt["voc"] / V_TH) + 0.72)
-    bot_vmp_raw = cell_bot_0_opt["voc"] - V_TH * math.log((cell_bot_0_opt["voc"] / V_TH) + 0.72)
-
-    n_cells_si_ref = 72
-    v_bus_si = 72.0 * si_vmp_raw
-    n_cells_top_matched = int(round(v_bus_si / top_vmp_raw))
-    n_cells_bot_matched = int(round(v_bus_si / bot_vmp_raw))
-
-    top_string_mismatch_percent = round(
-        abs(n_cells_top_matched * top_vmp_raw - v_bus_si) / v_bus_si * 100.0, 2
-    )
-    bot_string_mismatch_percent = round(
-        abs(n_cells_bot_matched * bot_vmp_raw - v_bus_si) / v_bus_si * 100.0, 2
-    )
-
     res: Dict[str, Any] = {
         "opt_mgf2_nm": round(opt_mgf2, 1),
         "opt_tio2_nm": round(opt_tio2, 1),
         "opt_top_nm": round(opt_top, 1),
         "opt_bot_nm": round(opt_bot, 1),
         "opt_r_front_percent": round(opt_r_front_pct, 2),
+        "opt_monofacial_2l_pce_percent": round(eta_2l_0, 2),
         "opt_monofacial_4t_pce_percent": round(eta_4t_0, 2),
-        "bifacial_20pct_albedo_4t_pce_percent": round(eta_4t_20, 2),
+        "bifacial_20pct_equivalent_power_density_mw_cm2": round(eta_4t_20, 2),
         "bifacial_20pct_power_w_sqft": round(10.0 * eta_4t_20 * 0.09290304, 2),
-        "bifacial_30pct_albedo_4t_pce_percent": round(eta_4t_30, 2),
+        "bifacial_30pct_equivalent_power_density_mw_cm2": round(eta_4t_30, 2),
         "bifacial_30pct_power_w_sqft": round(10.0 * eta_4t_30 * 0.09290304, 2),
         "bifacial_20pct_gain_percent": round(((eta_4t_20 - eta_4t_0) / eta_4t_0) * 100.0, 2),
-        "bifacial_20pct_lcoe_cents_kwh": bifacial_20pct_lcoe_cents_kwh,
-        "top_jsc_ma_cm2": round(cell_top_opt["jsc"], 2),
-        "top_voc_v": round(cell_top_opt["voc"], 4),
-        "top_ff": round(cell_top_opt["ff"], 4),
-        "top_vmp_v": round(top_vmp_raw, 4),
-        "si_jsc_ma_cm2": round(cell_si_0_opt["jsc"], 2),
-        "si_voc_v": round(cell_si_0_opt["voc"], 4),
-        "si_ff": round(cell_si_0_opt["ff"], 4),
-        "si_vmp_v": round(si_vmp_raw, 4),
-        "bot_jsc_ma_cm2": round(cell_bot_0_opt["jsc"], 2),
-        "bot_voc_v": round(cell_bot_0_opt["voc"], 4),
-        "bot_ff": round(cell_bot_0_opt["ff"], 4),
-        "bot_vmp_v": round(bot_vmp_raw, 4),
-        "n_cells_si_ref": n_cells_si_ref,
-        "n_cells_top_matched": n_cells_top_matched,
-        "n_cells_bot_matched": n_cells_bot_matched,
-        "v_bus_si_v": round(v_bus_si, 2),
-        "top_string_mismatch_percent": top_string_mismatch_percent,
-        "bot_string_mismatch_percent": bot_string_mismatch_percent,
         "photon_conservation_holds": photon_conservation_holds,
     }
 
-    sig_payload = {k: v for k, v in res.items() if k != "sha256_signature"}
-    res["sha256_signature"] = hashlib.sha256(
+    sig_payload = {k: v for k, v in res.items() if k != "sha256_digest"}
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -1969,6 +1759,9 @@ def independently_verify_phase10_bifacial_and_string_dossier(
 # 11b. Independent Phase 11 (v8.0) Realistic Synthesis, Contact Alignment & 4-Path Commercialization Verifier
 # =============================================================================
 
+# LITERATURE: Pearson, Inorg. Chem. 27, 734 (1988), doi:10.1021/ic00277a030
+# All 16 values checked on 2026-12-22 against the tabulation of that paper at
+# https://www.knowledgedoor.com/2/elements_handbook/pearson_absolute_electronegativity.html
 _MULLIKEN_CHI_EV: Dict[str, float] = {
     "Bi": 4.69,
     "Sb": 4.85,
@@ -1980,9 +1773,14 @@ _MULLIKEN_CHI_EV: Dict[str, float] = {
     "O": 7.54,
     "S": 6.22,
     "Se": 5.89,
+    "Zn": 4.45,
+    "Ba": 2.4,
+    "Sr": 2.0,
+    "Cl": 8.30,
+    "Br": 7.59,
+    "I": 6.76,
 }
 
-_V_TH_P11: float = 0.02585199
 
 
 def independently_verify_phase11a_synthesis_and_contacts(
@@ -2003,27 +1801,32 @@ def independently_verify_phase11a_synthesis_and_contacts(
     present_stoich = {el: cnt for el, cnt in stoichiometry.items() if cnt > 0}
     n_tot = float(max(1, sum(present_stoich.values())))
 
-    chi_comp = math.exp(
-        sum(cnt * math.log(_MULLIKEN_CHI_EV.get(el, 4.50)) for el, cnt in present_stoich.items())
-        / n_tot
-    )
-    delta_e_lp = 1.65 * float(present_stoich.get("Bi", 0) + present_stoich.get("Sb", 0)) / n_tot
+    # No default electronegativity: with an unknown element, everything that depends on the
+    # contact estimate is None ("not evaluated"), as in realistic_commercialization.
+    contacts_evaluated = all(el in _MULLIKEN_CHI_EV for el in present_stoich)
+    cbm = vbm = cbo_tio2 = cbo_sno2 = vbo_niox = best_cbo = v_contact = None
+    best_etl = "not evaluated"
+    if contacts_evaluated:
+        chi_comp = math.exp(
+            sum(cnt * math.log(_MULLIKEN_CHI_EV[el]) for el, cnt in present_stoich.items()) / n_tot
+        )
+        delta_e_lp = 1.65 * float(present_stoich.get("Bi", 0) + present_stoich.get("Sb", 0)) / n_tot
 
-    cbm = -chi_comp + delta_e_lp + 0.5 * float(eg_ind_ev)
-    vbm = -chi_comp + delta_e_lp - 0.5 * float(eg_ind_ev)
+        cbm = -chi_comp + delta_e_lp + 0.5 * float(eg_ind_ev)
+        vbm = -chi_comp + delta_e_lp - 0.5 * float(eg_ind_ev)
 
-    cbo_tio2 = -4.20 - cbm
-    cbo_sno2 = -4.35 - cbm
-    vbo_niox = vbm + 5.30
+        cbo_tio2 = -4.20 - cbm
+        cbo_sno2 = -4.35 - cbm
+        vbo_niox = vbm + 5.30
 
-    if abs(cbo_tio2) <= abs(cbo_sno2):
-        best_etl = "TiO2"
-        best_cbo = cbo_tio2
-    else:
-        best_etl = "SnO2"
-        best_cbo = cbo_sno2
+        if abs(cbo_tio2) <= abs(cbo_sno2):
+            best_etl = "TiO2"
+            best_cbo = cbo_tio2
+        else:
+            best_etl = "SnO2"
+            best_cbo = cbo_sno2
 
-    v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
+        v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
 
     if len(present_stoich) >= 4 and ("Cu" in present_stoich and "Sn" in present_stoich):
         v_antisite = 0.110
@@ -2045,37 +1848,42 @@ def independently_verify_phase11a_synthesis_and_contacts(
         + 0.55 * float(present_stoich.get("Ag", 0))
     ) / n_tot
 
-    raw_sps = (
-        92.0
-        - 0.90 * float(mp_gga_hull_mev_per_atom)
-        + 10.0 * min(0.80, float(anion_chempot_window_ev))
-        + 8.0 * min(0.50, float(min_cation_chempot_window_ev))
-        - 0.25 * abs(float(rxn_in2o3_mev_per_atom))
-        - 0.50 * abs(float(rxn_sno2_mev_per_atom))
-        - 95.0 * s_crit
-        - 110.0 * v_antisite
-        - 25.0 * v_contact
-    )
-    sps = float(np.clip(raw_sps, 0.0, 100.0))
+    sps = None
+    if contacts_evaluated:
+        raw_sps = (
+            92.0
+            - 0.90 * float(mp_gga_hull_mev_per_atom)
+            + 10.0 * min(0.80, float(anion_chempot_window_ev))
+            + 8.0 * min(0.50, float(min_cation_chempot_window_ev))
+            - 0.25 * abs(float(rxn_in2o3_mev_per_atom))
+            - 0.50 * abs(float(rxn_sno2_mev_per_atom))
+            - 95.0 * s_crit
+            - 110.0 * v_antisite
+            - 25.0 * v_contact
+        )
+        sps = float(np.clip(raw_sps, 0.0, 100.0))
+
+    def _r4(value: Optional[float]) -> Optional[float]:
+        return None if value is None else round(float(value), 4)
 
     res: Dict[str, Any] = {
-        "cbm_vs_vacuum_ev": round(float(cbm), 4),
-        "vbm_vs_vacuum_ev": round(float(vbm), 4),
-        "cbo_vs_tio2_ev": round(float(cbo_tio2), 4),
-        "cbo_vs_sno2_ev": round(float(cbo_sno2), 4),
-        "vbo_vs_niox_ev": round(float(vbo_niox), 4),
+        "cbm_vs_vacuum_ev": _r4(cbm),
+        "vbm_vs_vacuum_ev": _r4(vbm),
+        "cbo_vs_tio2_ev": _r4(cbo_tio2),
+        "cbo_vs_sno2_ev": _r4(cbo_sno2),
+        "vbo_vs_niox_ev": _r4(vbo_niox),
         "recommended_etl_barrier": best_etl,
-        "best_cbo_ev": round(float(best_cbo), 4),
-        "contact_voltage_penalty_v": round(float(v_contact), 4),
+        "best_cbo_ev": _r4(best_cbo),
+        "contact_voltage_penalty_v": _r4(v_contact),
         "antisite_voltage_penalty_v": round(float(v_antisite), 4),
         "ribbon_orientation_factor": round(float(f_orient), 4),
         "critical_mineral_index": round(float(s_crit), 4),
         "has_critical_mineral": bool(any(el in stoichiometry for el in ("In", "Ga", "Ag"))),
-        "synthesis_practicality_score_100": round(float(sps), 2),
+        "synthesis_practicality_score_100": None if sps is None else round(float(sps), 2),
     }
 
-    sig_payload = {k: v for k, v in res.items() if k != "sha256_signature"}
-    res["sha256_signature"] = hashlib.sha256(
+    sig_payload = {k: v for k, v in res.items() if k != "sha256_digest"}
+    res["sha256_digest"] = hashlib.sha256(
         json.dumps(sig_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
@@ -2092,36 +1900,20 @@ def _solve_realistic_thin_film_p11(
     f_ap_scen: float,
     r_s_ohm_cm2: float,
     alpha_def: float,
-) -> Dict[str, float]:
-    """Section 11.2(1): Realistic Thin-Film Subcell Operating Solver (T=300 K, V_th=0.02585199 V)."""
-    if jsc_rad <= 1.0e-9:
-        return {"jsc": 0.0, "voc": 0.0, "ff": 0.0, "eff": 0.0}
-
-    f_coll = float(f_orient) * float(f_ap_scen)
-    jsc_real = float(jsc_rad) * f_coll
-    dv_loss = -_V_TH_P11 * math.log(float(ere)) + float(alpha_def) * (
-        float(v_antisite) + float(v_contact)
+    ff_cap: Optional[float] = None,
+) -> float:
+    """Efficiency after the shared loss chain (`device_model`), from this module's own radiative values."""
+    jsc, voc, ff, _ = thin_film_operating_point(
+        jsc_rad, voc_rad, f_orient * f_ap_scen, ere, alpha_def * (v_antisite + v_contact), r_s_ohm_cm2, ff_cap
     )
-    voc_real = max(0.05, float(voc_rad) + _V_TH_P11 * math.log(f_coll) - dv_loss)
-
-    v_k = voc_real / _V_TH_P11
-    ff_0 = (v_k - math.log(v_k + 0.72)) / (v_k + 1.0)
-    r_s = (float(r_s_ohm_cm2) * (jsc_real / 1000.0)) / voc_real
-    r_sh = (1200.0 * (jsc_real / 1000.0)) / voc_real
-    ff_real = (
-        ff_0
-        * max(0.35, 1.0 - 1.1 * r_s)
-        * max(0.35, 1.0 - ((v_k + 0.70) * ff_0) / (v_k * r_sh))
-    )
-    eta_real = jsc_real * voc_real * ff_real
-    return {"jsc": jsc_real, "voc": voc_real, "ff": ff_real, "eff": eta_real}
+    return 100.0 * jsc * voc * ff / P_IN_MW_CM2
 
 
 def _solve_realistic_si_p11(
     absorptance_si_e: np.ndarray,
     phi_inc_e: np.ndarray,
-) -> Dict[str, float]:
-    """Section 11.2(2): Realistic Commodity Passivated Bifacial TOPCon/SHJ c-Si Subcell Solver."""
+) -> float:
+    """Commodity silicon efficiency: this module's quadrature, then the shared loss chain."""
     rad = _solve_pv_cell_energy_quadrature(
         absorptance_e=absorptance_si_e,
         incident_photon_flux_e=phi_inc_e,
@@ -2129,22 +1921,8 @@ def _solve_realistic_si_p11(
         eg_dir_ev=1.12,
         j0_rad_fixed=2.8e-11,
     )
-    if rad["jsc"] <= 1.0e-9:
-        return {"jsc": 0.0, "voc": 0.0, "ff": 0.0, "eff": 0.0}
-
-    jsc_real = 0.955 * rad["jsc"]
-    voc_real = max(0.05, rad["voc"] + _V_TH_P11 * math.log(0.955))
-    v_si = voc_real / _V_TH_P11
-    ff_0 = (v_si - math.log(v_si + 0.72)) / (v_si + 1.0)
-    r_s = (0.55 * (jsc_real / 1000.0)) / voc_real
-    r_sh = (3500.0 * (jsc_real / 1000.0)) / voc_real
-    ff_real = (
-        ff_0
-        * max(0.50, 1.0 - 1.1 * r_s)
-        * max(0.50, 1.0 - ((v_si + 0.70) * ff_0) / (v_si * r_sh))
-    )
-    eta_real = jsc_real * voc_real * ff_real
-    return {"jsc": jsc_real, "voc": voc_real, "ff": ff_real, "eff": eta_real}
+    jsc, voc, ff = silicon_operating_point(rad["jsc"], rad["voc"])
+    return 100.0 * jsc * voc * ff / P_IN_MW_CM2
 
 
 def _compute_rouard_airy_top_and_bot_p11(
@@ -2214,56 +1992,19 @@ def _compute_rouard_airy_top_and_bot_p11(
 
     r_arc_1 = np.abs(r_amp) ** 2
     t_arc_1 = (np.real(n6) / np.real(n0)) * (np.abs(t_amp) ** 2)
-    t_win_front = np.exp(
-        -4.0 * math.pi * (k_ito * 80.0 + k_tio2 * float(opt_tio2_nm)) / wl_nm
-    )
-
-    yab1 = 4.0 * eps_inf_1
-    d1_m = float(opt_top_nm) * 1.0e-9
-    fabs1 = (yab1 * alpha1 * d1_m) / (1.0 + yab1 * alpha1 * d1_m)
-    a_arc_1 = (1.0 - r_arc_1) * t_win_front * fabs1
-    t_stack_1 = t_arc_1 * (1.0 - fabs1)
+    a_arc_1 = _absorbed_share_normal(n_list, d_list_nm, wl_nm, layer=4)
+    t_stack_1 = t_arc_1
 
     n3_bot = math.sqrt(eps_inf_3)
     r_int_23 = 0.20 * (((n3_bot - 1.72) / (n3_bot + 1.72)) ** 2)
-    yab3 = 4.0 * eps_inf_3
     d3_m = float(opt_bot_nm) * 1.0e-9
     alpha3 = 1.2e5 * (np.maximum(0.0, ENERGY_GRID_EV - eg_ind_3) ** 2) + 2.8e7 * np.sqrt(
         np.maximum(0.0, ENERGY_GRID_EV - eg_dir_3)
     )
-    fabs3 = (yab3 * alpha3 * d3_m) / (1.0 + yab3 * alpha3 * d3_m)
+    fabs3 = 1.0 - np.exp(-2.0 * alpha3 * d3_m)
     a_arc_3 = (1.0 - r_int_23) * fabs3
 
     return a_arc_1, t_stack_1, fabs3, a_arc_3
-
-
-def _compute_lcoe_25yr_p11(
-    pce_pct: float,
-    c_mod_usd_m2: float,
-    c_bos_area: float,
-    f_noct: float,
-    r_deg: float,
-) -> float:
-    """Section 11.3(2): Discounted 25-year LCOE in cents/kWh from unrounded pce_pct and c_mod_usd_m2."""
-    r_disc = 0.06
-    p_m2 = 10.0 * float(pce_pct)
-    capex_m2 = float(c_mod_usd_m2) + float(c_bos_area) + 0.22 * p_m2
-    om_disc = sum(2.50 / ((1.0 + r_disc) ** t) for t in range(1, 26))
-    e_disc = sum(
-        ((p_m2 / 1000.0) * 1800.0 * float(f_noct) * ((1.0 - float(r_deg)) ** (t - 1)))
-        / ((1.0 + r_disc) ** t)
-        for t in range(1, 26)
-    )
-    return float(100.0 * (capex_m2 + om_disc) / e_disc)
-
-
-def _crit_surcharge_p11(stoich: Dict[str, int]) -> float:
-    """Section 11.3(1): Critical mineral fab surcharge ($/m^2)."""
-    if stoich.get("In", 0) > 0 or stoich.get("Ag", 0) > 0:
-        return 4.50
-    if stoich.get("Ga", 0) > 0:
-        return 2.00
-    return 0.00
 
 
 def independently_verify_phase11b_realistic_commercialization(
@@ -2276,8 +2017,6 @@ def independently_verify_phase11b_realistic_commercialization(
     f_orient_1: float,
     v_antisite_1: float,
     v_contact_1: float,
-    raw_cost_top_usd_m2: float,
-    stoich_1: Dict[str, int],
     eg_ind_3: float,
     eg_dir_3: float,
     eps_inf_3: float,
@@ -2285,11 +2024,11 @@ def independently_verify_phase11b_realistic_commercialization(
     f_orient_3: float,
     v_antisite_3: float,
     v_contact_3: float,
-    raw_cost_bot_usd_m2: float,
-    stoich_3: Dict[str, int],
 ) -> Dict[str, Any]:
-    """Blinded independent verification of Phase 11B realistic non-radiative SRH device physics,
-    +/-0.15 eV band-gap sensitivity, and Phase 11C 4-path commercialization techno-economics.
+    """Second evaluation of the Phase 11B light split and radiative cells (Rouard/Airy, energy-space quadrature).
+
+    The non-radiative loss chain is shared with the primary code, so this does not test it. Costs, LCOE,
+    gap sensitivity and the fixed-multiplier paths 3 and 4 are not repeated: they would be copies.
     """
     wl_nm = LAMBDA_GRID_NM
     d_si_m = 160.0e-6
@@ -2303,16 +2042,10 @@ def independently_verify_phase11b_realistic_commercialization(
     t_si_fca_std = np.exp(-0.38 * ((wl_nm / 1200.0) ** 2))
 
     # Path 0: Standalone Commodity Bifacial TOPCon/SHJ c-Si Baseline
-    # Rear unobstructed albedo flux fraction: R_alb (0.20) * f_bif (80%) = 0.16
     si_0_mono = _solve_realistic_si_p11(a_si_2l, SOLAR_PHOTON_FLUX_E)
     si_0_bif20 = _solve_realistic_si_p11(
         a_si_2l, SOLAR_PHOTON_FLUX_E * (1.0 + 0.16)
     )
-    eta_si_0_mono = si_0_mono["eff"]
-    eta_si_0_bif20 = si_0_bif20["eff"]
-
-    lcoe_p0_util = _compute_lcoe_25yr_p11(eta_si_0_bif20, 42.00, 100.0, 0.930, 0.0045)
-    lcoe_p0_roof = _compute_lcoe_25yr_p11(eta_si_0_bif20, 42.00, 240.0, 0.930, 0.0045)
 
     # Nominal coherent stack at Phase 10 optimal thicknesses
     a_arc_1, t_stack_1, fabs3, a_arc_3 = _compute_rouard_airy_top_and_bot_p11(
@@ -2346,171 +2079,48 @@ def independently_verify_phase11b_realistic_commercialization(
         eg_dir_ev=eg_dir_3,
     )
 
-    # 3 Non-Radiative ERE Maturity Tiers (Monofacial)
-    top_cons = _solve_realistic_thin_film_p11(
-        top_rad["jsc"], top_rad["voc"], f_orient_1, v_antisite_1, v_contact_1, 1.0e-5, 0.90, 3.2, 1.00
-    )
-    bot_cons = _solve_realistic_thin_film_p11(
-        bot_mono_rad["jsc"], bot_mono_rad["voc"], f_orient_3, v_antisite_3, v_contact_3, 1.0e-5, 0.90, 3.2, 1.00
-    )
-    pce_2l_cons = top_cons["eff"] + si_2l_mono["eff"]
-    pce_3l_cons = top_cons["eff"] + si_3l_mono["eff"] + bot_cons["eff"]
-
-    top_base = _solve_realistic_thin_film_p11(
-        top_rad["jsc"], top_rad["voc"], f_orient_1, v_antisite_1, v_contact_1, 1.0e-4, 0.96, 1.8, 0.65
-    )
-    bot_mono_base = _solve_realistic_thin_film_p11(
-        bot_mono_rad["jsc"], bot_mono_rad["voc"], f_orient_3, v_antisite_3, v_contact_3, 1.0e-4, 0.96, 1.8, 0.65
-    )
-    eta_top_base = top_base["eff"]
-    voc_top_base = top_base["voc"]
-    eta_bot_mono_base = bot_mono_base["eff"]
-    voc_bot_mono_base = bot_mono_base["voc"]
-    pce_2l_base = eta_top_base + si_2l_mono["eff"]
-    pce_3l_base = eta_top_base + si_3l_mono["eff"] + eta_bot_mono_base
-
-    top_mat = _solve_realistic_thin_film_p11(
-        top_rad["jsc"], top_rad["voc"], f_orient_1, v_antisite_1, v_contact_1, 5.0e-3, 0.98, 0.9, 0.35
-    )
-    bot_mat = _solve_realistic_thin_film_p11(
-        bot_mono_rad["jsc"], bot_mono_rad["voc"], f_orient_3, v_antisite_3, v_contact_3, 5.0e-3, 0.98, 0.9, 0.35
-    )
-    pce_2l_mat = top_mat["eff"] + si_2l_mono["eff"]
-    pce_3l_mat = top_mat["eff"] + si_3l_mono["eff"] + bot_mat["eff"]
-
-    # Section 11.2(3): Band-Gap Uncertainty Sensitivity (+/- 0.15 eV, Base-Case Monofacial)
-    sens_2l: List[float] = []
-    sens_3l: List[float] = []
-    for delta_eg in (-0.15, 0.15):
-        s_eg_ind_1 = max(0.55, float(eg_ind_1) + delta_eg)
-        s_eg_dir_1 = max(s_eg_ind_1, float(eg_dir_1) + delta_eg)
-        s_eg_ind_3 = max(0.55, float(eg_ind_3) + delta_eg)
-        s_eg_dir_3 = max(s_eg_ind_3, float(eg_dir_3) + delta_eg)
-
-        s_a1, s_t1, _, s_a3 = _compute_rouard_airy_top_and_bot_p11(
-            eg_ind_1=s_eg_ind_1,
-            eg_dir_1=s_eg_dir_1,
-            eps_inf_1=eps_inf_1,
-            opt_mgf2_nm=opt_mgf2_nm,
-            opt_tio2_nm=opt_tio2_nm,
-            opt_top_nm=opt_top_nm,
-            eg_ind_3=s_eg_ind_3,
-            eg_dir_3=s_eg_dir_3,
-            eps_inf_3=eps_inf_3,
-            opt_bot_nm=opt_bot_nm,
-        )
-        s_top_rad = _solve_pv_cell_energy_quadrature(
-            absorptance_e=s_a1,
-            incident_photon_flux_e=SOLAR_PHOTON_FLUX_E,
-            eg_ind_ev=s_eg_ind_1,
-            eg_dir_ev=s_eg_dir_1,
-        )
-        s_phi2 = SOLAR_PHOTON_FLUX_E * s_t1
-        s_si_2l = _solve_realistic_si_p11(a_si_2l, s_phi2)
-        s_si_3l = _solve_realistic_si_p11(a_si_3l, s_phi2)
-        s_phi3 = s_phi2 * 0.96 * (1.0 - fabs_si_3l) * t_si_fca_std
-        s_bot_rad = _solve_pv_cell_energy_quadrature(
-            absorptance_e=s_a3,
-            incident_photon_flux_e=s_phi3,
-            eg_ind_ev=s_eg_ind_3,
-            eg_dir_ev=s_eg_dir_3,
+    def _thin_film(rad: Dict[str, float], f_orient: float, v_as: float, v_ct: float, case: str) -> float:
+        ere, f_ap, r_s, alpha, cap = {
+            "demonstrated": (1.0e-9, 0.85, 3.2, 1.00, 0.73),
+            "ceiling": (1.0e-4, 0.96, 1.8, 0.65, None),
+        }[case]
+        return _solve_realistic_thin_film_p11(
+            rad["jsc"], rad["voc"], f_orient, v_as, v_ct, ere, f_ap, r_s, alpha, ff_cap=cap
         )
 
-        s_top_base = _solve_realistic_thin_film_p11(
-            s_top_rad["jsc"], s_top_rad["voc"], f_orient_1, v_antisite_1, v_contact_1, 1.0e-4, 0.96, 1.8, 0.65
-        )
-        s_bot_base = _solve_realistic_thin_film_p11(
-            s_bot_rad["jsc"], s_bot_rad["voc"], f_orient_3, v_antisite_3, v_contact_3, 1.0e-4, 0.96, 1.8, 0.65
-        )
-        sens_2l.append(s_top_base["eff"] + s_si_2l["eff"])
-        sens_3l.append(s_top_base["eff"] + s_si_3l["eff"] + s_bot_base["eff"])
+    top_dem = _thin_film(top_rad, f_orient_1, v_antisite_1, v_contact_1, "demonstrated")
+    top_ceil = _thin_film(top_rad, f_orient_1, v_antisite_1, v_contact_1, "ceiling")
+    bot_ceil = _thin_film(bot_mono_rad, f_orient_3, v_antisite_3, v_contact_3, "ceiling")
 
-    # Section 11.3: Fab CAPEX, Yield & 4-Path Commercialization Economics
-    c_fab_top = 16.50 + 2.50 * float(raw_cost_top_usd_m2) + _crit_surcharge_p11(stoich_1)
-    c_fab_bot = 16.50 + 2.50 * float(raw_cost_bot_usd_m2) + _crit_surcharge_p11(stoich_3)
-
-    # Path 1: 3-Layer 4T Sandwich on Commodity Bifacial c-Si (20% ground albedo)
-    c_mod_1 = 42.00 + ((c_fab_top + c_fab_bot) / 0.774) + 12.00
+    # 20 % ground albedo: path 1 (three layers) and path 2 (two layers)
     phi2_p1 = phi2_mono + 0.20 * 0.78 * SOLAR_PHOTON_FLUX_E * (1.0 - fabs3) * 0.92
     phi3_p1 = phi3_mono + 0.20 * 0.78 * SOLAR_PHOTON_FLUX_E
-    si_p1 = _solve_realistic_si_p11(a_si_3l, phi2_p1)
     bot_p1_rad = _solve_pv_cell_energy_quadrature(
         absorptance_e=a_arc_3,
         incident_photon_flux_e=phi3_p1,
         eg_ind_ev=eg_ind_3,
         eg_dir_ev=eg_dir_3,
     )
-    bot_p1_base = _solve_realistic_thin_film_p11(
-        bot_p1_rad["jsc"], bot_p1_rad["voc"], f_orient_3, v_antisite_3, v_contact_3, 1.0e-4, 0.96, 1.8, 0.65
+    p_p1_bif20 = (
+        top_ceil
+        + _solve_realistic_si_p11(a_si_3l, phi2_p1)
+        + _thin_film(bot_p1_rad, f_orient_3, v_antisite_3, v_contact_3, "ceiling")
     )
-    eta_p1_bif20 = eta_top_base + si_p1["eff"] + bot_p1_base["eff"]
-    lcoe_p1_util = _compute_lcoe_25yr_p11(eta_p1_bif20, c_mod_1, 100.0, 0.925, 0.0055)
-    lcoe_p1_roof = _compute_lcoe_25yr_p11(eta_p1_bif20, c_mod_1, 240.0, 0.925, 0.0055)
-
-    # Path 2: 2-Layer 4T Active Solar Glass Superstrate on Unobstructed Bifacial c-Si (20% ground albedo)
-    c_mod_2 = 42.00 + (c_fab_top / 0.90) + 5.50
-    phi2_p2 = phi2_mono + 0.16 * SOLAR_PHOTON_FLUX_E
-    si_p2 = _solve_realistic_si_p11(a_si_2l, phi2_p2)
-    eta_p2_bif20 = eta_top_base + si_p2["eff"]
-    lcoe_p2_util = _compute_lcoe_25yr_p11(eta_p2_bif20, c_mod_2, 100.0, 0.930, 0.0050)
-    lcoe_p2_roof = _compute_lcoe_25yr_p11(eta_p2_bif20, c_mod_2, 240.0, 0.930, 0.0050)
-
-    # Path 3: 2-Terminal Monolithic Top-on-Si (375 C Direct Deposition)
-    c_mod_3 = 42.00 + ((c_fab_top - 3.50) / 0.84)
-    eta_p3_bif20 = 0.84 * eta_p2_bif20
-    lcoe_p3_util = _compute_lcoe_25yr_p11(eta_p3_bif20, c_mod_3, 100.0, 0.925, 0.0060)
-
-    # Path 4: Standalone BIPV Semi-Transparent Solar Window Glazing
-    eta_p4_bipv = 0.72 * eta_top_base
-    c_mod_4 = 58.00 + (c_fab_top / 0.90)
-    gm_p4_pct = ((185.00 - c_mod_4) / 185.00) * 100.0
-
-    rec_path = (
-        "PATH2_2L_ACTIVE_GLASS_PLUS_PATH4_BIPV"
-        if (lcoe_p2_util < lcoe_p1_util and gm_p4_pct > 40.0)
-        else "PATH1_3L_4T_SANDWICH"
-    )
+    si_p2 = _solve_realistic_si_p11(a_si_2l, phi2_mono + 0.16 * SOLAR_PHOTON_FLUX_E)
 
     res: Dict[str, Any] = {
-        "path0_si_mono_pce_percent": round(float(eta_si_0_mono), 2),
-        "path0_si_bif20_pce_percent": round(float(eta_si_0_bif20), 2),
-        "path0_utility_lcoe_cents_kwh": round(float(lcoe_p0_util), 3),
-        "path0_rooftop_lcoe_cents_kwh": round(float(lcoe_p0_roof), 3),
-        "conservative_2l_mono_pce_percent": round(float(pce_2l_cons), 2),
-        "conservative_3l_mono_pce_percent": round(float(pce_3l_cons), 2),
-        "base_top_pce_percent": round(float(eta_top_base), 2),
-        "base_top_voc_v": round(float(voc_top_base), 4),
-        "base_bot_mono_pce_percent": round(float(eta_bot_mono_base), 2),
-        "base_bot_mono_voc_v": round(float(voc_bot_mono_base), 4),
-        "base_2l_mono_pce_percent": round(float(pce_2l_base), 2),
-        "base_3l_mono_pce_percent": round(float(pce_3l_base), 2),
-        "mature_2l_mono_pce_percent": round(float(pce_2l_mat), 2),
-        "mature_3l_mono_pce_percent": round(float(pce_3l_mat), 2),
-        "gap_sens_2l_mono_low_percent": round(float(min(sens_2l)), 2),
-        "gap_sens_2l_mono_high_percent": round(float(max(sens_2l)), 2),
-        "gap_sens_3l_mono_low_percent": round(float(min(sens_3l)), 2),
-        "gap_sens_3l_mono_high_percent": round(float(max(sens_3l)), 2),
-        "path1_3l_bif20_pce_percent": round(float(eta_p1_bif20), 2),
-        "path1_module_cost_usd_m2": round(float(c_mod_1), 2),
-        "path1_utility_lcoe_cents_kwh": round(float(lcoe_p1_util), 3),
-        "path1_rooftop_lcoe_cents_kwh": round(float(lcoe_p1_roof), 3),
-        "path2_2l_bif20_pce_percent": round(float(eta_p2_bif20), 2),
-        "path2_module_cost_usd_m2": round(float(c_mod_2), 2),
-        "path2_utility_lcoe_cents_kwh": round(float(lcoe_p2_util), 3),
-        "path2_rooftop_lcoe_cents_kwh": round(float(lcoe_p2_roof), 3),
-        "path3_2t_bif20_pce_percent": round(float(eta_p3_bif20), 2),
-        "path3_module_cost_usd_m2": round(float(c_mod_3), 2),
-        "path3_utility_lcoe_cents_kwh": round(float(lcoe_p3_util), 3),
-        "path4_bipv_window_pce_percent": round(float(eta_p4_bipv), 2),
-        "path4_dgu_cost_usd_m2": round(float(c_mod_4), 2),
-        "path4_gross_margin_percent": round(float(gm_p4_pct), 2),
-        "recommended_commercial_path": rec_path,
+        "path0_si_mono_pce_percent": round(si_0_mono, 2),
+        "path0_si_bif20_equivalent_power_density_mw_cm2": round(si_0_bif20, 2),
+        "demonstrated_top_pce_percent": round(top_dem, 2),
+        "demonstrated_2l_mono_pce_percent": round(top_dem + si_2l_mono, 2),
+        "ceiling_top_pce_percent": round(top_ceil, 2),
+        "ceiling_2l_mono_pce_percent": round(top_ceil + si_2l_mono, 2),
+        "ceiling_3l_mono_pce_percent": round(top_ceil + si_3l_mono + bot_ceil, 2),
+        "path1_3l_bif20_equivalent_power_density_mw_cm2": round(p_p1_bif20, 2),
+        "path2_2l_bif20_equivalent_power_density_mw_cm2": round(top_ceil + si_p2, 2),
+        "path2_filtered_si_bif20_equivalent_power_density_mw_cm2": round(si_p2, 2),
     }
-
-    sig_payload = {k: v for k, v in res.items() if k != "sha256_signature"}
-    res["sha256_signature"] = hashlib.sha256(
-        json.dumps(sig_payload, sort_keys=True).encode("utf-8")
-    ).hexdigest()
+    res["sha256_digest"] = hashlib.sha256(json.dumps(res, sort_keys=True).encode("utf-8")).hexdigest()
 
     return res
 
@@ -2642,11 +2252,11 @@ def verify_candidate_dossier(
         elec = dossier["electronics"]
 
         # Relativistic SOC splitting
-        hse_nosoc = elec.get("hse06_nosoc_gap_ev")
-        hse_soc_dir = elec.get("hse06_soc_direct_gap_ev")
+        gap_nosoc = elec.get("gap_est_nosoc_ev")
+        gap_dir = elec.get("gap_est_direct_ev")
         stated_soc = elec.get("soc_splitting_ev")
-        if hse_nosoc is not None and hse_soc_dir is not None and stated_soc is not None:
-            expected_soc = round(hse_nosoc - hse_soc_dir, 3)
+        if gap_nosoc is not None and gap_dir is not None and stated_soc is not None:
+            expected_soc = round(gap_nosoc - gap_dir, 3)
             soc_pass = abs(stated_soc - expected_soc) <= 0.005
             checks["soc_splitting"] = {
                 "stated_soc_ev": stated_soc,
@@ -2697,6 +2307,10 @@ def verify_candidate_dossier(
                     "abs_difference": round(e_pol_diff, 3),
                     "passed": e_pol_diff <= 1.0,
                 }
+                if e_pol_diff > 1.0:
+                    mismatches.append(
+                        f"REDUNDANCY_MISMATCH_BLOCK: polaron trapping energy differs by {e_pol_diff:.3f} meV for {cid}"
+                    )
 
     # -------------------------------------------------------------------------
     # Check 6: Stage 5 Optics, Energy-Space Simpson SLME & Sequential 4T Stack
@@ -2704,8 +2318,8 @@ def verify_candidate_dossier(
     if "optics" in dossier and dossier["optics"] and "electronics" in dossier and dossier["electronics"]:
         opt = dossier["optics"]
         elec = dossier["electronics"]
-        eg_ind = elec.get("hse06_soc_indirect_gap_ev")
-        eg_dir = elec.get("hse06_soc_direct_gap_ev")
+        eg_ind = elec.get("gap_est_indirect_ev")
+        eg_dir = elec.get("gap_est_direct_ev")
         eps_inf = elec.get("eps_inf")
         thickness_nm = opt.get("film_thickness_nm", 260.0)
         stated_slme = opt.get("standalone_slme_percent")
@@ -2788,5 +2402,5 @@ def verify_candidate_dossier(
         "passed_all_redundancy_checks": passed_all,
         "checks": checks,
         "mismatches": mismatches,
-        "sha256_signature": sha256_hex,
+        "sha256_digest": sha256_hex,
     }

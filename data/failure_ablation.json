@@ -1,0 +1,62 @@
+{
+  "method": "leave-one-chemical-system-out; recipe-weighted Brier score and log loss (lower is better)",
+  "min_recipes": 5,
+  "data": "data/negative_synthesis_priors.json",
+  "total_systems": 17551,
+  "total_recipes": 76935,
+  "global_impurity_rate": 0.2367,
+  "class_impurity_rate": {
+    "other": 0.2908,
+    "oxide": 0.2114,
+    "chalcogenide": 0.2336
+  },
+  "class_recipes": {
+    "other": 22577,
+    "oxide": 47239,
+    "chalcogenide": 7119
+  },
+  "systems_scored_with_related_prior": 2707,
+  "provenance": "COMPUTED_HERE on LITERATURE counts",
+  "all": {
+    "systems": 2774,
+    "recipes": 54319,
+    "global": {
+      "brier": 0.02464,
+      "log_loss": 0.54071
+    },
+    "anion_class": {
+      "brier": 0.02337,
+      "log_loss": 0.53724
+    },
+    "related": {
+      "brier": 0.02034,
+      "log_loss": 0.52888
+    },
+    "related_brier_improvement_vs_global_percent": 17.45,
+    "improvement_bootstrap_95_percent": [
+      13.24,
+      21.24
+    ]
+  },
+  "chalcogenide": {
+    "systems": 269,
+    "recipes": 3961,
+    "global": {
+      "brier": 0.03024,
+      "log_loss": 0.52971
+    },
+    "anion_class": {
+      "brier": 0.0304,
+      "log_loss": 0.53015
+    },
+    "related": {
+      "brier": 0.02609,
+      "log_loss": 0.51954
+    },
+    "related_brier_improvement_vs_global_percent": 13.72,
+    "improvement_bootstrap_95_percent": [
+      -1.04,
+      27.41
+    ]
+  }
+}
