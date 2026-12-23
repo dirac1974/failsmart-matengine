@@ -1,1 +1,1 @@
-{"opts":"TZVP q14","cases":["V_Se4_q0","V_Sn1_q-1","V_Sn1_q-3","Sn_i1_q0","Ba_i1_q0","Se_i1_q-1"]}
+{"opts": "TZVP q14", "cases": ["mp-117", "mp-56", "mp-31307", "mp-1196224", "V_Se1_q+1", "V_Se2_q+1", "V_Ba1_q-1", "V_Ba2_q-1", "Sn_Ba1_q+1", "Sn_Ba2_q+1", "V_Se3_q+1", "V_Se4_q+1", "Sn_i2_q+2", "Ba_Sn1_q-1"]}
