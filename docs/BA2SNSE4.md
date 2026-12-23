@@ -40,7 +40,7 @@ Method: 112-atom cell, atoms relaxed with PBE, charge corrections with the calcu
 
 | Defect | Formation energy (eV) | Main charge | Levels above the valence band, PBE (eV) | Same, hybrid (eV) |
 |---|---|---|---|---|
-| Sn_Ba2 | 0.48 to 0.67 | 0 | 0/+2: -0.03 | no result |
+| Sn_Ba2 | 0.48 to 0.67 | 0 | 0/+2: -0.03 | 0/+2: -0.05 |
 | V_Se4 | 0.58 to 0.66 | 0 | 0/+1: 0.01, 0/+2: 0.10, +1/+2: 0.18 | 0/+2: 0.50 |
 | Sn_Ba1 | 0.61 to 0.81 | 0 | 0/+2: -0.09 | no result |
 | V_Se1 | 0.93 to 1.01 | 0 | 0/+1: 0.16, 0/+2: 0.10, +1/+2: 0.04 | 0/+2: 0.41 |
@@ -63,7 +63,7 @@ What this suggests:
 
 - **Selenium vacancies form easily**, at 0.6 eV on the easiest of four sites. That is of the order of 10^18 per cm3 at 900 K. No growth condition inside the window raises it much.
 - **They are electrically neutral in pure material.** Their charge level is 0.4 to 0.5 eV above the valence band in a gap of 1.85 eV with the hybrid, and about 0.1 eV with PBE. That is not the middle of the gap, where a defect does most harm, but with the hybrid it is not harmless either: the vacancy could trap holes.
-- **Tin on barium sites is just as common** and also neutral. With PBE its charge level lies at the edge of the valence band, so it stays neutral at any Fermi level in the gap. The hybrid check of this did not finish.
+- **Tin on barium sites is just as common** and also neutral. On the easier of the two sites (Sn_Ba2) its 0/+2 level lies just below the valence band edge, by 0.03 eV with PBE and 0.05 eV with the hybrid. On these numbers it does not charge to +2 at any Fermi level in the gap. But both values are smaller than the error of the method, so a level right at the band edge is not excluded. The +1 state was cut off, and the other site (Sn_Ba1) has only the PBE result.
 - **The pure material should be nearly insulating.** The charged defects (barium vacancies) cost 1.2 eV or more, so few carriers come from defects.
 - **Strong p-type doping looks hard**, because selenium vacancies turn positive near the valence band and cancel added holes.
 
