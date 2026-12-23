@@ -40,22 +40,22 @@ Method: 112-atom cell, atoms relaxed with PBE, charge corrections with the calcu
 
 | Defect | Formation energy (eV) | Main charge | Levels above the valence band, PBE (eV) | Same, hybrid (eV) |
 |---|---|---|---|---|
-| Sn_Ba2 | 0.48 to 0.67 | 0 | 0/+2: -0.03 | not run |
+| Sn_Ba2 | 0.48 to 0.67 | 0 | 0/+2: -0.03 | no result |
 | V_Se4 | 0.58 to 0.66 | 0 | 0/+1: 0.01, 0/+2: 0.10, +1/+2: 0.18 | 0/+2: 0.50 |
-| Sn_Ba1 | 0.61 to 0.81 | 0 | 0/+2: -0.09 | not run |
+| Sn_Ba1 | 0.61 to 0.81 | 0 | 0/+2: -0.09 | no result |
 | V_Se1 | 0.93 to 1.01 | 0 | 0/+1: 0.16, 0/+2: 0.10, +1/+2: 0.04 | 0/+2: 0.41 |
-| V_Se2 | 0.97 to 1.05 | 0 | 0/+1: 0.13 | not run |
-| Se_Sn1 | 1.06 to 1.29 | 0 | -2/0: 1.12 | not run |
+| V_Se2 | 0.97 to 1.05 | 0 | 0/+1: 0.13 | no result |
+| Se_Sn1 | 1.06 to 1.29 | 0 | -2/0: 1.12 | -2/0: 1.96 |
 | V_Se3 | 1.18 to 1.26 | 0 | 0/+1: 0.05, 0/+2: 0.03, +1/+2: -0.00 | 0/+2: 0.38 |
-| V_Ba2 | 1.21 to 1.24 | -2 | - | not run |
-| Se_i2 | 1.23 to 1.31 | 0 | - | not run |
-| V_Ba1 | 1.30 to 1.33 | -2 | -2/-1: 0.26, -2/0: 0.19, -1/0: 0.12 | not run |
+| V_Ba2 | 1.21 to 1.24 | -2 | - | no result |
+| Se_i2 | 1.23 to 1.31 | 0 | -2/0: 1.20 | no result |
+| V_Ba1 | 1.30 to 1.33 | -2 | -2/-1: 0.26, -2/0: 0.19, -1/0: 0.12 | no result |
 | Sn_i1 | 1.81 to 1.97 | 0 | 0/+2: 0.37, 0/+4: 0.07, +2/+4: -0.23 | 0/+2: 0.64 |
-| Sn_i2 | 1.99 to 2.16 | +2 | +2/+4: -0.24 | not run |
-| Ba_Sn1 | 2.30 to 2.49 | 0 | -2/0: 0.68 | not run |
-| V_Sn1 | 2.31 to 2.48 | -2 | -4/-2: 1.05 | not run |
-| Ba_i2 | 2.61 to 2.63 | +2 | - | not run |
-| Ba_i1 | 3.22 to 3.24 | +2 | - | not run |
+| Sn_i2 | 1.99 to 2.16 | +2 | +2/+4: -0.24 | no result |
+| Ba_Sn1 | 2.30 to 2.49 | 0 | -2/0: 0.68 | no result |
+| V_Sn1 | 2.31 to 2.48 | -2 | -4/-2: 1.05 | no result |
+| Ba_i2 | 2.61 to 2.63 | +2 | - | no result |
+| Ba_i1 | 3.22 to 3.24 | +2 | - | no result |
 
 Some runs were cut off by the time limit: the neutral tin vacancy, the selenium interstitial Se_i1, V_Se2 (+2), V_Ba2 (0 and -1) and a few others. They are not in the table. Upper bounds for them are listed in `data/ba2snse4_defects.json`.
 

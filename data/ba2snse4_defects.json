@@ -389,10 +389,10 @@
    "added_atoms": {
     "Se": 1
    },
-   "energy_at_vbm_ev": 3.4299,
+   "energy_at_vbm_ev": 3.4311,
    "image_correction_ev": 0.3485,
-   "potential_offset_ev": 0.0747,
-   "offset_spread_ev": 0.048,
+   "potential_offset_ev": 0.074,
+   "offset_spread_ev": 0.0589,
    "status": "STOPPED_FLAT",
    "steps": 18
   },
@@ -762,7 +762,7 @@
    "-2/+0": 1.123
   },
   "Se_i2": {
-   "-2/+0": 1.198
+   "-2/+0": 1.199
   },
   "Sn_Ba1": {
    "+0/+2": -0.088
@@ -811,6 +811,7 @@
   "pbe_gap_same_geometry_ev": 1.172836,
   "vbm_shift_ev": -0.4667,
   "levels": {
+   "Se_Sn1 -2/+0": 1.957,
    "Sn_i1 +0/+2": 0.641,
    "V_Se1 +0/+2": 0.412,
    "V_Se3 +0/+2": 0.378,

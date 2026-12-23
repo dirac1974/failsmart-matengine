@@ -234,7 +234,7 @@ def table(r: dict) -> str:
         hyb = [f"{k.split()[1]}: {e:.2f}" for k, e in r["hybrid"]["levels"].items() if k.split()[0] == d]
         pbe = [f"{k}: {e:.2f}" for k, e in r["levels_pbe_ev"][d].items()]
         lo, hi = min(best)[0], max(best)[0]
-        out.append(f"| {d} | {lo:.2f} to {hi:.2f} | {'/'.join(f'{q:+d}' if q else '0' for q in sorted({b[1] for b in best}))} | {', '.join(pbe) or '-'} | {', '.join(hyb) or 'not run'} |")
+        out.append(f"| {d} | {lo:.2f} to {hi:.2f} | {'/'.join(f'{q:+d}' if q else '0' for q in sorted({b[1] for b in best}))} | {', '.join(pbe) or '-'} | {', '.join(hyb) or 'no result'} |")
     return "\n".join(out).replace("+0", "0")
 
 

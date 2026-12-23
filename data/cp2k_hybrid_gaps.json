@@ -1,12 +1,12 @@
 {
  "note": "COMPUTED_HERE with CP2K 2026.2 (screened hybrid with 25% exact exchange, gamma point of a supercell, auxiliary density matrix method), no spin-orbit coupling. gap_ev = database PBE gap + cell_hybrid_ev - cell_pbe_ev.",
  "test": {
-  "controls": 10,
+  "controls": 11,
   "controls_planned": 13,
-  "rmse_ev": 0.37,
-  "mean_error_ev": 0.072,
+  "rmse_ev": 0.417,
+  "mean_error_ev": -0.002,
   "largest_error_ev": 0.883,
-  "simple_estimate_rmse_ev": 0.498,
+  "simple_estimate_rmse_ev": 0.52,
   "first_nine": {
    "controls": 9,
    "rmse_ev": 0.387,
@@ -34,6 +34,17 @@
    "cell_hybrid_ev": 1.717,
    "gap_ev": 1.588,
    "simple_estimate_ev": 1.88
+  },
+  "mp-1190": {
+   "formula": "ZnSe",
+   "atoms": 128,
+   "database_pbe_ev": 1.1687,
+   "cell_pbe_ev": 1.246,
+   "cell_hybrid_ev": 2.043,
+   "gap_ev": 1.966,
+   "measured_ev": 2.7,
+   "error_ev": -0.734,
+   "estimate_error_ev": -0.704
   },
   "mp-1192595": {
    "formula": "Ba2SnSe4",

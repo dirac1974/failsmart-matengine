@@ -64,9 +64,10 @@ Rule, fixed before the runs (decision D43): gap = database PBE gap + (hybrid min
 | Sb2OS2 | 1.90 | 2.04 | -0.14 | +0.11 |
 | SnS | 1.41 | 1.28 | +0.13 | +0.48 |
 | GeS | 1.93 | 1.60 | +0.33 | +0.81 |
+| ZnSe (added, D44) | 1.97 | 2.70 | -0.73 | -0.70 |
 | Sb2S3 (added, D44) | 1.84 | 1.70 | +0.14 | +0.50 |
 
-Error on the nine: **0.39 eV**, against 0.50 eV for the simple estimate. Error on all 10 finished controls: 0.37 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45).
+Error on the nine: **0.39 eV**, against 0.50 eV for the simple estimate. Error on all 11 finished controls: 0.42 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45).
 
 The gaps of candidates below are for information only. They are not used in the screen.
 
