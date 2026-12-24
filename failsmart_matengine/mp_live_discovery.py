@@ -62,6 +62,22 @@ from .physics_calculators import (
     verify_charge_neutrality,
 )
 from .failure_evidence import synthesis_evidence
+from .hull_repair import (
+    DEFAULT_ENERGIES,
+    DEFAULT_REFRESH_LIST,
+    ENERGY_FILE,
+    QUERY_LIMIT_MEV,
+    VERIFIED,
+    RepairedHull,
+    apply_repaired_hull,
+    fetch_energy_records,
+    hull_summary,
+    load_energy_records,
+    refresh_check,
+    save_energy_records,
+    split_intake,
+    vanished_records,
+)
 from .methodology_checks import RULES_V, queue_from_summary, toxic_elements_present
 from .schemas import (
     AdversarialAuditReport,
@@ -409,8 +425,16 @@ def fetch_live_mp_semiconductors(
     cache_path: Optional[Path] = None,
     refresh: bool = False,
     max_candidates: Optional[int] = None,
+    accept_hull_changes: bool = False,
+    hull_refresh_list: Path = DEFAULT_REFRESH_LIST,
 ) -> List[Dict[str, Any]]:
     """Query the live Materials Project API (`MPRester`) or load verified public cache.
+
+    The database's hull column is wrong for many mixed-anion compounds, so a refresh asks for a wide
+    range and lets a compound in if the database's or the repaired distance is within 50 meV (hull_repair.py). It writes the
+    cache (database values, unrepaired), the energy records, and `<cache>_intake.json` with the
+    entries held because their hull could not be verified. If a compound of the refresh list moved or
+    an energy record vanished, nothing is written unless accept_hull_changes is set.
 
     Never writes `MP_API_KEY` to disk. Returns every record (or the first `max_candidates`): unique, ordered,
     charge-neutral mixed-anion & lone-pair multinary semiconductors with DFT structures,
@@ -438,7 +462,7 @@ def fetch_live_mp_semiconductors(
             docs = mpr.materials.summary.search(
                 elements=pair,
                 num_elements=(3, 5),
-                energy_above_hull=(0.0, 0.050),
+                energy_above_hull=(0.0, QUERY_LIMIT_MEV / 1000.0),
                 # Was (0.12, 2.05) for the committed cache, which lost real candidates: Cu2ZnSnS4 has PBE 0.09 eV
                 band_gap=(0.02, 2.50),
                 num_sites=(1, 48),
@@ -475,6 +499,10 @@ def fetch_live_mp_semiconductors(
         elas_docs = mpr.materials.elasticity.search(
             material_ids=mids, fields=["material_id", "bulk_modulus", "shear_modulus"]
         )
+        listed = json.loads(Path(hull_refresh_list).read_text(encoding="utf-8"))["compounds"]
+        systems = {frozenset(str(e) for e in d.elements) for d in docs_by_id.values()}
+        systems |= {frozenset(el.symbol for el in Composition(c["formula"]).elements) for c in listed}
+        energies = fetch_energy_records(mpr, systems)
 
     diel_map = {str(dd.material_id): v for dd in diel_docs if (v := _dielectric_from_mp_doc(dd))}
     elas_map = {str(ed.material_id): v for ed in elas_docs if (v := _elasticity_from_mp_doc(ed))}
@@ -485,8 +513,28 @@ def fetch_live_mp_semiconductors(
         if rec is not None:
             records.append(rec)
 
+    hull = RepairedHull(energies)
+    previous = cpath.with_name(ENERGY_FILE)
+    previous = previous if previous.exists() else DEFAULT_ENERGIES
+    moved = refresh_check(hull, hull_refresh_list) + vanished_records(energies, load_energy_records(previous), systems)
+    if moved and not accept_hull_changes:
+        raise RuntimeError(f"hull refresh check failed, nothing written; {len(moved)} changes: {moved[:5]}")
+    intake = split_intake(records, hull)
+    kept = {r["mp_id"] for r in intake["admitted"]}
+    records = [r for r in records if r["mp_id"] in kept]
+
     cpath.parent.mkdir(parents=True, exist_ok=True)
     cpath.write_text(json.dumps(records, indent=2), encoding="utf-8")
+    save_energy_records(energies, cpath.with_name(ENERGY_FILE), {
+        "database": "Materials Project", "license": "CC BY 4.0", "thermo_type": "GGA_GGA+U",
+        "energy": "uncorrected, eV per cell; adjustments as stored, eV per cell"})
+    report = json.dumps({
+        "admitted": len(records),
+        "rejected_by_repaired_hull": len(intake["rejected"]),
+        "held_hull_not_verified": [{"mp_id": r["mp_id"], "formula": r["formula_pretty"], **r["hull_check"]} for r in intake["held"]],
+        "refresh_changes": moved,
+    }, indent=2) + "\n"
+    cpath.with_name(cpath.stem + "_intake.json").write_text(report, encoding="utf-8")
     return records[:max_candidates]
 
 
@@ -859,6 +907,8 @@ def build_live_mp_candidate_dossier(
     screening_flags: List[str] = []
 
     def finish(dossier: Dict[str, Any]) -> Dict[str, Any]:
+        if "hull_check" in rec:
+            dossier["hull_check"] = rec["hull_check"]
         dossier["screening_flags"] = sorted(set(screening_flags))
         dossier["redundancy_verification"] = verify_candidate_dossier(dossier, raise_on_error=True)
         return dossier
@@ -868,6 +918,7 @@ def build_live_mp_candidate_dossier(
 
     # Stage 2: Live MP Convex Hull + Elasticity + Debye + 3D Structure Ion-Migration Gate
     ehull_mev = float(rec["energy_above_hull_mev"])
+    hull_verified = rec.get("hull_check", {}).get("status") == VERIFIED
     elas = rec.get("dft_elasticity")
     has_mp_elasticity = bool(elas and elas.get("k_vrh_gpa", 0) > 1.0)
     if has_mp_elasticity:
@@ -889,7 +940,7 @@ def build_live_mp_candidate_dossier(
     emig_ev = _evaluate_structure_ion_migration_barrier(parsed_struct, stoich)
 
     born_ok = (k_gpa > 15.0) and (g_gpa > 12.0)
-    hull_ok = ehull_mev <= 50.0
+    hull_ok = float(rec.get("entry_hull_mev", ehull_mev)) <= 50.0
     ion_ok = emig_ev >= 0.65
     passed_s2 = bool(hull_ok)
     if not born_ok:
@@ -900,6 +951,8 @@ def build_live_mp_candidate_dossier(
     s2_reason = None
     if not hull_ok:
         s2_reason = f"HULL_INSTABILITY: Live MP dE_hull = {ehull_mev:.1f} meV/atom (> 50 meV/atom threshold)"
+        if "hull_check" in rec and not hull_verified:
+            s2_reason += "; database value, hull not verified"
 
     # Empirical competing phases from LBNL 80k pair sinks (strictly filtered to candidate elements + O)
     pair_sinks = neg_priors.get("element_pair_impurity_sinks", {})
@@ -947,6 +1000,8 @@ def build_live_mp_candidate_dossier(
         if has_mp_elasticity
         else {}
     )
+    if hull_verified and rec["hull_check"]["adopted"]:  # rebuilt here from the database's energies, not its published hull column
+        stab_prov["e_above_hull_0k_mev"] = ProvenanceTag.COMPUTED_HERE
     stab = StabilityReport(
         candidate_id=mp_id,
         e_above_hull_0k_mev=ehull_mev,
@@ -1204,6 +1259,9 @@ def build_ranked_shortlist(
             "window_probability": e["window_probability"],
             "is_experimentally_known": known.get(cid, False),
             "e_above_hull_mev": d["stability"]["e_above_hull_0k_mev"],
+            "database_hull_mev": d.get("hull_check", {}).get("database_hull_mev"),
+            "repaired_hull_mev": d.get("hull_check", {}).get("repaired_hull_mev"),
+            "hull_status": d.get("hull_check", {}).get("status"),
             "nsites": c["nsites_unit_cell"],
             "measured_polymorph_mp_id": e.get("measured_polymorph_mp_id"),
             "measured_polymorph_gap_ev": e.get("measured_polymorph_gap_ev"),
@@ -1416,6 +1474,11 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
                 f"not evaluated / {r['antisite_voltage_penalty_v']:.3f} V"
                 if r["contact_voltage_penalty_v"] is None
                 else f"{r['contact_voltage_penalty_v']:.3f} / {r['antisite_voltage_penalty_v']:.3f} V"
+                + (
+                    f" (unresolved contact loss of {r['unresolved_contact_penalty_v']:.3f} V not counted)"
+                    if r["unresolved_contact_penalty_v"]
+                    else ""
+                )
             ),
             "sha": r["sha256_digest"][:8],
         }
@@ -1541,7 +1604,10 @@ def run_live_mp_discovery_campaign(
     out_path.mkdir(parents=True, exist_ok=True)
 
     neg_priors = load_negative_synthesis_priors()
-    raw_mp_records = fetch_live_mp_semiconductors(refresh=refresh_mp_cache, max_candidates=max_candidates)
+    raw_mp_records = apply_repaired_hull(
+        fetch_live_mp_semiconductors(refresh=refresh_mp_cache, max_candidates=max_candidates),
+        RepairedHull(load_energy_records()),
+    )
     ledger = ContrastiveFailureLedger(db_path=str(_REPO_ROOT / "data" / "mp_live_failure_memory.db"))
     if reset_ledger:
         ledger.reset_to_historical_seeds()
@@ -1765,6 +1831,7 @@ def run_live_mp_discovery_campaign(
         "failure_mode_breakdown": failure_mode_breakdown,
         "screening_flag_counts": dict(sorted(Counter(f for d in all_dossiers for f in d["screening_flags"]).items())),
         "gap_model": {k: v for k, v in load_gap_model().items() if k in ("form", "coefficients", "n_benchmark", "leave_one_out", "leave_one_family_out", "sigma_ev", "sigma_basis")},
+        "hull_check": hull_summary(raw_mp_records),
         "ranked_shortlist": shortlist,
         "device_model_exemplars_per_layer": DEVICE_MODEL_EXEMPLARS_PER_LAYER,
         "finalists": finalists,

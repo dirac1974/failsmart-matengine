@@ -25,7 +25,7 @@ END = "<!-- END GENERATED RESULTS -->"
 _LAYER = {"TOP_ACTIVE_GLASS_185EV": "top", "BOTTOM_IR_075EV": "bottom"}
 _COUNT_LABELS = (
     ("stage1_live_mp_ingested", "compounds screened"),
-    ("stage2_hull_stable", "within 50 meV per atom of the convex hull (the database query already asks for this)"),
+    ("stage2_hull_stable", "within 50 meV per atom of the convex hull, on the database's or the repaired value"),
     ("stage4_5_prescreen_finalists", "not excluded by strong evidence"),
     ("top_active_glass_finalists", "of those, closer to the top-cell window"),
     ("bottom_ir_scavenger_finalists", "of those, closer to the bottom-cell window"),
@@ -93,6 +93,15 @@ def _ranking_test(rows: Dict[str, Any], queue: Sequence[str]) -> List[str]:
     return out
 
 
+def _hull_line(h: Dict[str, Any]) -> str:
+    """The repaired hull in two sentences ([rule](docs/HULL_RULE.md))."""
+    names = ", ".join(r["formula"] for r in h["below_parking_line_only_when_repaired"]) or "none"
+    use = "ranks and parks" if h["adopted_for_ranking"] else "is shown only and does not rank or park"
+    return (f"**Hull distance.** The database leaves out energy corrections for many compounds with two anions. The repaired "
+            f"value ([rule](docs/HULL_RULE.md)) {use}. It differs by more than 1 meV per atom for {len(h['changed'])} compounds, "
+            f"cannot be verified for {len(h['not_verified'])}, and would bring these below the 25 meV parking line: {names}.")
+
+
 def render_results_block(summary: Dict[str, Any]) -> str:
     """Markdown for the generated README block. Uses committed results only; no inline math."""
     counts, shortlist, model = summary["funnel_counts"], summary["ranked_shortlist"], summary["gap_model"]
@@ -109,6 +118,8 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         *_table(("Count", "Meaning"), [(counts[k], label) for k, label in _COUNT_LABELS]),
         "Only a hull distance above 50 meV per atom, or a measured or computed gap more than one error bar "
         "outside the window, rejects a compound. Everything else is a flag.",
+        "",
+        _hull_line(summary["hull_check"]),
         "",
         "**Gap estimate** (used where no measured or computed gap exists)",
         "",

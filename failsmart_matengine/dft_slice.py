@@ -95,13 +95,24 @@ def _cache_entries() -> Dict[str, Dict[str, Any]]:
 
 def load_structure(entry_id: str) -> Dict[str, Any]:
     """Lattice (angstrom) and fractional sites for a cached entry or a control compound."""
-    # Controls first: their runs used the experimental structure, and a control (BiOI) can also be a candidate.
+    # Controls first: a control (BiOI) can also be a candidate, and new control runs use the experimental structure.
+    found = _control_structure(entry_id) or _cached_structure(entry_id)
+    if found is None:
+        raise KeyError(f"{entry_id}: no structure in {CACHE_JSON.name} or {CONTROLS_JSON.name}")
+    return found
+
+
+def _control_structure(entry_id: str) -> Optional[Dict[str, Any]]:
     ctrl = json.loads(CONTROLS_JSON.read_text(encoding="utf-8"))["structures"].get(entry_id)
-    if ctrl is not None:
-        return {
-            "id": entry_id, "formula": ctrl["formula"], "lattice": ctrl["lattice"], "sites": ctrl["sites"],
-            "source": f"Crystallography Open Database {ctrl['cod_id']} (LITERATURE, experimental geometry)",
-        }
+    if ctrl is None:
+        return None
+    return {
+        "id": entry_id, "formula": ctrl["formula"], "lattice": ctrl["lattice"], "sites": ctrl["sites"],
+        "source": f"Crystallography Open Database {ctrl['cod_id']} (LITERATURE, experimental geometry)",
+    }
+
+
+def _cached_structure(entry_id: str) -> Optional[Dict[str, Any]]:
     rec = _cache_entries().get(entry_id)
     if rec is not None:
         sd = rec["structure_dict"]
@@ -116,7 +127,47 @@ def load_structure(entry_id: str) -> Dict[str, Any]:
             "id": entry_id, "formula": rec["formula_pretty"], "lattice": sd["lattice"]["matrix"], "sites": sites,
             "source": "Materials Project structure from data/mp_live_candidates_cache.json (MP_DFT relaxed geometry)",
         }
-    raise KeyError(f"{entry_id}: no structure in {CACHE_JSON.name} or {CONTROLS_JSON.name}")
+    return None
+
+
+def _input_structure(path: Path) -> Dict[str, Any]:
+    """Lattice and sites written in a pw.x input of this kit."""
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"CELL_PARAMETERS angstrom\n(.*?)ATOMIC_POSITIONS crystal\n(.*?)K_POINTS", text, re.S)
+    if not m:
+        raise ValueError(f"{path}: no cell found")
+    sites = [ln.split() for ln in m[2].strip().splitlines()]
+    return {"lattice": [[float(x) for x in ln.split()] for ln in m[1].strip().splitlines()],
+            "sites": [[s[0], *map(float, s[1:4])] for s in sites]}
+
+
+def _same_crystal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    """Same atoms in the same places: volume per atom within 0.1 % and positions within 0.001 of the mean atomic spacing."""
+    from pymatgen.analysis.structure_matcher import StructureMatcher
+    from pymatgen.core import Structure
+
+    x, y = (Structure(s["lattice"], [t[0] for t in s["sites"]], [t[1:] for t in s["sites"]]) for s in (a, b))
+    if abs((x.volume / len(x)) / (y.volume / len(y)) - 1.0) > 1e-3:
+        return False
+    rms = StructureMatcher(scale=False).get_rms_dist(x, y)
+    return rms is not None and rms[0] < 1e-3
+
+
+def structure_that_was_run(entry_id: str, files: Sequence[Path]) -> Tuple[str, Optional[bool]]:
+    """(source, is it the experimental geometry) of a run, read from its archived inputs.
+
+    What is stored for the id today is not proof of what was run: two controls were run in the database's relaxed
+    cell and labelled experimental. Without an archived input the stored label is given and the answer is None.
+    """
+    inputs = [f.with_suffix(".in") for f in files if f.with_suffix(".in").exists()]
+    if not inputs:
+        return load_structure(entry_id)["source"] + "; not checked, no input archived", None
+    known = [s for s in (_control_structure(entry_id), _cached_structure(entry_id)) if s]
+    sources = {next((s["source"] for s in known if _same_crystal(_input_structure(p), s)), None) for p in inputs}
+    if len(sources) != 1 or None in sources:
+        return "unknown: the archived inputs match no single stored structure", False
+    source = sources.pop()
+    return source, "experimental geometry" in source
 
 
 def standard_primitive(struct: Dict[str, Any], symprec: float = 0.01) -> Dict[str, Any]:
@@ -559,11 +610,12 @@ def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool) -> Dict
         SEMILOCAL_LEVEL: f"PBEsol {'with' if soc else 'without'} SOC only (dft_slice); underestimates the gap",
         "NONE": "no usable gap",
     }[level]
+    source, experimental = structure_that_was_run(entry_id, files)
     return {
         "best_gap_ev": best, "gap_level": level, "usable_as_candidate_gap": usable, "method": method,
         "provenance": "COMPUTED_HERE", "sigma_ev": None, "components": comps,
         "code": sorted({r["code"] for r in used}),
-        "structure_source": load_structure(entry_id)["source"],
+        "structure_source": source, "experimental_geometry": experimental,
         "runs": [{k: v for k, v in r.items() if k not in ("k_points",)} for rs in runs.values() for r in rs],
         "problems": problems,
     }
@@ -573,7 +625,8 @@ def collect(paths: Sequence[str | Path], out_path: str | Path = DEFAULT_OUT, can
     """Parse outputs (files or run folders, one id each) and write the results file.
 
     ``sigma_ev`` of usable entries is the RMSE of the usable benchmark controls against their
-    measured gaps. It is left unset with fewer than three; silicon is reported, not counted.
+    measured gaps. It is left unset with fewer than three; silicon is reported, not counted, and
+    neither is a control whose archived input is not the experimental structure.
     """
     measured = _measured_controls()
     results = {i: _collect_one(i, fs, i in measured) for i, fs in _expand(paths, candidate_ids).items()}
@@ -584,7 +637,7 @@ def collect(paths: Sequence[str | Path], out_path: str | Path = DEFAULT_OUT, can
             continue
         m = measured[i]
         err = None if r["best_gap_ev"] is None else round(r["best_gap_ev"] - m["gap_ev"], 4)
-        counted = bool(r["usable_as_candidate_gap"] and m["benchmark"])
+        counted = bool(r["usable_as_candidate_gap"] and m["benchmark"] and r["experimental_geometry"] is not False)
         if counted:
             errors.append(float(err))  # type: ignore[arg-type]
         controls[i] = {

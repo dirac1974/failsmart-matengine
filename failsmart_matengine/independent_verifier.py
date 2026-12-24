@@ -16,6 +16,7 @@ import hashlib
 import json
 import math
 import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -26,6 +27,8 @@ import scipy.integrate
 import scipy.linalg
 
 from .device_model import silicon_operating_point, thin_film_operating_point
+
+_BAND_EDGE_MODEL_JSON = Path(__file__).resolve().parents[1] / "data" / "band_edge_model.json"
 
 # =============================================================================
 # 1. Fundamental Physical Constants (CODATA 2018 - Section 1)
@@ -1804,7 +1807,7 @@ def independently_verify_phase11a_synthesis_and_contacts(
     # No default electronegativity: with an unknown element, everything that depends on the
     # contact estimate is None ("not evaluated"), as in realistic_commercialization.
     contacts_evaluated = all(el in _MULLIKEN_CHI_EV for el in present_stoich)
-    cbm = vbm = cbo_tio2 = cbo_sno2 = vbo_niox = best_cbo = v_contact = None
+    cbm = vbm = cbo_tio2 = cbo_sno2 = vbo_niox = best_cbo = v_contact = v_unresolved = None
     best_etl = "not evaluated"
     if contacts_evaluated:
         chi_comp = math.exp(
@@ -1827,6 +1830,12 @@ def independently_verify_phase11a_synthesis_and_contacts(
             best_cbo = cbo_sno2
 
         v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
+        # The acceptable offset is 0.0 to 0.4 eV. The loss counts only if the error bar of the
+        # band-edge estimate lies wholly on one side of each limit.
+        err = float(json.loads(_BAND_EDGE_MODEL_JSON.read_text(encoding="utf-8"))["rmse_ev"])
+        lo_end, hi_end = best_cbo - err, best_cbo + err
+        if lo_end < 0.0 <= hi_end or lo_end <= 0.4 < hi_end:
+            v_unresolved, v_contact = v_contact, 0.0
 
     if len(present_stoich) >= 4 and ("Cu" in present_stoich and "Sn" in present_stoich):
         v_antisite = 0.110
@@ -1875,6 +1884,7 @@ def independently_verify_phase11a_synthesis_and_contacts(
         "recommended_etl_barrier": best_etl,
         "best_cbo_ev": _r4(best_cbo),
         "contact_voltage_penalty_v": _r4(v_contact),
+        "unresolved_contact_penalty_v": _r4(v_unresolved),
         "antisite_voltage_penalty_v": round(float(v_antisite), 4),
         "ribbon_orientation_factor": round(float(f_orient), 4),
         "critical_mineral_index": round(float(s_crit), 4),
