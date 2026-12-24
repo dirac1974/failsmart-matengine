@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'hse_nosoc'
+  outdir = './tmp_hse_nosoc'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 2
+  ecutwfc = 72.0
+  nbnd = 46
+  occupations = 'fixed'
+  input_dft = 'hse'
+  ecutfock = 72.0
+  nqx1 = 2, nqx2 = 4, nqx3 = 3
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 200
+/
+ATOMIC_SPECIES
+  S  32.0650  S.upf
+  Sn  118.7100  Sn.upf
+CELL_PARAMETERS angstrom
+  11.3920185100  0.0000000000  0.0000000000
+  0.0000000000  3.9568552100  0.0000000000
+  0.0000000000  0.0000000000  4.5328106900
+ATOMIC_POSITIONS crystal
+  Sn  0.6216327500  0.2500000000  0.3695398400
+  Sn  0.3783672500  0.7500000000  0.6304601600
+  Sn  0.8783672500  0.7500000000  0.8695398400
+  Sn  0.1216327500  0.2500000000  0.1304601600
+  S  0.3474974600  0.2500000000  0.0105968000
+  S  0.6525025400  0.7500000000  0.9894032000
+  S  0.1525025400  0.7500000000  0.5105968000
+  S  0.8474974600  0.2500000000  0.4894032000
+K_POINTS automatic
+  2 4 3 0 0 0

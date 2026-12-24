@@ -1,0 +1,41 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'pbesol_soc'
+  outdir = './tmp_pbesol_soc'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 4
+  ecutwfc = 92.0
+  nbnd = 112
+  occupations = 'fixed'
+  noncolin = .true.
+  lspinorb = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 200
+/
+ATOMIC_SPECIES
+  Cu  63.5460  Cu.upf
+  S  32.0650  S.upf
+  Sn  118.7100  Sn.upf
+  Zn  65.4090  Zn.upf
+CELL_PARAMETERS angstrom
+  -2.7051472650  2.7051472650  5.4112086800
+  2.7051472650  -2.7051472650  5.4112086800
+  2.7051472650  2.7051472650  -5.4112086800
+ATOMIC_POSITIONS crystal
+  Zn  0.7500000000  0.2500000000  0.5000000000
+  Cu  0.0000000000  0.0000000000  0.0000000000
+  Cu  0.2500000000  0.7500000000  0.5000000000
+  Sn  0.5000000000  0.5000000000  0.0000000000
+  S  0.3643271400  0.3712403200  0.4775805600
+  S  0.8936597600  0.8867465800  0.5224194400
+  S  0.1132534200  0.6356728600  0.0069131800
+  S  0.6287596800  0.1063402400  0.9930868200
+K_POINTS automatic
+  12 12 12 0 0 0

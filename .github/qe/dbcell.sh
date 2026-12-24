@@ -2,13 +2,15 @@
 # A step that reaches the time limit is stopped cleanly by pw.x itself (max_seconds) and continued from its saved
 # state by the next job. Only max_seconds and restart_mode are added to the input; the physics is unchanged.
 # Exit 0: all steps done. Exit 75: stopped in time, state kept in results/. Other: failed.
-#   LIMIT    seconds for this job (default 18000)
+#   LIMIT    seconds after which the job stops itself (default: hybrid 14400, others 18000). pw.x ends a hybrid run only
+#            between exchange iterations, and one took 68 minutes for Cu2ZnSnS4, so the hybrid margin is large.
 set -uo pipefail
 name="${CASE%_db}"; d="results/$name"; mkdir -p results
 [ -d "$d" ] || cp -r "${DECKS:-.github/qe/decks_db}/$name" results/
 cat "$d/README.txt"; cd "$d" || exit 1
 steps=$(sed -n 's/^STEPS=(\(.*\))$/\1/p' run.sh); [ -n "$steps" ] || { echo "no steps in run.sh"; exit 1; }
 case "$name" in mp-1079541_hse*) nk=1;; *hse*) nk=2;; *) nk=4;; esac
+case "$name" in *hse*) LIMIT="${LIMIT:-14400}";; *) LIMIT="${LIMIT:-18000}";; esac
 nk="${NK:-$nk}"; [ -f nk1 ] && nk=1
 export OMP_NUM_THREADS=1
 # The limit can fall just after a hybrid run has reached self-consistency; restarting that finished run crashes pw.x.
@@ -19,7 +21,7 @@ finished() {
 for s in $steps; do
   step="${s%%:*}"; export ESPRESSO_PSEUDO="$PSEUDO_ROOT/${s##*:}"
   finished "$step" && continue
-  left=$(( ${LIMIT:-18000} - SECONDS )); [ "$left" -lt "${MIN_LEFT:-300}" ] && { echo "no time left for $step"; exit 75; }
+  left=$(( LIMIT - SECONDS )); [ "$left" -lt "${MIN_LEFT:-300}" ] && { echo "no time left for $step"; exit 75; }
   mode=from_scratch
   if [ -f "$step.out" ]; then
     n=$(ls "$step".out.part* 2>/dev/null | wc -l); mv "$step.out" "$step.out.part$((n + 1))"

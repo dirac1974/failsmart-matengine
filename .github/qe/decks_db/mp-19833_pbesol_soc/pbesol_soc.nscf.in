@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'nscf'
+  prefix = 'pbesol_soc'
+  outdir = './tmp_pbesol_soc'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 3
+  ecutwfc = 82.0
+  nbnd = 102
+  occupations = 'fixed'
+  noncolin = .true.
+  lspinorb = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 200
+/
+ATOMIC_SPECIES
+  Ag  107.8682  Ag.upf
+  In  114.8180  In.upf
+  S  32.0650  S.upf
+CELL_PARAMETERS angstrom
+  -2.9369551441  2.9369551441  5.6977480233
+  2.9369551441  -2.9369551441  5.6977480233
+  2.9369551441  2.9369551441  -5.6977480233
+ATOMIC_POSITIONS crystal
+  In  0.5000000000  0.5000000000  0.0000000000
+  In  0.2500000000  0.7500000000  0.5000000000
+  Ag  0.7500000000  0.2500000000  0.5000000000
+  Ag  0.0000000000  0.0000000000  0.0000000000
+  S  0.8750000000  0.8637490000  0.4887490000
+  S  0.1362510000  0.6250000000  0.0112510000
+  S  0.3750000000  0.3862510000  0.5112510000
+  S  0.6137490000  0.1250000000  0.9887490000
+K_POINTS automatic
+  12 12 12 0 0 0

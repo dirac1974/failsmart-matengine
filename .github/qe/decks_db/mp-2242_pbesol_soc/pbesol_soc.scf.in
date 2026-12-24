@@ -1,0 +1,39 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'pbesol_soc'
+  outdir = './tmp_pbesol_soc'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 8
+  ntyp = 2
+  ecutwfc = 78.0
+  nbnd = 92
+  occupations = 'fixed'
+  noncolin = .true.
+  lspinorb = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.4
+  electron_maxstep = 200
+/
+ATOMIC_SPECIES
+  Ge  72.6400  Ge.upf
+  S  32.0650  S.upf
+CELL_PARAMETERS angstrom
+  10.7807520000  0.0000000000  0.0000000000
+  0.0000000000  3.6031400000  0.0000000000
+  0.0000000000  0.0000000000  4.5231250000
+ATOMIC_POSITIONS crystal
+  Ge  0.8722460000  0.2500000000  0.3668910000
+  Ge  0.1277540000  0.7500000000  0.6331090000
+  Ge  0.6277540000  0.7500000000  0.8668910000
+  Ge  0.3722460000  0.2500000000  0.1331090000
+  S  0.6548310000  0.2500000000  0.5147880000
+  S  0.3451690000  0.7500000000  0.4852120000
+  S  0.8451690000  0.7500000000  0.0147880000
+  S  0.1548310000  0.2500000000  0.9852120000
+K_POINTS automatic
+  4 8 6 0 0 0
