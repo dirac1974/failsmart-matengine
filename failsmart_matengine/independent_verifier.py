@@ -391,13 +391,16 @@ def independently_verify_energy_quadrature_slme(
     # Photon conservation check across energy grid: A_1(E) + T_stack,1(E) < 1.0
     conservation_passed = bool(np.all(a1 + t_stack_1 < 1.0))
 
-    # Sub-bandgap transmittance & TCO parasitic loss
+    # Sub-bandgap transmittance & TCO parasitic loss; zero if the gap leaves no range below it, as in kinetics_and_optics
+    sub_t_percent = tco_loss_percent = 0.0
     if target_layer == "TOP_ACTIVE_GLASS_185EV":
         sub_mask = (ENERGY_GRID_EV >= 0.75) & (ENERGY_GRID_EV <= (eg_ind_1 - 0.02))
         flux_sub = SOLAR_PHOTON_FLUX_E[sub_mask]
         e_sub = ENERGY_GRID_EV[sub_mask]
-        sub_t_percent = float(scipy.integrate.simpson(t_stack_1[sub_mask] * flux_sub, x=e_sub) / scipy.integrate.simpson(flux_sub, x=e_sub) * 100.0)
-        tco_loss_percent = float(scipy.integrate.simpson((1.0 - t_tco[sub_mask]) * flux_sub, x=e_sub) / scipy.integrate.simpson(flux_sub, x=e_sub) * 100.0)
+        if sub_mask.sum() >= 2:
+            flux_total = scipy.integrate.simpson(flux_sub, x=e_sub)
+            sub_t_percent = float(scipy.integrate.simpson(t_stack_1[sub_mask] * flux_sub, x=e_sub) / flux_total * 100.0)
+            tco_loss_percent = float(scipy.integrate.simpson((1.0 - t_tco[sub_mask]) * flux_sub, x=e_sub) / flux_total * 100.0)
     else:
         sub_mask = (ENERGY_GRID_EV >= 0.40) & (ENERGY_GRID_EV <= (eg_ind_3 - 0.02))
         flux_sub = SOLAR_PHOTON_FLUX_E[sub_mask]
@@ -406,8 +409,10 @@ def independently_verify_energy_quadrature_slme(
         r_fresnel_3 = 0.25 * (((n3 - 1.85) / (n3 + 1.85)) ** 2)
         t_tco_single = np.sqrt(t_tco)
         t_stack_3 = (1.0 - 0.020 - 0.020 - r_fresnel_3) * (1.0 - fabs_cand) * t_tco_single
-        sub_t_percent = float(scipy.integrate.simpson(t_stack_3[sub_mask] * flux_sub, x=e_sub) / scipy.integrate.simpson(flux_sub, x=e_sub) * 100.0)
-        tco_loss_percent = float(scipy.integrate.simpson((1.0 - t_tco_single[sub_mask]) * flux_sub, x=e_sub) / scipy.integrate.simpson(flux_sub, x=e_sub) * 100.0)
+        if sub_mask.sum() >= 2:
+            flux_total = scipy.integrate.simpson(flux_sub, x=e_sub)
+            sub_t_percent = float(scipy.integrate.simpson(t_stack_3[sub_mask] * flux_sub, x=e_sub) / flux_total * 100.0)
+            tco_loss_percent = float(scipy.integrate.simpson((1.0 - t_tco_single[sub_mask]) * flux_sub, x=e_sub) / flux_total * 100.0)
 
     # Step B — Layer 2 (Crystalline Silicon Wafer, Eg=1.12 eV, d=160 um, J0=1.2e-12 mA/cm^2)
     delta_ind_si = np.maximum(0.0, ENERGY_GRID_EV - 1.12)

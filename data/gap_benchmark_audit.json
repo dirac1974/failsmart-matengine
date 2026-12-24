@@ -1052,7 +1052,7 @@
       "quote": "Monoclinic P21/c 1.9 0 614 UV-vis-NIR diffuse reflectance spectroscopy 298",
       "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ba2snse4-3707",
       "opened": true,
-      "note": "Added by the literature check of the queue. Database compilation. The abstract of 10.1039/c5dt03215f gives 1.90 eV for this compound; its deposited structure (COD 7036957) is P21/c. Full text not opened.",
+      "note": "Added by the literature check of the queue. Database compilation. The abstract of 10.1039/c5dt03215f gives 1.90 eV for this compound; its deposited structure (COD 7036957) is P21/c. Full text read on 2026-12-24: room-temperature diffuse reflectance, 1.90 eV from a tangent to the edge in figure 5; a direct-gap fit to the same curve gives about 1.98 eV.",
       "other_measured_values": []
     },
     "mp-1202711": {

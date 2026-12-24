@@ -4,7 +4,7 @@ The best lead of the screen. Nothing here shows that it works in a solar cell.
 
 | Property | Value | Basis |
 |---|---|---|
-| Optical gap | 1.90 eV, diffuse reflectance | LITERATURE: abstract (doi 10.1039/c5dt03215f) and a gap database. The full paper is paywalled and was not read |
+| Optical gap | 1.90 eV, diffuse reflectance at room temperature | LITERATURE: doi 10.1039/c5dt03215f, full text read on 2026-12-24. See "What the original paper shows" |
 | Conflicting value | 1.79 eV | An abstract (doi 10.1021/acs.cgd.3c00575) that does not say whether it is measured, calculated or quoted |
 | Our gap estimate | 1.98 +/- 0.42 eV | HEURISTIC, from the PBE gap of 1.26 eV; this compound is also in the fit |
 | Published hybrid gap, no spin-orbit | 2.01 eV | `data/published_hybrid_gaps.json` |
@@ -15,7 +15,17 @@ The best lead of the screen. Nothing here shows that it works in a solar cell.
 | Hybrid gap, no spin-orbit | 1.98 eV on the database geometry, 1.85 eV after relaxing the atoms | COMPUTED_HERE, `CP2K_RUN_KIT.md`. That method failed its general accuracy test (0.39 eV error); for this compound it agrees with the measurement |
 | Dielectric constants | 5.2 to 5.8 electronic, 13.5 to 15.6 static | COMPUTED_HERE, PBE, finite field |
 | Native defects | See below | COMPUTED_HERE, PBE, levels partly with the hybrid |
-| Mobility, lifetime, films, air stability | Unknown | Nothing found in the literature; not calculated |
+| Air stability | Crystals "stable in air for several weeks" | LITERATURE, same paper; no test in damp heat or light |
+| Mobility, lifetime, films | Unknown | Nothing found in the literature; not calculated |
+
+## What the original paper shows
+
+Source: doi 10.1039/c5dt03215f, the first report of the compound. Curve values were read from its figure 5 by eye and pixel, so allow about 0.02 eV.
+
+- **The gap.** The authors draw a tangent to the absorption edge and read 1.90 eV where it meets the baseline. Our reading of the curve gives 1.90 the same way. For a direct gap the usual fit, (absorption x energy) squared, gives **1.98 eV**. The compound is calculated to be direct, so the true gap may lie 0.08 eV higher, just above the top window (1.75 to 1.95 eV). The screen keeps 1.90 +/- 0.10 eV.
+- **A warning sign.** The curve does not drop to zero below the edge. Absorption starts near 1.5 eV; at 1.80 eV it is 14% and at 1.90 eV 20% of its value at 2.45 eV. Mg2GeSe4, measured the same way in the same figure, has 3% and 5%. The paper does not comment on this. Defects or a second phase could cause it, and both would cost voltage in a solar cell. The calculated selenium vacancies and tin on barium sites (below) are common enough to be a candidate cause; that link is not shown.
+- **Synthesis is not simple.** Heating BaSe, Sn and Se in the 2:1:2 ratio at 900 C gave Ba7Sn3Se13 instead. A bismuth flux failed too. Crystals came only from a zinc flux (yield about 60%) or a cadmium flux (about 20%). No zinc or cadmium was detected in the crystals by EDS, which does not see traces.
+- The paper has no transport, lifetime, film or device data.
 
 ## Carrier masses
 
@@ -84,7 +94,7 @@ An earlier version of this file said that one charge state needs about 60 hours.
 
 ## Next
 
-1. Get the full papers (both DOIs above).
+1. Get the full text of doi 10.1021/acs.cgd.3c00575 (the 1.79 eV value).
 2. Carrier capture rates of the selenium vacancy: they decide whether it limits the voltage.
 3. The runs that were cut off.
 4. A hybrid gap with spin-orbit coupling, which also corrects the masses.

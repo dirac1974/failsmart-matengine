@@ -91,14 +91,14 @@ GATE_REGISTRY: Dict[str, Dict[str, Any]] = {
     },
     "BANDGAP_OUT_OF_WINDOW": {
         "tier": T5, "may_reject": True, "replace_with": None, "owner": None,
-        "basis": "gap measured, or computed here, and more than one error bar outside the window",
+        "basis": "gap measured, and more than one error bar outside the window",
     },
     # Not a name the funnel emits: gate_audit files a BANDGAP_OUT_OF_WINDOW rejection here
-    # when the gap behind it is the calibrated estimate (gap_basis == HEURISTIC).
+    # when the gap behind it was not measured (calibrated estimate, or computed here).
     "BANDGAP_OUT_OF_WINDOW_ESTIMATED": {
         "tier": T1, "may_reject": False, "replace_with": "LOW_WINDOW_PROBABILITY", "owner": "V2",
-        "basis": "calibrated estimate with its own error bar, more than one error bar outside "
-                 "the window. Such an entry still has up to a 0.09 chance of being inside, against "
+        "basis": "calibrated estimate with its own error bar, or a gap computed here, more than one "
+                 "error bar outside the window. Such an entry still has up to a 0.09 chance of being inside, against "
                  "0.18 for the best-placed estimate: lower priority, not grounds to reject.",
     },
     # Calculated or published carrier masses and defect levels have no entry: they flag
@@ -204,7 +204,7 @@ def gate_audit(summary: Dict[str, Any]) -> Dict[str, Any]:
         if mode is None:
             slot["promoted"] += 1
             continue
-        if mode == "BANDGAP_OUT_OF_WINDOW" and (rec.get("electronics") or {}).get("gap_basis") == "HEURISTIC":
+        if mode == "BANDGAP_OUT_OF_WINDOW" and (rec.get("electronics") or {}).get("gap_basis") != "LITERATURE":
             mode = "BANDGAP_OUT_OF_WINDOW_ESTIMATED"
         reg = GATE_REGISTRY.get(mode)
         if reg is None:

@@ -903,7 +903,7 @@ def build_live_mp_candidate_dossier(
         data_source="LIVE_MP_API",
     )
     cand_dump = cand.model_dump()
-    # Weak evidence adds a flag here. Only the hull distance and a measured or computed gap reject
+    # Weak evidence adds a flag here. Only the hull distance and a measured gap reject
     # (docs/MATERIAL_EVALUATION_RULES.md, rule R2; methodology_checks.GATE_REGISTRY).
     screening_flags: List[str] = []
 
@@ -1157,7 +1157,7 @@ def build_live_mp_candidate_dossier(
     srh_basis = ProvenanceTag(
         elec_prov.get("deepest_defect_level_from_band_edge_ev", ProvenanceTag.HEURISTIC)
     ).value
-    gap_rejects = not gap_ok and gap_basis != "HEURISTIC"
+    gap_rejects = not gap_ok and gap_basis == "LITERATURE"  # a computed gap only flags (decision D53)
     heuristic_flags: List[str] = []
     if not mass_ok:
         reported = all(b in strong for b in mass_basis)
@@ -1271,7 +1271,7 @@ def build_ranked_shortlist(
         {**row(d), "reason": d.get("reason")}
         for d in all_dossiers
         if d.get("electronics")
-        and d["electronics"]["gap_basis"] != "HEURISTIC"
+        and d["electronics"]["gap_basis"] == "LITERATURE"
         and d["status"] == "REJECTED"
         and d.get("stage_reached") == 4
     ]

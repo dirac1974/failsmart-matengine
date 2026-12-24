@@ -1186,12 +1186,12 @@
           "read": "database record"
         },
         {
-          "url": "https://api.openalex.org/works/https://doi.org/10.1039/c5dt03215f",
+          "url": "https://doi.org/10.1039/c5dt03215f",
           "title": "An investigation of new infrared nonlinear optical material: BaCdSnSe 4 , and three new related centrosymmetric compounds: Ba 2 SnSe 4 , Mg 2 GeSe 4 , and Ba 2 Ge 2 S 6",
-          "says": "\"The experimental band gaps of compounds 1, 2, 3 and were determined to be 1.79, 1.90, and 2.02 eV, respectively.\"",
+          "says": "\"their band gaps of 1.79, 1.90, and 2.02 eV, respectively, were determined with diffuse-reflectance spectra\" (room temperature); \"located at the same k-point (gamma), describing the direct band gap of 1.50 eV for compound 2\" (calculated, LDA)",
           "doi": "10.1039/c5dt03215f",
           "opened": true,
-          "read": "abstract only"
+          "read": "full text"
         },
         {
           "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ba2snse4-3707",
@@ -1224,8 +1224,8 @@
           "read": "database record"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "The space group comes from the deposited structure of the same paper and the database entry, not from the abstract. A 2023 abstract (10.1021/acs.cgd.3c00575) gives 1.79 eV without saying whether it is measured, calculated or quoted; 1.90 eV is kept. An earlier note called COD 4000612 a second form of this compound; that entry is Ba7Sn3Se13."
+      "checked_on": "2026-12-24",
+      "note": "The space group comes from the deposited structure of the same paper and the database entry, not from the abstract. A 2023 abstract (10.1021/acs.cgd.3c00575) gives 1.79 eV without saying whether it is measured, calculated or quoted; 1.90 eV is kept. An earlier note called COD 4000612 a second form of this compound; that entry is Ba7Sn3Se13. Added 2026-12-24 after reading the full paper: 1.90 eV is where a tangent to the absorption edge meets the baseline (figure 5). Read from that figure, the same tangent gives 1.90 and a direct-gap fit 1.98 eV. The curve also shows a broad tail from about 1.5 eV: at 1.80 eV it has 14% and at 1.90 eV 20% of its value at 2.45 eV. Mg2GeSe4 in the same figure has 3% and 5%. The paper does not comment on it. Defects or a second phase could cause it."
     },
     "mp-29284": {
       "formula": "Ca2Sb2S5",
