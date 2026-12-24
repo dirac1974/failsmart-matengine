@@ -101,15 +101,11 @@ GATE_REGISTRY: Dict[str, Dict[str, Any]] = {
                  "the window. Such an entry still has up to a 0.09 chance of being inside, against "
                  "0.18 for the best-placed estimate: lower priority, not grounds to reject.",
     },
-    # Emitted only when the masses or the defect level were computed here or measured (task G4).
-    "HEAVY_CARRIER_MASS_COMPUTED": {
-        "tier": "T4_COMPUTED_HERE", "may_reject": True, "replace_with": None, "owner": None,
-        "basis": "carrier masses computed here or measured, above the 0.80 m0 or Frohlich 5.0 limit",
-    },
-    "DEEP_SRH_DEFECT_COMPUTED": {
-        "tier": "T4_COMPUTED_HERE", "may_reject": True, "replace_with": None, "owner": None,
-        "basis": "defect level computed here or measured, deeper than 0.15 eV",
-    },
+    # Calculated or published carrier masses and defect levels have no entry: they flag
+    # (HEAVY_CARRIER_MASS_REPORTED, DEEP_DEFECT_REPORTED) and never reject. The limits, 0.80 m0 and
+    # 0.15 eV, are finer than the methods' errors, and depth alone does not set the loss: that also
+    # needs the defect's concentration and capture rate. A rejection under any unlisted name is
+    # counted as unregistered, which the auditor refuses.
     "ELASTIC_INSTABILITY": {
         "tier": T1, "may_reject": False, "replace_with": "SOFT_LATTICE", "owner": "V2",
         "basis": "bulk modulus below 15 GPa or shear modulus below 12 GPa. These thresholds are "
@@ -141,10 +137,6 @@ GATE_REGISTRY: Dict[str, Dict[str, Any]] = {
         "basis": "structure class only. The best-performing relatives (Sb2Se3, Sb2S3) are ribbon "
                  "structures that work when the ribbons stand on the substrate.",
     },
-    "LOW_OPTICAL_EFFICIENCY": {
-        "tier": T1, "may_reject": False, "replace_with": "LOW_MODELLED_ABSORPTION", "owner": "V2",
-        "basis": "absorption coefficient from a closed-form expression, even when the gap is measured",
-    },
     "HEAVY_CARRIER_MASS": {
         "tier": T1, "may_reject": False, "replace_with": "HEAVY_CARRIER_MASS_HEURISTIC", "owner": "G4",
         "basis": "effective masses from composition heuristics",
@@ -165,10 +157,11 @@ FLAG_AXIS: Dict[str, str] = {
     "HIGH_ELEMENT_COST": "cost",
     "TOXIC_ELEMENT": "cost",
     "LOW_DIMENSIONAL_ORIENTATION_REQUIRED": "effective",
-    "LOW_MODELLED_ABSORPTION": "effective",
     "LOW_WINDOW_PROBABILITY": "effective",
     "HEAVY_CARRIER_MASS_HEURISTIC": "effective",
     "DEEP_DEFECT_HEURISTIC": "effective",
+    "HEAVY_CARRIER_MASS_REPORTED": "effective",
+    "DEEP_DEFECT_REPORTED": "effective",
 }
 
 # Modes that claim the phase cannot exist. An experimentally known phase contradicts them.

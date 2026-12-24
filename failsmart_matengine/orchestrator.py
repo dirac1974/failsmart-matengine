@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 from .independent_verifier import verify_candidate_dossier
 from .inter_team_bus import InterTeamBus
+from .kinetics_and_optics import silicon_alone_radiative_percent
 from .ledger import ContrastiveFailureLedger
 from .physics_calculators import IUPAC_ATOMIC_MASSES, compute_structure_from_cif
 from .tools import (
@@ -523,7 +524,8 @@ def main() -> int:
             f"E_mig={st['ion_migration_barrier_ev']:.2f} eV, T_synth={s['min_synthesis_temp_c']:.0f} C, "
             f"Cost=${s['active_layer_cost_usd_m2']:.4f}/m^2, SLME={o['standalone_slme_percent']:.2f}% "
             f"(SQ={o['shockley_queisser_limit_percent']:.2f}%), 2L={o['tandem_2layer_si_eff_percent']:.2f}%, "
-            f"4T(std-Si)={o['tandem_4t_std_si_fca_eff_percent']:.2f}%, 4T(low-FCA)={o['tandem_4t_total_eff_percent']:.2f}%, "
+            f"4T(std-Si)={o['tandem_4t_std_si_fca_eff_percent']:.2f}%, 4T(low-FCA)={o['tandem_4t_total_eff_percent']:.2f}% "
+            f"(silicon alone={silicon_alone_radiative_percent():.2f}%), "
             f"SHA256={v['sha256_digest'][:12]}"
         )
     return 0

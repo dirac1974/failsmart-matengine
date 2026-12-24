@@ -94,9 +94,9 @@ def test_c4_measured_gap_overrides_the_estimate():
     sbsi = recs["mp-23041"]
     assert sbsi["electronics"]["gap_basis"] == "LITERATURE"
     assert sbsi["electronics"]["gap_est_indirect_ev"] == pytest.approx(2.05, abs=0.01)
-    # 2.05 +/- 0.10 eV touches the window at 1.95; the modelled absorption limit only flags (rule R2).
+    # 2.05 +/- 0.10 eV touches the window at 1.95; absorption is not evaluated.
     assert sbsi["status"] == "PROMOTED"
-    assert "LOW_MODELLED_ABSORPTION" in sbsi["screening_flags"]
+    assert "LOW_MODELLED_ABSORPTION" not in sbsi["screening_flags"]
     assert recs["mp-22982"]["electronics"]["gap_basis"] == "HEURISTIC"
     cusbse2 = recs["mp-20331"]
     assert cusbse2["electronics"]["gap_basis"] == "LITERATURE"

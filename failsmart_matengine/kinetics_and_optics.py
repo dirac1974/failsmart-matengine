@@ -17,6 +17,7 @@ Author: optics_kinetics_engineer (Primary Retrosynthesis, Pourbaix & Multilayer 
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import Any, Dict, Iterable, List, Optional
 import numpy as np
 import pvlib
@@ -344,6 +345,18 @@ def _solve_cell_iv(
 # ==============================================================================
 # 5. Exact Unscaled SLME & Sequential 3-Layer 4-Terminal Optics
 # ==============================================================================
+@lru_cache(maxsize=1)
+def silicon_alone_radiative_percent() -> float:
+    """The silicon cell of the radiative tandem models without anything on top of it.
+
+    Same wafer, light trapping, diode and spectrum as the filtered silicon cell in every radiative
+    stack here, so it is the number a radiative tandem figure has to beat.
+    """
+    alpha_si = 1.1e5 * np.maximum(0.0, _AM15G_E_EV - 1.12) ** 2 + 1.5e7 * np.sqrt(np.maximum(0.0, _AM15G_E_EV - 3.40))
+    x = 49.0 * alpha_si * 160e-6
+    return round(float(_solve_cell_iv(0.98 * x / (1.0 + x), _AM15G_PHI_SUN, 1.12, 1.12, j0_fixed=1.2e-12)[3]), 2)
+
+
 def compute_4t_tandem_optics_wavelength_grid(
     target_layer: str,
     eg_ind_ev: float,

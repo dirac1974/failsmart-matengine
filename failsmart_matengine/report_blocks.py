@@ -117,7 +117,8 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         "",
         *_table(("Count", "Meaning"), [(counts[k], label) for k, label in _COUNT_LABELS]),
         "Only a hull distance above 50 meV per atom, or a measured or computed gap more than one error bar "
-        "outside the window, rejects a compound. Everything else is a flag.",
+        "outside the window, rejects a compound. Everything else is a flag, including calculated or published "
+        "carrier masses and defect levels. Absorption strength is **not evaluated**.",
         "",
         _hull_line(summary["hull_check"]),
         "",
