@@ -133,13 +133,28 @@ def test_kit_labels_come_from_the_archived_inputs(tmp_path):
     for cid, entry in data["results"].items():
         files = sorted((tmp_path / cid).rglob("*.out"))
         assert (entry["structure_source"], entry["experimental_geometry"]) == dft_slice.structure_that_was_run(cid, files), cid
-    assert [c for c in data["controls"] if data["results"][c]["experimental_geometry"] is False] == ["mp-4468", "mp-23041"]
+    assert [c for c in data["controls"] if data["results"][c]["experimental_geometry"] is False] == []
 
 
 def test_only_experimental_cells_set_the_error_bar():
     data = json.loads((ROOT / "data" / "dft_results.json").read_text(encoding="utf-8"))
     counted = [c for c in data["controls"].values() if c["counted_in_sigma"]]
-    assert data["sigma"]["n_controls"] == len(counted) == 10
-    assert not any(data["controls"][c]["counted_in_sigma"] for c in ("mp-4468", "mp-23041"))
+    assert data["sigma"]["n_controls"] == len(counted) == 12
+    assert all(data["controls"][c]["counted_in_sigma"] for c in ("mp-4468", "mp-23041"))
     rmse = (sum(c["error_ev"] ** 2 for c in counted) / len(counted)) ** 0.5
-    assert data["sigma"]["sigma_ev"] == pytest.approx(rmse, abs=1e-3) == pytest.approx(0.208, abs=1e-3)
+    assert data["sigma"]["sigma_ev"] == pytest.approx(rmse, abs=1e-3) == pytest.approx(0.199, abs=1e-3)
+
+
+def test_runs_in_the_database_cell_or_unfinished_are_still_refused(tmp_path):
+    """The runs replaced on 2026-12-24 give a gap that must not count, and the unfinished one gives none."""
+    with zipfile.ZipFile(ROOT / "data" / "dft_runs_not_counted.zip") as z:
+        z.extractall(tmp_path)
+    old = tmp_path / "database_cell"
+    pairs = [(f, c) for c in ("mp-4468", "mp-23041") for f in sorted((old / c).rglob("*.out"))]
+    unfinished = sorted((tmp_path / "unfinished_second_attempt").rglob("*.out"))
+    got = dft_slice.collect([f for f, _ in pairs] + unfinished, tmp_path / "r.json",
+                            [c for _, c in pairs] + ["mp-1079541"] * len(unfinished))
+    assert got["sigma"]["n_controls"] == 0
+    assert [round(got["results"][c]["best_gap_ev"], 2) for c in ("mp-4468", "mp-23041")] == [1.47, 2.05]
+    assert not any(got["results"][c]["experimental_geometry"] for c in ("mp-4468", "mp-23041"))
+    assert got["results"]["mp-1079541"]["usable_as_candidate_gap"] is False

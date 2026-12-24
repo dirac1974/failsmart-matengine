@@ -501,11 +501,11 @@
         "formula_reduced": "AgBiS2",
         "target_layer": "BOTTOM_IR_075EV",
         "gap_ev": 0.8,
-        "gap_sigma_ev": 0.2083,
+        "gap_sigma_ev": 0.1992,
         "gap_basis": "COMPUTED_HERE",
         "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "mp_pbe_gap_ev": 0.49,
-        "window_probability": 0.279263,
+        "window_probability": 0.291264,
         "is_experimentally_known": true,
         "e_above_hull_mev": 18.92,
         "database_hull_mev": 18.92,
@@ -4457,11 +4457,11 @@
         "formula_reduced": "SnSSe",
         "target_layer": "TOP_ACTIVE_GLASS_185EV",
         "gap_ev": 1.5,
-        "gap_sigma_ev": 0.2083,
+        "gap_sigma_ev": 0.1992,
         "gap_basis": "COMPUTED_HERE",
         "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "mp_pbe_gap_ev": 0.91,
-        "window_probability": 0.099659,
+        "window_probability": 0.092795,
         "is_experimentally_known": false,
         "e_above_hull_mev": 14.59,
         "database_hull_mev": 14.59,
@@ -4471,7 +4471,7 @@
         "measured_polymorph_mp_id": null,
         "measured_polymorph_gap_ev": null,
         "screening_flags": [],
-        "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.21 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.100) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.54, 2.16] eV"
+        "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.20 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.093) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.55, 2.15] eV"
       },
       {
         "candidate_id": "mp-20331",
@@ -7342,8 +7342,8 @@
         "gap_est_nosoc_ev": 1.05,
         "gap_est_direct_ev": 0.84,
         "gap_est_indirect_ev": 0.8,
-        "gap_error_bar_ev": 0.2083,
-        "window_probability": 0.279263,
+        "gap_error_bar_ev": 0.1992,
+        "window_probability": 0.291264,
         "gap_basis": "COMPUTED_HERE",
         "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "gap_heuristic_ev": 1.09,
@@ -196746,7 +196746,7 @@
       "stage_reached": 4,
       "status": "REJECTED",
       "primary_failure_mode": "BANDGAP_OUT_OF_WINDOW",
-      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.21 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.100) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.54, 2.16] eV",
+      "reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.20 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.093) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.55, 2.15] eV",
       "stability": {
         "provenance": {
           "e_above_hull_0k_mev": "MP_DFT",
@@ -196881,8 +196881,8 @@
         "gap_est_nosoc_ev": 1.7,
         "gap_est_direct_ev": 1.54,
         "gap_est_indirect_ev": 1.5,
-        "gap_error_bar_ev": 0.2083,
-        "window_probability": 0.099659,
+        "gap_error_bar_ev": 0.1992,
+        "window_probability": 0.092795,
         "gap_basis": "COMPUTED_HERE",
         "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "gap_heuristic_ev": 1.66,
@@ -196902,7 +196902,7 @@
         "deepest_defect_level_from_band_edge_ev": 0.07,
         "srh_recombination_safe": true,
         "passed_stage4_and_5": false,
-        "failure_reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.21 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.100) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.54, 2.16] eV"
+        "failure_reason": "BANDGAP_OUT_OF_WINDOW: fundamental gap = 1.50 +/- 0.20 eV (COMPUTED_HERE; MP PBE = 0.91 eV, P_win = 0.093) misses TOP_ACTIVE_GLASS_185EV 1-sigma window [1.55, 2.15] eV"
       },
       "optics": {
         "provenance": {
@@ -203932,8 +203932,8 @@
         "gap_est_nosoc_ev": 1.05,
         "gap_est_direct_ev": 0.84,
         "gap_est_indirect_ev": 0.8,
-        "gap_error_bar_ev": 0.2083,
-        "window_probability": 0.279263,
+        "gap_error_bar_ev": 0.1992,
+        "window_probability": 0.291264,
         "gap_basis": "COMPUTED_HERE",
         "gap_source": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
         "gap_heuristic_ev": 1.09,
@@ -227115,8 +227115,8 @@
       "effective": {
         "tier": "T4_COMPUTED_HERE",
         "gap_ev": 0.8,
-        "gap_sigma_ev": 0.2083,
-        "window_probability": 0.279263,
+        "gap_sigma_ev": 0.1992,
+        "window_probability": 0.291264,
         "absorption": "T0_NOT_EVALUATED",
         "best_analog_efficiency_percent": 11.22,
         "lowest_analog_theoretical_limit_percent": null,
