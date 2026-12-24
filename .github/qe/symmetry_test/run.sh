@@ -24,8 +24,7 @@ for s in "${STEPS[@]}"; do
     grep -q "scale_sym_ops" "$name.out" && ! grep -q "nosym" "$name.in" || exit 1
     echo "== $name again, without symmetry"
     mv "$name.out" "$name.symmetry_error.txt"
-    sed -i 's/^&SYSTEM$/\&SYSTEM
-  nosym = .true./' "$name.in"
+    sed -i '/^&SYSTEM/a \  nosym = .true.' "$name.in"
     run
   fi
 done
