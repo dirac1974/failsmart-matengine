@@ -1,13 +1,19 @@
 # Runs pw.x (Quantum ESPRESSO, conda-forge) on GitHub-hosted runners for the DFT run kit (task G5).
 # Runs the cases listed in .github/qe/cases.json. A push that does not touch that file or this one starts nothing.
+#
+# Cases ending in _db are run in chunks of about 90 minutes. After each chunk the state is saved, so an interruption
+# costs one chunk. The job "continue" picks up what is unfinished. If a whole workflow run was interrupted, write its
+# id into .github/qe/resume_runs (newest first) and push the same cases.json with any change: finished cases are
+# fetched, unfinished ones go on from their last state.
 name: qe-controls
 on:
   push:
     branches: [wip/dft]
-    paths: [".github/qe/cases.json", ".github/workflows/qe-controls.yml"]
+    paths: [".github/qe/cases.json", ".github/qe/resume_runs", ".github/workflows/qe-controls.yml"]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -28,45 +34,80 @@ jobs:
       matrix:
         case: ${{ fromJSON(needs.plan.outputs.cases) }}
     name: ${{ matrix.case }}
+    env:
+      CASE: ${{ matrix.case }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch what is already done
+        run: |
+          echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+          bash .github/qe/fetch_state.sh "$CASE" $(cat .github/qe/resume_runs)
+          [ -f results/DONE ] || echo "todo=yes" >> "$GITHUB_ENV"
       - name: Install pw.x
+        if: env.todo == 'yes'
         run: |
           "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
           echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
       - name: Keep the pseudopotential archives between jobs
+        if: env.todo == 'yes'
         uses: actions/cache@v4
         with:
           path: ~/pseudo_archives
           key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
-      - name: Run case
-        env:
-          CASE: ${{ matrix.case }}
-          MPIRUN: mpirun --oversubscribe
-          # Some runners expose a network device that Open MPI's UCX layer cannot open; use shared memory only.
-          OMPI_MCA_pml: ob1
-          OMPI_MCA_btl: self,sm
-        run: |
-          mkdir -p results
-          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; df -h . | tail -1; } | tee results/environment.txt
-          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
-          export PSEUDO_ROOT=~/pseudo_archives
-          s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
-          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; *_db) s=.github/qe/dbcell.sh;; esac
-          rc=0; bash "$s" || rc=$?
-          [ "$rc" = 75 ] && { echo "unfinished=yes" >> "$GITHUB_ENV"; exit 0; }
-          exit "$rc"
-      - name: Keep the state of a run that needs more time
-        if: env.unfinished == 'yes'
+      - name: Run chunk 1
+        if: env.todo == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 1
+        if: env.unfinished == 'yes' && env.ran == '1'
         uses: actions/upload-artifact@v4
         with:
-          name: state-${{ matrix.case }}
+          name: state-${{ matrix.case }}-1
           path: results
           include-hidden-files: true
           compression-level: 1
           retention-days: 3
+      - name: Run chunk 2
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 2
+        if: env.unfinished == 'yes' && env.ran == '2'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.case }}-2
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Run chunk 3
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 3
+        if: env.unfinished == 'yes' && env.ran == '3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.case }}-3
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Run chunk 4
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 4
+        if: env.unfinished == 'yes' && env.ran == '4'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.case }}-4
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Unfinished runs do not count
+        if: env.unfinished == 'yes'
+        run: echo "goes on in the job continue"
       - name: Drop wavefunctions
-        if: always()
+        if: always() && env.todo == 'yes'
         run: find results -type d \( -name 'tmp_*' -o -name out -o -name 'pseudo_oncv_fr' \) -prune -exec rm -rf {} +
       - uses: actions/upload-artifact@v4
         if: always()
@@ -85,49 +126,83 @@ jobs:
       matrix:
         case: ${{ fromJSON(needs.plan.outputs.cases) }}
     name: continue ${{ matrix.case }}
+    env:
+      CASE: ${{ matrix.case }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the saved state, if there is one
-        id: state
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: state-${{ matrix.case }}
-          path: results
+      - name: Fetch what is already done
+        run: |
+          echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+          bash .github/qe/fetch_state.sh "$CASE" "$GITHUB_RUN_ID"
+          [ -f results/DONE ] || echo "todo=yes" >> "$GITHUB_ENV"
       - name: Install pw.x
-        if: steps.state.outcome == 'success'
+        if: env.todo == 'yes'
         run: |
           "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
           echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
       - name: Keep the pseudopotential archives between jobs
-        if: steps.state.outcome == 'success'
+        if: env.todo == 'yes'
         uses: actions/cache@v4
         with:
           path: ~/pseudo_archives
           key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
-      - name: Run case
-        if: steps.state.outcome == 'success'
-        env:
-          CASE: ${{ matrix.case }}
-          MPIRUN: mpirun --oversubscribe
-          # Some runners expose a network device that Open MPI's UCX layer cannot open; use shared memory only.
-          OMPI_MCA_pml: ob1
-          OMPI_MCA_btl: self,sm
-        run: |
-          mkdir -p results
-          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; df -h . | tail -1; } | tee results/environment.txt
-          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
-          export PSEUDO_ROOT=~/pseudo_archives
-          s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
-          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; *_db) s=.github/qe/dbcell.sh;; esac
-          rc=0; bash "$s" || rc=$?
-          [ "$rc" = 75 ] && echo "STILL UNFINISHED: one continuation is allowed, so this run does not count"
-          exit "$rc"
+      - name: Run chunk 1
+        if: env.todo == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 1
+        if: env.unfinished == 'yes' && env.ran == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state2-${{ matrix.case }}-1
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Run chunk 2
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 2
+        if: env.unfinished == 'yes' && env.ran == '2'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state2-${{ matrix.case }}-2
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Run chunk 3
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 3
+        if: env.unfinished == 'yes' && env.ran == '3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state2-${{ matrix.case }}-3
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Run chunk 4
+        if: env.todo == 'yes' && env.unfinished == 'yes'
+        run: bash .github/qe/chunk.sh
+      - name: Save the state after chunk 4
+        if: env.unfinished == 'yes' && env.ran == '4'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state2-${{ matrix.case }}-4
+          path: results
+          include-hidden-files: true
+          compression-level: 1
+          retention-days: 3
+      - name: Unfinished runs do not count
+        if: env.unfinished == 'yes'
+        run: echo "STILL UNFINISHED after its one continuation"; exit 1
       - name: Drop wavefunctions
-        if: always() && steps.state.outcome == 'success'
+        if: always() && env.todo == 'yes'
         run: find results -type d \( -name 'tmp_*' -o -name out -o -name 'pseudo_oncv_fr' \) -prune -exec rm -rf {} +
       - uses: actions/upload-artifact@v4
-        if: always() && steps.state.outcome == 'success'
+        if: always() && env.todo == 'yes'
         with:
           name: ${{ matrix.case }}-continued
           path: results

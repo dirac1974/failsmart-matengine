@@ -1,0 +1,36 @@
+{
+ "id": "mp-149",
+ "formula": "Si",
+ "lattice": [
+  [
+   0.0,
+   2.71548,
+   2.71548
+  ],
+  [
+   2.71548,
+   0.0,
+   2.71548
+  ],
+  [
+   2.71548,
+   2.71548,
+   0.0
+  ]
+ ],
+ "sites": [
+  [
+   "Si",
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   "Si",
+   0.25,
+   0.25,
+   0.25
+  ]
+ ],
+ "source": "Crystallography Open Database 2104737 (LITERATURE, experimental geometry)"
+}

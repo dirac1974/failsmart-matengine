@@ -20,4 +20,9 @@ If the true errors have heavy tails, the rule is only moderately safe: in simula
 
 The list with sources is `data/database_cell_controls.json` on branch `database-cell-controls`, commit f59d447, pushed before these runs.
 
-**Amendment of 2026-12-24, 22:00 UTC, before any value of the runs concerned was known.** The spin-orbit run of CuSbSe2 ran out of memory after three minutes. The 19 compounds without a finished pair of runs were stopped and started again with `disk_io = 'medium'` in the spin-orbit runs, which only moves the wavefunctions from memory to disk. ZnS, ZnSe and PbS had finished and stay as they are. The stopped start does not use up the one continuation of rule 4.
+**Amendment of 2026-12-24, 22:20 UTC, before any value of the runs concerned was known.** The spin-orbit run of CuSbSe2 ran out of memory after three minutes. The 19 compounds without a finished pair of runs were stopped and started again, with two technical changes:
+
+- `disk_io = 'medium'` in the spin-orbit runs, which only moves the wavefunctions from memory to disk.
+- Work in chunks of about 90 minutes with the state saved after each, so that an interruption costs one chunk. On silicon, stopping and continuing changed no band energy by more than 0.0001 eV and added about 5 % to the time.
+
+ZnS, ZnSe and PbS had finished and stay as they are. A run still has two jobs of up to six hours. An interruption from outside, such as a lost computer, does not use one up.
