@@ -1,0 +1,34 @@
+# Case <id>_<level>_db: runs the committed input in .github/qe/decks_db/<id>_<level> (database cell).
+# A step that reaches the time limit is stopped cleanly by pw.x itself (max_seconds) and continued from its saved
+# state by the next job. Only max_seconds and restart_mode are added to the input; the physics is unchanged.
+# Exit 0: all steps done. Exit 75: stopped in time, state kept in results/. Other: failed.
+#   LIMIT    seconds for this job (default 18000)
+set -uo pipefail
+name="${CASE%_db}"; d="results/$name"; mkdir -p results
+[ -d "$d" ] || cp -r "${DECKS:-.github/qe/decks_db}/$name" results/
+cat "$d/README.txt"; cd "$d" || exit 1
+steps=$(sed -n 's/^STEPS=(\(.*\))$/\1/p' run.sh); [ -n "$steps" ] || { echo "no steps in run.sh"; exit 1; }
+case "$name" in mp-1079541_hse*) nk=1;; *hse*) nk=2;; *) nk=4;; esac
+nk="${NK:-$nk}"; [ -f nk1 ] && nk=1
+export OMP_NUM_THREADS=1
+finished() { [ -f "$1.out" ] && grep -q "JOB DONE" "$1.out" && ! grep -q "Maximum CPU time exceeded" "$1.out"; }
+for s in $steps; do
+  step="${s%%:*}"; export ESPRESSO_PSEUDO="$PSEUDO_ROOT/${s##*:}"
+  finished "$step" && continue
+  left=$(( ${LIMIT:-18000} - SECONDS )); [ "$left" -lt "${MIN_LEFT:-300}" ] && { echo "no time left for $step"; exit 75; }
+  mode=from_scratch
+  if [ -f "$step.out" ]; then
+    n=$(ls "$step".out.part* 2>/dev/null | wc -l); mv "$step.out" "$step.out.part$((n + 1))"
+    grep -q "Maximum CPU time exceeded" "$step.out.part$((n + 1))" && mode=restart
+  fi
+  sed "s/^&CONTROL$/\&CONTROL\n  max_seconds = $left\n  restart_mode = '$mode'/" "$step.in" > "$step.run.in"
+  echo "== $step ($mode, $left s, $nk pools)"
+  ${MPIRUN:-mpirun} -np 4 pw.x -nk "$nk" -in "$step.run.in" > "$step.out"; rc=$?
+  tail -n 12 "$step.out"
+  finished "$step" && continue
+  grep -q "Maximum CPU time exceeded" "$step.out" && { echo "$step stopped at the limit"; exit 75; }
+  echo "FAILED $step (exit $rc)"
+  # Killed without a message is most often memory: the one allowed repeat then uses one pool.
+  if [ "$nk" != 1 ] && ! grep -q "Error in routine" "$step.out"; then touch nk1; exit 75; fi
+  exit 1
+done

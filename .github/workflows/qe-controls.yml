@@ -52,8 +52,18 @@ jobs:
           python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
           export PSEUDO_ROOT=~/pseudo_archives
           s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
-          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; esac
-          bash "$s"
+          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; *_db) s=.github/qe/dbcell.sh;; esac
+          rc=0; bash "$s" || rc=$?
+          [ "$rc" = 75 ] && { echo "unfinished=yes" >> "$GITHUB_ENV"; exit 0; }
+          exit "$rc"
+      - name: Keep the state of a run that needs more time
+        if: env.unfinished == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: state-${{ matrix.case }}
+          path: results
+          include-hidden-files: true
+          retention-days: 3
       - name: Drop wavefunctions
         if: always()
         run: find results -type d \( -name 'tmp_*' -o -name out -o -name 'pseudo_oncv_fr' \) -prune -exec rm -rf {} +
@@ -61,5 +71,63 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.case }}
+          path: results
+          retention-days: 30
+  continue:
+    needs: [plan, run]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    name: continue ${{ matrix.case }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the saved state, if there is one
+        id: state
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: state-${{ matrix.case }}
+          path: results
+      - name: Install pw.x
+        if: steps.state.outcome == 'success'
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - name: Keep the pseudopotential archives between jobs
+        if: steps.state.outcome == 'success'
+        uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
+      - name: Run case
+        if: steps.state.outcome == 'success'
+        env:
+          CASE: ${{ matrix.case }}
+          MPIRUN: mpirun --oversubscribe
+          # Some runners expose a network device that Open MPI's UCX layer cannot open; use shared memory only.
+          OMPI_MCA_pml: ob1
+          OMPI_MCA_btl: self,sm
+        run: |
+          mkdir -p results
+          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt
+          python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+          export PSEUDO_ROOT=~/pseudo_archives
+          s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
+          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; *_db) s=.github/qe/dbcell.sh;; esac
+          rc=0; bash "$s" || rc=$?
+          [ "$rc" = 75 ] && echo "STILL UNFINISHED: one continuation is allowed, so this run does not count"
+          exit "$rc"
+      - name: Drop wavefunctions
+        if: always() && steps.state.outcome == 'success'
+        run: find results -type d \( -name 'tmp_*' -o -name out -o -name 'pseudo_oncv_fr' \) -prune -exec rm -rf {} +
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.state.outcome == 'success'
+        with:
+          name: ${{ matrix.case }}-continued
           path: results
           retention-days: 30
