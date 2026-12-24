@@ -1,5 +1,5 @@
-# One strained silicon crystal in two cells. In the face-centred cell pw.x's hybrid step stops on its own symmetry;
-# without symmetry it must give the gap of the body-centred cell, where symmetry works. Same k- and exchange points.
+# The kit's own run.sh on a strained silicon cell whose exchange grid clashes with its symmetry (run 51682435205).
+# It must repeat the step without symmetry and give 1.036 eV, the gap of the same crystal in a cell without the clash.
 name: symmetry-test
 on:
   push:
@@ -28,11 +28,9 @@ jobs:
       - run: python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
       - name: Run
         run: |
-          cd .github/qe/symmetry_test; export ESPRESSO_PSEUDO=~/pseudo_archives/pbe_sr
-          for n in face_sym face_nosym body; do
-            timeout 420 mpirun --oversubscribe -np 4 pw.x -nk 4 -in $n.in > $n.out; echo "== $n exit $?"
-            grep -aE "Error in routine|incompatible|highest occ|number of k points|^!!|WALL" $n.out | tail -5
-          done; true
+          cd .github/qe/symmetry_test; export PSEUDO_ROOT=~/pseudo_archives MPIRUN="mpirun --oversubscribe"
+          bash run.sh --start; echo "exit $?"; ls; grep -c nosym hse_nosoc.scf.in
+          grep -aE "highest occ|number of k points|^!!|PWSCF .*WALL" hse_nosoc.scf.out | tail -4
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: symmetry_test, path: .github/qe/symmetry_test, retention-days: 30}
