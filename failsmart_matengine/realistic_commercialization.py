@@ -212,7 +212,11 @@ def evaluate_phase11a_synthesis_and_contacts(
         best_etl = "SnO2"
         best_cbo = cbo_sno2
 
-    v_contact = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
+    # An offset whose error bar straddles a limit says nothing about the loss, so its penalty gets
+    # no weight in the score or the cell voltage. It is reported as unresolved_contact_penalty_v.
+    alignment = classify_band_offset(round(best_cbo, 4), load_band_edge_rmse_ev())
+    v_contact_raw = max(0.0, -best_cbo - 0.25) + max(0.0, best_cbo - 0.20)
+    v_contact = 0.0 if alignment == "UNRESOLVED" else v_contact_raw
 
     sps_raw = (
         92.0
@@ -243,6 +247,7 @@ def evaluate_phase11a_synthesis_and_contacts(
         abs(round(cbm, 4) - blind_11a["cbm_vs_vacuum_ev"]) <= 1e-4
         and abs(round(sps, 2) - blind_11a["synthesis_practicality_score_100"]) <= 0.01
         and best_etl == blind_11a["recommended_etl_barrier"]
+        and abs(round(v_contact, 4) - blind_11a["contact_voltage_penalty_v"]) <= 1e-4
     )
     if not verif_ok:
         raise AssertionError(
@@ -271,12 +276,13 @@ def evaluate_phase11a_synthesis_and_contacts(
         recommended_etl_barrier=best_etl,
         best_cbo_ev=round(best_cbo, 4),
         contact_voltage_penalty_v=round(v_contact, 4),
+        unresolved_contact_penalty_v=round(v_contact_raw, 4) if alignment == "UNRESOLVED" else None,
         antisite_voltage_penalty_v=round(v_antisite, 4),
         ribbon_orientation_factor=round(f_orient, 4),
         critical_mineral_index=round(s_crit, 4),
         has_critical_mineral=has_crit,
         synthesis_practicality_score_100=round(sps, 2),
-        contact_alignment_class=classify_band_offset(round(best_cbo, 4), load_band_edge_rmse_ev()),
+        contact_alignment_class=alignment,
         contact_flags=contact_flags,
         redundancy_verified=verif_ok,
         sha256_digest=str(blind_11a["sha256_digest"]),

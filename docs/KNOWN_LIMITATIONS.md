@@ -50,7 +50,7 @@ Materials Project has usable dielectric constants for only some of the 162 compo
 
 ## The database query rejects on a raw PBE gap
 
-The cache, refreshed on 2026-12-22, holds only compounds with a PBE gap between 0.02 and 2.50 eV and a hull distance up to 50 meV per atom. PBE gaps are far too small, so entries that PBE calls metallic are lost before the screen sees them, mostly for the bottom cell: Cu2ZnSnSe4 (PBE 0.00 eV, measured 1.00 eV) is one. This conflicts with rule R10.
+The cache, refreshed on 2026-12-22, holds only compounds with a PBE gap between 0.02 and 2.50 eV and a database hull distance up to 50 meV per atom. That hull column is too high for many compounds with two anions, so the cache lacks compounds such as BiBrO; the repaired rule (`HULL_RULE.md`) reaches them only at the next refresh. PBE gaps are far too small, so entries that PBE calls metallic are lost before the screen sees them, mostly for the bottom cell: Cu2ZnSnSe4 (PBE 0.00 eV, measured 1.00 eV) is one. This conflicts with rule R10.
 
 The record builder also drops 18 entries that pass the query because it finds no simple oxidation states for them, among them Ba2SnSe5, BaBiSe3 and Ba3Sb2Se7 (selenium-selenium bonds).
 

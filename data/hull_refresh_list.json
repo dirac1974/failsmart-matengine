@@ -1,0 +1,385 @@
+{
+ "rule": "every made compound with two or more anions that passes the project's query, whatever its hull distance",
+ "database_version": "2026.09.28",
+ "tolerance_mev": 0.1,
+ "compounds": [
+  {
+   "mp_id": "mp-1194539",
+   "formula": "Al2Ag2Bi2S3Cl8",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-559071",
+   "formula": "Ag2Bi2S3Cl2",
+   "database_hull_mev": 4.96,
+   "repaired_hull_mev": 0.51
+  },
+  {
+   "mp_id": "mp-558368",
+   "formula": "AgBi2S3Cl",
+   "database_hull_mev": 9.77,
+   "repaired_hull_mev": 7.86
+  },
+  {
+   "mp_id": "mp-556094",
+   "formula": "AgBiSCl2",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1105645",
+   "formula": "Ag3SBr",
+   "database_hull_mev": 98.31,
+   "repaired_hull_mev": 78.11
+  },
+  {
+   "mp_id": "mp-22995",
+   "formula": "Ag3SI",
+   "database_hull_mev": 66.82,
+   "repaired_hull_mev": 57.85
+  },
+  {
+   "mp_id": "mp-1195160",
+   "formula": "Al2Cu2Bi2S3Cl8",
+   "database_hull_mev": 6.02,
+   "repaired_hull_mev": 6.02
+  },
+  {
+   "mp_id": "mp-1104988",
+   "formula": "Ba2Bi2Se3O2",
+   "database_hull_mev": 81.61,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-552934",
+   "formula": "Ba2CuBrO2",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-556428",
+   "formula": "Ba3Fe2Br2O5",
+   "database_hull_mev": 14.38,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1195713",
+   "formula": "Ba3FeS4Br",
+   "database_hull_mev": 11.92,
+   "repaired_hull_mev": 11.92
+  },
+  {
+   "mp_id": "mp-555212",
+   "formula": "Ba2InBrO3",
+   "database_hull_mev": 33.74,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-556004",
+   "formula": "Ba3In2Br2O5",
+   "database_hull_mev": 69.77,
+   "repaired_hull_mev": 7.87
+  },
+  {
+   "mp_id": "mp-551456",
+   "formula": "Ba2CuClO2",
+   "database_hull_mev": 9.41,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-560330",
+   "formula": "Ba3Fe2Cl2O5",
+   "database_hull_mev": 36.94,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-558243",
+   "formula": "Ba2InClO3",
+   "database_hull_mev": 43.38,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-559933",
+   "formula": "Ba3In2Cl2O5",
+   "database_hull_mev": 82.11,
+   "repaired_hull_mev": 4.98
+  },
+  {
+   "mp_id": "mp-561179",
+   "formula": "Ba2CuIO2",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-17244",
+   "formula": "Ba2ZnGe2S6O",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-548469",
+   "formula": "BaZnSO",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-29447",
+   "formula": "Bi3BrO4",
+   "database_hull_mev": 13.78,
+   "repaired_hull_mev": 13.64
+  },
+  {
+   "mp_id": "mp-23072",
+   "formula": "BiBrO",
+   "database_hull_mev": 55.72,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-23324",
+   "formula": "BiSBr",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-554238",
+   "formula": "CuBiSCl2",
+   "database_hull_mev": 37.0,
+   "repaired_hull_mev": 37.0
+  },
+  {
+   "mp_id": "mp-559521",
+   "formula": "InBi2S4Cl",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-29558",
+   "formula": "Bi3ClO4",
+   "database_hull_mev": 12.79,
+   "repaired_hull_mev": 8.41
+  },
+  {
+   "mp_id": "mp-23318",
+   "formula": "BiSCl",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-23116",
+   "formula": "CuBiSeO",
+   "database_hull_mev": 91.27,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-30130",
+   "formula": "Bi4I2O5",
+   "database_hull_mev": 3.45,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-540977",
+   "formula": "Bi5IO7",
+   "database_hull_mev": 4.44,
+   "repaired_hull_mev": 2.97
+  },
+  {
+   "mp_id": "mp-22987",
+   "formula": "BiIO",
+   "database_hull_mev": 44.09,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-23514",
+   "formula": "BiSI",
+   "database_hull_mev": 2.77,
+   "repaired_hull_mev": 2.77
+  },
+  {
+   "mp_id": "mp-1078366",
+   "formula": "Bi2S2O",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-27891",
+   "formula": "Bi2SO2",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-552098",
+   "formula": "Bi2SeO2",
+   "database_hull_mev": 60.66,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-552537",
+   "formula": "Sr2CuBrO2",
+   "database_hull_mev": 34.85,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1194355",
+   "formula": "Fe3Sb2(BrO)4",
+   "database_hull_mev": 68.49,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1203691",
+   "formula": "Fe7Sb10(Br4O9)2",
+   "database_hull_mev": 32.26,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-556507",
+   "formula": "Sr2FeBrO3",
+   "database_hull_mev": 23.57,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-23105",
+   "formula": "Sr3Fe2Br2O5",
+   "database_hull_mev": 80.69,
+   "repaired_hull_mev": 27.37
+  },
+  {
+   "mp_id": "mp-559864",
+   "formula": "InSb2S4Br",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-27700",
+   "formula": "Sb4Br2O5",
+   "database_hull_mev": 51.16,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1103194",
+   "formula": "SbSBr",
+   "database_hull_mev": 2.01,
+   "repaired_hull_mev": 2.01
+  },
+  {
+   "mp_id": "mp-22971",
+   "formula": "SbSBr",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-1105354",
+   "formula": "Ca2FeCuSO3",
+   "database_hull_mev": 67.34,
+   "repaired_hull_mev": 67.34
+  },
+  {
+   "mp_id": "mp-1078415",
+   "formula": "CaFeSO",
+   "database_hull_mev": 97.01,
+   "repaired_hull_mev": 97.01
+  },
+  {
+   "mp_id": "mp-561243",
+   "formula": "Sr2CuClO2",
+   "database_hull_mev": 51.11,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-23081",
+   "formula": "Sr3Fe2Cl2O5",
+   "database_hull_mev": 91.98,
+   "repaired_hull_mev": 27.8
+  },
+  {
+   "mp_id": "mp-556541",
+   "formula": "InSb2S4Cl",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-29573",
+   "formula": "Sb4S5Cl2",
+   "database_hull_mev": 5.98,
+   "repaired_hull_mev": 5.98
+  },
+  {
+   "mp_id": "mp-505310",
+   "formula": "Sr3Fe2Cu2S2O5",
+   "database_hull_mev": 28.11,
+   "repaired_hull_mev": 28.11
+  },
+  {
+   "mp_id": "mp-9425",
+   "formula": "Sr2GaCuSO3",
+   "database_hull_mev": 33.01,
+   "repaired_hull_mev": 33.01
+  },
+  {
+   "mp_id": "mp-9453",
+   "formula": "Sr2ZnCu2(SO)2",
+   "database_hull_mev": 68.46,
+   "repaired_hull_mev": 68.46
+  },
+  {
+   "mp_id": "mp-1095280",
+   "formula": "SrFe2S2O",
+   "database_hull_mev": 59.04,
+   "repaired_hull_mev": 59.04
+  },
+  {
+   "mp_id": "mp-28485",
+   "formula": "Sb5IO7",
+   "database_hull_mev": 40.75,
+   "repaired_hull_mev": 23.34
+  },
+  {
+   "mp_id": "mp-1095595",
+   "formula": "SbSI",
+   "database_hull_mev": 2.51,
+   "repaired_hull_mev": 2.51
+  },
+  {
+   "mp_id": "mp-23041",
+   "formula": "SbSI",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-973217",
+   "formula": "SbSI",
+   "database_hull_mev": 19.99,
+   "repaired_hull_mev": 1.85
+  },
+  {
+   "mp_id": "mp-561134",
+   "formula": "Sn2SbS2I3",
+   "database_hull_mev": 88.9,
+   "repaired_hull_mev": 88.9
+  },
+  {
+   "mp_id": "mp-540644",
+   "formula": "Sn4SI6",
+   "database_hull_mev": 0.56,
+   "repaired_hull_mev": 0.56
+  },
+  {
+   "mp_id": "mp-28711",
+   "formula": "Sb2S2O",
+   "database_hull_mev": 1.1,
+   "repaired_hull_mev": 1.1
+  },
+  {
+   "mp_id": "mp-3519",
+   "formula": "ZrSO",
+   "database_hull_mev": 0.0,
+   "repaired_hull_mev": 0.0
+  },
+  {
+   "mp_id": "mp-8231",
+   "formula": "ZrSO",
+   "database_hull_mev": 25.67,
+   "repaired_hull_mev": 25.67
+  }
+ ]
+}

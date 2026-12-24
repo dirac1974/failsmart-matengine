@@ -708,6 +708,7 @@ class Phase11ASynthesisContactDossier(_ProvenanceTaggedModel):
         "vbo_vs_niox_ev": ProvenanceTag.HEURISTIC,
         "best_cbo_ev": ProvenanceTag.HEURISTIC,
         "contact_voltage_penalty_v": ProvenanceTag.HEURISTIC,
+        "unresolved_contact_penalty_v": ProvenanceTag.HEURISTIC,
         "antisite_voltage_penalty_v": ProvenanceTag.HEURISTIC,
         "ribbon_orientation_factor": ProvenanceTag.HEURISTIC,
         "critical_mineral_index": ProvenanceTag.HEURISTIC,
@@ -734,6 +735,8 @@ class Phase11ASynthesisContactDossier(_ProvenanceTaggedModel):
     recommended_etl_barrier: str
     best_cbo_ev: Optional[float] = None
     contact_voltage_penalty_v: Optional[float] = None
+    # What the penalty would be if the band-edge estimate were exact; enters no score or voltage
+    unresolved_contact_penalty_v: Optional[float] = None
     antisite_voltage_penalty_v: float
     ribbon_orientation_factor: float
     critical_mineral_index: float

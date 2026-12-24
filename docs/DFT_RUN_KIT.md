@@ -29,9 +29,10 @@ All runs were made on 2026-12-22 and 2026-12-23 on free GitHub machines (4 virtu
 | CuGaSe2 | not run | 0.11 | not finished | none | 1.66 |  |
 | Cu2ZnSnS4 | 0.22 | 0.21 | not finished | none | 1.50 |  |
 
-- The error bar from the 12 benchmark controls is **0.19 eV**, against 0.42 eV for the calibrated estimate. With at least ten controls the screen now uses it in place of the published 0.36 eV (decision D29).
-- The mean error is -0.08 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
-- Only one of the 12 contains copper (CuSbS2). The runs of the other two copper compounds did not finish, so the error bar is weakest there.
+- The error bar from 10 benchmark controls is **0.21 eV** (95% range of the RMSE for independent normal errors: 0.15 to 0.37 eV), against 0.42 eV for the calibrated estimate. With at least ten controls the screen uses it in place of the published 0.36 eV.
+- **CuSbS2 and SbSI are not counted.** Their archived inputs hold the Materials Project relaxed cell, not the experimental one (1.1% and 7.8% larger in volume), although they were recorded as experimental. Counting them gives 0.19 eV from 12.
+- **The 10 that remain contain no copper and no antimony compound.** Decision D29 asked for both before the kit's own error bar replaces 0.36 eV, so whether it may still do so is open.
+- The mean error is -0.10 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
 - For CuSbS2 and SbSI the spin-orbit gap comes from the coarser mesh, because the run on the dense mesh did not finish.
 - The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
 

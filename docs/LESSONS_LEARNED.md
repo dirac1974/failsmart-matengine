@@ -163,3 +163,9 @@ Format for new entries: a heading `### L<n>. <one-line rule>`, then **What happe
 
 **What happened:** the project shipped input decks for every finalist, and a test checked their format. The first attempt to run one failed on four separate faults.
 **Check that would have caught it:** run one deck end to end, on silicon if nothing else, before generating a hundred.
+
+### L28. A database column is a calculation; rebuild it once before you gate on it
+
+**What happened:** the 50 meV limit used the database's hull column, inside the query itself. The column lacks an energy correction for many compounds with two anions, so the class the project searches was dropped before any code of ours could see it.
+**Why it mattered:** BiBrO (56 meV) was never a candidate, and BiOI (44 meV) was parked as "far from the hull". Both are at 0 once the correction is in.
+**Check that would have caught it:** recompute the column from raw records, look up a few well-known compounds of the target class, and apply limits in our code instead of in the query.
