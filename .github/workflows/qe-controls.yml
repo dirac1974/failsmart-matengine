@@ -48,7 +48,7 @@ jobs:
           OMPI_MCA_btl: self,sm
         run: |
           mkdir -p results
-          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt
+          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; df -h . | tail -1; } | tee results/environment.txt
           python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
           export PSEUDO_ROOT=~/pseudo_archives
           s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
@@ -63,6 +63,7 @@ jobs:
           name: state-${{ matrix.case }}
           path: results
           include-hidden-files: true
+          compression-level: 1
           retention-days: 3
       - name: Drop wavefunctions
         if: always()
@@ -114,7 +115,7 @@ jobs:
           OMPI_MCA_btl: self,sm
         run: |
           mkdir -p results
-          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; } | tee results/environment.txt
+          { "$CONDA/bin/conda" list -p "$RUNNER_TEMP/qe" | grep -E "^(qe|openmpi|libblas|fftw|libxc)"; lscpu | grep -E "Model name|^CPU\(s\)|Thread"; free -g | head -2; df -h . | tail -1; } | tee results/environment.txt
           python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
           export PSEUDO_ROOT=~/pseudo_archives
           s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
