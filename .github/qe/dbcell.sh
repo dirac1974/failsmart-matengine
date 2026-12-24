@@ -11,7 +11,11 @@ steps=$(sed -n 's/^STEPS=(\(.*\))$/\1/p' run.sh); [ -n "$steps" ] || { echo "no 
 case "$name" in mp-1079541_hse*) nk=1;; *hse*) nk=2;; *) nk=4;; esac
 nk="${NK:-$nk}"; [ -f nk1 ] && nk=1
 export OMP_NUM_THREADS=1
-finished() { [ -f "$1.out" ] && grep -q "JOB DONE" "$1.out" && ! grep -q "Maximum CPU time exceeded" "$1.out"; }
+# The limit can fall just after a hybrid run has reached self-consistency; restarting that finished run crashes pw.x.
+finished() {
+  [ -f "$1.out" ] && grep -q "JOB DONE" "$1.out" || return 1
+  grep -q "EXX self-consistency reached" "$1.out" || ! grep -q "Maximum CPU time exceeded" "$1.out"
+}
 for s in $steps; do
   step="${s%%:*}"; export ESPRESSO_PSEUDO="$PSEUDO_ROOT/${s##*:}"
   finished "$step" && continue
