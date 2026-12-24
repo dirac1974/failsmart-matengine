@@ -43,7 +43,22 @@ Measured values: NBS tables (NIST, doi:10.18434/M32124), crystalline compounds. 
 
 The first test includes the error of the pure metals (Bi2O3 alone is 452 meV per atom off). A hull distance does not, because the elements cancel. That is a good reason to prefer the second test, but it was chosen afterwards and one of its results (BiClO) was known beforehand.
 
-Not supported: nitride halides (Ba2NCl and Ba2NBr get worse in the reaction test) and FeClO (error 71 before, -133 after). Not tested by any measurement: restored corrections for selenium, and for bromine or iodine in oxides. The chlorine result says nothing about them.
+Not supported: nitride halides (Ba2NCl and Ba2NBr get worse in the reaction test) and FeClO (error 71 before, -133 after). Not tested by any measurement: restored corrections for bromine or iodine in oxides. The chlorine result says nothing about them.
+
+### Selenium: one compound, two answers
+
+Heat of formation of BiSeI: -102.7 +/- 2.8 kJ/mol (doi:10.17308/kcmf.2026.28/13590, open access; it quotes -102.4 +/- 2.5 from an earlier study). The database has the iodine correction for BiSeI and lacks the one for selenium. Values in kJ/mol of BiSeI:
+
+| Test | Measured | Database | Selenium correction restored |
+|---|---|---|---|
+| From Bi2Se3 and BiI3 (what a hull compares) | -6 | +49 | +4 |
+| From Bi, Se and BiI3 | -53 | -58 | -104 |
+
+The first row supports the repair, the second speaks against it, as with the chlorides. Bi2Se3 (-140.2) and BiI3 (-150.6) are from Kubaschewski's Materials Thermochemistry, as listed in the Materials Project's experimental data.
+
+BiSI has both corrections in the database and serves as a comparison. From the elements and BiI3 it comes out 31 kJ/mol too stable. From Bi2S3 and BiI3 the calculation gives +1; the measured value is -4 or -24, because the tables disagree on Bi2S3 (-201.7 in the same source, -143.1 in the NBS tables).
+
+One compound does not settle the rule. Its status is unchanged.
 
 ## Limits
 

@@ -525,10 +525,18 @@
           "says": "Paraphrase of the database record: CuBiS2, P n m a, 2005.",
           "opened": true,
           "read": "database record"
+        },
+        {
+          "url": "https://doi.org/10.1039/c7ta08078f",
+          "title": "Low-temperature colloidal synthesis of CuBiS2 nanocrystals for optoelectronic devices",
+          "says": "\"an effective optical band-gap of ~1.24 eV, which is somewhat smaller than previously reported due to the off-stoichiometric nature of the nanocrystals\"",
+          "doi": "10.1039/c7ta08078f",
+          "opened": true,
+          "read": "full text of the accepted manuscript"
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page."
+      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page. Added 2026-12-24: 1.24 eV was measured on nanocrystals of about 4 nm with far too little copper (Bi/Cu/S 35.6/7.6/56.7), and films gave 2.33 to 2.44 eV (doi 10.1515/msp-2017-0056). Neither is taken as the gap of the compound."
     },
     "mp-1191223": {
       "formula": "Sb4SnS7",
@@ -3001,6 +3009,30 @@
       ],
       "checked_on": "2026-12-22",
       "note": "White, wide-gap compound: far too wide for a sunlight absorber. The stated uncertainty is large (0.3 eV). Known otherwise as a phosphor and mechanoluminescence host. No photovoltaic device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+    },
+    "mp-556094": {
+      "formula": "AgBiSCl2",
+      "phase_synthesised": true,
+      "measured_gap_ev": null,
+      "gap_method": null,
+      "gap_phase_matches_entry": null,
+      "reported_device": null,
+      "search_terms": [
+        "AgBiSCl2 band gap",
+        "AgBiSCl2 nanocrystals absorption photoluminescence"
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1021/acs.chemmater.3c01403",
+          "title": "Direct Band Gap Chalcohalide Semiconductors: Quaternary AgBiSCl2 Nanocrystals",
+          "says": "Paraphrase: absorption peak near 420 nm, which \"could be used to estimate\" a gap of 2.9 eV; main emission broad near 600 nm, assigned to traps; phase Cmcm, the same as this entry.",
+          "doi": "10.1021/acs.chemmater.3c01403",
+          "opened": true,
+          "read": "full text"
+        }
+      ],
+      "checked_on": "2026-12-24",
+      "note": "No measured gap is adopted; the evidence in the paper conflicts. The authors' 2.9 eV comes from an absorption peak, not from the edge, and the curve still absorbs near 2.1 eV. Read by eye from their charts: calculated gap (hybrid with spin-orbit coupling) about 1.7 eV; a direct-gap fit to the absorption curve about 2.35 eV, an indirect-type fit about 1.9 eV. Emission near 2.64 eV appears only below 200 K or at high laser power, next to the cutoff of the filter used. The value of 2.2 eV reported in doi 10.1002/zaac.201400522 belongs to Ag2Bi2S3(AlCl4)2, another compound. A reflectance or absorption measurement on bulk material or a film would settle it."
     }
   }
 }

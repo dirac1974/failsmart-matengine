@@ -7,7 +7,7 @@ Ask before any run longer than an hour, and before every run on someone else's c
 
 ## What has been run
 
-All runs were made on 2026-12-22 and 2026-12-23 on free GitHub machines (4 virtual cores, pw.x 7.6). The last nine compounds were chosen before their gaps were calculated (decision D41). Gaps in eV:
+All runs were made between 2026-12-22 and 2026-12-24 on free GitHub machines (4 virtual cores, pw.x 7.6). The last nine compounds were chosen before their gaps were calculated (decision D41). CuSbS2 and SbSI were run again on 2026-12-24 in the experimental cell (decision D51). Gaps in eV:
 
 | Control | PBEsol, no SOC | PBEsol with SOC | Hybrid, no SOC | Best gap | Measured | Error |
 |---|---|---|---|---|---|---|
@@ -22,18 +22,19 @@ All runs were made on 2026-12-22 and 2026-12-23 on free GitHub machines (4 virtu
 | ZnSe | 1.16 | 1.04 | 2.46 | 2.35 | 2.70 | -0.35 |
 | GeS | 1.02 | 1.02 | 1.61 | 1.62 | 1.60 | +0.02 |
 | PbS | 0.25 | 0.19 | 0.70 | 0.64 | 0.41 | +0.23 |
-| CuSbS2 | 0.82 | 0.65 | 1.64 | 1.47 | 1.41 | +0.06 |
+| CuSbS2 | 0.76 | 0.71 | 1.63 | 1.59 | 1.41 | +0.18 |
 | AgGaSe2 | 0.41 | 0.38 | 1.55 | 1.51 | 1.80 | -0.29 |
-| SbSI | 1.68 | 1.37 | 2.37 | 2.05 | 2.05 | 0.00 |
+| SbSI | 1.59 | 1.33 | 2.21 | 1.94 | 2.05 | -0.11 |
 | BiSeI | 1.48 | 0.86 | 2.06 | 1.45 | 1.29 | +0.16 |
 | CuGaSe2 | not run | 0.11 | not finished | none | 1.66 |  |
 | Cu2ZnSnS4 | 0.22 | 0.21 | not finished | none | 1.50 |  |
 
-- The error bar from 10 benchmark controls is **0.21 eV** (95% range of the RMSE for independent normal errors: 0.15 to 0.37 eV), against 0.42 eV for the calibrated estimate. With at least ten controls the screen uses it in place of the published 0.36 eV.
-- **CuSbS2 and SbSI are not counted.** Their archived inputs hold the Materials Project relaxed cell, not the experimental one (1.1% and 7.8% larger in volume), although they were recorded as experimental. Counting them gives 0.19 eV from 12.
-- **The 10 that remain contain no copper and no antimony compound.** Decision D29 asked for both before the kit's own error bar replaces 0.36 eV, so whether it may still do so is open.
-- The mean error is -0.10 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
-- For CuSbS2 and SbSI the spin-orbit gap comes from the coarser mesh, because the run on the dense mesh did not finish.
+- The error bar from 12 benchmark controls is **0.20 eV** (95% range of the RMSE for independent normal errors: 0.14 to 0.33 eV), against 0.42 eV for the calibrated estimate. With at least ten controls the screen uses it in place of the published 0.36 eV.
+- **The cell matters.** The first runs of CuSbS2 and SbSI used the Materials Project relaxed cell (1.1% and 7.8% larger in volume) and gave 1.47 and 2.05 eV. In the experimental cell they give 1.59 and 1.94 eV: 0.11 eV up and 0.11 eV down, both further from the measurement. The first runs are kept in `data/dft_runs_not_counted.zip`.
+- **Candidates run in the database's cell,** so their error may be larger than 0.20 eV. Two compounds are too few to say by how much.
+- The 12 contain one copper compound and two antimony compounds. Decision D29 asked for both kinds; one copper compound is thin evidence, and the copper compound with zinc and tin has no result.
+- The mean error is -0.08 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
+- For SbSI the spin-orbit gap comes from the coarser mesh, because six band energies on the dense mesh did not converge. The dense mesh would give 1.96 eV instead of 1.94.
 - The column with SOC uses a denser mesh than the other two, so its difference from the first column is not only spin-orbit coupling. For SnS the mesh matters: 0.90 eV on 4 x 8 x 6 and 0.77 eV on 4 x 12 x 10, so its gap may not be converged.
 
 What failed or is incomplete:
@@ -41,7 +42,7 @@ What failed or is incomplete:
 - **CdTe** has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Cadmium compounds need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
 - **Sb2S3** (20 atoms) was run only at PBEsol without SOC, in 23 minutes. Its hybrid run needs a bigger computer.
 - **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
-- **CuGaSe2 and Cu2ZnSnS4**: the hybrid runs were cut off after 3 hours. For Cu2ZnSnS4 the last step gives 1.44 eV without spin-orbit coupling, but the run had not reported convergence, so the kit refuses it and it is not counted.
+- **CuGaSe2 and Cu2ZnSnS4**: the hybrid runs were cut off after 3 hours. A second attempt for Cu2ZnSnS4 with a looser threshold was cut off after 5.6 hours. Both attempts end at 1.44 eV without spin-orbit coupling, but neither reported convergence, so the kit refuses them and the compound is not counted. The second attempt is in `data/dft_runs_not_counted.zip`.
 - **AgGaS2** stopped with the same error at first and finished after the fix.
 
 Two candidates from the queue were also run. Both are in `data/dft_results.json` and feed the screen:
