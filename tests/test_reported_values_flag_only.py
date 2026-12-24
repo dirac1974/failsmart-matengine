@@ -72,6 +72,26 @@ def test_hull_or_measured_gap_alone_rejects_whatever_the_flags_say(judge):
     assert {"DEEP_DEFECT_REPORTED", "HEAVY_CARRIER_MASS_REPORTED"} <= set(d["screening_flags"])
 
 
+@pytest.mark.parametrize("gap", [0.2, 1.5, 6.0])
+def test_a_gap_computed_here_flags_and_never_rejects(judge, monkeypatch, gap):
+    """Decision D53. The same value from a measurement does reject."""
+    from failsmart_matengine import gap_model
+
+    rec = {**_known()[LIVE], "mp_id": "mp-0", "energy_above_hull_mev": 0.0}
+    entry = {"best_gap_ev": gap, "sigma_ev": 0.05, "method": "test"}
+    monkeypatch.setattr(gap_model, "dft_gap_table", lambda: {"mp-0": entry})
+    d = judge(rec)
+    assert d["electronics"]["gap_basis"] == "COMPUTED_HERE"
+    assert d["status"] == "PROMOTED" and "LOW_WINDOW_PROBABILITY" in d["screening_flags"]
+    monkeypatch.setattr(gap_model, "measured_gap_table", lambda: {"mp-0": {"gap_ev": gap, "doi": "x", "url": "", "formula": "Ba2SnSe4"}})
+    assert judge(rec)["primary_failure_mode"] == "BANDGAP_OUT_OF_WINDOW"
+
+
+def test_no_rejection_in_the_outputs_rests_on_a_gap_that_was_not_measured():
+    rejected = [r for r in _summary()["all_mp_records"] if r.get("primary_failure_mode") == "BANDGAP_OUT_OF_WINDOW"]
+    assert rejected and all(r["electronics"]["gap_basis"] == "LITERATURE" for r in rejected)
+
+
 def test_x4_deep_and_heavy_with_good_gap_and_hull_is_kept_with_two_flags(judge):
     """Known gap of the rule, accepted because 'deep and heavy' would also reject Sb2Se3."""
     d = judge(_known()[LIVE], energy_above_hull_mev=0.0, depth=0.6, mass=2.5, provenance="LITERATURE")

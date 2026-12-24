@@ -116,9 +116,9 @@ def render_results_block(summary: Dict[str, Any]) -> str:
         "**What the screen did**",
         "",
         *_table(("Count", "Meaning"), [(counts[k], label) for k, label in _COUNT_LABELS]),
-        "Only a hull distance above 50 meV per atom, or a measured or computed gap more than one error bar "
-        "outside the window, rejects a compound. Everything else is a flag, including calculated or published "
-        "carrier masses and defect levels. Absorption strength is **not evaluated**.",
+        "Only a hull distance above 50 meV per atom, or a measured gap more than one error bar "
+        "outside the window, rejects a compound. Everything else is a flag, including gaps computed here and "
+        "calculated or published carrier masses and defect levels. Absorption strength is **not evaluated**.",
         "",
         _hull_line(summary["hull_check"]),
         "",
@@ -168,7 +168,7 @@ def render_results_block(summary: Dict[str, Any]) -> str:
     ]
     parked = sum(1 for c in shortlist["dft_queue"] if rows[c]["queue_class"] == "PARK")
     out += [f"A further {parked} compounds are parked (critical elements, far from the hull, or large cells).", ""]
-    out += ["**Excluded by a measured or computed gap**", ""]
+    out += ["**Excluded by a measured gap**", ""]
     out += _table(
         ("ID", "Formula", "Gap (eV)", "Basis"),
         [(r["candidate_id"], r["formula_reduced"], f"{r['gap_ev']:.2f}", r["gap_basis"])
