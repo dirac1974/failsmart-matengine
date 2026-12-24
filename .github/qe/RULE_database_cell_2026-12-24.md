@@ -23,6 +23,6 @@ The list with sources is `data/database_cell_controls.json` on branch `database-
 **Amendment of 2026-12-24, 22:20 UTC, before any value of the runs concerned was known.** The spin-orbit run of CuSbSe2 ran out of memory after three minutes. The 19 compounds without a finished pair of runs were stopped and started again, with two technical changes:
 
 - `disk_io = 'medium'` in the spin-orbit runs, which only moves the wavefunctions from memory to disk.
-- Work in chunks of about 90 minutes with the state saved after each, so that an interruption costs one chunk. On silicon, stopping and continuing changed no band energy by more than 0.0001 eV and added about 5 % to the time.
+- Work in chunks of about 90 minutes with the state saved after each, so that an interruption costs one chunk. On silicon, stopping and continuing changed no gap by more than 0.0001 eV and added about 5 % to the time. Only the highest empty pair of bands, which no gap uses, differed more (up to 0.2 eV at one k-point; the uninterrupted run was the less converged one there).
 
 ZnS, ZnSe and PbS had finished and stay as they are. A run still has two jobs of up to six hours. An interruption from outside, such as a lost computer, does not use one up.
