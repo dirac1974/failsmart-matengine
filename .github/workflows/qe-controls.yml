@@ -21,10 +21,10 @@ jobs:
   run:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 200
+    timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 5
       matrix:
         case: ${{ fromJSON(needs.plan.outputs.cases) }}
     name: ${{ matrix.case }}
@@ -52,6 +52,7 @@ jobs:
           python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
           export PSEUDO_ROOT=~/pseudo_archives
           s=".github/qe/$CASE.sh"; [ -f "$s" ] || s=.github/qe/level.sh
+          case "$CASE" in *_exp) s=.github/qe/expcell.sh;; esac
           bash "$s"
       - name: Drop wavefunctions
         if: always()
