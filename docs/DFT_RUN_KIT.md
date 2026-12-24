@@ -194,6 +194,8 @@ R is the RMSE of the counted controls, U its one-sided 95 % upper limit for norm
 
 If the true errors have heavy tails, the rule is only moderately safe: in simulations with a true error of 0.30 eV the bar came out below it in 16 % of cases, against 5 % for normal errors.
 
+**Amendment of 2026-12-24, 22:00 UTC, before any value of the runs concerned was known.** The spin-orbit run of CuSbSe2 ran out of memory after three minutes. The 19 compounds without a finished pair of runs were stopped and started again with `disk_io = 'medium'` in the spin-orbit runs, which only moves the wavefunctions from memory to disk. ZnS, ZnSe and PbS had finished and stay as they are. The stopped start does not use up the one continuation of rule 4.
+
 ## Limits
 
 - Structures are not relaxed. The controls use experimental structures from the Crystallography Open Database, the candidates use Materials Project geometries. The present error bar does not include that difference; the 24 controls above will.
