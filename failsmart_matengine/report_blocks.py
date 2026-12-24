@@ -95,11 +95,12 @@ def _ranking_test(rows: Dict[str, Any], queue: Sequence[str]) -> List[str]:
 
 def _hull_line(h: Dict[str, Any]) -> str:
     """The repaired hull in two sentences ([rule](docs/HULL_RULE.md))."""
-    names = ", ".join(r["formula"] for r in h["below_parking_line_only_when_repaired"]) or "none"
+    below = [r["formula"] for r in h["below_parking_line_only_when_repaired"]]
+    names = f"these below the 25 meV parking line: {', '.join(below) or 'none'}" if len(below) <= 12 else f"{len(below)} below the 25 meV parking line"
     use = "ranks and parks" if h["adopted_for_ranking"] else "is shown only and does not rank or park"
     return (f"**Hull distance.** The database leaves out energy corrections for many compounds with two anions. The repaired "
             f"value ([rule](docs/HULL_RULE.md)) {use}. It differs by more than 1 meV per atom for {len(h['changed'])} compounds, "
-            f"cannot be verified for {len(h['not_verified'])}, and would bring these below the 25 meV parking line: {names}.")
+            f"cannot be verified for {len(h['not_verified'])}, and would bring {names}.")
 
 
 def render_results_block(summary: Dict[str, Any]) -> str:

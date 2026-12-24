@@ -50,7 +50,7 @@ A machine-learned potential flags 6 of 58 known phases and 8 of 47 theoretical o
 
 ## Missing dielectric data
 
-Materials Project has usable dielectric constants for only some of the 162 compounds; the rest use an uncalibrated estimate. The gap estimate is not affected: its dielectric term is fitted to zero.
+Materials Project has usable dielectric constants for only 54 of the 228 compounds; the rest use an uncalibrated estimate. The gap estimate is not affected: its dielectric term is fitted to zero.
 
 ## The database query rejects on a raw PBE gap
 

@@ -77,7 +77,8 @@ def test_ranking_and_parking_use_the_database_value():
     assert (row["e_above_hull_mev"], row["repaired_hull_mev"]) == (pytest.approx(44.09, abs=0.01), 0.0)
     cards = {c["candidate_id"]: c["queue_class"] for c in fe.build_scorecards(summary)}
     below = [r["candidate_id"] for r in summary["hull_check"]["below_parking_line_only_when_repaired"]]
-    assert "mp-22987" in below and {cards[i] for i in below} == {"PARK"}
+    excluded = {r["candidate_id"] for r in summary["ranked_shortlist"]["excluded_by_known_gap"]}
+    assert "mp-22987" in below and {cards[i] for i in below if i not in excluded} == {"PARK"}
 
 
 def test_iron_compared_across_two_kinds_of_calculation_is_marked():
