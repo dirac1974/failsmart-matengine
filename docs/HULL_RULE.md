@@ -9,7 +9,7 @@
 
 Materials Project (version 2026.09.28) adds a fitted energy correction per anion. In a compound with two or more anions it usually applies only the one for the most electronegative element. BiBrO has the oxide correction but not the bromine one, and looks 56 meV per atom unstable; with it the distance is 0.
 
-For F, Cl, Br, I, N, Se, Te and Sb: if the stored average oxidation state is -1 or lower and no correction for the element is present, the published MP2020 value is added. Nothing is removed, and a correction that is present is never added again. Competing phases get the same treatment. This changes 409 of 7,481 records.
+For F, Cl, Br, I, N, Se, Te and Sb: if the stored average oxidation state is -1 or lower and no correction for the element is present, the published MP2020 value is added. Nothing is removed, and a correction that is present is never added again. Competing phases get the same treatment. This changes 478 of 7,779 records.
 
 The database's own hull column mixes PBE and meta-GGA energies, so it cannot be patched entry by entry. The hull is rebuilt from the PBE records in `data/mp_pbe_energy_records.json.gz`.
 
@@ -26,7 +26,7 @@ CaFeSO is stored with a Hubbard U, its competitor FeS without. The distance then
 
 ## Database refresh
 
-The query asks for database distances up to 700 meV; the 50 meV test is applied as above. A refresh writes nothing if one of 63 listed made compounds moves by more than 0.1 meV, or if an energy record has vanished. `accept_hull_changes=True` overrides this after a look at the changes. This path was tested with a stand-in client only, never against the live service.
+The query asks for database distances up to 700 meV; the 50 meV test is applied as above. A refresh writes nothing if one of 63 listed made compounds moves by more than 0.1 meV, or if an energy record has vanished. `accept_hull_changes=True` overrides this after a look at the changes. Used on the live service on 2026-12-24: 162 to 228 compounds, no stored value changed, the 63 compounds did not move. Records of element sets that a refresh does not ask for are kept, because the checks below use them.
 
 Check the committed files: `python -m failsmart_matengine.hull_repair`
 

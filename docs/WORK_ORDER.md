@@ -25,9 +25,9 @@ What the pipeline can and cannot say today: it produces a queue of candidates fo
 ### Next steps, in order
 
 1. Owner: merge, and answer the window brief.
-2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33).
+2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33), and again on 2026-12-24 with the repaired hull as a second way in (228 compounds, decision D54).
 3. More controls for the run kit until there are ten: done on 2026-12-23 (12). Copper compounds are still thin: one of the 12.
-4. Ba2SnSe4: read the full papers. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
+4. Ba2SnSe4: the synthesis paper is read (2026-12-24); the paper with the 1.79 eV value is not. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
 5. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
 
 ---

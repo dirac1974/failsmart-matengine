@@ -329,6 +329,19 @@ def vanished_records(new: List[Dict[str, Any]], previous: List[Dict[str, Any]],
             if r["id"] not in have and any(frozenset(r["composition"]) <= s for s in asked)]
 
 
+def carry_over(new: List[Dict[str, Any]], previous: List[Dict[str, Any]],
+               systems: Iterable[Iterable[str]]) -> List[Dict[str, Any]]:
+    """The fetched records plus the previous ones of element sets that were not asked for.
+
+    The checks against measured enthalpies use systems outside the screen. A record outside the
+    asked sets cannot be on the hull of an asked one, so old and new records never mix in a hull.
+    """
+    asked = {frozenset(s) for s in systems}
+    kept = {r["id"]: r for r in previous if not any(frozenset(r["composition"]) <= s for s in asked)}
+    merged = {**kept, **{r["id"]: r for r in new}}
+    return [merged[i] for i in sorted(merged, key=lambda s: int(s.split("-")[1]))]
+
+
 def main() -> int:
     """Check the committed energy records against the refresh list."""
     hull = RepairedHull(load_energy_records())

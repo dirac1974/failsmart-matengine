@@ -76,6 +76,7 @@ from .hull_repair import (
     load_energy_records,
     refresh_check,
     save_energy_records,
+    carry_over,
     split_intake,
     vanished_records,
 )
@@ -504,6 +505,7 @@ def fetch_live_mp_semiconductors(
         systems = {frozenset(str(e) for e in d.elements) for d in docs_by_id.values()}
         systems |= {frozenset(el.symbol for el in Composition(c["formula"]).elements) for c in listed}
         energies = fetch_energy_records(mpr, systems)
+        version = str(mpr.get_database_version())
 
     diel_map = {str(dd.material_id): v for dd in diel_docs if (v := _dielectric_from_mp_doc(dd))}
     elas_map = {str(ed.material_id): v for ed in elas_docs if (v := _elasticity_from_mp_doc(ed))}
@@ -517,7 +519,8 @@ def fetch_live_mp_semiconductors(
     hull = RepairedHull(energies)
     previous = cpath.with_name(ENERGY_FILE)
     previous = previous if previous.exists() else DEFAULT_ENERGIES
-    moved = refresh_check(hull, hull_refresh_list) + vanished_records(energies, load_energy_records(previous), systems)
+    previous_records = load_energy_records(previous)
+    moved = refresh_check(hull, hull_refresh_list) + vanished_records(energies, previous_records, systems)
     if moved and not accept_hull_changes:
         raise RuntimeError(f"hull refresh check failed, nothing written; {len(moved)} changes: {moved[:5]}")
     intake = split_intake(records, hull)
@@ -526,8 +529,8 @@ def fetch_live_mp_semiconductors(
 
     cpath.parent.mkdir(parents=True, exist_ok=True)
     cpath.write_text(json.dumps(records, indent=2), encoding="utf-8")
-    save_energy_records(energies, cpath.with_name(ENERGY_FILE), {
-        "database": "Materials Project", "license": "CC BY 4.0", "thermo_type": "GGA_GGA+U",
+    save_energy_records(carry_over(energies, previous_records, systems), cpath.with_name(ENERGY_FILE), {
+        "database": "Materials Project", "version": version, "license": "CC BY 4.0", "thermo_type": "GGA_GGA+U",
         "energy": "uncorrected, eV per cell; adjustments as stored, eV per cell"})
     report = json.dumps({
         "admitted": len(records),

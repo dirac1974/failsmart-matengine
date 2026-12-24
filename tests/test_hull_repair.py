@@ -236,6 +236,9 @@ class _Client:
         self.materials = SimpleNamespace(summary=SimpleNamespace(search=summary), thermo=SimpleNamespace(search=thermo),
                                          dielectric=empty, elasticity=empty)
 
+    def get_database_version(self):
+        return "stand-in"
+
     def __enter__(self):
         return self
 
@@ -262,6 +265,17 @@ def test_live_refresh_keeps_a_compound_the_stored_hull_would_drop(refresh, tmp_p
     repaired = hr.apply_repaired_hull(list(got.values()), hr.RepairedHull(records))
     assert {r["formula_pretty"]: r["energy_above_hull_mev"] for r in repaired} == {"BiBrO": 0.0, "BiClO": 0.0}
     assert json.loads((tmp_path / "cache_intake.json").read_text(encoding="utf-8"))["held_hull_not_verified"] == []
+
+
+def test_a_refresh_keeps_the_records_it_did_not_ask_for(refresh, tmp_path):
+    """The enthalpy checks use systems outside the screen; the refresh of 2026-12-24 first dropped 3,007 records."""
+    refresh()
+    assert hr.load_energy_records(tmp_path / hr.ENERGY_FILE) == RECORDS
+    systems = [["Bi", "Br", "O"]]
+    fetched = subset(*systems)[1:]  # one asked record is gone: it must not come back from the old file
+    lost = subset(*systems)[0]["id"]
+    merged = {r["id"] for r in hr.carry_over(fetched, RECORDS, systems)}
+    assert merged == {r["id"] for r in RECORDS} - {lost}
 
 
 def test_live_refresh_stops_when_the_check_fails_and_holds_what_it_cannot_verify(refresh, monkeypatch, tmp_path):
