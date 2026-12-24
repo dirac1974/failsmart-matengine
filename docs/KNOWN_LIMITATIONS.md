@@ -36,9 +36,13 @@ Found by the literature check of 2026-12-22 (`data/literature_checks.json`); not
 - The Cu3SbS3 entry is the form stable below -9 C. The measured 1.7 eV belongs to the room-temperature form.
 - BiSI is used at 1.67 eV, from a film that was 87% BiSI. A phase-pure film gave 1.57 eV.
 
-## The modelled-absorption flag does not separate good from bad
+## Absorption strength is not evaluated
 
-`LOW_MODELLED_ABSORPTION` fires on 10 of 11 proven absorbers, including CdTe and CuInSe2 (`scripts/run_positive_controls.py`). It never rejects. Ignore it when choosing materials.
+Every compound gets the same absorption constants, so the modelled efficiency only repeats the gap. The flag `LOW_MODELLED_ABSORPTION` was removed: it fired on 10 of 11 proven absorbers, and on 9 of 11 even for a perfect absorber.
+
+## Carrier masses and defect levels flag, they never reject
+
+This also holds for values computed here or published. The limits, 0.80 m0 and 0.15 eV, are finer than the errors of the methods (semi-local defect levels are off by 0.27 to 0.58 eV against hybrid ones), and working absorbers exceed them. The composition-rule flags carry no information about the real mass or level. What would justify a rejection is a loss calculated from a defect's level, concentration and capture rate, against a limit the owner sets.
 
 ## The phonon check is weak evidence and is not part of the ranking
 

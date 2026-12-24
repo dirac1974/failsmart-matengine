@@ -46,6 +46,7 @@ from .kinetics_and_optics import (
     compute_active_layer_cost_usd_m2,
     compute_antoine_vapor_pressure_pa,
     compute_pourbaix_max_dissolution,
+    silicon_alone_radiative_percent,
 )
 from .gap_model import WINDOWS as GAP_WINDOWS, best_layer, load_model as load_gap_model, resolve_gap, window_probability, within_one_sigma
 from .ledger import ContrastiveFailureLedger
@@ -1146,8 +1147,8 @@ def build_live_mp_candidate_dossier(
 
     mass_ok = max(elec_dict["electron_eff_mass_m0"], elec_dict["hole_eff_mass_m0"]) <= 0.80 and elec_dict["frohlich_alpha"] <= 5.0
     srh_ok = elec_dict["deepest_defect_level_from_band_edge_ev"] <= 0.15
-    # Composition-rule masses and defect depths are not calibrated: they flag. They reject only when
-    # the numbers were computed here or measured (GATE_REGISTRY entries ending in _COMPUTED).
+    # Masses and defect depths flag, whatever their source. A name ending in _HEURISTIC means a
+    # composition rule, one ending in _REPORTED a value computed here or taken from the literature.
     strong = {"COMPUTED_HERE", "LITERATURE"}
     mass_basis = [
         ProvenanceTag(elec_prov.get(k, ProvenanceTag.HEURISTIC)).value
@@ -1156,18 +1157,17 @@ def build_live_mp_candidate_dossier(
     srh_basis = ProvenanceTag(
         elec_prov.get("deepest_defect_level_from_band_edge_ev", ProvenanceTag.HEURISTIC)
     ).value
-    mass_rejects = not mass_ok and all(b in strong for b in mass_basis)
-    srh_rejects = not srh_ok and srh_basis in strong
     gap_rejects = not gap_ok and gap_basis != "HEURISTIC"
     heuristic_flags: List[str] = []
-    if not mass_ok and not mass_rejects:
-        heuristic_flags.append("HEAVY_CARRIER_MASS_HEURISTIC")
-    if not srh_ok and not srh_rejects:
-        heuristic_flags.append("DEEP_DEFECT_HEURISTIC")
+    if not mass_ok:
+        reported = all(b in strong for b in mass_basis)
+        heuristic_flags.append("HEAVY_CARRIER_MASS_REPORTED" if reported else "HEAVY_CARRIER_MASS_HEURISTIC")
+    if not srh_ok:
+        heuristic_flags.append("DEEP_DEFECT_REPORTED" if srh_basis in strong else "DEEP_DEFECT_HEURISTIC")
     screening_flags.extend(heuristic_flags)
     if not gap_ok and not gap_rejects:
         screening_flags.append("LOW_WINDOW_PROBABILITY")
-    passed_s4 = not (gap_rejects or mass_rejects or srh_rejects)
+    passed_s4 = not gap_rejects
 
     s4_reason = None
     if gap_rejects:
@@ -1176,10 +1176,6 @@ def build_live_mp_candidate_dossier(
             f"MP PBE = {rec['dft_pbe_band_gap_ev']:.2f} eV, P_win = {win_prob:.3f}) misses {target_layer} "
             f"1-sigma window [{w_lo - gap_err_bar:.2f}, {w_hi + gap_err_bar:.2f}] eV"
         )
-    elif mass_rejects:
-        s4_reason = f"HEAVY_CARRIER_MASS_COMPUTED: max(m_e*, m_h*) = {max(elec_dict['electron_eff_mass_m0'], elec_dict['hole_eff_mass_m0']):.2f} m0 or alpha_F = {elec_dict['frohlich_alpha']:.2f}"
-    elif srh_rejects:
-        s4_reason = f"DEEP_SRH_DEFECT_COMPUTED: {elec_dict['dominant_vacancy_defect']} at {elec_dict['deepest_defect_level_from_band_edge_ev']:.2f} eV (> 0.15 eV)"
 
     elec = ElectronicDefectReport(
         candidate_id=mp_id,
@@ -1201,14 +1197,10 @@ def build_live_mp_candidate_dossier(
         candidate_id=mp_id,
     )
     opt = OpticalTandemReport(**opt_dict)
-    opt_dump = opt.model_dump()
+    opt_dump = _beside_silicon_alone(opt.model_dump())
 
-    # The optical thresholds are a deterministic function of the gap and an assumed film
-    # thickness, so they never reject. With a measured or computed gap a miss is flagged; with an
-    # estimated gap it would only repeat LOW_WINDOW_PROBABILITY.
-    optical_flag_applies = elec.gap_basis != "HEURISTIC"
-    if optical_flag_applies and not opt.passed_optical_gate:
-        screening_flags.append("LOW_MODELLED_ABSORPTION")
+    # Every compound gets the same absorption constants, so the optical thresholds only repeat the
+    # gap. They raise no flag: absorption is not evaluated (scorecard field "absorption").
     passed_all_stages = bool(elec.passed_stage4_and_5)
     final_reason = elec.failure_reason
 
@@ -1223,12 +1215,18 @@ def build_live_mp_candidate_dossier(
         "gate_a": gate_a_dump,
         "electronics": elec_dump,
         "optics": opt_dump,
-        "optical_flag_applies": optical_flag_applies,
     }
     return finish(dossier)
 
 
 DEVICE_MODEL_EXEMPLARS_PER_LAYER = 4
+
+
+def _beside_silicon_alone(dump: Dict[str, Any]) -> Dict[str, Any]:
+    """Add the efficiency of the uncovered silicon cell of the same radiative model."""
+    dump["silicon_alone_radiative_percent"] = silicon_alone_radiative_percent()
+    dump["provenance"]["silicon_alone_radiative_percent"] = ProvenanceTag.HEURISTIC
+    return dump
 
 
 def build_ranked_shortlist(
@@ -1437,6 +1435,10 @@ def write_failsmart_dashboard_html(summary: Dict[str, Any], html_path: Path) -> 
                 f"{r['stretch_2l_mono_pce_percent']:.2f}% | "
                 f"{r['ceiling_2l_mono_pce_percent']:.2f}%"
             ),
+            "si_rad": f"{r['silicon_alone_radiative_percent']:.2f}%",
+            "si_mono": f"{r['path0_si_mono_pce_percent']:.2f}%",
+            "si_p2": f"{r['path0_si_bif20_equivalent_power_density_mw_cm2']:.2f} mW/cm2",
+            "si_lcoe": f"{r['path0_utility_lcoe_cents_kwh']:.3f} c/kWh",
             "p2": f"{r['path2_2l_bif20_equivalent_power_density_mw_cm2']:.2f} mW/cm2 (${r['path2_module_cost_usd_m2']:.2f}/m2)",
             "p2_lcoe": f"{r['demonstrated_path2_utility_lcoe_cents_kwh']:.3f} (dem) / {r['path2_utility_lcoe_cents_kwh']:.3f} (ceil) c/kWh",
             "p1": (
@@ -1573,7 +1575,7 @@ function switchTab(tab, btn) {{
   const c = document.getElementById('table-container');
   if (tab === 'P11B') {{
     let h = '<table><thead><tr><th>Stack</th><th>Radiative (Mono / Bif20)</th><th>2L Mono Tiers</th><th>Path 2 (2L)</th><th>Path 2 utility LCOE</th><th>Top cell needed to match silicon</th><th>Cannot be built as modelled</th><th>Digest</th></tr></thead><tbody>';
-    P11B.forEach(r => {{ h += `<tr><td><strong>${{r.stack}}</strong><br/><span class="mono">${{r.ids}}</span></td><td class="mono">${{r.rad}}</td><td class="mono">${{r.mono_tiers}}</td><td class="mono">${{r.p2}}</td><td class="mono">${{r.p2_lcoe}}</td><td class="mono">${{r.p1}}</td><td class="mono">${{r.flags}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
+    P11B.forEach(r => {{ h += `<tr><td><strong>${{r.stack}}</strong><br/><span class="mono">${{r.ids}}</span></td><td class="mono">${{r.rad}}<br/>silicon alone: ${{r.si_rad}}</td><td class="mono">${{r.mono_tiers}}<br/>silicon alone: ${{r.si_mono}}</td><td class="mono">${{r.p2}}<br/>silicon alone: ${{r.si_p2}}</td><td class="mono">${{r.p2_lcoe}}<br/>silicon alone: ${{r.si_lcoe}}</td><td class="mono">${{r.p1}}</td><td class="mono">${{r.flags}}</td><td class="mono">${{r.sha}}</td></tr>`; }});
     c.innerHTML = h + '</tbody></table>';
   }} else if (tab === 'P11A') {{
     let h = '<table><thead><tr><th>Formula (MP ID)</th><th>Layer</th><th>MP Hull</th><th>Window (Anion / Cation)</th><th>TCO Rxn SnO2 / In2O3 / TiO2 (meV/at)</th><th>Contact estimate (0.59 eV error, cannot rank contacts)</th><th>Penalties (Contact / Antisite)</th><th>Digest</th></tr></thead><tbody>';
@@ -1760,16 +1762,16 @@ def run_live_mp_discovery_campaign(
     for tf in top_finalists:
         for bf in bot_finalists:
             pair_model = compute_cross_layer_4t_stack_wavelength(tf, bf)
-            pair_dump = pair_model.model_dump()
+            pair_dump = _beside_silicon_alone(pair_model.model_dump())
             cross_pairs.append(pair_dump)
 
             # Step 2 (v4.0): Coherent 2x2 Abeles TMM vs Recursive Rouard/Airy Multilayer Optics
             tmm_model = evaluate_coherent_abeles_tmm_4t_stack(tf, bf, pair_dump)
-            coherent_tmm_stacks.append(tmm_model.model_dump())
+            coherent_tmm_stacks.append(_beside_silicon_alone(tmm_model.model_dump()))
 
             # Step 3 (v5.0): 7-Medium Graded-ARC + TiO2 Impedance Matching & 4-Metric Techno-Economic Suite
             graded_model = evaluate_graded_arc_and_techno_economics_4t_stack(tf, bf, tmm_model)
-            graded_arc_te_stacks.append(graded_model.model_dump())
+            graded_arc_te_stacks.append(_beside_silicon_alone(graded_model.model_dump()))
 
             # Phase 9C (v6.0): Oblique-Incidence (0-60 deg) S/P TMM, Operating Temp (25-65 C) & 25-Year LCOE
             lcoe_model = evaluate_phase9c_real_world_lcoe_stress_test(tf, bf, graded_model)
@@ -1777,7 +1779,7 @@ def run_live_mp_discovery_campaign(
 
             # Phase 10 (v7.0): 2^4=16 Thickness/ARC Optimization, Bifacial Albedo Harvesting & String Matching
             p10_model = evaluate_phase10_bifacial_and_string_dossier(tf, bf, graded_model.pair_id)
-            phase10_bifacial_string_stacks.append(p10_model.model_dump())
+            phase10_bifacial_string_stacks.append(_beside_silicon_alone(p10_model.model_dump()))
             # No efficiency or cost of this stack may be read without the reasons it cannot be built
             for stacks in (cross_pairs, coherent_tmm_stacks, graded_arc_te_stacks, real_world_lcoe_stacks):
                 stacks[-1]["device_flags"] = list(p10_model.device_flags)
@@ -1793,7 +1795,7 @@ def run_live_mp_discovery_campaign(
                     bot_11a=bot_11a,
                     p10_report=p10_model,
                 )
-                phase11b_realistic_comm_stacks.append(p11b_model.model_dump())
+                phase11b_realistic_comm_stacks.append(_beside_silicon_alone(p11b_model.model_dump()))
 
     cross_pairs.sort(key=lambda x: (-x["tandem_4t_low_fca_total_eff_percent"], x["combined_active_cost_usd_m2"]))
     coherent_tmm_stacks.sort(key=lambda x: (-x["tmm_4t_low_fca_pce_percent"], x["combined_active_cost_usd_m2"]))
@@ -1876,12 +1878,15 @@ def main() -> int:
     for p11b in res["phase11b_realistic_commercialization_dossiers"][:6]:
         print(
             f"  * {p11b['pair_id']} ({p11b['top_formula']} + c-Si): "
-            f"Rad_2L={p11b['radiative_2l_mono_pce_percent']:.2f}% -> "
+            f"Rad_2L={p11b['radiative_2l_mono_pce_percent']:.2f}% "
+            f"(vs c-Si={p11b['silicon_alone_radiative_percent']:.2f}%) -> "
             f"Real_2L_Mono(Dem/Str/Ceil)={p11b['demonstrated_2l_mono_pce_percent']:.2f}% / "
             f"{p11b['stretch_2l_mono_pce_percent']:.2f}% / "
             f"{p11b['ceiling_2l_mono_pce_percent']:.2f}% (vs c-Si={p11b['path0_si_mono_pce_percent']:.2f}%) | "
             f"Path2(2L_Bif20)={p11b['path2_2l_bif20_equivalent_power_density_mw_cm2']:.2f} mW/cm2 (${p11b['path2_module_cost_usd_m2']:.1f}/m2, "
-            f"Dem={p11b['demonstrated_path2_utility_lcoe_cents_kwh']:.3f} / Ceil={p11b['path2_utility_lcoe_cents_kwh']:.3f} c/kWh) | "
+            f"Dem={p11b['demonstrated_path2_utility_lcoe_cents_kwh']:.3f} / Ceil={p11b['path2_utility_lcoe_cents_kwh']:.3f} c/kWh; "
+            f"vs c-Si={p11b['path0_si_bif20_equivalent_power_density_mw_cm2']:.2f} mW/cm2, "
+            f"{p11b['path0_utility_lcoe_cents_kwh']:.3f} c/kWh) | "
             f"BreakEven(Util/Roof/Optics)={p11b['utility_breakeven_top_pce_percent']:.2f}%/{p11b['rooftop_breakeven_top_pce_percent']:.2f}%/{p11b['optics_only_breakeven_top_pce_percent']:.2f}%"
         )
     return 0

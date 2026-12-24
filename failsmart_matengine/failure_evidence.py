@@ -393,6 +393,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         "gap_ev": elec["gap_est_indirect_ev"],
         "gap_sigma_ev": elec["gap_error_bar_ev"],
         "window_probability": elec["window_probability"],
+        "absorption": TIERS[0],
         "best_analog_efficiency_percent": dev["best_analog_efficiency_percent"],
         "lowest_analog_theoretical_limit_percent": dev["lowest_analog_theoretical_limit_percent"],
         "flags": _with_screening_flags("effective", eff_flags, shortlist_row),

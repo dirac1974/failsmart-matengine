@@ -1457,22 +1457,22 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertEqual(d_mass["status"], "PROMOTED")
             self.assertIn("HEAVY_CARRIER_MASS_HEURISTIC", d_mass["screening_flags"])
 
-            # The same two checks reject when the numbers were computed here or measured (task G4)
+            # Computed or published numbers flag under their own name and never reject (path P10)
             r_comp = copy.deepcopy(base)
             r_comp["carrier_data"] = {
                 "electron_eff_mass_m0": {"value": 1.9, "provenance": "COMPUTED_HERE"},
                 "hole_eff_mass_m0": {"value": 2.1, "provenance": "COMPUTED_HERE"},
             }
             d_comp = build_live_mp_candidate_dossier(r_comp, priors, ledger)
-            self.assertEqual(d_comp["status"], "REJECTED")
-            self.assertEqual(d_comp["primary_failure_mode"], "HEAVY_CARRIER_MASS_COMPUTED")
+            self.assertEqual(d_comp["status"], "PROMOTED")
+            self.assertIn("HEAVY_CARRIER_MASS_REPORTED", d_comp["screening_flags"])
             r_deep = copy.deepcopy(base)
             r_deep["carrier_data"] = {
                 "deepest_defect_level_from_band_edge_ev": {"value": 0.5, "provenance": "COMPUTED_HERE"}
             }
             d_deep = build_live_mp_candidate_dossier(r_deep, priors, ledger)
-            self.assertEqual(d_deep["status"], "REJECTED")
-            self.assertEqual(d_deep["primary_failure_mode"], "DEEP_SRH_DEFECT_COMPUTED")
+            self.assertEqual(d_deep["status"], "PROMOTED")
+            self.assertIn("DEEP_DEFECT_REPORTED", d_deep["screening_flags"])
 
             # 11. Stage 4 deep-defect SRH gate
             st_srh = Structure(Lattice.cubic(3.6), ["Zn", "O"], [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]])
@@ -1492,13 +1492,12 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             # (CuBiS2) until the audit of 2026-12-22 could not verify its 1.65 eV.
             d_opt = build_live_mp_candidate_dossier(cache_by_id["mp-23041"], priors, ledger)
             self.assertEqual(d_opt["electronics"]["gap_basis"], "LITERATURE")
-            self.assertTrue(d_opt["optical_flag_applies"])
             self.assertEqual(d_opt["status"], "PROMOTED")
-            self.assertIn("LOW_MODELLED_ABSORPTION", d_opt["screening_flags"])
+            self.assertNotIn("LOW_MODELLED_ABSORPTION", d_opt["screening_flags"])
             # With an estimated gap the same thresholds are reported but must not reject.
             d_est = build_live_mp_candidate_dossier(cache_by_id["mp-861911"], priors, ledger)
             self.assertEqual(d_est["electronics"]["gap_basis"], "HEURISTIC")
-            self.assertFalse(d_est["optical_flag_applies"])
+            self.assertNotIn("optical_flag_applies", d_est)
             self.assertFalse(d_est["optics"]["passed_optical_gate"])
             self.assertEqual(d_est["status"], "PROMOTED")
 

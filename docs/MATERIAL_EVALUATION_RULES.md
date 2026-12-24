@@ -20,8 +20,8 @@ Each candidate gets a card with four axes. Every axis states its **evidence tier
 | `T1_HEURISTIC` | Closed-form estimate or rule of thumb | No, flag only |
 | `T2_ANALOGY` | Measured or computed for a related material, or recipe statistics for the same chemistry | No, flag only |
 | `T3_DATABASE_DFT_OR_ML_POTENTIAL` | Database DFT value for this exact entry, or a machine-learned-potential result | Yes for database DFT (for example hull distance); machine-learned-potential results stay flags |
-| `T4_COMPUTED_HERE` | First-principles calculation run for this entry at a suitable level, with controls | Yes |
-| `T5_MEASURED` | Measurement on this phase, with a citation | Yes |
+| `T4_COMPUTED_HERE` | First-principles calculation run for this entry at a suitable level, with controls | Yes for the gap; carrier masses and defect levels flag only |
+| `T5_MEASURED` | Measurement on this phase, with a citation | Yes for the gap; a single mass or defect level flags only |
 
 ---
 
