@@ -41,9 +41,10 @@ What failed or is incomplete:
 
 - **CdTe** has no best gap. The PseudoDojo fully relativistic tellurium file gives wrong bands, so the kit refuses it (test in run 51038945862). Cadmium compounds need a check by hand for a milder reason: see `MAX_SOC_ENERGY_SHIFT_RY` in `dft_slice.py`.
 - **Sb2S3** (20 atoms) was run only at PBEsol without SOC, in 23 minutes. Its hybrid run needs a bigger computer.
-- **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The kit now avoids that error, but the run was not repeated because it would exceed the time limit.
+- **AgBiSCl2** (10 atoms): the PBEsol runs finished; the hybrid run stopped with an error about symmetry and grids. The run was not repeated because it would exceed the time limit.
 - **CuGaSe2 and Cu2ZnSnS4**: the hybrid runs were cut off after 3 hours. A second attempt for Cu2ZnSnS4 with a looser threshold was cut off after 5.6 hours. Both attempts end at 1.44 eV without spin-orbit coupling, but neither reported convergence, so the kit refuses them and the compound is not counted. The second attempt is in `data/dft_runs_not_counted.zip`.
-- **AgGaS2** stopped with the same error at first and finished after the fix.
+- **AgGaS2** stopped with the same error at first and finished in the crystal's standard cell with equal meshes.
+- **The symmetry error in general** (`scale_sym_ops ... incompatible FFT grid`): pw.x picks a grid for the exchange step that sometimes clashes with the crystal's symmetry. The standard cell avoids this in many crystals, not in all; Rb2NbCuS4 still failed on 2026-12-24. Cell lengths do not predict it: a rule based on them was tried and got both test cells wrong. `run.sh` now recognises the error and repeats the step once without symmetry. Tested with pw.x on strained silicon: 1.035 eV without symmetry against 1.036 eV for the same crystal in a cell without the clash. That run took about seven times as long (260 k-points instead of 59).
 
 Two candidates from the queue were also run. Both are in `data/dft_results.json` and feed the screen:
 
