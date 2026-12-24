@@ -1,0 +1,38 @@
+# One strained silicon crystal in two cells. In the face-centred cell pw.x's hybrid step stops on its own symmetry;
+# without symmetry it must give the gap of the body-centred cell, where symmetry works. Same k- and exchange points.
+name: symmetry-test
+on:
+  push:
+    branches: [wip/dft]
+    paths: [".github/qe/symmetry_test/**", ".github/workflows/symmetry-test.yml"]
+permissions:
+  contents: read
+env:
+  OMPI_MCA_pml: ob1
+  OMPI_MCA_btl: self,sm
+  OMP_NUM_THREADS: "1"
+jobs:
+  silicon:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pw.x
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$RUNNER_TEMP/qe" --override-channels -c conda-forge "qe=7.6=mpi_openmpi_*" python=3.12 numpy spglib
+          echo "$RUNNER_TEMP/qe/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: ~/pseudo_archives
+          key: pseudos-${{ hashFiles('data/dft_pseudopotentials.json') }}
+      - run: python -m failsmart_matengine.dft_slice pseudos --out ~/pseudo_archives
+      - name: Run
+        run: |
+          cd .github/qe/symmetry_test; export ESPRESSO_PSEUDO=~/pseudo_archives/pbe_sr
+          for n in face_sym face_nosym body; do
+            timeout 420 mpirun --oversubscribe -np 4 pw.x -nk 4 -in $n.in > $n.out; echo "== $n exit $?"
+            grep -aE "Error in routine|incompatible|highest occ|number of k points|^!!|WALL" $n.out | tail -5
+          done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: symmetry_test, path: .github/qe/symmetry_test, retention-days: 30}
