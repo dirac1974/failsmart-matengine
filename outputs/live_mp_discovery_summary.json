@@ -316243,6 +316243,69 @@
   ],
   "scorecards": [
     {
+      "candidate_id": "mp-22987",
+      "formula_reduced": "BiOI",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "queue_class": "CALCULATE_FIRST",
+      "queue_reason": "synthesised phase, no critical elements, far from the hull in the database but shown to survive at room temperature",
+      "nsites": 6,
+      "effective": {
+        "tier": "T5_MEASURED",
+        "gap_ev": 1.8,
+        "gap_sigma_ev": 0.1,
+        "window_probability": 0.624655,
+        "absorption": "T0_NOT_EVALUATED",
+        "best_analog_efficiency_percent": 2.0,
+        "lowest_analog_theoretical_limit_percent": null,
+        "flags": [
+          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
+          "HEAVY_CARRIER_MASS_HEURISTIC"
+        ]
+      },
+      "cost": {
+        "tier": "T4_COMPUTED_HERE",
+        "active_layer_cost_usd_m2": 0.0677,
+        "critical_elements": [],
+        "flags": []
+      },
+      "stable": {
+        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
+        "e_above_hull_mev": 44.09,
+        "hull_band": "far",
+        "made_and_stable": {
+          "made": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10147687/fullTextXML",
+          "survives": "https://api.openalex.org/works/https://doi.org/10.1002/adma.201702176",
+          "open_problem": "light emission lives only 2 ns at room temperature, even in crystals"
+        },
+        "flags": [
+          "FAR_FROM_HULL",
+          "SOFT_LATTICE"
+        ]
+      },
+      "synthesizable": {
+        "tier": "T5_MEASURED",
+        "experimentally_known_phase": true,
+        "recipes_in_system": 2,
+        "estimated_impurity_rate": 0.2326,
+        "estimate_basis": "own recipes shrunk toward related systems",
+        "interval_90": [
+          0.0376,
+          0.5181
+        ],
+        "likely_impurity_phases": [],
+        "evidence_grade": "weak",
+        "flags": [
+          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
+        ]
+      },
+      "analog_family": "BISMUTH_OXYHALIDE",
+      "analog_records": [
+        "DF30",
+        "DF31"
+      ],
+      "known_mitigations": []
+    },
+    {
       "candidate_id": "mp-1192595",
       "formula_reduced": "Ba2SnSe4",
       "target_layer": "TOP_ACTIVE_GLASS_185EV",
@@ -316269,6 +316332,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316290,6 +316354,153 @@
       },
       "analog_family": null,
       "analog_records": [],
+      "known_mitigations": []
+    },
+    {
+      "candidate_id": "mp-23116",
+      "formula_reduced": "BiCuOSe",
+      "target_layer": "BOTTOM_IR_075EV",
+      "queue_class": "CALCULATE_FIRST",
+      "queue_reason": "synthesised phase, no critical elements, far from the hull in the database but shown to survive at room temperature",
+      "nsites": 8,
+      "effective": {
+        "tier": "T5_MEASURED",
+        "gap_ev": 0.8,
+        "gap_sigma_ev": 0.1,
+        "window_probability": 0.532807,
+        "absorption": "T0_NOT_EVALUATED",
+        "best_analog_efficiency_percent": 11.22,
+        "lowest_analog_theoretical_limit_percent": null,
+        "flags": [
+          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
+          "ANALOG_SHORT_DIFFUSION_LENGTH",
+          "ANALOG_THERMAL_DECOMPOSITION",
+          "ANALOG_UNRESOLVED_LOW_CURRENT"
+        ]
+      },
+      "cost": {
+        "tier": "T4_COMPUTED_HERE",
+        "active_layer_cost_usd_m2": 0.0473,
+        "critical_elements": [],
+        "flags": []
+      },
+      "stable": {
+        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
+        "e_above_hull_mev": 91.27,
+        "hull_band": "far",
+        "made_and_stable": {
+          "made": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5455453/fullTextXML",
+          "survives": "https://www.osti.gov/biblio/22443539",
+          "open_problem": "10^18 to 10^19 holes per cm3 without added impurities, too many for a normal solar absorber; oxidises in air from about 200 C"
+        },
+        "flags": [
+          "FAR_FROM_HULL",
+          "ANALOG_THERMAL_DECOMPOSITION"
+        ]
+      },
+      "synthesizable": {
+        "tier": "T5_MEASURED",
+        "experimentally_known_phase": true,
+        "recipes_in_system": 31,
+        "estimated_impurity_rate": 0.1808,
+        "estimate_basis": "own recipes shrunk toward related systems",
+        "interval_90": [
+          0.0877,
+          0.2943
+        ],
+        "likely_impurity_phases": [
+          "Bi3Se4",
+          "Bi2O3",
+          "CuSe",
+          "Cu1.8Se"
+        ],
+        "evidence_grade": "strong",
+        "flags": [
+          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
+        ]
+      },
+      "analog_family": "COINAGE_PNICTOGEN_CHALCOGENIDE",
+      "analog_records": [
+        "DF06",
+        "DF07",
+        "DF08",
+        "DF09",
+        "DF27",
+        "DF28",
+        "DF29"
+      ],
+      "known_mitigations": [
+        "DF44",
+        "DF45",
+        "DF46"
+      ]
+    },
+    {
+      "candidate_id": "mp-22996",
+      "formula_reduced": "SbSeI",
+      "target_layer": "TOP_ACTIVE_GLASS_185EV",
+      "queue_class": "CALCULATE_FIRST",
+      "queue_reason": "synthesised phase, no critical elements, far from the hull in the database but shown to survive at room temperature",
+      "nsites": 12,
+      "effective": {
+        "tier": "T5_MEASURED",
+        "gap_ev": 1.74,
+        "gap_sigma_ev": 0.1,
+        "window_probability": 0.442308,
+        "absorption": "T0_NOT_EVALUATED",
+        "best_analog_efficiency_percent": 4.1,
+        "lowest_analog_theoretical_limit_percent": 24.0,
+        "flags": [
+          "ANALOG_DEEP_ANION_VACANCY",
+          "ANALOG_SHORT_DIFFUSION_LENGTH",
+          "ANALOG_UNRESOLVED_LOW_VOLTAGE",
+          "HEAVY_CARRIER_MASS_HEURISTIC",
+          "LOW_DIMENSIONAL_ORIENTATION_REQUIRED"
+        ]
+      },
+      "cost": {
+        "tier": "T4_COMPUTED_HERE",
+        "active_layer_cost_usd_m2": 0.0522,
+        "critical_elements": [],
+        "flags": []
+      },
+      "stable": {
+        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
+        "e_above_hull_mev": 140.74,
+        "hull_band": "far",
+        "made_and_stable": {
+          "made": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+          "survives": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+          "open_problem": "voltage about 1.2 V below the gap; best cell 4.10%, from 2021"
+        },
+        "flags": [
+          "FAR_FROM_HULL",
+          "SOFT_LATTICE"
+        ]
+      },
+      "synthesizable": {
+        "tier": "T5_MEASURED",
+        "experimentally_known_phase": true,
+        "recipes_in_system": 1,
+        "estimated_impurity_rate": 0.2372,
+        "estimate_basis": "own recipes shrunk toward related systems",
+        "interval_90": [
+          0.0314,
+          0.5469
+        ],
+        "likely_impurity_phases": [],
+        "evidence_grade": "weak",
+        "flags": []
+      },
+      "analog_family": "PNICTOGEN_CHALCOHALIDE",
+      "analog_records": [
+        "DF05",
+        "DF14",
+        "DF15",
+        "DF16",
+        "DF17",
+        "DF18"
+      ],
       "known_mitigations": []
     },
     {
@@ -316325,6 +316536,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316381,6 +316593,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 11.92,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -316439,6 +316652,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.77,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -316497,6 +316711,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316548,6 +316763,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 15.67,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316604,6 +316820,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.1,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -316676,6 +316893,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 19.99,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -316738,6 +316956,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316796,6 +317015,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 17.4,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316863,6 +317083,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 10.61,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -316918,6 +317139,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 20.5,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION",
           "ION_MIGRATION_HEURISTIC"
@@ -316993,6 +317215,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 16.87,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317068,6 +317291,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.46,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317139,6 +317363,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -317202,6 +317427,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 6.02,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317263,6 +317489,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 5.33,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317338,6 +317565,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 12.79,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317409,6 +317637,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.51,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317468,6 +317697,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.56,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317521,6 +317751,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 23.57,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -317579,6 +317810,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.64,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317646,6 +317878,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.62,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317713,6 +317946,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317776,6 +318010,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317832,6 +318067,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -317905,6 +318141,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -317983,6 +318220,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318043,6 +318281,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318112,6 +318351,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318185,6 +318425,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.01,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318247,6 +318488,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -318307,6 +318549,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 13.78,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318363,6 +318606,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 12.79,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318419,6 +318663,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.44,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318479,6 +318724,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 5.98,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318536,6 +318782,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318590,6 +318837,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -318645,6 +318893,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -318699,6 +318948,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318752,6 +319002,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.41,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -318808,6 +319059,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 14.38,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -318862,6 +319114,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318915,6 +319168,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -318971,6 +319225,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319038,6 +319293,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.3,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319109,6 +319365,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 12.28,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319180,6 +319437,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.07,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319247,6 +319505,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 21.32,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319303,6 +319562,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 6.68,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -319374,6 +319634,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319428,6 +319689,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.99,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319484,6 +319746,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.67,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319553,6 +319816,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319610,6 +319874,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 14.59,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319674,6 +319939,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.86,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319737,6 +320003,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.14,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319797,6 +320064,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 15.03,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319869,6 +320137,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -319933,6 +320202,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.47,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -319956,201 +320226,6 @@
       },
       "analog_family": null,
       "analog_records": [],
-      "known_mitigations": []
-    },
-    {
-      "candidate_id": "mp-22987",
-      "formula_reduced": "BiOI",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "queue_class": "PARK",
-      "queue_reason": "far from the hull",
-      "nsites": 6,
-      "effective": {
-        "tier": "T5_MEASURED",
-        "gap_ev": 1.8,
-        "gap_sigma_ev": 0.1,
-        "window_probability": 0.624655,
-        "absorption": "T0_NOT_EVALUATED",
-        "best_analog_efficiency_percent": 2.0,
-        "lowest_analog_theoretical_limit_percent": null,
-        "flags": [
-          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
-          "HEAVY_CARRIER_MASS_HEURISTIC"
-        ]
-      },
-      "cost": {
-        "tier": "T4_COMPUTED_HERE",
-        "active_layer_cost_usd_m2": 0.0677,
-        "critical_elements": [],
-        "flags": []
-      },
-      "stable": {
-        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
-        "e_above_hull_mev": 44.09,
-        "hull_band": "far",
-        "flags": [
-          "FAR_FROM_HULL",
-          "SOFT_LATTICE"
-        ]
-      },
-      "synthesizable": {
-        "tier": "T5_MEASURED",
-        "experimentally_known_phase": true,
-        "recipes_in_system": 2,
-        "estimated_impurity_rate": 0.2326,
-        "estimate_basis": "own recipes shrunk toward related systems",
-        "interval_90": [
-          0.0376,
-          0.5181
-        ],
-        "likely_impurity_phases": [],
-        "evidence_grade": "weak",
-        "flags": [
-          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
-        ]
-      },
-      "analog_family": "BISMUTH_OXYHALIDE",
-      "analog_records": [
-        "DF30",
-        "DF31"
-      ],
-      "known_mitigations": []
-    },
-    {
-      "candidate_id": "mp-23116",
-      "formula_reduced": "BiCuOSe",
-      "target_layer": "BOTTOM_IR_075EV",
-      "queue_class": "PARK",
-      "queue_reason": "far from the hull",
-      "nsites": 8,
-      "effective": {
-        "tier": "T5_MEASURED",
-        "gap_ev": 0.8,
-        "gap_sigma_ev": 0.1,
-        "window_probability": 0.532807,
-        "absorption": "T0_NOT_EVALUATED",
-        "best_analog_efficiency_percent": 11.22,
-        "lowest_analog_theoretical_limit_percent": null,
-        "flags": [
-          "ANALOG_DEEP_DEFECTS_AND_INTERFACES",
-          "ANALOG_SHORT_DIFFUSION_LENGTH",
-          "ANALOG_THERMAL_DECOMPOSITION",
-          "ANALOG_UNRESOLVED_LOW_CURRENT"
-        ]
-      },
-      "cost": {
-        "tier": "T4_COMPUTED_HERE",
-        "active_layer_cost_usd_m2": 0.0473,
-        "critical_elements": [],
-        "flags": []
-      },
-      "stable": {
-        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
-        "e_above_hull_mev": 91.27,
-        "hull_band": "far",
-        "flags": [
-          "FAR_FROM_HULL",
-          "ANALOG_THERMAL_DECOMPOSITION"
-        ]
-      },
-      "synthesizable": {
-        "tier": "T5_MEASURED",
-        "experimentally_known_phase": true,
-        "recipes_in_system": 31,
-        "estimated_impurity_rate": 0.1808,
-        "estimate_basis": "own recipes shrunk toward related systems",
-        "interval_90": [
-          0.0877,
-          0.2943
-        ],
-        "likely_impurity_phases": [
-          "Bi3Se4",
-          "Bi2O3",
-          "CuSe",
-          "Cu1.8Se"
-        ],
-        "evidence_grade": "strong",
-        "flags": [
-          "REPORTED_ROUTES_ABOVE_GLASS_LIMIT"
-        ]
-      },
-      "analog_family": "COINAGE_PNICTOGEN_CHALCOGENIDE",
-      "analog_records": [
-        "DF06",
-        "DF07",
-        "DF08",
-        "DF09",
-        "DF27",
-        "DF28",
-        "DF29"
-      ],
-      "known_mitigations": [
-        "DF44",
-        "DF45",
-        "DF46"
-      ]
-    },
-    {
-      "candidate_id": "mp-22996",
-      "formula_reduced": "SbSeI",
-      "target_layer": "TOP_ACTIVE_GLASS_185EV",
-      "queue_class": "PARK",
-      "queue_reason": "far from the hull",
-      "nsites": 12,
-      "effective": {
-        "tier": "T5_MEASURED",
-        "gap_ev": 1.74,
-        "gap_sigma_ev": 0.1,
-        "window_probability": 0.442308,
-        "absorption": "T0_NOT_EVALUATED",
-        "best_analog_efficiency_percent": 4.1,
-        "lowest_analog_theoretical_limit_percent": 24.0,
-        "flags": [
-          "ANALOG_DEEP_ANION_VACANCY",
-          "ANALOG_SHORT_DIFFUSION_LENGTH",
-          "ANALOG_UNRESOLVED_LOW_VOLTAGE",
-          "HEAVY_CARRIER_MASS_HEURISTIC",
-          "LOW_DIMENSIONAL_ORIENTATION_REQUIRED"
-        ]
-      },
-      "cost": {
-        "tier": "T4_COMPUTED_HERE",
-        "active_layer_cost_usd_m2": 0.0522,
-        "critical_elements": [],
-        "flags": []
-      },
-      "stable": {
-        "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
-        "e_above_hull_mev": 140.74,
-        "hull_band": "far",
-        "flags": [
-          "FAR_FROM_HULL",
-          "SOFT_LATTICE"
-        ]
-      },
-      "synthesizable": {
-        "tier": "T5_MEASURED",
-        "experimentally_known_phase": true,
-        "recipes_in_system": 1,
-        "estimated_impurity_rate": 0.2372,
-        "estimate_basis": "own recipes shrunk toward related systems",
-        "interval_90": [
-          0.0314,
-          0.5469
-        ],
-        "likely_impurity_phases": [],
-        "evidence_grade": "weak",
-        "flags": []
-      },
-      "analog_family": "PNICTOGEN_CHALCOHALIDE",
-      "analog_records": [
-        "DF05",
-        "DF14",
-        "DF15",
-        "DF16",
-        "DF17",
-        "DF18"
-      ],
       "known_mitigations": []
     },
     {
@@ -320190,6 +320265,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 18.92,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -320262,6 +320338,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 102.83,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320341,6 +320418,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -320412,6 +320490,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 247.74,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320471,6 +320550,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 122.45,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320532,6 +320612,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -320593,6 +320674,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 109.86,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320653,6 +320735,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 28.04,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320708,6 +320791,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 25.67,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320771,6 +320855,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.18,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -320846,6 +320931,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 153.07,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -320923,6 +321009,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.4,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -320990,6 +321077,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 149.65,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321049,6 +321137,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 128.98,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321110,6 +321199,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -321178,6 +321268,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 128.62,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321247,6 +321338,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -321310,6 +321402,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 127.97,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321368,6 +321461,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 33.01,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -321431,6 +321525,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 8.79,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -321499,6 +321594,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 104.02,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321578,6 +321674,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 18.25,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -321652,6 +321749,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 8.5,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -321712,6 +321810,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 15.29,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION",
           "ION_MIGRATION_HEURISTIC"
@@ -321777,6 +321876,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 80.69,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -321837,6 +321937,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 166.81,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321902,6 +322003,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 236.91,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -321963,6 +322065,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 140.71,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322026,6 +322129,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 42.42,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322080,6 +322184,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 140.77,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322142,6 +322247,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 122.51,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -322206,6 +322312,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322275,6 +322382,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 28.11,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -322341,6 +322449,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.74,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322405,6 +322514,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 212.39,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322467,6 +322577,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322533,6 +322644,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 7.87,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322593,6 +322705,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.91,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322664,6 +322777,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 15.08,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -322733,6 +322847,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 91.98,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -322797,6 +322912,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 118.56,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322871,6 +322987,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 48.46,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -322930,6 +323047,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 41.92,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ANALOG_THERMAL_DECOMPOSITION"
@@ -322999,6 +323117,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 41.14,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -323053,6 +323172,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 42.96,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -323117,6 +323237,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -323186,6 +323307,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 238.42,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -323246,6 +323368,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 199.74,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -323315,6 +323438,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 47.35,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ANALOG_THERMAL_DECOMPOSITION"
@@ -323393,6 +323517,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "SOFT_LATTICE"
         ]
@@ -323465,6 +323590,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -323524,6 +323650,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.63,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -323586,6 +323713,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 219.03,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -323648,6 +323776,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 17.99,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -323730,6 +323859,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -323806,6 +323936,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 46.75,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ANALOG_THERMAL_DECOMPOSITION"
@@ -323883,6 +324014,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -323950,6 +324082,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 127.7,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324009,6 +324142,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324063,6 +324197,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 8.11,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324126,6 +324261,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 205.64,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324200,6 +324336,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 130.28,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324262,6 +324399,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.46,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324331,6 +324469,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 253.76,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324394,6 +324533,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 60.66,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324467,6 +324607,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 68.62,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324539,6 +324680,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 230.51,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324596,6 +324738,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 93.32,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324667,6 +324810,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 263.65,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324734,6 +324878,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.75,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324802,6 +324947,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.11,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324867,6 +325013,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -324933,6 +325080,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 132.65,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -324994,6 +325142,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.63,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -325065,6 +325214,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.84,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -325139,6 +325289,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 63.7,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ION_MIGRATION_HEURISTIC"
@@ -325198,6 +325349,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 68.3,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ION_MIGRATION_HEURISTIC"
@@ -325260,6 +325412,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 5.17,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -325330,6 +325483,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.05,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -325402,6 +325556,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 16.83,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -325477,6 +325632,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.96,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -325534,6 +325690,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 38.87,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -325595,6 +325752,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 211.25,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -325657,6 +325815,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -325732,6 +325891,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 3.61,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -325802,6 +325962,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.43,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -325878,6 +326039,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -325946,6 +326108,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 162.5,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326017,6 +326180,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 177.93,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326075,6 +326239,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 69.77,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -326138,6 +326303,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 25.38,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326217,6 +326383,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 13.73,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -326278,6 +326445,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -326350,6 +326518,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 124.55,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326405,6 +326574,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 122.09,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -326468,6 +326638,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 9.77,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -326529,6 +326700,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 212.12,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326606,6 +326778,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 81.61,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326682,6 +326855,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 123.52,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326740,6 +326914,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 252.11,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -326802,6 +326977,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -326869,6 +327045,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 34.56,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ANALOG_THERMAL_DECOMPOSITION",
@@ -326941,6 +327118,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327000,6 +327178,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 4.9,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327075,6 +327254,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327140,6 +327320,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION"
         ]
@@ -327215,6 +327396,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.15,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327294,6 +327476,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327363,6 +327546,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 43.31,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -327426,6 +327610,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327484,6 +327669,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 10.21,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327549,6 +327735,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327623,6 +327810,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 82.11,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -327688,6 +327876,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "ANALOG_THERMAL_DECOMPOSITION",
           "ION_MIGRATION_HEURISTIC"
@@ -327753,6 +327942,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 54.26,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -327815,6 +328005,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327872,6 +328063,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 57.24,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -327933,6 +328125,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -327993,6 +328186,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.87,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -328071,6 +328265,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 1.3,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -328137,6 +328332,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 42.1,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328200,6 +328396,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -328257,6 +328454,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 207.71,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328320,6 +328518,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 29.26,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "ANALOG_THERMAL_DECOMPOSITION"
@@ -328390,6 +328589,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 33.74,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -328446,6 +328646,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 192.74,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328502,6 +328703,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 143.77,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328567,6 +328769,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 171.62,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328624,6 +328827,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 2.54,
         "hull_band": "near",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -328685,6 +328889,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 43.38,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -328742,6 +328947,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 204.61,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328794,6 +329000,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 38.74,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328849,6 +329056,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 34.03,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -328905,6 +329113,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 122.22,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -328961,6 +329170,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 51.16,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -329017,6 +329227,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -329072,6 +329283,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 120.44,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329128,6 +329340,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 68.49,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -329181,6 +329394,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 132.12,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329237,6 +329451,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 40.75,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -329300,6 +329515,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -329373,6 +329589,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 244.5,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329429,6 +329646,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 125.68,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329485,6 +329703,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 32.26,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -329538,6 +329757,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 34.85,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329598,6 +329818,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": [
           "AQUEOUS_LEACHING_HEURISTIC"
         ]
@@ -329663,6 +329884,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 0.0,
         "hull_band": "on",
+        "made_and_stable": null,
         "flags": []
       },
       "synthesizable": {
@@ -329738,6 +329960,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 137.78,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL"
         ]
@@ -329792,6 +330015,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 51.11,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329849,6 +330073,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 171.89,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"
@@ -329907,6 +330132,7 @@
         "tier": "T3_DATABASE_DFT_OR_ML_POTENTIAL",
         "e_above_hull_mev": 36.94,
         "hull_band": "far",
+        "made_and_stable": null,
         "flags": [
           "FAR_FROM_HULL",
           "AQUEOUS_LEACHING_HEURISTIC"

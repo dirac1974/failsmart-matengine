@@ -34,6 +34,7 @@ from typing import Any, Dict, FrozenSet, Iterable, List, Optional, Sequence, Tup
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 PRIORS_JSON = _REPO_ROOT / "data" / "negative_synthesis_priors.json"
 DEVICE_CSV = _REPO_ROOT / "data" / "device_failure_records.csv"
+MADE_AND_STABLE_JSON = _REPO_ROOT / "data" / "made_and_stable.json"
 ABLATION_JSON = _REPO_ROOT / "data" / "failure_ablation.json"
 SUMMARY_JSON = _REPO_ROOT / "outputs" / "live_mp_discovery_summary.json"
 
@@ -371,6 +372,19 @@ def _gap_tier(basis: str) -> str:
     return {"LITERATURE": TIERS[5], "COMPUTED_HERE": TIERS[4], "HEURISTIC": TIERS[1]}.get(basis, TIERS[0])
 
 
+def meets_made_and_stable_rule(entry: Dict[str, Any]) -> bool:
+    """Rule R7a: opened, quoted sources for the structure being made and for it surviving, and none against."""
+    sourced = all(s.get("opened") and s.get("url") and s.get("says") for s in (entry.get("made") or {}, entry.get("survives") or {}))
+    return sourced and entry.get("contrary_evidence") == []
+
+
+@lru_cache(maxsize=1)
+def made_and_stable() -> Dict[str, Dict[str, Any]]:
+    """Compounds that are not parked for their hull distance, by database id."""
+    raw = json.loads(MADE_AND_STABLE_JSON.read_text(encoding="utf-8"))["compounds"]
+    return {i: e for i, e in raw.items() if meets_made_and_stable_rule(e)}
+
+
 def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[str, Any]:
     """Four-axis evaluation of one shortlist entry. See docs/MATERIAL_EVALUATION_RULES.md."""
     cand, elec = dossier["candidate"], dossier["electronics"]
@@ -409,14 +423,20 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
 
     # Stable: hull distance from the database; relatives' decomposition as analogy
     stab_flags: List[str] = []
-    if hull > RULES["hull_near_mev"]:
+    if hull > RULES["hull_near_mev"]:  # stays flagged even when it does not park
         stab_flags.append("FAR_FROM_HULL")
     if "ANALOG_THERMAL_DECOMPOSITION" in dev["flags"]:
         stab_flags.append("ANALOG_THERMAL_DECOMPOSITION")
+    far = hull > RULES["hull_near_mev"]
+    shown_stable = made_and_stable().get(cand["candidate_id"]) if far else None
     stable = {
         "tier": TIERS[3],
         "e_above_hull_mev": hull,
         "hull_band": "on" if hull <= RULES["hull_on_mev"] else "near" if hull <= RULES["hull_near_mev"] else "far",
+        "made_and_stable": shown_stable and {
+            "made": shown_stable["made"]["url"], "survives": shown_stable["survives"]["url"],
+            "open_problem": shown_stable["open_problem"],
+        },
         "flags": _with_screening_flags("stable", stab_flags, shortlist_row),
     }
 
@@ -436,10 +456,11 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
     }
 
     # Queue class (rules R5 to R7 in the guide)
-    if known and not critical and hull <= RULES["hull_near_mev"]:
+    if known and not critical and (not far or shown_stable):
         queue_class = "CALCULATE_FIRST"
-        reason = "synthesised phase, no critical elements, on or near the hull"
-    elif not critical and hull <= RULES["hull_near_mev"] and nsites <= RULES["large_cell_sites"]:
+        reason = "synthesised phase, no critical elements, " + (
+            "far from the hull in the database but shown to survive at room temperature" if far else "on or near the hull")
+    elif not critical and not far and nsites <= RULES["large_cell_sites"]:
         queue_class = "CALCULATE_NEXT"
         reason = "never synthesised, but no critical elements, near the hull and a small cell"
     else:
@@ -447,7 +468,7 @@ def scorecard(dossier: Dict[str, Any], shortlist_row: Dict[str, Any]) -> Dict[st
         why = []
         if critical:
             why.append("critical elements " + ", ".join(critical))
-        if hull > RULES["hull_near_mev"]:
+        if far and not shown_stable:
             why.append("far from the hull")
         if nsites > RULES["large_cell_sites"] and not known:
             why.append("large cell and never synthesised")

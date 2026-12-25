@@ -69,6 +69,14 @@ The calibrated ranking is better than random and **not shown to beat** adding on
 | mp-23041 | SbSI | top | 2.05 +/- 0.10 | LITERATURE | 0.16 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-1218912 | SnSSe | top | 1.50 +/- 0.20 | COMPUTED_HERE | 0.09 | no | LOW_WINDOW_PROBABILITY |
 
+**Far from the hull in the database, but not parked** (shown to be made and to survive at room temperature, [rule](docs/MADE_BUT_PARKED.md); this says they exist, not that they are good absorbers)
+
+| ID | Formula | Hull distance (meV per atom) | Open problem |
+|---|---|---|---|
+| mp-22987 | BiOI | 44 | light emission lives only 2 ns at room temperature, even in crystals |
+| mp-23116 | BiCuOSe | 91 | 10^18 to 10^19 holes per cm3 without added impurities, too many for a normal solar absorber; oxidises in air from about 200 C |
+| mp-22996 | SbSeI | 141 | voltage about 1.2 V below the gap; best cell 4.10%, from 2021 |
+
 **Calculation queue** (estimated gaps; ordered by class, then chance of being in the window per unit of computing cost)
 
 This is a list of what to calculate next, not a list of predicted absorbers.

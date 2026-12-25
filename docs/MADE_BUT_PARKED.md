@@ -1,8 +1,8 @@
-# Compounds that exist but are parked as "far from the hull"
+# Compounds that exist although the database puts them far from the hull
 
-Written 2026-12-24. **The rule below is a proposal. It is not in force; the owner decides.**
+Written 2026-12-24. **The rule below was accepted by the owner the same day.** The list it reads is `data/made_and_stable.json`.
 
-The queue parks every compound that the database puts more than 25 meV per atom above the hull. Three compounds with a measured gap in or next to a window are parked for this reason alone, although they have been made many times.
+The queue parks compounds that the database puts more than 25 meV per atom above the hull. Three compounds with a measured gap in or next to a window were parked for this reason alone, although they have been made many times.
 
 ## Evidence
 
@@ -19,7 +19,7 @@ Quotes marked * were checked against the paper's text a second time. Values in b
 
 The hull distance decided nothing useful here: all three are stable enough to make, and what separates them is how well they carry charge.
 
-## Proposed rule
+## Rule
 
 A compound is not parked for its hull distance if all of these hold:
 
@@ -29,9 +29,9 @@ A compound is not parked for its hull distance if all of these hold:
 
 It keeps the flag `FAR_FROM_HULL` and the database value stays visible. Critical elements still park it. The mark "experimentally known" in the database is not enough, because it also covers compounds that exist only under pressure.
 
-**Effect today:** SbSeI, BiOI and BiCuOSe would leave the parked class. Another 25 compounds are parked only for their hull distance and are marked as known; each would need its own check first. The best of those has a window probability of 0.19, so checking them is not urgent.
+**Effect today:** SbSeI, BiOI and BiCuOSe leave the parked class. Another 25 compounds are parked only for their hull distance and are marked as known; each would need its own check first. The best of those has a window probability of 0.19, so checking them is not urgent.
 
-**What the rule does not do:** it does not say a compound is good. BiCuOSe would return to the queue with its hole density as an open problem. The screen has no test for that yet.
+**What the rule does not do:** it does not say a compound is good. BiCuOSe leaves the parked class with its hole density as an open problem. The screen has no test for that yet, so each entry's main obstacle is shown beside it in the README.
 
 **Risk:** the rule favours compounds that have been studied for a long time, because only those have such sources.
 

@@ -3033,6 +3033,136 @@
       ],
       "checked_on": "2026-12-24",
       "note": "No measured gap is adopted; the evidence in the paper conflicts. The authors' 2.9 eV comes from an absorption peak, not from the edge, and the curve still absorbs near 2.1 eV. Read by eye from their charts: calculated gap (hybrid with spin-orbit coupling) about 1.7 eV; a direct-gap fit to the absorption curve about 2.35 eV, an indirect-type fit about 1.9 eV. Emission near 2.64 eV appears only below 200 K or at high laser power, next to the cutoff of the filter used. The value of 2.2 eV reported in doi 10.1002/zaac.201400522 belongs to Ag2Bi2S3(AlCl4)2, another compound. A reflectance or absorption measurement on bulk material or a film would settle it."
+    },
+    "mp-22996": {
+      "formula": "SbSeI",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.74,
+      "gap_method": "Optical gap quoted by a review; other opened sources give 1.67, 1.70 and 1.78 eV",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "solar cell",
+        "efficiency_percent": 4.1,
+        "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML"
+      },
+      "search_terms": [
+        "SbSeI solar cell efficiency thin film band gap antimony selenoiodide",
+        "SbSeI solar cell 2025 2026 record efficiency Voc antimony chalcohalide selenoiodide 5% 6%",
+        "Sb2Se3-SbI3 phase diagram SbSeI melts incongruently peritectic temperature °C"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+          "doi": "10.1002/advs.202003172",
+          "title": "Efficient and Stable Antimony Selenoiodide Solar Cells",
+          "says": "\"well-indexed to the SbSeI orthorhombic phase with a Pnma (62) group\"",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+          "doi": "10.1002/advs.202003172",
+          "title": "Efficient and Stable Antimony Selenoiodide Solar Cells",
+          "says": "\"retained 89.3% of the initial PCE after storage for 360 h\" (cells without encapsulation, about 80% relative humidity, room temperature)",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+          "doi": "10.1002/advs.202413131",
+          "title": "The Rise of Chalcohalide Solar Cells: Comprehensive Insights From Materials to Devices",
+          "says": "\"exhibited the highest PCE among Sb‐based chalcohalide solar cells, with a PCE of 4.1%\"",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-24",
+      "note": "Already a benchmark row (1.74 eV). Not parked for its hull distance, see data/made_and_stable.json."
+    },
+    "mp-22987": {
+      "formula": "BiOI",
+      "phase_synthesised": true,
+      "measured_gap_ev": 1.8,
+      "gap_method": "Benchmark value; a crystal study gives 1.93 eV at room temperature, films 1.76 to 2.0 eV",
+      "gap_phase_matches_entry": true,
+      "reported_device": {
+        "type": "solar cell",
+        "efficiency_percent": 2.0,
+        "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10388347/fullTextXML"
+      },
+      "search_terms": [
+        "BiOI solar cell power conversion efficiency bismuth oxyiodide thin film record 1.8% limiting stability air",
+        "BiOI solar cell 2024 2025 2026 efficiency indoor photovoltaics bismuth oxyiodide improved"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10147687/fullTextXML",
+          "doi": "10.1038/s41467-023-38008-4",
+          "title": "Layered BiOI single crystals capable of detecting low dose rates of X-rays",
+          "says": "\"BiOI has a layered structure belonging to the space group P4/nmm\"",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://api.openalex.org/works/https://doi.org/10.1002/adma.201702176",
+          "doi": "10.1002/adma.201702176",
+          "title": "Strongly Enhanced Photovoltaic Performance and Defect Physics of Air-Stable Bismuth Oxyiodide (BiOI)",
+          "says": "\"maintain the same tetragonal phase in ambient air for at least 197 d\"",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10388347/fullTextXML",
+          "doi": "10.1021/acs.jpclett.3c01520",
+          "title": "Bandlike Transport and Charge-Carrier Dynamics in BiOI Films",
+          "says": "\"the device demonstrated a PCE of only 2%\"",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-24",
+      "note": "Already a benchmark row (1.80 eV). Not parked for its hull distance, see data/made_and_stable.json."
+    },
+    "mp-23116": {
+      "formula": "BiCuOSe",
+      "phase_synthesised": true,
+      "measured_gap_ev": 0.8,
+      "gap_method": "Benchmark value; another opened source estimates 0.84 eV",
+      "gap_phase_matches_entry": true,
+      "reported_device": null,
+      "search_terms": [
+        "BiCuOSe photovoltaic solar cell OR photodetector device efficiency intrinsic doping",
+        "BiCuSeO OR BiCuOSe solar cell absorber simulation OR fabricated \"solar cell\" oxychalcogenide low hole density 10^16 intrinsic n-type",
+        "BiCuSeO thermal stability decomposition temperature oxidation in air oxyselenide thermogravimetric"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5455453/fullTextXML",
+          "doi": "10.3390/ma8031043",
+          "title": "Structure and Transport Properties of the BiCuSeO-BiCuSO Solid Solution",
+          "says": "\"Both BiCuSeO and BiCuSO crystallize in the ZrCuSiAs structure type with P4/nmm space group\"",
+          "opened": true,
+          "read": "full text searched"
+        },
+        {
+          "url": "https://www.osti.gov/biblio/22443539",
+          "doi": "10.1016/j.jssc.2014.11.001",
+          "title": "Studies on the thermal stability of BiCuSeO",
+          "says": "\"stable in inert atmosphere up to 650 °C\"; \"BiCuSeO starts oxidizing for temperatures as low as 200 °C\"",
+          "opened": true,
+          "read": "abstract only"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4837348/fullTextXML",
+          "doi": "10.1038/srep24620",
+          "title": "Bi1−xLaxCuSeO as New Tunable Full Solar Light Active Photocatalysts",
+          "says": "\"Band gap energy of 0.84 eV was estimated for pure BiCuSeO\"",
+          "opened": true,
+          "read": "full text searched"
+        }
+      ],
+      "checked_on": "2026-12-24",
+      "note": "Already a benchmark row (0.80 eV). No solar cell found. Not parked for its hull distance, see data/made_and_stable.json."
     }
   }
 }
