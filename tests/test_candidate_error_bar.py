@@ -91,3 +91,26 @@ def test_only_runs_in_the_database_cell_get_this_error_bar(tmp_path, monkeypatch
     finally:
         monkeypatch.undo()
         gap_model.clear_caches()
+
+
+def test_committed_result_follows_from_the_archived_runs(tmp_path):
+    with zipfile.ZipFile(ROOT / "data" / "database_cell_runs.zip") as z:
+        z.extractall(tmp_path / "new")
+    with zipfile.ZipFile(ROOT / "data" / "dft_runs_not_counted.zip") as z:
+        z.extractall(tmp_path / "on_file")
+    named = json.loads(ceb.NAMED_JSON.read_text(encoding="utf-8"))["controls"]
+    bases = (tmp_path / "new", tmp_path / "on_file" / "database_cell")
+    folders = {i: sorted(d for b in bases if (b / i).is_dir() for d in (b / i).iterdir()) for i in named}
+    assert all(len(f) == 2 for f in folders.values())
+    committed = json.loads(ceb.RESULTS_JSON.read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(ceb.collect(folders, out=None))) == committed
+    judged = committed["judgement"]
+    assert judged["without_number"] == ["mp-15221"] and judged["n_counted"] == 23 and not judged["own_error_trusted"]
+
+
+def test_the_screen_uses_this_error_bar_for_its_calculated_candidates():
+    bar = json.loads(ceb.RESULTS_JSON.read_text(encoding="utf-8"))["judgement"]["bar_ev"]
+    records = json.loads((ROOT / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))["all_mp_records"]
+    used = {r["electronics"]["candidate_id"]: r["electronics"]["gap_error_bar_ev"] for r in records
+            if (r.get("electronics") or {}).get("gap_basis") == "COMPUTED_HERE"}
+    assert used == {"mp-29678": bar, "mp-1218912": bar}

@@ -63,11 +63,11 @@ The calibrated ranking is better than random and **not shown to beat** adding on
 | mp-22996 | SbSeI | top | 1.74 +/- 0.10 | LITERATURE | 0.44 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-1195713 | Ba3FeS4Br | top | 1.71 +/- 0.10 | LITERATURE | 0.34 | yes | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | mp-23324 | BiSBr | top | 1.71 +/- 0.10 | LITERATURE | 0.34 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
-| mp-29678 | AgBiS2 | bottom | 0.80 +/- 0.20 | COMPUTED_HERE | 0.29 | yes | HIGH_ELEMENT_COST |
 | mp-23514 | BiSI | top | 1.67 +/- 0.10 | LITERATURE | 0.21 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-28711 | Sb2OS2 | top | 2.04 +/- 0.10 | LITERATURE | 0.18 | yes | SOFT_LATTICE |
 | mp-23041 | SbSI | top | 2.05 +/- 0.10 | LITERATURE | 0.16 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
-| mp-1218912 | SnSSe | top | 1.50 +/- 0.20 | COMPUTED_HERE | 0.09 | no | LOW_WINDOW_PROBABILITY |
+| mp-29678 | AgBiS2 | bottom | 0.80 +/- 0.38 | COMPUTED_HERE | 0.15 | yes | HIGH_ELEMENT_COST |
+| mp-1218912 | SnSSe | top | 1.50 +/- 0.38 | COMPUTED_HERE | 0.14 | no | - |
 
 **Far from the hull in the database, but not parked** (shown to be made and to survive at room temperature, [rule](docs/MADE_BUT_PARKED.md); this says they exist, not that they are good absorbers)
 
@@ -169,7 +169,7 @@ A further 150 compounds are parked (critical elements, far from the hull, or lar
 | HIGH_TEMPERATURE_ROUTE_EXPECTED | 83 |
 | ION_MIGRATION_HEURISTIC | 7 |
 | LOW_DIMENSIONAL_ORIENTATION_REQUIRED | 23 |
-| LOW_WINDOW_PROBABILITY | 71 |
+| LOW_WINDOW_PROBABILITY | 70 |
 | SOFT_LATTICE | 10 |
 <!-- END GENERATED RESULTS -->
 

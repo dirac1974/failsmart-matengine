@@ -31,7 +31,7 @@ All runs were made between 2026-12-22 and 2026-12-24 on free GitHub machines (4 
 
 - The error bar from 12 benchmark controls is **0.20 eV** (95% range of the RMSE for independent normal errors: 0.14 to 0.33 eV), against 0.42 eV for the calibrated estimate. With at least ten controls the screen uses it in place of the published 0.36 eV.
 - **The cell matters.** The first runs of CuSbS2 and SbSI used the Materials Project relaxed cell (1.1% and 7.8% larger in volume) and gave 1.47 and 2.05 eV. In the experimental cell they give 1.59 and 1.94 eV: 0.11 eV up and 0.11 eV down, both further from the measurement. The first runs are kept in `data/dft_runs_not_counted.zip`.
-- **Candidates run in the database's cell,** so their error may be larger than 0.20 eV. Two compounds are too few to say by how much.
+- **Candidates run in the database's cell,** where the error is larger: 23 controls there give an error bar of 0.38 eV. That one is used for candidates, not 0.20 eV. See "Error bar for candidates: result" below.
 - The 12 contain one copper compound and two antimony compounds. Decision D29 asked for both kinds; one copper compound is thin evidence, and the copper compound with zinc and tin has no result.
 - The mean error is -0.08 eV and the largest is -0.35 eV (ZnSe). The kit does not correct for either.
 - For SbSI the spin-orbit gap comes from the coarser mesh, because six band energies on the dense mesh did not converge. The dense mesh would give 1.96 eV instead of 1.94.
@@ -177,7 +177,7 @@ python -m failsmart_matengine.dft_slice collect mp-1218912=runs/mp-1218912_pbeso
 
 ## Error bar for candidates: rule fixed before the runs (2026-12-24)
 
-Candidates are calculated in the cell stored by Materials Project. The present error bar (0.20 eV) comes from controls in the experimental cell, so it does not describe them. 24 controls in the database's cell will. They, their measured gaps and sources are in `data/database_cell_controls.json`; `candidate_error_bar.py` applies the rule.
+Candidates are calculated in the cell stored by Materials Project. The error bar of 0.20 eV comes from controls in the experimental cell, so it does not describe them. 24 controls in the database's cell were chosen to do that. They, their measured gaps and sources are in `data/database_cell_controls.json`; `candidate_error_bar.py` applies the rule.
 
 - **The 24:** 12 new compounds, 10 controls already calculated in the experimental cell, and CuSbS2 and SbSI, whose runs in this cell were already on file. Their errors (+0.06 and 0.00 eV) were known when this was written. Six contain copper, six antimony.
 - **Drawn at random earlier,** then the sources were checked. Pd3(PS4)2 and ZrSe2 were removed because opened papers contradict their listed gaps. The next reserves in the drawn order with a confirmed gap are BaHgS2 and HgGa2Se4 (MoSe2, K2Se, ZnGa2Se4 and Na2Se failed the same check). No computed value of ours was looked at.
@@ -202,9 +202,51 @@ If the true errors have heavy tails, the rule is only moderately safe: in simula
 
 ZnS, ZnSe and PbS had finished and stay as they are. A run still has two jobs of up to six hours. An interruption from outside, such as a lost computer, does not use one up.
 
+## Error bar for candidates: result (2026-12-25)
+
+23 of the 24 controls gave a gap. **The typical error in the database's cell is 0.29 eV, above the limit of 0.25 eV, so by rule 3 the error bar for candidates is 0.38 eV.** It was 0.20 eV before. The mean error is -0.11 eV; nothing is corrected for it.
+
+| Control | Id | Calculated, database's cell | Calculated, experimental cell | Measured | Source of the measured gap | Error |
+|---|---|---|---|---|---|---|
+| Sn2SbS2I3 | mp-561134 | 0.96 |  | 1.50 | CONFIRMED | -0.54 |
+| SbOsS | mp-1102833 | 1.71 |  | 1.20 | SECOND_HAND | +0.51 |
+| GaAgSe2 | mp-5518 | 1.32 | 1.51 | 1.80 | SECOND_HAND | -0.48 |
+| GaAgS2 | mp-5342 | 2.18 | 2.53 | 2.65 | SECOND_HAND | -0.47 |
+| AgInS2 | mp-19833 | 1.42 |  | 1.87 | SECOND_HAND | -0.45 |
+| MgCu2GeS4 | mp-1189056 | 1.91 |  | 2.36 | CONFIRMED | -0.45 |
+| BiSBr | mp-23324 | 2.11 |  | 1.71 | SECOND_HAND | +0.40 |
+| ZnSe | mp-1190 | 2.36 | 2.35 | 2.70 | SECOND_HAND | -0.34 |
+| HgGa2Se4 | mp-4730 | 1.71 |  | 1.95 | CONFIRMED | -0.24 |
+| ZnS | mp-10695 | 3.37 | 3.31 | 3.60 | SECOND_HAND | -0.23 |
+| ZnCu2SnS4 | mp-1079541 | 1.27 |  | 1.50 | SECOND_HAND | -0.23 |
+| CuBiSCl2 | mp-554238 | 1.30 |  | 1.44 | SECOND_HAND | -0.14 |
+| BiIO | mp-22987 | 1.67 | 1.66 | 1.80 | CONFIRMED | -0.13 |
+| Sb2S2O | mp-28711 | 1.93 |  | 2.04 | SECOND_HAND | -0.11 |
+| GeS | mp-2242 | 1.70 | 1.62 | 1.60 | SECOND_HAND | +0.10 |
+| SnS | mp-2231 | 1.38 | 1.19 | 1.28 | CONFIRMED | +0.10 |
+| BiBrO | mp-23072 | 2.61 | 2.55 | 2.70 | CONFIRMED | -0.09 |
+| CuSbS2 | mp-4468 | 1.47 | 1.59 | 1.41 | CONFIRMED | +0.06 |
+| PbS | mp-21276 | 0.47 | 0.64 | 0.41 | SECOND_HAND | +0.06 |
+| BaHgS2 | mp-28007 | 1.97 |  | 1.93 | CONFIRMED | +0.04 |
+| CuSbSe2 | mp-20331 | 1.11 |  | 1.10 | CONFIRMED | +0.01 |
+| BiSI | mp-23514 | 1.66 |  | 1.67 | CONFIRMED | -0.01 |
+| SbSI | mp-23041 | 2.05 | 1.94 | 2.05 | SECOND_HAND | +0.00 |
+| Rb2NbCuS4 | mp-15221 | failed |  | 2.64 | SECOND_HAND |  |
+
+- **A calculated gap cannot place a compound in a window** that is 0.20 eV wide (top) or 0.15 eV wide (bottom). It helps to rank; a measurement decides.
+- **It is still better than the calibrated estimate.** On the 19 controls that are also in the benchmark the calculation is wrong by 0.27 eV and the estimate, fitted without the compound, by 0.43 eV. The calculation is closer in 15 of 19.
+- **The cell is part of the error.** For the 11 compounds calculated in both cells the typical error is 0.25 eV in the database's cell and 0.20 eV in the experimental one. AgGaS2 falls from 2.53 to 2.18 eV (measured: 2.65).
+- **Largest errors:** too low for the three silver compounds (-0.45 to -0.48 eV), Sn2SbS2I3 and MgCu2GeS4; too high for OsSbS and BiSBr. The measured gaps of the last two are weak: one database record without a method for OsSbS, and originals between 1.71 and 1.99 eV for BiSBr. All count, as fixed beforehand.
+- **Failed:** Rb2NbCuS4, with the symmetry error, also when the workflow tried it a second time. The repair of `run.sh` came later and was not applied to it (decision D57).
+- **Fallback:** for GeS, PbS, AgGaS2, CuBiSCl2, MgCu2GeS4 and SbSI some band energies on the dense spin-orbit mesh did not converge, and for CuSbS2 that step was cut off. The self-consistent mesh is used there instead. Rule 5 says so for a step that is cut off; for the other six it is how the kit treats any unconverged step. It hardly matters: with the unconverged dense values those six would shift by at most 0.02 eV, and the bar would still be 0.38 eV.
+- **With better values for two measured gaps** (ZnS 3.72, SbSI 1.9; see `CONTROL_GAP_SOURCES.md`) the typical error is 0.30 eV and the bar 0.39 eV. The published values count for the rule. As promised beforehand, the larger bar is proposed to the owner; it is not in force.
+- **Effect on the screen:** only AgBiS2 and SnSSe use a gap calculated here. Their error bar goes from 0.20 to 0.38 eV. The chance of being in the window falls from 0.29 to 0.15 for AgBiS2 and rises from 0.09 to 0.14 for SnSSe, which also loses its flag `LOW_WINDOW_PROBABILITY`. The rise is not good news about SnSSe: we only know less well how far it is from the window.
+
+The numbers are in `data/database_cell_results.json`, the inputs and outputs in `data/database_cell_runs.zip` (CuSbS2 and SbSI: `data/dft_runs_not_counted.zip`). A test checks that the first follows from the others.
+
 ## Limits
 
-- Structures are not relaxed. The controls use experimental structures from the Crystallography Open Database, the candidates use Materials Project geometries. The present error bar does not include that difference; the 24 controls above will.
+- Structures are not relaxed. The controls use experimental structures from the Crystallography Open Database, the candidates use Materials Project geometries. The error bar for candidates (0.38 eV) comes from controls in the same kind of cell and so includes that difference.
 - Meshes and cutoffs are defaults. Converge them for a material before trusting differences below about 0.1 eV.
 - Optical gaps are measured at room temperature and include exciton effects; the calculation has neither.
 - Pseudopotentials are the PseudoDojo v0.4 standard sets. Source, SHA-256 and MD5 are in `data/dft_pseudopotentials.json`. The files are downloaded, not redistributed: the pages opened on 2026-12-22 state no licence for them.
