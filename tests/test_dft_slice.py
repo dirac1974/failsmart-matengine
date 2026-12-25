@@ -7,7 +7,10 @@ result; those numbers are invented test inputs, not calculations, and are named 
 
 import copy
 import json
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -280,3 +283,32 @@ def test_ba2snse4_masses_follow_from_the_committed_runs():
     assert r["gap_pbesol_no_soc_ev"] == pytest.approx(1.30, abs=0.005)
     assert [r[f"step_{s}_per_angstrom"][c]["conductivity"] for c in ("electron", "hole") for s in ("0.04", "0.08")] == \
         pytest.approx([0.26, 0.28, 0.63, 0.82], abs=0.006)
+
+
+FAKE_PW = r"""#!/usr/bin/env bash
+# Stands in for mpirun + pw.x: "clash" stops as pw.x does unless symmetry is off, "other" always fails.
+while [ "$1" != "-in" ]; do shift; done
+echo run >> calls.txt
+if [ "$FAKE" = other ]; then echo "Error in routine electrons (1):"; exit 1; fi
+if [ "$FAKE" = clash ] && ! grep -q "nosym = .true." "$2"; then echo "Error in routine scale_sym_ops (6):"; exit 1; fi
+echo "JOB DONE."
+"""
+
+
+@pytest.mark.parametrize("kind,calls,code", [("none", 1, 0), ("clash", 2, 0), ("other", 1, 1)])
+def test_run_script_repeats_only_the_symmetry_error_without_symmetry(tmp_path, kind, calls, code):
+    """The pw.x here is a stand-in; the real error and repair are described in docs/DFT_RUN_KIT.md."""
+    bash = shutil.which("bash")
+    if not bash or "system32" in bash.lower():
+        pytest.skip("needs a POSIX bash")
+    deck = dft.pw_input(dft.load_structure("mp-149"), "hse_nosoc", "scf", (4, 4, 4), (2, 2, 2))
+    (tmp_path / "s.in").write_bytes(deck.encode())
+    (tmp_path / "run.sh").write_bytes(dft._RUN_SH.format(steps="s:pbe_sr").encode())
+    (tmp_path / "fake.sh").write_bytes(FAKE_PW.encode())
+    env = {**os.environ, "PSEUDO_ROOT": ".", "MPIRUN": "bash fake.sh", "FAKE": kind}
+    done = subprocess.run([bash, "run.sh", "--start"], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60)
+    assert done.returncode == code, done.stderr
+    assert len((tmp_path / "calls.txt").read_text().split()) == calls
+    text = (tmp_path / "s.in").read_text()
+    assert text.count("nosym = .true.") == (kind == "clash") and text.replace("  nosym = .true.\n", "") == deck
+    assert (tmp_path / "s.symmetry_error.txt").exists() == (kind == "clash")

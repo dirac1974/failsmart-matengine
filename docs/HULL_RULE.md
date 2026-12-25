@@ -5,7 +5,7 @@
 ## Rule
 
 - **Entry:** a compound enters the screen if its distance from the PBE convex hull is at most 50 meV per atom on the database's value or on the repaired one.
-- **Ranking, parking, scorecards:** the database's value. A compound that enters on the repaired value alone is therefore parked, with both values shown.
+- **Ranking, parking, scorecards:** the database's value. A compound that enters on the repaired value alone is therefore parked, with both values shown, unless it is on the list of compounds shown to exist and survive ([rule](MADE_BUT_PARKED.md)).
 
 Materials Project (version 2026.09.28) adds a fitted energy correction per anion. In a compound with two or more anions it usually applies only the one for the most electronegative element. BiBrO has the oxide correction but not the bromine one, and looks 56 meV per atom unstable; with it the distance is 0.
 

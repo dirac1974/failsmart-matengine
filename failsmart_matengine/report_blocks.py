@@ -147,6 +147,16 @@ def render_results_block(summary: Dict[str, Any]) -> str:
                 for r in settled
             ],
         )
+    kept = [c for c in summary["scorecards"] if c["stable"]["made_and_stable"] and c["queue_class"] != "PARK"]
+    if kept:
+        out += [
+            "**Far from the hull in the database, but not parked** (shown to be made and to survive at room temperature, "
+            "[rule](docs/MADE_BUT_PARKED.md); this says they exist, not that they are good absorbers)",
+            "",
+            *_table(("ID", "Formula", "Hull distance (meV per atom)", "Open problem"),
+                    [(c["candidate_id"], c["formula_reduced"], f"{c['stable']['e_above_hull_mev']:.0f}",
+                      c["stable"]["made_and_stable"]["open_problem"]) for c in kept]),
+        ]
     out += [
         "**Calculation queue** (estimated gaps; ordered by class, then chance of being in the window "
         "per unit of computing cost)",
