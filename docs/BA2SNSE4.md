@@ -23,9 +23,42 @@ The best lead of the screen. Nothing here shows that it works in a solar cell.
 Source: doi 10.1039/c5dt03215f, the first report of the compound. Curve values were read from its figure 5 by eye and pixel, so allow about 0.02 eV.
 
 - **The gap.** The authors draw a tangent to the absorption edge and read 1.90 eV where it meets the baseline. Our reading of the curve gives 1.90 the same way. For a direct gap the usual fit, (absorption x energy) squared, gives **1.98 eV**. The compound is calculated to be direct, so the true gap may lie 0.08 eV higher, just above the top window (1.75 to 1.95 eV). The screen keeps 1.90 +/- 0.10 eV.
-- **A warning sign.** The curve does not drop to zero below the edge. Absorption starts near 1.5 eV; at 1.80 eV it is 14% and at 1.90 eV 20% of its value at 2.45 eV. Mg2GeSe4, measured the same way in the same figure, has 3% and 5%. The paper does not comment on this. Defects or a second phase could cause it, and both would cost voltage in a solar cell. The calculated selenium vacancies and tin on barium sites (below) are common enough to be a candidate cause; that link is not shown.
+- **A warning sign.** The curve does not drop to zero below the edge. Absorption starts near 1.5 eV; at 1.80 eV it is 14% and at 1.90 eV 20% of its value at 2.45 eV. Mg2GeSe4, measured the same way in the same figure, has 3% and 5%. The paper does not comment on this. Defects or a second phase could cause it, and both would cost voltage in a solar cell. A check of the possible causes is below ("What could absorb below the gap").
 - **Synthesis is not simple.** Heating BaSe, Sn and Se in the 2:1:2 ratio at 900 C gave Ba7Sn3Se13 instead. A bismuth flux failed too. Crystals came only from a zinc flux (yield about 60%) or a cadmium flux (about 20%). No zinc or cadmium was detected in the crystals by EDS, which does not see traces.
 - The paper has no transport, lifetime, film or device data.
+
+## What could absorb below the gap
+
+Checked on 2026-12-24 from stored calculations and published values. **Result: no single cause we could test explains it.** Selenium vacancies may contribute to the upper part. Nothing tested explains why absorption starts as low as 1.5 eV, 0.4 to 0.5 eV below the gap.
+
+**Shape.** Between 1.55 and 1.75 eV the absorption grows by a factor of e every 0.12 eV, and more slowly above that. The thermal edge of a good crystal is several times steeper. This points to defects, disorder or a second phase, not to the normal edge.
+
+**Native defects.** How far below the gap of the perfect cell the first absorption of a neutral defect lies (COMPUTED_HERE, stored hybrid runs, `python scripts/ba2snse4_tail.py`):
+
+| Defect | Below the gap (eV) | How common |
+|---|---|---|
+| Sn_Ba2 | -0.01 (none) | among the two most common |
+| V_Se4 | 0.08 | among the two most common, of the order of 10^18 per cm3 |
+| V_Se3 | 0.08 | rare |
+| V_Se1, V_Se2 | 0.21, 0.23 | about 100 times rarer than V_Se4 |
+| Se_Sn1, Se_i2, Sn_i1 | 0.26, 0.28, 0.33 | rarer still |
+
+So tin on barium sites is not the cause, and the common vacancy starts only 0.1 eV below the gap. Broadening by lattice vibrations, which was not calculated, would extend this, but 0.4 eV is a lot. The numbers are orbital energy differences with fixed atoms in one cell size. They say where absorption can start, not how strong it is. Zinc from the flux was not calculated.
+
+**Second phases.** Database gaps come from different methods and must not be compared directly: the database lists 1.75 eV for Ba2SnSe4 (a newer functional) and 1.41 eV for Ba7Sn3Se13 (PBE). With PBE for both the order is reversed:
+
+| Phase | PBE gap (eV) | Against Ba2SnSe4 | Could it cause the tail? |
+|---|---|---|---|
+| Ba2SnSe4 | 1.26 | - | - |
+| Ba7Sn3Se13, from the failed syntheses | 1.41 to 1.75 | larger | No, not by its gap |
+| Ba2SnSe5 (P2_12_12_1) | 1.08 to 1.21 | 0.05 to 0.18 smaller | Only the upper part |
+| Ba6Sn6Se13 | 1.11 to 1.16 | 0.10 to 0.15 smaller | Only the upper part |
+| SnSe, SnSe2 | 0.61, 0.69 | much smaller | Unlikely: the curve is flat from 1.03 to 1.35 eV |
+| BaZnSnSe4, possible with the zinc flux | - | 1.88 eV in a published table | No |
+
+The ranges are different PBE runs of the same entry. The difference between PBE and real gaps varies from compound to compound, so these comparisons are good to a few tenths of an eV at best. The paper's sample was ground from hand-picked crystals whose X-ray pattern matched Ba2SnSe4; that does not exclude a few percent of another phase.
+
+**What would settle it:** light transmission or photoluminescence of one crystal, or the same reflectance measurement on crystals grown without zinc. Until then the tail counts as a warning: whatever causes it could cost voltage.
 
 ## Carrier masses
 

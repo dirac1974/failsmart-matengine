@@ -321,7 +321,16 @@ export OMP_NUM_THREADS="${{OMP_NUM_THREADS:-1}}"
 for s in "${{STEPS[@]}}"; do
   name="${{s%%:*}}"; export ESPRESSO_PSEUDO="$PSEUDO_ROOT/${{s##*:}}"
   echo "== $name"
-  ${{MPIRUN:-mpirun}} -np "${{NP:-4}}" "${{PW:-pw.x}}" -nk "${{NK:-4}}" -in "$name.in" > "$name.out"
+  run() {{ ${{MPIRUN:-mpirun}} -np "${{NP:-4}}" "${{PW:-pw.x}}" -nk "${{NK:-4}}" -in "$name.in" > "$name.out"; }}
+  if ! run; then
+    # In some cells the grid that pw.x picks for the exchange step clashes with the crystal's symmetry. The same step
+    # without symmetry has more k-points and takes several times as long (docs/DFT_RUN_KIT.md).
+    grep -q "scale_sym_ops" "$name.out" && ! grep -q "nosym" "$name.in" || exit 1
+    echo "== $name again, without symmetry"
+    mv "$name.out" "$name.symmetry_error.txt"
+    sed -i '/^&SYSTEM/a \\  nosym = .true.' "$name.in"
+    run
+  fi
 done
 """
 
