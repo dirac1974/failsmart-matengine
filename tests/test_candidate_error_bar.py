@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from failsmart_matengine import candidate_error_bar as ceb
+from failsmart_matengine import gap_model
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,3 +73,21 @@ def test_runs_on_file_are_read_and_a_run_in_another_cell_is_not_counted(tmp_path
         lines[k] = "  ".join(str(float(x) * 1.01) for x in lines[k].split())
         f.write_text("\n".join(lines), encoding="utf-8")
     assert ceb.collect(folders, out=None)["results"]["mp-4468"]["counted"] is False
+
+
+def test_only_runs_in_the_database_cell_get_this_error_bar(tmp_path, monkeypatch):
+    run = {"best_gap_ev": 1.5, "usable_as_candidate_gap": True, "gap_level": "HYBRID_PLUS_SOC_SHIFT", "sigma_ev": 0.2}
+    (tmp_path / "r.json").write_text(json.dumps({"sigma": {"n_controls": 12}, "results": {
+        "candidate": {**run, "experimental_geometry": False}, "control": {**run, "experimental_geometry": True},
+        "unknown": run}}), encoding="utf-8")
+    monkeypatch.setattr(gap_model, "DFT_RESULTS_JSON", tmp_path / "r.json")
+    monkeypatch.setattr(gap_model, "DATABASE_CELL_RESULTS_JSON", tmp_path / "bar.json")
+    try:
+        gap_model.clear_caches()
+        assert {v["sigma_ev"] for v in gap_model.dft_gap_table().values()} == {0.2}
+        (tmp_path / "bar.json").write_text(json.dumps({"judgement": {"bar_ev": 0.45}}), encoding="utf-8")
+        gap_model.clear_caches()
+        assert {k: v["sigma_ev"] for k, v in gap_model.dft_gap_table().items()} == {"candidate": 0.45, "control": 0.2, "unknown": 0.45}
+    finally:
+        monkeypatch.undo()
+        gap_model.clear_caches()
