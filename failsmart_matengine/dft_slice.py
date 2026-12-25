@@ -153,16 +153,17 @@ def _same_crystal(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     return rms is not None and rms[0] < 1e-3
 
 
-def structure_that_was_run(entry_id: str, files: Sequence[Path]) -> Tuple[str, Optional[bool]]:
+def structure_that_was_run(entry_id: str, files: Sequence[Path], stored: Optional[Dict[str, Any]] = None) -> Tuple[str, Optional[bool]]:
     """(source, is it the experimental geometry) of a run, read from its archived inputs.
 
     What is stored for the id today is not proof of what was run: two controls were run in the database's relaxed
     cell and labelled experimental. Without an archived input the stored label is given and the answer is None.
+    ``stored`` names the one structure to compare with, instead of those on file for the id.
     """
     inputs = [f.with_suffix(".in") for f in files if f.with_suffix(".in").exists()]
     if not inputs:
-        return load_structure(entry_id)["source"] + "; not checked, no input archived", None
-    known = [s for s in (_control_structure(entry_id), _cached_structure(entry_id)) if s]
+        return (stored or load_structure(entry_id))["source"] + "; not checked, no input archived", None
+    known = [stored] if stored else [s for s in (_control_structure(entry_id), _cached_structure(entry_id)) if s]
     sources = {next((s["source"] for s in known if _same_crystal(_input_structure(p), s)), None) for p in inputs}
     if len(sources) != 1 or None in sources:
         return "unknown: the archived inputs match no single stored structure", False
@@ -543,8 +544,8 @@ def _expand(paths: Sequence[str | Path], ids: Sequence[str]) -> Dict[str, List[P
     return groups
 
 
-def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool) -> Dict[str, Any]:
-    expected = _reduced(dict(Counter(s[0] for s in load_structure(entry_id)["sites"])))
+def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool, stored: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    expected = _reduced(dict(Counter(s[0] for s in (stored or load_structure(entry_id))["sites"])))
     problems: List[str] = []
     runs: Dict[str, List[Dict[str, Any]]] = {}
     for f in files:
@@ -619,7 +620,7 @@ def _collect_one(entry_id: str, files: Sequence[Path], is_control: bool) -> Dict
         SEMILOCAL_LEVEL: f"PBEsol {'with' if soc else 'without'} SOC only (dft_slice); underestimates the gap",
         "NONE": "no usable gap",
     }[level]
-    source, experimental = structure_that_was_run(entry_id, files)
+    source, experimental = structure_that_was_run(entry_id, files, stored)
     return {
         "best_gap_ev": best, "gap_level": level, "usable_as_candidate_gap": usable, "method": method,
         "provenance": "COMPUTED_HERE", "sigma_ev": None, "components": comps,

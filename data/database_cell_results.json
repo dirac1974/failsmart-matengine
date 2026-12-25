@@ -1,0 +1,4801 @@
+{
+ "judgement": {
+  "bar_ev": 0.3842,
+  "own_error_trusted": false,
+  "not_enough_evidence": [],
+  "rmse_ev": 0.2898,
+  "upper_limit_95_ev": 0.3842,
+  "mean_error_ev": -0.1147,
+  "n_counted": 23,
+  "n_planned": 24,
+  "with_element": {
+   "Cu": 5,
+   "Sb": 6
+  },
+  "without_number": [
+   "mp-15221"
+  ]
+ },
+ "results": {
+  "mp-10695": {
+   "formula": "ZnS",
+   "measured_gap_ev": 3.6,
+   "computed_gap_ev": 3.3686,
+   "error_ev": -0.2314,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 3.3686,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 3.3778,
+     "pbesol_nosoc_same_mesh_ev": 2.0038,
+     "pbesol_soc_ev": 1.9946,
+     "pbesol_nosoc_densest_ev": 2.0038
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.7748,
+      "cbm_ev": 10.1526,
+      "gap_ev": 3.3778,
+      "min_direct_gap_ev": 3.3778,
+      "total_energy_ev": -5962.501752,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 26.0,
+      "n_bands": 17,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "9b7be680307954c2706c150df658ede8"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "S": 1
+      },
+      "wall_time": "1m29.62s",
+      "output_sha256": "aa2b0fc09fb96bce7bcb80541936790459f5d9cc98545c8de4f2356df7b20c2d",
+      "input_sha256": "6e60a8e829ace2f7477b3a806a474b3f75af4874d620a69658e684c74aaf17bf",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.3681,
+      "cbm_ev": 9.3719,
+      "gap_ev": 2.0038,
+      "min_direct_gap_ev": 2.0038,
+      "total_energy_ev": -5986.267711,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 26.0,
+      "n_bands": 17,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "467f93e155d0efaa76d9631813dc183d"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "S": 1
+      },
+      "wall_time": "3.51s",
+      "output_sha256": "6c2cbfd225e3809694faad41c71524f0ee6f2173cfe1dc9842330335383eb152",
+      "input_sha256": "16877817aa9cb8b31cc2145fff9f4a459de0db83fbf9c80baf6d9d7ead6e03e1",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 7.3648,
+      "cbm_ev": 9.3594,
+      "gap_ev": 1.9946,
+      "min_direct_gap_ev": 1.9946,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 26.0,
+      "n_bands": 34,
+      "n_kpoints": 104,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "S": 1
+      },
+      "wall_time": "1m11.83s",
+      "output_sha256": "d775572afb41f1a922e7336178a852d71a8fff5502ef8a3ad9227d8cd87071e8",
+      "input_sha256": "4191e74147eb249f2f7cc7f0418be451bafb388af6d9ad49940941203977841a",
+      "k_mesh": [
+       14,
+       14,
+       14
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.3649,
+      "cbm_ev": 9.3595,
+      "gap_ev": 1.9946,
+      "min_direct_gap_ev": 1.9946,
+      "total_energy_ev": -5985.62335,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 26.0,
+      "n_bands": 34,
+      "n_kpoints": 47,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "S": 1
+      },
+      "wall_time": "57.46s",
+      "output_sha256": "c85e5acb7b121c2a340d2c08cd6e56f61969a7db2c66cac3004cfb5b8cf845fe",
+      "input_sha256": "d3b4e14ae10dc9d2c6047a0d3f4802551ae2ead95dc247d99cdbfe347c74fea4",
+      "k_mesh": [
+       10,
+       10,
+       10
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-1079541": {
+   "formula": "ZnCu2SnS4",
+   "measured_gap_ev": 1.5,
+   "computed_gap_ev": 1.2691,
+   "error_ev": -0.2309,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.2691,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.2706,
+     "pbesol_nosoc_same_mesh_ev": 0.1159,
+     "pbesol_soc_ev": 0.1144,
+     "pbesol_nosoc_densest_ev": 0.1159
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.0257,
+      "cbm_ev": 9.2963,
+      "gap_ev": 1.2706,
+      "min_direct_gap_ev": 1.2706,
+      "total_energy_ev": -19146.910062,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 96.0,
+      "n_bands": 56,
+      "n_kpoints": 14,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "78e6386ae56e929f0568ae8bf606a80c"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "9b7be680307954c2706c150df658ede8"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Cu": 2,
+       "Sn": 1,
+       "S": 4
+      },
+      "wall_time": "2h10m",
+      "output_sha256": "510dc1b8d5645d38b36aeb77bb6eae71050aaf157e5efa4790a67a37fbe64484",
+      "input_sha256": "2636d755b5c1991c168284a18d15c4990fe0eb04154a2e97172bf68f5645d158",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.6759,
+      "cbm_ev": 8.7918,
+      "gap_ev": 0.1159,
+      "min_direct_gap_ev": 0.1159,
+      "total_energy_ev": -19338.181226,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 96.0,
+      "n_bands": 56,
+      "n_kpoints": 14,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "c2995d571af40102bfea7461443d92cf"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "467f93e155d0efaa76d9631813dc183d"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Cu": 2,
+       "Sn": 1,
+       "S": 4
+      },
+      "wall_time": "1m40.40s",
+      "output_sha256": "699bbc693dd7a41c93bd251d3473e48f8fbb75e8d9163f77a50427d8f314446b",
+      "input_sha256": "912d3c558b84500dc1e61c4582dcdf2292c8977288a60a98c0e4b25120bbb41a",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 8.6822,
+      "cbm_ev": 8.7966,
+      "gap_ev": 0.1144,
+      "min_direct_gap_ev": 0.1144,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 96.0,
+      "n_bands": 112,
+      "n_kpoints": 242,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Cu": 2,
+       "Sn": 1,
+       "S": 4
+      },
+      "wall_time": "10m59.81s",
+      "output_sha256": "48d43ee7b12d594a597201bb470a228fae485277c268d31784a9df619349caaa",
+      "input_sha256": "b14388ee5daad237cc6b03430770452ddb9b9dda15f4ede6b1bff5eaf7688a1f",
+      "k_mesh": [
+       12,
+       12,
+       12
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.6823,
+      "cbm_ev": 8.7966,
+      "gap_ev": 0.1143,
+      "min_direct_gap_ev": 0.1143,
+      "total_energy_ev": -19335.210639,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 96.0,
+      "n_bands": 112,
+      "n_kpoints": 78,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Cu": 2,
+       "Sn": 1,
+       "S": 4
+      },
+      "wall_time": "1h 4m",
+      "output_sha256": "dd5b973e6f725cbb3588d03efde8e2d3e9465de9adf68c58609112f53d15e698",
+      "input_sha256": "038122429e76186ecb6385440ecc44ec7513e165a38af0734dd9eb624c83415b",
+      "k_mesh": [
+       8,
+       8,
+       8
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-1102833": {
+   "formula": "SbOsS",
+   "measured_gap_ev": 1.2,
+   "computed_gap_ev": 1.7146,
+   "error_ev": 0.5146,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.7146,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.066,
+     "pbesol_nosoc_same_mesh_ev": 1.3415,
+     "pbesol_soc_ev": 0.9901,
+     "pbesol_nosoc_densest_ev": 1.3415
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 13.6247,
+      "cbm_ev": 15.6907,
+      "gap_ev": 2.066,
+      "min_direct_gap_ev": 2.1511,
+      "total_energy_ev": -21444.611451,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 86,
+      "n_kpoints": 10,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "Os",
+        "file": "Os.upf",
+        "md5": "8d1eac4ed302a563f1ddab43ce4a219c"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "Os": 4,
+       "S": 4
+      },
+      "wall_time": "1h33m",
+      "output_sha256": "02e63d5e8bd64598aadab10afdf430eea74fe08d2fab32981990911b1717752a",
+      "input_sha256": "ff5bedd66ecc79fcc2d200a5e6a926d366b21fdbec9071f212b780cf701d8341",
+      "k_mesh": [
+       3,
+       2,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 14.0207,
+      "cbm_ev": 15.3622,
+      "gap_ev": 1.3415,
+      "min_direct_gap_ev": 1.4296,
+      "total_energy_ev": -22095.400032,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 86,
+      "n_kpoints": 10,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "Os",
+        "file": "Os.upf",
+        "md5": "ddc0cf69cd6bd23badf4cab974e3dee8"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "Os": 4,
+       "S": 4
+      },
+      "wall_time": "2m 6.39s",
+      "output_sha256": "0131d1f00752a034ac2c336ab1a177c2820f52900033ffef486b7d9731904302",
+      "input_sha256": "20284e9fd3df713cc46d331c19bbb59485a8fc0bebd63d2dc3b1c6afb934239b",
+      "k_mesh": [
+       3,
+       2,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 14.2371,
+      "cbm_ev": 15.2272,
+      "gap_ev": 0.9901,
+      "min_direct_gap_ev": 1.1466,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 172,
+      "n_kpoints": 170,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "Os",
+        "file": "Os.upf",
+        "md5": "4a637a5805c2032bc93e799fcf4c8a1b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "Os": 4,
+       "S": 4
+      },
+      "wall_time": "5m54.95s",
+      "output_sha256": "1bc3c7b2d27096d94e29d325d0fa655bd8a82c45699c50d0ad27fb7e4c3c0d90",
+      "input_sha256": "8b51ea6ee49f87c473a9fed38c8caa71c61fece4109810127589304ad63da81f",
+      "k_mesh": [
+       8,
+       8,
+       8
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 14.237,
+      "cbm_ev": 15.2271,
+      "gap_ev": 0.9901,
+      "min_direct_gap_ev": 1.1406,
+      "total_energy_ev": -22110.723112,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 172,
+      "n_kpoints": 80,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "Os",
+        "file": "Os.upf",
+        "md5": "4a637a5805c2032bc93e799fcf4c8a1b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "Os": 4,
+       "S": 4
+      },
+      "wall_time": "1h 4m",
+      "output_sha256": "a531eb4fc9267c6f787a7d787992ca83cbe8f466c6e83cd402f097bf1d145ca9",
+      "input_sha256": "639c8158cda56e2642dc371a20245c8f56a495735cb90d174382b19d186b221a",
+      "k_mesh": [
+       6,
+       6,
+       6
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-1189056": {
+   "formula": "MgCu2GeS4",
+   "measured_gap_ev": 2.36,
+   "computed_gap_ev": 1.9115,
+   "error_ev": -0.4485,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.9115,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.9144,
+     "pbesol_nosoc_same_mesh_ev": 0.6891,
+     "pbesol_soc_ev": 0.6862,
+     "pbesol_nosoc_densest_ev": 0.6891
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.8383,
+      "cbm_ev": 8.7527,
+      "gap_ev": 1.9144,
+      "min_direct_gap_ev": 1.9144,
+      "total_energy_ev": -30786.079059,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 172.0,
+      "n_bands": 99,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+       },
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "087fa14d6c89b52166990835c3b338da"
+       },
+       {
+        "element": "Mg",
+        "file": "Mg.upf",
+        "md5": "4c04d8c6e0476e83eaecaf72fa8acc4d"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Mg": 2,
+       "Cu": 4,
+       "Ge": 2,
+       "S": 8
+      },
+      "wall_time": "55m59.01s",
+      "output_sha256": "187dd6489c670e0f6f71efa19997937670ef94098050ff9310d4e0b4cdab23ce",
+      "input_sha256": "dd3480c4d2df4193db25ddd7def6cf1b865089f884b9844098c881b8b4fc2835",
+      "k_mesh": [
+       2,
+       2,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.5195,
+      "cbm_ev": 8.2086,
+      "gap_ev": 0.6891,
+      "min_direct_gap_ev": 0.6891,
+      "total_energy_ev": -31111.644707,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 172.0,
+      "n_bands": 99,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "8e03a6da1f83f2144c97aa38b08c5f4b"
+       },
+       {
+        "element": "Mg",
+        "file": "Mg.upf",
+        "md5": "8d9660e82b429ef3f9a30ab680ac0db1"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Mg": 2,
+       "Cu": 4,
+       "Ge": 2,
+       "S": 8
+      },
+      "wall_time": "3m 6.05s",
+      "output_sha256": "833872c4445298c16339b49e2f2982bc6b78c95ddeca7cc5c528df3fb93fb36b",
+      "input_sha256": "4ad20b6c15d7502d7d8b21bd0e9ea2f1c8db61fc599629be2031112f22d94fba",
+      "k_mesh": [
+       2,
+       2,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.5235,
+      "cbm_ev": 8.2097,
+      "gap_ev": 0.6862,
+      "min_direct_gap_ev": 0.6862,
+      "total_energy_ev": -31108.216647,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 172.0,
+      "n_bands": 198,
+      "n_kpoints": 36,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "8432e9b49637d71d34d25fddc86ea3f6"
+       },
+       {
+        "element": "Mg",
+        "file": "Mg.upf",
+        "md5": "33a612cbe3904028fb6f045b742bf6a3"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Mg": 2,
+       "Cu": 4,
+       "Ge": 2,
+       "S": 8
+      },
+      "wall_time": "1h 7m",
+      "output_sha256": "32dca3b4cb5a9b51e80129f93b23dac6c1128e869a44fe768cd598a6f46d965b",
+      "input_sha256": "4d34686a7369d584ac93feb77ba8da250c034af59dceca2ec9db8dc383e1fa5b",
+      "k_mesh": [
+       4,
+       4,
+       6
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-1190": {
+   "formula": "ZnSe",
+   "measured_gap_ev": 2.7,
+   "computed_gap_ev": 2.3551,
+   "error_ev": -0.3449,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 2.3551,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.4661,
+     "pbesol_nosoc_same_mesh_ev": 1.1606,
+     "pbesol_soc_ev": 1.0496,
+     "pbesol_nosoc_densest_ev": 1.1606
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.6363,
+      "cbm_ev": 10.1024,
+      "gap_ev": 2.4661,
+      "min_direct_gap_ev": 2.4661,
+      "total_energy_ev": -8875.913421,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 36.0,
+      "n_bands": 22,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "3cc46b3642295b3f4fdae63b742ce36d"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "9b7be680307954c2706c150df658ede8"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Se": 1
+      },
+      "wall_time": "2m32.19s",
+      "output_sha256": "b3051aa884575bbcffb24842998d7f9362d458d63717d26c1d8d9c68ef45191e",
+      "input_sha256": "efddd6f52872a1836b0a9169eee6db0f8a423c7eedeff0751f4ca5ef8115ecec",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.3073,
+      "cbm_ev": 9.4679,
+      "gap_ev": 1.1606,
+      "min_direct_gap_ev": 1.1606,
+      "total_energy_ev": -8981.722981,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 36.0,
+      "n_bands": 22,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "c42e2feaec75ccac7da27b7ff1240b9c"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "467f93e155d0efaa76d9631813dc183d"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Se": 1
+      },
+      "wall_time": "4.52s",
+      "output_sha256": "312d5950b82f9b9b5c12e83953a3ebdd5d7599effa15e12084127f634bd2513b",
+      "input_sha256": "2cbbc373702df1dee215d3c74e7944c74a169574d7915855caaeaf0493214ddc",
+      "k_mesh": [
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 8.4076,
+      "cbm_ev": 9.4572,
+      "gap_ev": 1.0496,
+      "min_direct_gap_ev": 1.0496,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 36.0,
+      "n_bands": 44,
+      "n_kpoints": 104,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Se": 1
+      },
+      "wall_time": "2m 0.36s",
+      "output_sha256": "55869a1757eda0b9f6c5b8532467b22c1d2e375a94cb65ea196e54a2eb54cf4a",
+      "input_sha256": "83ebfc8a6db27888cb8b25bb8ce4f794bd9dc714d758a2685ff9ffedb581d0b4",
+      "k_mesh": [
+       14,
+       14,
+       14
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.4076,
+      "cbm_ev": 9.4572,
+      "gap_ev": 1.0496,
+      "min_direct_gap_ev": 1.0496,
+      "total_energy_ev": -8980.513633,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 36.0,
+      "n_bands": 44,
+      "n_kpoints": 29,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       },
+       {
+        "element": "Zn",
+        "file": "Zn.upf",
+        "md5": "4736ca5057ecd586be92fdab05acd4e4"
+       }
+      ],
+      "composition": {
+       "Zn": 1,
+       "Se": 1
+      },
+      "wall_time": "1m 8.80s",
+      "output_sha256": "b7bc81059d057f5eded48812caf1de042bcd5094738a0fbce29f2749c79a30c6",
+      "input_sha256": "a863e6bebe7bcb4095427deaa268f8bc29a5fe37a690557b29515a481f4729e0",
+      "k_mesh": [
+       8,
+       8,
+       8
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-15221": {
+   "formula": "Rb2NbCuS4",
+   "measured_gap_ev": 2.64,
+   "computed_gap_ev": null,
+   "error_ev": null,
+   "counted": false,
+   "run": {
+    "best_gap_ev": 1.9265,
+    "gap_level": "SEMILOCAL_ONLY",
+    "usable_as_candidate_gap": false,
+    "method": "PBEsol with SOC only (dft_slice); underestimates the gap",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": null,
+     "pbesol_nosoc_same_mesh_ev": null,
+     "pbesol_soc_ev": 1.9265,
+     "pbesol_nosoc_densest_ev": 2.0088
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.406,
+      "cbm_ev": 6.4148,
+      "gap_ev": 2.0088,
+      "min_direct_gap_ev": 2.3273,
+      "total_energy_ev": -19057.678423,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 86,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "Nb",
+        "file": "Nb.upf",
+        "md5": "f0922cae2acd95e7020481ef16123e2a"
+       },
+       {
+        "element": "Rb",
+        "file": "Rb.upf",
+        "md5": "70d0f44fa5686d21450ca82ea5193330"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Rb": 4,
+       "Nb": 2,
+       "Cu": 2,
+       "S": 8
+      },
+      "wall_time": "12m32.85s",
+      "output_sha256": "9a4db2a1d62f05056f26a44eaffe311da9021d0583317a3a221213f72101ab1d",
+      "input_sha256": "f71b85c0531bbe233ad1aa2108e8e8da4bd30cc14abfdbd3c5d21cb240546059",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.4902,
+      "cbm_ev": 6.4167,
+      "gap_ev": 1.9265,
+      "min_direct_gap_ev": 2.1973,
+      "total_energy_ev": -19056.489525,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 148.0,
+      "n_bands": 172,
+      "n_kpoints": 46,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "Nb",
+        "file": "Nb.upf",
+        "md5": "b588f4603ebaf4aea7e946cab76dfa76"
+       },
+       {
+        "element": "Rb",
+        "file": "Rb.upf",
+        "md5": "8d8b26013d8e8757dc1d71e53fdd7ecf"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Rb": 4,
+       "Nb": 2,
+       "Cu": 2,
+       "S": 8
+      },
+      "wall_time": "1h 8m",
+      "output_sha256": "080cd5546f5c186be620d1dd6cdf8dc2a0a5c86d7e4ee5ff8ee67b98454c1a75",
+      "input_sha256": "c981a3789803bd8d44b3ab008f4eee9813ea3e42695db20bf16ce70563e8aee8",
+      "k_mesh": [
+       6,
+       6,
+       6
+      ]
+     }
+    ],
+    "problems": [
+     "hse_nosoc.scf.out: not converged"
+    ]
+   }
+  },
+  "mp-19833": {
+   "formula": "AgInS2",
+   "measured_gap_ev": 1.87,
+   "computed_gap_ev": 1.4208,
+   "error_ev": -0.4492,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.4208,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.4268,
+     "pbesol_nosoc_same_mesh_ev": 0.3045,
+     "pbesol_soc_ev": 0.2985,
+     "pbesol_nosoc_densest_ev": 0.3045
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.3673,
+      "cbm_ev": 7.7941,
+      "gap_ev": 1.4268,
+      "min_direct_gap_ev": 1.4268,
+      "total_energy_ev": -12951.353139,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 51,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "5c15ac5abd22ca6a4a3ac0571d057869"
+       },
+       {
+        "element": "In",
+        "file": "In.upf",
+        "md5": "835f4bf908c982ff75c88e16816a8d7f"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "In": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "46m59.14s",
+      "output_sha256": "5b900a76d33e8f3d709e33ab7a381f6f83d72b2af951d0ba9830bb46b303f948",
+      "input_sha256": "7970fcb29088ae8af840ae6f671a27b7c3ad3b652d04abed7ed29398d66bc8e1",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.9208,
+      "cbm_ev": 7.2253,
+      "gap_ev": 0.3045,
+      "min_direct_gap_ev": 0.3045,
+      "total_energy_ev": -13240.541943,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 51,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "ad830d0ddad01bb1c4c3455ef2da8ae5"
+       },
+       {
+        "element": "In",
+        "file": "In.upf",
+        "md5": "177c8ddcbbe89ff41d61e1e5cdeeb500"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "In": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "46.04s",
+      "output_sha256": "0cc17c4abb459419005a8a592e35117e3740c2a4ced5f90b4c151c74ecb37070",
+      "input_sha256": "d0ea177cfd368ad73da5f88a48043e82ec1c0f9d025262eceb9bbeadeb264198",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 6.931,
+      "cbm_ev": 7.2295,
+      "gap_ev": 0.2985,
+      "min_direct_gap_ev": 0.2985,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 102,
+      "n_kpoints": 163,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "05bcc08ea0391819cca48cd128a40a5b"
+       },
+       {
+        "element": "In",
+        "file": "In.upf",
+        "md5": "62653fde2b758f2dda308cfc56276bdb"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "In": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "1h 0m",
+      "output_sha256": "ed86a107b1da7d89fa6aebe84b17563195834cae539ee2aafa13eca223efc9d8",
+      "input_sha256": "8ceb90dea93ca58eb4e8e4a81414e96e2ffed30bc61ac4f35590877c9f9364ce",
+      "k_mesh": [
+       12,
+       12,
+       12
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.9309,
+      "cbm_ev": 7.2295,
+      "gap_ev": 0.2986,
+      "min_direct_gap_ev": 0.2986,
+      "total_energy_ev": -13238.031752,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 102,
+      "n_kpoints": 59,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "05bcc08ea0391819cca48cd128a40a5b"
+       },
+       {
+        "element": "In",
+        "file": "In.upf",
+        "md5": "62653fde2b758f2dda308cfc56276bdb"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "In": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "40m17.56s",
+      "output_sha256": "4807632ed00241b3be7ebef801d4ed22717f1c54501b170366220b5d39cb07fa",
+      "input_sha256": "1128fcdb58956229ad22282559ee2b35ee301bb51ced35125c4f3c0f97d526c9",
+      "k_mesh": [
+       8,
+       8,
+       8
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-20331": {
+   "formula": "CuSbSe2",
+   "measured_gap_ev": 1.1,
+   "computed_gap_ev": 1.1142,
+   "error_ev": 0.0142,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.1142,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.3199,
+     "pbesol_nosoc_same_mesh_ev": 0.6395,
+     "pbesol_soc_ev": 0.4338,
+     "pbesol_nosoc_densest_ev": 0.6395
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 9.0243,
+      "cbm_ev": 10.3442,
+      "gap_ev": 1.3199,
+      "min_direct_gap_ev": 1.3199,
+      "total_energy_ev": -55686.519081,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 264.0,
+      "n_bands": 152,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "3cc46b3642295b3f4fdae63b742ce36d"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "Se": 8
+      },
+      "wall_time": "35m39.57s",
+      "output_sha256": "8f08800fe503fa7965ef899f66ca0ffbb0dec6cddf1d43abd2a9f4999acc7a60",
+      "input_sha256": "3ec2d1c3b76610d5c02264d8df01ea4519056c66f4a971c0a10e027a281fc22f",
+      "k_mesh": [
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 9.5827,
+      "cbm_ev": 10.2222,
+      "gap_ev": 0.6395,
+      "min_direct_gap_ev": 0.6728,
+      "total_energy_ev": -56870.186026,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 264.0,
+      "n_bands": 152,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "c42e2feaec75ccac7da27b7ff1240b9c"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "Se": 8
+      },
+      "wall_time": "3m55.53s",
+      "output_sha256": "7ec7c8f5a0bdbbbfa391a1006608c74384ae53f5f8877bf6f5e769e0292b4ffe",
+      "input_sha256": "acc65fdfd24e20f1eb60b5759b7a589b91d33bf9e436b902d5dcfeee72490a26",
+      "k_mesh": [
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 9.6595,
+      "cbm_ev": 10.0933,
+      "gap_ev": 0.4338,
+      "min_direct_gap_ev": 0.5152,
+      "total_energy_ev": -56858.335389,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 264.0,
+      "n_bands": 304,
+      "n_kpoints": 30,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "Se": 8
+      },
+      "wall_time": "19m30.53s",
+      "output_sha256": "a97c66cf25caccf26483c2c632d4feb16e253353d0ceca827d1d5224c74f8b19",
+      "input_sha256": "c707640aed4c16d17a72ffc6fab8117a26f42314b3d244ee302d1f35749252c1",
+      "k_mesh": [
+       4,
+       8,
+       2
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-21276": {
+   "formula": "PbS",
+   "measured_gap_ev": 0.41,
+   "computed_gap_ev": 0.4685,
+   "error_ev": 0.0585,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 0.4685,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.6437,
+     "pbesol_nosoc_same_mesh_ev": 1.2559,
+     "pbesol_soc_ev": 0.0807,
+     "pbesol_nosoc_densest_ev": 1.2559
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.632,
+      "cbm_ev": 9.2757,
+      "gap_ev": 1.6437,
+      "min_direct_gap_ev": 1.6546,
+      "total_energy_ev": -2126.730191,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 20.0,
+      "n_bands": 14,
+      "n_kpoints": 27,
+      "ecutwfc_ry": 56.0,
+      "pseudopotentials": [
+       {
+        "element": "Pb",
+        "file": "Pb.upf",
+        "md5": "465799cf2c9ea2062203eb79f5a7a375"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Pb": 1,
+       "S": 1
+      },
+      "wall_time": "6m20.54s",
+      "output_sha256": "9481cf5613cb0056a149ac6f62987beaa69b32bcf94785adfdb4df24f646d00e",
+      "input_sha256": "0feae10f65da4374dd6a9217ab2a62af96168352a97bda1bdfef7b2cc87c7a9f",
+      "k_mesh": [
+       5,
+       5,
+       5
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.7957,
+      "cbm_ev": 9.0516,
+      "gap_ev": 1.2559,
+      "min_direct_gap_ev": 1.2655,
+      "total_energy_ev": -2212.994247,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 20.0,
+      "n_bands": 14,
+      "n_kpoints": 27,
+      "ecutwfc_ry": 56.0,
+      "pseudopotentials": [
+       {
+        "element": "Pb",
+        "file": "Pb.upf",
+        "md5": "d92dea44ea3e9d0586d22abbca733f25"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Pb": 1,
+       "S": 1
+      },
+      "wall_time": "5.70s",
+      "output_sha256": "6c382d4469037bbd802a75a1a423197837b41288baa32bce016ac76a26f8a42c",
+      "input_sha256": "c717af7fd128ba6cd5e394f9b1a44f56e2d7b33b1992a61fe9304bca0e319dec",
+      "k_mesh": [
+       5,
+       5,
+       5
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.0869,
+      "cbm_ev": 8.1676,
+      "gap_ev": 0.0807,
+      "min_direct_gap_ev": 0.0933,
+      "total_energy_ev": -2208.858488,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 20.0,
+      "n_bands": 28,
+      "n_kpoints": 171,
+      "ecutwfc_ry": 56.0,
+      "pseudopotentials": [
+       {
+        "element": "Pb",
+        "file": "Pb.upf",
+        "md5": "1a4a225ba40f39324ebf66196ded7c6c"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Pb": 1,
+       "S": 1
+      },
+      "wall_time": "1m59.79s",
+      "output_sha256": "2d5913191a83295df34623c52825acde4b2cd4241a1d4f4affcbc3a41d96d874",
+      "input_sha256": "b3f23c17bdf6c93daa62b0d0234a5f50212a2623bb34e3fbb30f0a368fc58466",
+      "k_mesh": [
+       10,
+       10,
+       10
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-2231": {
+   "formula": "SnS",
+   "measured_gap_ev": 1.28,
+   "computed_gap_ev": 1.3753,
+   "error_ev": 0.0953,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.3753,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.7273,
+     "pbesol_nosoc_same_mesh_ev": 1.2446,
+     "pbesol_soc_ev": 0.8926,
+     "pbesol_nosoc_densest_ev": 1.2446
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.174,
+      "cbm_ev": 8.9013,
+      "gap_ev": 1.7273,
+      "min_direct_gap_ev": 1.9575,
+      "total_energy_ev": -9382.328862,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 46,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 72.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "78e6386ae56e929f0568ae8bf606a80c"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "S": 4
+      },
+      "wall_time": "26m56.25s",
+      "output_sha256": "f1c401a1ab1d59357a7aff067e5729c6dbb18cc4dcdcd361ce63a9c77e11fb75",
+      "input_sha256": "54a6d472f1380c99fe47efc68503eba4b16190d7e8206acca694987d7904e5aa",
+      "k_mesh": [
+       2,
+       4,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.3961,
+      "cbm_ev": 8.6407,
+      "gap_ev": 1.2446,
+      "min_direct_gap_ev": 1.3625,
+      "total_energy_ev": -9761.399883,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 46,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 72.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "c2995d571af40102bfea7461443d92cf"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "S": 4
+      },
+      "wall_time": "39.55s",
+      "output_sha256": "500b31eff5b2880b4ff1ddc35c2a48ad069f08c941d7b37a3bd09312096da30d",
+      "input_sha256": "d57e2f018a73cfef2dc8dc43ca641b6649d65f85940a574cff19293f6d40c5bb",
+      "k_mesh": [
+       2,
+       4,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 7.4574,
+      "cbm_ev": 8.35,
+      "gap_ev": 0.8926,
+      "min_direct_gap_ev": 1.1243,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 92,
+      "n_kpoints": 126,
+      "ecutwfc_ry": 72.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "S": 4
+      },
+      "wall_time": "31m36.63s",
+      "output_sha256": "6b95943274a7c1c6625bf169d2f15b74f9ccaffbd4d3ce1466e391352dd7622f",
+      "input_sha256": "16819dde10fdeef9c3a34a0fbec6e4a5960d65a1ec191661f6237386c99f7797",
+      "k_mesh": [
+       4,
+       12,
+       10
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.4574,
+      "cbm_ev": 8.4286,
+      "gap_ev": 0.9712,
+      "min_direct_gap_ev": 1.3421,
+      "total_energy_ev": -9757.162941,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 92,
+      "n_kpoints": 60,
+      "ecutwfc_ry": 72.0,
+      "pseudopotentials": [
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "S": 4
+      },
+      "wall_time": "17m49.42s",
+      "output_sha256": "d69e45e169ddef6c593b1dac2b69ee4e3523810f67f073b5d64fba20e391d108",
+      "input_sha256": "164dd23172c7102e73bd3bca623a23b831d48743e457cc3204832127b03f8156",
+      "k_mesh": [
+       4,
+       8,
+       6
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-2242": {
+   "formula": "GeS",
+   "measured_gap_ev": 1.6,
+   "computed_gap_ev": 1.6982,
+   "error_ev": 0.0982,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.6982,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.7304,
+     "pbesol_nosoc_same_mesh_ev": 1.0672,
+     "pbesol_soc_ev": 1.035,
+     "pbesol_nosoc_densest_ev": 1.0672
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.9608,
+      "cbm_ev": 8.6912,
+      "gap_ev": 1.7304,
+      "min_direct_gap_ev": 1.7304,
+      "total_energy_ev": -10559.2497,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 46,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 78.0,
+      "pseudopotentials": [
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "087fa14d6c89b52166990835c3b338da"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Ge": 4,
+       "S": 4
+      },
+      "wall_time": "25m14.62s",
+      "output_sha256": "5c3921b2d25cf356fa2a3d5ebd1c05504d1801f76078d73f5414cd954481d84e",
+      "input_sha256": "ea47e9132d1edc60ecc2b19b24b6892cc06ea5620a49c0238ef6cde53b49309b",
+      "k_mesh": [
+       2,
+       4,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.3091,
+      "cbm_ev": 8.3763,
+      "gap_ev": 1.0672,
+      "min_direct_gap_ev": 1.0672,
+      "total_energy_ev": -10910.524954,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 46,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 78.0,
+      "pseudopotentials": [
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "8e03a6da1f83f2144c97aa38b08c5f4b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Ge": 4,
+       "S": 4
+      },
+      "wall_time": "32.84s",
+      "output_sha256": "6ba175336d93d285437698a246e6b10e89e578179383bb40c7bf949a8b6fc1f2",
+      "input_sha256": "a1608e1d32b8b0bdc1d12a70024ef2c99138f76464144980cef388f355dc4583",
+      "k_mesh": [
+       2,
+       4,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.3069,
+      "cbm_ev": 8.3419,
+      "gap_ev": 1.035,
+      "min_direct_gap_ev": 1.0688,
+      "total_energy_ev": -10908.905117,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 80.0,
+      "n_bands": 92,
+      "n_kpoints": 60,
+      "ecutwfc_ry": 78.0,
+      "pseudopotentials": [
+       {
+        "element": "Ge",
+        "file": "Ge.upf",
+        "md5": "8432e9b49637d71d34d25fddc86ea3f6"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Ge": 4,
+       "S": 4
+      },
+      "wall_time": "17m57.49s",
+      "output_sha256": "3fd72c505d118a62098e07e442eb34ad18ad846c1ed156ab6b61a1db1a2ea318",
+      "input_sha256": "f1e69259490373612844942fa11958d07ec12b5e84c0369778b0d607bbdceac1",
+      "k_mesh": [
+       4,
+       8,
+       6
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-22987": {
+   "formula": "BiIO",
+   "measured_gap_ev": 1.8,
+   "computed_gap_ev": 1.6711,
+   "error_ev": -0.1289,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.6711,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.0085,
+     "pbesol_nosoc_same_mesh_ev": 1.4282,
+     "pbesol_soc_ev": 1.0908,
+     "pbesol_nosoc_densest_ev": 1.4282
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.2881,
+      "cbm_ev": 8.2966,
+      "gap_ev": 2.0085,
+      "min_direct_gap_ev": 2.3554,
+      "total_energy_ev": -5860.658544,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 33,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "200c63f77f1a5690b65e64056759e8a3"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "d5cbca53f7cc673a7c5c719d79970e64"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "3e3f909f7470e8921608ab6b1f57bbae"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "I": 2,
+       "O": 2
+      },
+      "wall_time": "11m25.70s",
+      "output_sha256": "2b580e537194cc755f4941a18cf8ae087ea30264fadaf6b09b13d09bbb71889a",
+      "input_sha256": "cdc92cb7132384894b06a44f9142ed4fa5634c59e156ebdab5050f60d3d12ba8",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.6304,
+      "cbm_ev": 8.0586,
+      "gap_ev": 1.4282,
+      "min_direct_gap_ev": 1.7463,
+      "total_energy_ev": -6062.249483,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 33,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "ece2eafd55f193747d21eabc8cd3a047"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "80ed5ceb2eb9c553cfb6760a299d9c5b"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "f226cbcd508cec715ff87a8f75a1dfba"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "I": 2,
+       "O": 2
+      },
+      "wall_time": "25.49s",
+      "output_sha256": "3de2ed4713ef453a5e279ef5f2e2d0b42cd45b08596eea37436c1d01272fb84e",
+      "input_sha256": "ee5af1519f3c658c7ed8219498945410d9e1795bc3f4c8e4c90bd7eef7a475eb",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 6.7074,
+      "cbm_ev": 7.7982,
+      "gap_ev": 1.0908,
+      "min_direct_gap_ev": 1.19,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 66,
+      "n_kpoints": 112,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "a1969bbd51a79f57ce766e937222aee4"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "I": 2,
+       "O": 2
+      },
+      "wall_time": "9m49.82s",
+      "output_sha256": "94b576c20816cd576c7710d0be7d8bff5ac51ee444bbaa39ba4bc0a318aeb5af",
+      "input_sha256": "b68302466e1bf209df2823f12b1a6eb4c8688ef097ee7181edb917b8f9096497",
+      "k_mesh": [
+       12,
+       12,
+       6
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.6928,
+      "cbm_ev": 7.7971,
+      "gap_ev": 1.1043,
+      "min_direct_gap_ev": 1.1901,
+      "total_energy_ev": -6053.714525,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 66,
+      "n_kpoints": 45,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "a1969bbd51a79f57ce766e937222aee4"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "I": 2,
+       "O": 2
+      },
+      "wall_time": "7m22.36s",
+      "output_sha256": "89c8fc16dd3c5adae5a5fa1e38dbb369417d646bbf212b4de483c6ced5a94c1a",
+      "input_sha256": "ebf96f1a69849bc2c8fa1220f069fe5d64d6377266262413b36c458de3a15849",
+      "k_mesh": [
+       8,
+       8,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-23041": {
+   "formula": "SbSI",
+   "measured_gap_ev": 2.05,
+   "computed_gap_ev": 2.0503,
+   "error_ev": 0.0003,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 2.0503,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.3677,
+     "pbesol_nosoc_same_mesh_ev": 1.684,
+     "pbesol_soc_ev": 1.3666,
+     "pbesol_nosoc_densest_ev": 1.684
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.5621,
+      "cbm_ev": 6.9298,
+      "gap_ev": 2.3677,
+      "min_direct_gap_ev": 2.3677,
+      "total_energy_ev": -12075.886397,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "d5cbca53f7cc673a7c5c719d79970e64"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "33m15.68s",
+      "output_sha256": "8a2ce1ff9a702ba8d79ccc6f8753474261cdd34970a81318b5eb8bcc288d7c9c",
+      "input_sha256": "0e8a3a724e4158ca3ed79b587a7fd31f0075861948868e12862383cf3b4c33e0",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.9635,
+      "cbm_ev": 6.6475,
+      "gap_ev": 1.684,
+      "min_direct_gap_ev": 1.7638,
+      "total_energy_ev": -12494.00016,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "80ed5ceb2eb9c553cfb6760a299d9c5b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "1m24.48s",
+      "output_sha256": "1b44c6ffcb82bdffda7ca64853a1a1524174ee638027130efdb9fd437a129d6e",
+      "input_sha256": "f0d573921c3dcf43c5c0702880c622c6e38ad446d76ddfa053a57f49f4ad4fcf",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.2114,
+      "cbm_ev": 6.578,
+      "gap_ev": 1.3666,
+      "min_direct_gap_ev": 1.5466,
+      "total_energy_ev": -12490.183539,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 130,
+      "n_kpoints": 45,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       }
+      ],
+      "composition": {
+       "Sb": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "50m 0.85s",
+      "output_sha256": "475add1d4f12378b9ab73449bf8971db47870960c7f886967cb496819e9d8e6e",
+      "input_sha256": "d5ee5615ab408a22477b16097b73b164b803e71795821f28d6066827bdd8cad1",
+      "k_mesh": [
+       4,
+       8,
+       4
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-23072": {
+   "formula": "BiBrO",
+   "measured_gap_ev": 2.7,
+   "computed_gap_ev": 2.6116,
+   "error_ev": -0.0884,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 2.6116,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 3.0301,
+     "pbesol_nosoc_same_mesh_ev": 2.2165,
+     "pbesol_soc_ev": 1.798,
+     "pbesol_nosoc_densest_ev": 2.2165
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.1972,
+      "cbm_ev": 9.2273,
+      "gap_ev": 3.0301,
+      "min_direct_gap_ev": 3.1088,
+      "total_energy_ev": -6002.993377,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 33,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "200c63f77f1a5690b65e64056759e8a3"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "68275ccec8d7d9019ef58dac33cdd12b"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "3e3f909f7470e8921608ab6b1f57bbae"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "Br": 2,
+       "O": 2
+      },
+      "wall_time": "10m20.36s",
+      "output_sha256": "d57315385001a8fd75a31d75519a64cdc29eb43a4347e99aabd80e2039eec94d",
+      "input_sha256": "e1508f4c55b3bc9c422a08a854e8111cdb080b8f45cd92ba5e3e3978be5d9bce",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.7726,
+      "cbm_ev": 8.9891,
+      "gap_ev": 2.2165,
+      "min_direct_gap_ev": 2.3004,
+      "total_energy_ev": -6213.722898,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 33,
+      "n_kpoints": 12,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "ece2eafd55f193747d21eabc8cd3a047"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "e0459f8c3e20033cb2eb8896980b5e16"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "f226cbcd508cec715ff87a8f75a1dfba"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "Br": 2,
+       "O": 2
+      },
+      "wall_time": "21.99s",
+      "output_sha256": "d759bac319d848cb5c320701c57409b05f1229dae6aa30cf5e387e86cbd4ece6",
+      "input_sha256": "91167cb0b130705beb73955a821eb537670dc453e28c56b530a8ec29137b95ba",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 6.9036,
+      "cbm_ev": 8.7016,
+      "gap_ev": 1.798,
+      "min_direct_gap_ev": 1.9454,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 66,
+      "n_kpoints": 112,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "073f7d55fb6e1df9e72b9e6a0e496fa0"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "a1969bbd51a79f57ce766e937222aee4"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "Br": 2,
+       "O": 2
+      },
+      "wall_time": "10m58.10s",
+      "output_sha256": "4e55496c386112127b1160b9ef7753c0a516bbd4f37c12bc793dc929145af8c9",
+      "input_sha256": "a5c670302c71c6084dd1d5a7b2c39baced87e7135baa614a0bd45f924e9f1eb7",
+      "k_mesh": [
+       12,
+       12,
+       6
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.9007,
+      "cbm_ev": 8.7013,
+      "gap_ev": 1.8006,
+      "min_direct_gap_ev": 1.9449,
+      "total_energy_ev": -6204.736344,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 56.0,
+      "n_bands": 66,
+      "n_kpoints": 45,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "073f7d55fb6e1df9e72b9e6a0e496fa0"
+       },
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "a1969bbd51a79f57ce766e937222aee4"
+       }
+      ],
+      "composition": {
+       "Bi": 2,
+       "Br": 2,
+       "O": 2
+      },
+      "wall_time": "7m28.28s",
+      "output_sha256": "ac1e22d37a4665587240bd85cbd6149976ac757d4b46b8b7aa1b5453319d4576",
+      "input_sha256": "d442c7357cc1313a0d7b007dcf9f5945b38aeef6f0020d9c39303bce3769f4cb",
+      "k_mesh": [
+       8,
+       8,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-23324": {
+   "formula": "BiSBr",
+   "measured_gap_ev": 1.71,
+   "computed_gap_ev": 2.109,
+   "error_ev": 0.399,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 2.109,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.7417,
+     "pbesol_nosoc_same_mesh_ev": 1.9778,
+     "pbesol_soc_ev": 1.3451,
+     "pbesol_nosoc_densest_ev": 1.9778
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.9044,
+      "cbm_ev": 7.6461,
+      "gap_ev": 2.7417,
+      "min_direct_gap_ev": 2.8032,
+      "total_energy_ev": -11405.891941,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "200c63f77f1a5690b65e64056759e8a3"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "68275ccec8d7d9019ef58dac33cdd12b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "Br": 4
+      },
+      "wall_time": "33m15.35s",
+      "output_sha256": "71fffa28662af33275256707d443657e85447b34f3032a2c313f1bf02dbc758d",
+      "input_sha256": "7cc11a1ab6f27a8ab6a8b54eabbeae7592eddebb7a782e47e434c907808ad251",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.4383,
+      "cbm_ev": 7.4161,
+      "gap_ev": 1.9778,
+      "min_direct_gap_ev": 2.069,
+      "total_energy_ev": -11833.820737,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "ece2eafd55f193747d21eabc8cd3a047"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "e0459f8c3e20033cb2eb8896980b5e16"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "Br": 4
+      },
+      "wall_time": "1m14.45s",
+      "output_sha256": "f7867cc156683662ab51fa44d527f91b407f17892b039c3bc44ae453a7e31173",
+      "input_sha256": "db06b3afc030bc7aa076d3bd6c72309fca030df39abb64db9b532dc6ac71309f",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 5.4506,
+      "cbm_ev": 6.7957,
+      "gap_ev": 1.3451,
+      "min_direct_gap_ev": 1.3873,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 130,
+      "n_kpoints": 112,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "073f7d55fb6e1df9e72b9e6a0e496fa0"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "Br": 4
+      },
+      "wall_time": "51m23.88s",
+      "output_sha256": "59e8412de7fd4961a4fd9f25beb935ceec6758fceadf3283a46da5ed326711b1",
+      "input_sha256": "b78956623ec8af5ec3190db5061c79917616f52ec3547f883d990839d13bd1b0",
+      "k_mesh": [
+       6,
+       12,
+       6
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.4341,
+      "cbm_ev": 6.7957,
+      "gap_ev": 1.3616,
+      "min_direct_gap_ev": 1.3691,
+      "total_energy_ev": -11816.452049,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 130,
+      "n_kpoints": 45,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "Br",
+        "file": "Br.upf",
+        "md5": "073f7d55fb6e1df9e72b9e6a0e496fa0"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "Br": 4
+      },
+      "wall_time": "26m52.76s",
+      "output_sha256": "b91f479943ca0216187dd8df4c13504fa7115a7ee776e129de9bae93a53eb4b3",
+      "input_sha256": "f36fdc0b43e7c06f0b66883806aefcc66d453137350633d7826db7dcfe3533e4",
+      "k_mesh": [
+       4,
+       8,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-23514": {
+   "formula": "BiSI",
+   "measured_gap_ev": 1.67,
+   "computed_gap_ev": 1.6592,
+   "error_ev": -0.0108,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.6592,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.4176,
+     "pbesol_nosoc_same_mesh_ev": 1.7956,
+     "pbesol_soc_ev": 1.0372,
+     "pbesol_nosoc_densest_ev": 1.7956
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 4.9029,
+      "cbm_ev": 7.3205,
+      "gap_ev": 2.4176,
+      "min_direct_gap_ev": 2.5402,
+      "total_energy_ev": -11121.697442,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 70.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "200c63f77f1a5690b65e64056759e8a3"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "d5cbca53f7cc673a7c5c719d79970e64"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "37m 7.02s",
+      "output_sha256": "04c2a97f0f3b39d093c812df9aa03a50c78d99f6d53f279da1312f5c9d1dc301",
+      "input_sha256": "fd474e53e2abf0ea9cffb29a20071effbd8b14e79b16deac79ae840989992cf4",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.2901,
+      "cbm_ev": 7.0857,
+      "gap_ev": 1.7956,
+      "min_direct_gap_ev": 1.8843,
+      "total_energy_ev": -11531.23794,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 65,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 70.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "ece2eafd55f193747d21eabc8cd3a047"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "80ed5ceb2eb9c553cfb6760a299d9c5b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "1m24.87s",
+      "output_sha256": "6d32784dbf61f3ff2a41af437b8fe7aac85a278ecbd289389359bdbaae940829",
+      "input_sha256": "2a99fd05ebe8e9d8e790d274d181be78adc58bab13a11bb0e0f644728dadcc43",
+      "k_mesh": [
+       2,
+       3,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 5.444,
+      "cbm_ev": 6.4812,
+      "gap_ev": 1.0372,
+      "min_direct_gap_ev": 1.1243,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 130,
+      "n_kpoints": 72,
+      "ecutwfc_ry": 70.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "46m54.44s",
+      "output_sha256": "f8a365199d6080d7398094c9291500b5036687b7b388c4d42aa7025ee6c748a6",
+      "input_sha256": "6c140fe2635e318573be23c597ff5c5faa8f653011b83a67111d2851561163a3",
+      "k_mesh": [
+       6,
+       10,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.4035,
+      "cbm_ev": 6.4813,
+      "gap_ev": 1.0778,
+      "min_direct_gap_ev": 1.1242,
+      "total_energy_ev": -11514.759411,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 112.0,
+      "n_bands": 130,
+      "n_kpoints": 36,
+      "ecutwfc_ry": 70.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Bi": 4,
+       "S": 4,
+       "I": 4
+      },
+      "wall_time": "27m35.14s",
+      "output_sha256": "bc41536b02f3cca6cea87f0d878a4be970b4ee7653f75fa738b196e54df59c3f",
+      "input_sha256": "63672c0a3d2845513760080546644dcc2a13fc7c2aba1bfc1b89e4092e77359d",
+      "k_mesh": [
+       4,
+       6,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-28007": {
+   "formula": "BaHgS2",
+   "measured_gap_ev": 1.93,
+   "computed_gap_ev": 1.9657,
+   "error_ev": 0.0357,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.9657,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.1554,
+     "pbesol_nosoc_same_mesh_ev": 1.319,
+     "pbesol_soc_ev": 1.1293,
+     "pbesol_nosoc_densest_ev": 1.319
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.6094,
+      "cbm_ev": 8.7648,
+      "gap_ev": 2.1554,
+      "min_direct_gap_ev": 2.1554,
+      "total_energy_ev": -23161.346525,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 168.0,
+      "n_bands": 97,
+      "n_kpoints": 4,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Ba",
+        "file": "Ba.upf",
+        "md5": "d1993ebf099ea5c29fdb9ecc5bd2bc91"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "c897849fa28beee15c5add2cfc35ddc0"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Ba": 4,
+       "Hg": 4,
+       "S": 8
+      },
+      "wall_time": "17m25.18s",
+      "output_sha256": "725e38838396f9199a14ba765a8cb409e5596e220b405f8720969e1033000ee0",
+      "input_sha256": "7cc6ccfd0bbf3b70ad97e613978bc4c02361fc2c30c7bce28b76f104de4c9348",
+      "k_mesh": [
+       3,
+       1,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.018,
+      "cbm_ev": 8.337,
+      "gap_ev": 1.319,
+      "min_direct_gap_ev": 1.319,
+      "total_energy_ev": -23603.676322,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 168.0,
+      "n_bands": 97,
+      "n_kpoints": 4,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Ba",
+        "file": "Ba.upf",
+        "md5": "716a24e91cb490012dd496b6aa92d00e"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "728a17c070c2d88a465b772f44b40cc1"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Ba": 4,
+       "Hg": 4,
+       "S": 8
+      },
+      "wall_time": "1m26.60s",
+      "output_sha256": "b748362368ea9c42c61dd0516f5de4a5b60855e1a6b081f6b94cd7324d184c81",
+      "input_sha256": "64a5c46162a6e9f80cad75d3171de5b93be4a6a105ef44929be417e16ce28374",
+      "k_mesh": [
+       3,
+       1,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 7.0256,
+      "cbm_ev": 8.1549,
+      "gap_ev": 1.1293,
+      "min_direct_gap_ev": 1.1619,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 168.0,
+      "n_bands": 194,
+      "n_kpoints": 72,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Ba",
+        "file": "Ba.upf",
+        "md5": "e0752a1a60a4a19523036eb4b041d56a"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "1d8c13524e3af90056996aa7446e89f8"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Ba": 4,
+       "Hg": 4,
+       "S": 8
+      },
+      "wall_time": "35m38.83s",
+      "output_sha256": "ccb4c16ab943ae679aab81e5df6eb451cd1add6b645c43cdae506be2b91ba710",
+      "input_sha256": "0b4b0fb500f02c41ae137a9ce622aca7c7712363a2f68f05a9451f439c0525ef",
+      "k_mesh": [
+       10,
+       4,
+       6
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.0022,
+      "cbm_ev": 8.1549,
+      "gap_ev": 1.1527,
+      "min_direct_gap_ev": 1.1618,
+      "total_energy_ev": -23631.66537,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 168.0,
+      "n_bands": 194,
+      "n_kpoints": 24,
+      "ecutwfc_ry": 66.0,
+      "pseudopotentials": [
+       {
+        "element": "Ba",
+        "file": "Ba.upf",
+        "md5": "e0752a1a60a4a19523036eb4b041d56a"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "1d8c13524e3af90056996aa7446e89f8"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Ba": 4,
+       "Hg": 4,
+       "S": 8
+      },
+      "wall_time": "1h 5m",
+      "output_sha256": "1489e5b5cc500ab50dec55b698e27e23f947f814908fd53487a4224483d52d19",
+      "input_sha256": "9466eba4acb743bbf5ab56f6408c891672d7542a61e45b3f4e9de034a8424ff3",
+      "k_mesh": [
+       6,
+       2,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-28711": {
+   "formula": "Sb2S2O",
+   "measured_gap_ev": 2.04,
+   "computed_gap_ev": 1.9264,
+   "error_ev": -0.1136,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.9264,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.2486,
+     "pbesol_nosoc_same_mesh_ev": 1.4508,
+     "pbesol_soc_ev": 1.1286,
+     "pbesol_nosoc_densest_ev": 1.4508
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.6193,
+      "cbm_ev": 7.8679,
+      "gap_ev": 2.2486,
+      "min_direct_gap_ev": 2.4093,
+      "total_energy_ev": -23189.381672,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 192.0,
+      "n_bands": 111,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "3e3f909f7470e8921608ab6b1f57bbae"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       }
+      ],
+      "composition": {
+       "Sb": 8,
+       "S": 8,
+       "O": 4
+      },
+      "wall_time": "56m 3.28s",
+      "output_sha256": "3e7efccbfebc935484614871ff71f4844d2d0a030a19cd85937f70fa891c4d39",
+      "input_sha256": "af485b06254952c2fd85d6f367deb414d89f0f8c23c6d60aa5993c0cab2bfe1d",
+      "k_mesh": [
+       3,
+       2,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.0963,
+      "cbm_ev": 7.5471,
+      "gap_ev": 1.4508,
+      "min_direct_gap_ev": 1.6024,
+      "total_energy_ev": -23958.411323,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 192.0,
+      "n_bands": 111,
+      "n_kpoints": 8,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "f226cbcd508cec715ff87a8f75a1dfba"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       }
+      ],
+      "composition": {
+       "Sb": 8,
+       "S": 8,
+       "O": 4
+      },
+      "wall_time": "4m45.20s",
+      "output_sha256": "79e658ca75967d5d57ef9160f7b4696a492958a1de77623677e4279135d2b95d",
+      "input_sha256": "7f068b46a555ae0b29d56334fc569440ad0390ea3c4a0d35b62614b081e092ac",
+      "k_mesh": [
+       3,
+       2,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.1935,
+      "cbm_ev": 7.3221,
+      "gap_ev": 1.1286,
+      "min_direct_gap_ev": 1.1286,
+      "total_energy_ev": -23948.708716,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 192.0,
+      "n_bands": 222,
+      "n_kpoints": 52,
+      "ecutwfc_ry": 84.0,
+      "pseudopotentials": [
+       {
+        "element": "O",
+        "file": "O.upf",
+        "md5": "a1969bbd51a79f57ce766e937222aee4"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       }
+      ],
+      "composition": {
+       "Sb": 8,
+       "S": 8,
+       "O": 4
+      },
+      "wall_time": "1h14m",
+      "output_sha256": "5059d36b68a6b32bd7f8a95920f57b802e1901d9399b55293d2897d8a5ac034a",
+      "input_sha256": "d1f59526fd44647a26187a3a005ef0e004d640c269ee26d4f1f2e1bbdefbb585",
+      "k_mesh": [
+       6,
+       4,
+       4
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-4468": {
+   "formula": "CuSbS2",
+   "measured_gap_ev": 1.41,
+   "computed_gap_ev": 1.4686,
+   "error_ev": 0.0586,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.4686,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.6385,
+     "pbesol_nosoc_same_mesh_ev": 0.8241,
+     "pbesol_soc_ev": 0.6542,
+     "pbesol_nosoc_densest_ev": 0.8241
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.3988,
+      "cbm_ev": 10.0373,
+      "gap_ev": 1.6385,
+      "min_direct_gap_ev": 1.6385,
+      "total_energy_ev": -32378.884763,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 184.0,
+      "n_bands": 106,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "S": 8
+      },
+      "wall_time": "1h11m",
+      "output_sha256": "86798b148f4dff0e29490e0791f69e87394bce7529fb759c0788b33749bfa7ca",
+      "input_sha256": "2241a724e8615f659efdd01fe2a4981708929bfd468ed44f3030fea6066791cc",
+      "k_mesh": [
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.9785,
+      "cbm_ev": 9.8026,
+      "gap_ev": 0.8241,
+      "min_direct_gap_ev": 0.8241,
+      "total_energy_ev": -32905.442009,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 184.0,
+      "n_bands": 106,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "S": 8
+      },
+      "wall_time": "3m14.66s",
+      "output_sha256": "239eecdb4e262c960e8582b09be617ffbca1682d61a3b534d4d3dbd25c831469",
+      "input_sha256": "56a058f903c301f4a8c6cef5701fe0e649209c4527a62cb83f25bd135b14c929",
+      "k_mesh": [
+       2,
+       4,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.985,
+      "cbm_ev": 9.6392,
+      "gap_ev": 0.6542,
+      "min_direct_gap_ev": 0.6983,
+      "total_energy_ev": -32898.181302,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 184.0,
+      "n_bands": 212,
+      "n_kpoints": 40,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       }
+      ],
+      "composition": {
+       "Cu": 4,
+       "Sb": 4,
+       "S": 8
+      },
+      "wall_time": "1h18m",
+      "output_sha256": "26d3b7990db1e5f5e267269727768c8d85d0d66e1b520db4abbcb1e35045f684",
+      "input_sha256": "f294021094629c7b99efe3ce07f32587211453e135edf3f295fb3d91ba2fbd35",
+      "k_mesh": [
+       6,
+       8,
+       2
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: no band edges found"
+    ]
+   }
+  },
+  "mp-4730": {
+   "formula": "HgGa2Se4",
+   "measured_gap_ev": 1.95,
+   "computed_gap_ev": 1.7081,
+   "error_ev": -0.2419,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.7081,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.8299,
+     "pbesol_nosoc_same_mesh_ev": 0.9008,
+     "pbesol_soc_ev": 0.779,
+     "pbesol_nosoc_densest_ev": 0.9008
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.7124,
+      "cbm_ev": 8.5423,
+      "gap_ev": 1.8299,
+      "min_direct_gap_ev": 1.8299,
+      "total_energy_ev": -21277.801772,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 110.0,
+      "n_bands": 64,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "2bb81bf6f0a8d9832cf3329850435ecf"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "c897849fa28beee15c5add2cfc35ddc0"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "3cc46b3642295b3f4fdae63b742ce36d"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Hg": 1,
+       "Se": 4
+      },
+      "wall_time": "44m15.24s",
+      "output_sha256": "0dbd48db0673bc6ecd00da132eb1a7c210ad8baab69567cf3171a7bf389a10bf",
+      "input_sha256": "d63572e358dc5360f1fa225753380a7a700fd1efa0845afc4a72410a3a45a445",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.2875,
+      "cbm_ev": 8.1883,
+      "gap_ev": 0.9008,
+      "min_direct_gap_ev": 0.9008,
+      "total_energy_ev": -21872.948204,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 110.0,
+      "n_bands": 64,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "3b2828b26f3ae6b9eab8bf4a0fe74f9e"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "728a17c070c2d88a465b772f44b40cc1"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "c42e2feaec75ccac7da27b7ff1240b9c"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Hg": 1,
+       "Se": 4
+      },
+      "wall_time": "58.26s",
+      "output_sha256": "cd3829981a94793f022672d0b3e6e06a3a423e78782f11b2bf17efa6ecc0070d",
+      "input_sha256": "f7239cc286db7bca3f5c62bd78ccee8b4bd5fef5989cc9d0d8bdf10e529834d8",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 7.4179,
+      "cbm_ev": 8.1969,
+      "gap_ev": 0.779,
+      "min_direct_gap_ev": 0.779,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 110.0,
+      "n_bands": 128,
+      "n_kpoints": 242,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "1d8c13524e3af90056996aa7446e89f8"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Hg": 1,
+       "Se": 4
+      },
+      "wall_time": "47m 1.57s",
+      "output_sha256": "f61ed5e1cbf15fcbe6233f36a979d3a25ee5b5632b95e049c7230533ce4baa83",
+      "input_sha256": "ba5d04d71def3ef5b833e620300d91fb65904b31e9daed0acf91ce000844efcc",
+      "k_mesh": [
+       12,
+       12,
+       12
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.4179,
+      "cbm_ev": 8.1969,
+      "gap_ev": 0.779,
+      "min_direct_gap_ev": 0.779,
+      "total_energy_ev": -21876.467989,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 110.0,
+      "n_bands": 128,
+      "n_kpoints": 78,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+       },
+       {
+        "element": "Hg",
+        "file": "Hg.upf",
+        "md5": "1d8c13524e3af90056996aa7446e89f8"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Hg": 1,
+       "Se": 4
+      },
+      "wall_time": "42m12.21s",
+      "output_sha256": "a0634d23980b20e800f59716d2bc28d10220396593718dfc9da0cf4091e8d50f",
+      "input_sha256": "d814f3aec4e00315efbbdde14ac4d48876cb9d0a21c8f8589172adb32328ebc4",
+      "k_mesh": [
+       8,
+       8,
+       8
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-5342": {
+   "formula": "GaAgS2",
+   "measured_gap_ev": 2.65,
+   "computed_gap_ev": 2.1845,
+   "error_ev": -0.4655,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 2.1845,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 2.1921,
+     "pbesol_nosoc_same_mesh_ev": 0.9698,
+     "pbesol_soc_ev": 0.9622,
+     "pbesol_nosoc_densest_ev": 0.9698
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.847,
+      "cbm_ev": 9.0391,
+      "gap_ev": 2.1921,
+      "min_direct_gap_ev": 2.1921,
+      "total_energy_ev": -13498.035699,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 51,
+      "n_kpoints": 10,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "5c15ac5abd22ca6a4a3ac0571d057869"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "2bb81bf6f0a8d9832cf3329850435ecf"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "32m28.83s",
+      "output_sha256": "1c5925352cd3668f5e00265d99b9226b590752dabdbfded7dcf6ef1971342944",
+      "input_sha256": "69f5d0919f4eac739a5be1a9b0efc6778a36e360e1fefbd0ef40a8468d6a7f41",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.4216,
+      "cbm_ev": 8.3914,
+      "gap_ev": 0.9698,
+      "min_direct_gap_ev": 0.9698,
+      "total_energy_ev": -13788.429425,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 51,
+      "n_kpoints": 10,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "ad830d0ddad01bb1c4c3455ef2da8ae5"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "3b2828b26f3ae6b9eab8bf4a0fe74f9e"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "45.15s",
+      "output_sha256": "11a3d8134aaa1909e86ce079ff8291683f7ffe294d55f4c1cf1240f06be59317",
+      "input_sha256": "23df88023dd33fd603600547d904dc9419a3290e6061b3842c3b0254e9ae56f3",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.4329,
+      "cbm_ev": 8.3951,
+      "gap_ev": 0.9622,
+      "min_direct_gap_ev": 0.9622,
+      "total_energy_ev": -13786.910458,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 88.0,
+      "n_bands": 102,
+      "n_kpoints": 68,
+      "ecutwfc_ry": 82.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "05bcc08ea0391819cca48cd128a40a5b"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "S": 4
+      },
+      "wall_time": "33m36.90s",
+      "output_sha256": "5f66b1ece6cd0238995f3c9002206ff13fae0d4b72364a785cdbfbe07b13aaec",
+      "input_sha256": "a481e86b70ddc44fee950a48b9f3537f2373fc8f3afaf4d0a884ff7d5bb236ec",
+      "k_mesh": [
+       6,
+       6,
+       6
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-5518": {
+   "formula": "GaAgSe2",
+   "measured_gap_ev": 1.8,
+   "computed_gap_ev": 1.3173,
+   "error_ev": -0.4827,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.3173,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.3531,
+     "pbesol_nosoc_same_mesh_ev": 0.255,
+     "pbesol_soc_ev": 0.2192,
+     "pbesol_nosoc_densest_ev": 0.255
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.5678,
+      "cbm_ev": 8.9209,
+      "gap_ev": 1.3531,
+      "min_direct_gap_ev": 1.3531,
+      "total_energy_ev": -25153.077451,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 128.0,
+      "n_bands": 74,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "5c15ac5abd22ca6a4a3ac0571d057869"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "2bb81bf6f0a8d9832cf3329850435ecf"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "3cc46b3642295b3f4fdae63b742ce36d"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "Se": 4
+      },
+      "wall_time": "1h41m",
+      "output_sha256": "975c35cc0774938aba7bcfde6742139514598016c6899b1c8d8b257b49a87ea9",
+      "input_sha256": "f7fa37e7707b96ec14df17a870bbe8b08838ee9004dd657f68051377a5af08fe",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.2018,
+      "cbm_ev": 8.4568,
+      "gap_ev": 0.255,
+      "min_direct_gap_ev": 0.255,
+      "total_energy_ev": -25770.663869,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 128.0,
+      "n_bands": 74,
+      "n_kpoints": 6,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "ad830d0ddad01bb1c4c3455ef2da8ae5"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "3b2828b26f3ae6b9eab8bf4a0fe74f9e"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "c42e2feaec75ccac7da27b7ff1240b9c"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "Se": 4
+      },
+      "wall_time": "1m 1.32s",
+      "output_sha256": "826fb417650fcc9d4b5fa3049cb96f7545cf82e7b4f8af6362b3175d56263f2c",
+      "input_sha256": "d1ea1507f3798b6f1f06659bb9f38fbae0c1c13d861fdd6f0ade970233bfaac3",
+      "k_mesh": [
+       3,
+       3,
+       3
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 8.2437,
+      "cbm_ev": 8.4629,
+      "gap_ev": 0.2192,
+      "min_direct_gap_ev": 0.2192,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 128.0,
+      "n_bands": 148,
+      "n_kpoints": 102,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "05bcc08ea0391819cca48cd128a40a5b"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "Se": 4
+      },
+      "wall_time": "14m 6.92s",
+      "output_sha256": "00b1ca16c6e17a811f9d0e6b89bdb421daa56ba0ff688b06d45382f8e6ad38a9",
+      "input_sha256": "3a665bac8cb89782ac0b0fd2fa44fa29c79844d98033269962dc6be4de66707d",
+      "k_mesh": [
+       10,
+       10,
+       10
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 8.2438,
+      "cbm_ev": 8.4629,
+      "gap_ev": 0.2191,
+      "min_direct_gap_ev": 0.2191,
+      "total_energy_ev": -25766.817513,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 128.0,
+      "n_bands": 148,
+      "n_kpoints": 30,
+      "ecutwfc_ry": 86.0,
+      "pseudopotentials": [
+       {
+        "element": "Ag",
+        "file": "Ag.upf",
+        "md5": "05bcc08ea0391819cca48cd128a40a5b"
+       },
+       {
+        "element": "Ga",
+        "file": "Ga.upf",
+        "md5": "f7000130f26fd1c2eca12c6e6a0ddf48"
+       },
+       {
+        "element": "Se",
+        "file": "Se.upf",
+        "md5": "666d3fce17080e2232e5bf8193ff52c1"
+       }
+      ],
+      "composition": {
+       "Ga": 2,
+       "Ag": 2,
+       "Se": 4
+      },
+      "wall_time": "29m23.53s",
+      "output_sha256": "c76edceec566a709ac678e6c1c7778f59cdc169816dc644226d5ccb5d7e7da7a",
+      "input_sha256": "a4cab51fb1d0164af78c5cdb34b849ff67a6577dd957e5673cf231268f648c78",
+      "k_mesh": [
+       6,
+       6,
+       6
+      ]
+     }
+    ],
+    "problems": []
+   }
+  },
+  "mp-554238": {
+   "formula": "CuBiSCl2",
+   "measured_gap_ev": 1.44,
+   "computed_gap_ev": 1.3002,
+   "error_ev": -0.1398,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 1.3002,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.5298,
+     "pbesol_nosoc_same_mesh_ev": 0.5716,
+     "pbesol_soc_ev": 0.342,
+     "pbesol_nosoc_densest_ev": 0.5716
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 6.9734,
+      "cbm_ev": 8.5032,
+      "gap_ev": 1.5298,
+      "min_direct_gap_ev": 1.5298,
+      "total_energy_ev": -16874.757811,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 108.0,
+      "n_bands": 63,
+      "n_kpoints": 14,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "200c63f77f1a5690b65e64056759e8a3"
+       },
+       {
+        "element": "Cl",
+        "file": "Cl.upf",
+        "md5": "3907b9d6e2fcd34dd737a713d16902d8"
+       },
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5fe87f3b4a9befbfed2d60ad3362dad9"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       }
+      ],
+      "composition": {
+       "Cu": 2,
+       "Bi": 2,
+       "S": 2,
+       "Cl": 4
+      },
+      "wall_time": "1h50m",
+      "output_sha256": "9c0327c3f8acc04bab77a9cc11cf9b369b2d4771dc1470d47e7a57a42c1a5cab",
+      "input_sha256": "3b0308b3959ff15464d487754237ba672221f4b77a551c4bb678fb4591f3d4ab",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.7382,
+      "cbm_ev": 8.3098,
+      "gap_ev": 0.5716,
+      "min_direct_gap_ev": 0.5716,
+      "total_energy_ev": -17155.37901,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 108.0,
+      "n_bands": 63,
+      "n_kpoints": 14,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "ece2eafd55f193747d21eabc8cd3a047"
+       },
+       {
+        "element": "Cl",
+        "file": "Cl.upf",
+        "md5": "e293f08f4c12298497d303fd42cb9e21"
+       },
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "5521c194e1bf37484dee827cb890bc02"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       }
+      ],
+      "composition": {
+       "Cu": 2,
+       "Bi": 2,
+       "S": 2,
+       "Cl": 4
+      },
+      "wall_time": "2m52.43s",
+      "output_sha256": "78b072b5be3fd70a92a34c0fdf111385880709031e3bd79d1b8aa6f5f92fbd8e",
+      "input_sha256": "f7b242edf517858fec408f10ad685ae6b9e29f82cf789ab21b708a3212a8400c",
+      "k_mesh": [
+       4,
+       4,
+       2
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 7.6264,
+      "cbm_ev": 7.9684,
+      "gap_ev": 0.342,
+      "min_direct_gap_ev": 0.3604,
+      "total_energy_ev": -17145.320252,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 108.0,
+      "n_bands": 126,
+      "n_kpoints": 63,
+      "ecutwfc_ry": 92.0,
+      "pseudopotentials": [
+       {
+        "element": "Bi",
+        "file": "Bi.upf",
+        "md5": "6872f064adb6bc5e400c0fc6d475decc"
+       },
+       {
+        "element": "Cl",
+        "file": "Cl.upf",
+        "md5": "2c17f4880e745c5392458e8e6dff5cd9"
+       },
+       {
+        "element": "Cu",
+        "file": "Cu.upf",
+        "md5": "671528895750fe37a60e51686acf0911"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       }
+      ],
+      "composition": {
+       "Cu": 2,
+       "Bi": 2,
+       "S": 2,
+       "Cl": 4
+      },
+      "wall_time": "1h18m",
+      "output_sha256": "f2776692a09fd1880534b30d4e1a1527c3e1e710c64c4f54a6a40ecf7a307ba5",
+      "input_sha256": "fd123bbc83451f8787887de96073e15d3fbd912f289c664695c07cbaeac7bd14",
+      "k_mesh": [
+       8,
+       8,
+       4
+      ]
+     }
+    ],
+    "problems": [
+     "pbesol_soc.nscf.out: not converged"
+    ]
+   }
+  },
+  "mp-561134": {
+   "formula": "Sn2SbS2I3",
+   "measured_gap_ev": 1.5,
+   "computed_gap_ev": 0.9644,
+   "error_ev": -0.5356,
+   "counted": true,
+   "run": {
+    "best_gap_ev": 0.9644,
+    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
+    "usable_as_candidate_gap": true,
+    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
+    "provenance": "COMPUTED_HERE",
+    "sigma_ev": null,
+    "components": {
+     "hybrid_nosoc_ev": 1.2826,
+     "pbesol_nosoc_same_mesh_ev": 0.7832,
+     "pbesol_soc_ev": 0.465,
+     "pbesol_nosoc_densest_ev": 0.7832
+    },
+    "code": [
+     "Quantum ESPRESSO pw.x 7.6"
+    ],
+    "structure_source": "Materials Project relaxed cell (MP_DFT)",
+    "experimental_geometry": false,
+    "runs": [
+     {
+      "file": "hse_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.6362,
+      "cbm_ev": 6.9188,
+      "gap_ev": 1.2826,
+      "min_direct_gap_ev": 1.2826,
+      "total_energy_ev": -16199.914601,
+      "functional": "HSE",
+      "hybrid": true,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 152.0,
+      "n_bands": 88,
+      "n_kpoints": 4,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "d5cbca53f7cc673a7c5c719d79970e64"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6027e7704d67ae28863b2247926ce6f3"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "127f69b6101c45666faeae1b5d611565"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "78e6386ae56e929f0568ae8bf606a80c"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "Sb": 2,
+       "S": 4,
+       "I": 6
+      },
+      "wall_time": "1h18m",
+      "output_sha256": "9d89e0de4ed84d12379f3992e343216f268cfdd835da2ef77716e0998a056f2c",
+      "input_sha256": "7f173119880a6d1d4f34a6fcaecb9f638183524ddc40258577020e73e2d6dd7b",
+      "k_mesh": [
+       3,
+       3,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_nosoc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.9219,
+      "cbm_ev": 6.7051,
+      "gap_ev": 0.7832,
+      "min_direct_gap_ev": 0.7832,
+      "total_energy_ev": -16818.4326,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": false,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 152.0,
+      "n_bands": 88,
+      "n_kpoints": 4,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "80ed5ceb2eb9c553cfb6760a299d9c5b"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "501737efeeef1fb1c631cda521d4e019"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "2020bd72f0bb479b6072cd87c995babf"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "c2995d571af40102bfea7461443d92cf"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "Sb": 2,
+       "S": 4,
+       "I": 6
+      },
+      "wall_time": "2m26.68s",
+      "output_sha256": "852a967fa6e8408bc86927ca52e609bbba4d7fa9f0f980e7c0ff3e5baf870541",
+      "input_sha256": "4fa6714e602092bde976d9a7a00adb0cdbc12c1c9e0952ea359b57da666811e5",
+      "k_mesh": [
+       3,
+       3,
+       1
+      ]
+     },
+     {
+      "file": "pbesol_soc.nscf.out",
+      "calculation": "nscf",
+      "converged": true,
+      "vbm_ev": 5.9688,
+      "cbm_ev": 6.4338,
+      "gap_ev": 0.465,
+      "min_direct_gap_ev": 0.465,
+      "total_energy_ev": null,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 152.0,
+      "n_bands": 176,
+      "n_kpoints": 129,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "Sb": 2,
+       "S": 4,
+       "I": 6
+      },
+      "wall_time": "58m28.81s",
+      "output_sha256": "7a1ec80b78eb62d1073cbd65175f8aec49bff59bd06b4b4d4678cf46a079f8f4",
+      "input_sha256": "94f50b2f83cd75a5db7ea8dbc8ee6ac608e77be820922460798cd320371a3129",
+      "k_mesh": [
+       12,
+       12,
+       4
+      ]
+     },
+     {
+      "file": "pbesol_soc.scf.out",
+      "calculation": "scf",
+      "converged": true,
+      "vbm_ev": 5.9688,
+      "cbm_ev": 6.4339,
+      "gap_ev": 0.4651,
+      "min_direct_gap_ev": 0.4651,
+      "total_energy_ev": -16813.369938,
+      "functional": "PBESOL",
+      "hybrid": false,
+      "spin_orbit": true,
+      "code": "Quantum ESPRESSO pw.x 7.6",
+      "n_electrons": 152.0,
+      "n_bands": 176,
+      "n_kpoints": 42,
+      "ecutwfc_ry": 80.0,
+      "pseudopotentials": [
+       {
+        "element": "I",
+        "file": "I.upf",
+        "md5": "e22ff10861411e5f8d51de364fee62ed"
+       },
+       {
+        "element": "S",
+        "file": "S.upf",
+        "md5": "6f2104d84512ddbd1260add5738d7d1d"
+       },
+       {
+        "element": "Sb",
+        "file": "Sb.upf",
+        "md5": "0728af543a0ee08efde700a1c0fe00d2"
+       },
+       {
+        "element": "Sn",
+        "file": "Sn.upf",
+        "md5": "782cd817fe2c844a13ddd6add8fbb684"
+       }
+      ],
+      "composition": {
+       "Sn": 4,
+       "Sb": 2,
+       "S": 4,
+       "I": 6
+      },
+      "wall_time": "21m25.93s",
+      "output_sha256": "89e6695c7a5d546995f80789e7a4e39ea3ac8a8e12ba1ff0bac2faf614e4e54f",
+      "input_sha256": "0593fbb0fbe71433eca71d8d4fa290d28b19f3d7819e1776f41cb54656f74799",
+      "k_mesh": [
+       8,
+       8,
+       2
+      ]
+     }
+    ],
+    "problems": []
+   }
+  }
+ }
+}

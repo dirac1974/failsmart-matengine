@@ -131,7 +131,7 @@ Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-
 | Order | `gap_basis` | Source | Error bar (eV) |
 | :---: | :--- | :--- | :--- |
 | 1 | `LITERATURE` | measured optical gap for the same `mp_id` in `data/gap_benchmark.csv`, verified rows only | `0.10` (`ASSUMED`) |
-| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | `0.36` (`LITERATURE`) until there are ten control compounds |
+| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | `0.38` for runs in the database's cell, from 23 controls in that cell (decision D60); `0.20` in the experimental cell |
 | 3 | `HEURISTIC` | calibrated correction above | `0.43` |
 
 ### 6.3 Gate, layer and ranking
