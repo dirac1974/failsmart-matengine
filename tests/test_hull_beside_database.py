@@ -71,14 +71,16 @@ def test_the_pipeline_gate_follows_the_entry_test_and_reports_the_database_value
 
 
 def test_ranking_and_parking_use_the_database_value():
-    """BiOI: 44 meV in the database, 0 repaired. It stays parked and both values are on its row."""
+    """BiOI: 44 meV in the database, 0 repaired, both on its row. Only the sourced list (rule R7a) unparks, not the repair."""
     summary = json.loads((ROOT / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))
     row = next(r for r in summary["ranked_shortlist"]["not_excluded"] if r["candidate_id"] == "mp-22987")
     assert (row["e_above_hull_mev"], row["repaired_hull_mev"]) == (pytest.approx(44.09, abs=0.01), 0.0)
     cards = {c["candidate_id"]: c["queue_class"] for c in fe.build_scorecards(summary)}
     below = [r["candidate_id"] for r in summary["hull_check"]["below_parking_line_only_when_repaired"]]
     excluded = {r["candidate_id"] for r in summary["ranked_shortlist"]["excluded_by_known_gap"]}
-    assert "mp-22987" in below and {cards[i] for i in below if i not in excluded} == {"PARK"}
+    listed = set(fe.made_and_stable())
+    assert "mp-22987" in below and "mp-22987" in listed
+    assert {cards[i] for i in below if i not in excluded and i not in listed} == {"PARK"}
 
 
 def test_iron_compared_across_two_kinds_of_calculation_is_marked():

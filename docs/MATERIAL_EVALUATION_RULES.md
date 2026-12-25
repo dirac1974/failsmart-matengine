@@ -58,7 +58,7 @@ Gaps come with an error bar and the probability of being in the window. Impurity
 
 ### R5. Calculate synthesised phases first
 
-Queue class `CALCULATE_FIRST`: the phase has been made, contains no critical elements, and is on or near the hull. These are the cheapest decisive calculations, and a known phase with no reported solar device is the best trade between "new" and "makeable".
+Queue class `CALCULATE_FIRST`: the phase has been made, contains no critical elements, and is on or near the hull or on the list of R7a. These are the cheapest decisive calculations, and a known phase with no reported solar device is the best trade between "new" and "makeable".
 
 ### R6. Then small, clean theoretical entries
 
@@ -67,6 +67,10 @@ Queue class `CALCULATE_NEXT`: never synthesised, but no critical elements, near 
 ### R7. Park the rest, with the reason
 
 Queue class `PARK`: critical elements, far from the hull, or a large never-synthesised cell. Parked is not rejected; the card states why, and changing a threshold in `RULES` moves entries between classes.
+
+### R7a. Shown to exist and to survive beats a calculated hull distance
+
+A compound is not parked for its hull distance if it is on the list `data/made_and_stable.json`: an opened source that this structure was made, an opened source that it survives at room temperature, and no source on file against it. It keeps the flag `FAR_FROM_HULL`, critical elements still park it, and its main obstacle is shown on the card. The database's mark "experimentally known" is not enough. Evidence: [`MADE_BUT_PARKED.md`](MADE_BUT_PARKED.md).
 
 ### R8. A data source must earn its place
 

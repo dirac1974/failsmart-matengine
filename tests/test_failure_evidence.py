@@ -175,10 +175,41 @@ def test_rules_r5_to_r7_queue_classes_follow_the_stated_rules():
         has_crit = bool(c["cost"]["critical_elements"])
         near = c["stable"]["e_above_hull_mev"] <= fe.RULES["hull_near_mev"]
         if c["queue_class"] == "CALCULATE_FIRST":
-            assert known and not has_crit and near
+            assert known and not has_crit and (near or c["candidate_id"] in fe.made_and_stable())
         elif c["queue_class"] == "CALCULATE_NEXT":
             assert not known and not has_crit and near and c["nsites"] <= fe.RULES["large_cell_sites"]
         assert set(c["cost"]["critical_elements"]) <= crit
+
+
+def test_rule_r7a_needs_opened_sources_for_both_facts_and_none_against():
+    good = json.loads(fe.MADE_AND_STABLE_JSON.read_text(encoding="utf-8"))["compounds"]["mp-22996"]
+    assert fe.meets_made_and_stable_rule(good)
+    for bad in ({"made": None}, {"survives": None}, {"survives": {**good["survives"], "opened": False}},
+                {"made": {**good["made"], "says": ""}}, {"contrary_evidence": ["only under pressure"]}, {"contrary_evidence": None}):
+        assert not fe.meets_made_and_stable_rule({**good, **bad}), bad
+
+
+def test_rule_r7a_lifts_only_the_hull_reason_and_keeps_the_flag():
+    summary = _summary()
+    rows = {r["candidate_id"]: r for r in summary["ranked_shortlist"]["not_excluded"]}
+    dossiers = {d["candidate"]["candidate_id"]: d for d in summary["finalists"]}
+    cache = {r["mp_id"]: r for r in json.loads((ROOT / "data" / "mp_live_candidates_cache.json").read_text(encoding="utf-8"))}
+    for i, entry in fe.made_and_stable().items():
+        assert entry["space_group"] == cache[i]["sg_symbol_mp"], i
+        card = fe.scorecard(dossiers[i], rows[i])
+        assert card["queue_class"] == "CALCULATE_FIRST" and "FAR_FROM_HULL" in card["stable"]["flags"], i
+        assert card["stable"]["made_and_stable"]["open_problem"]
+        scarce = {**dossiers[i], "candidate": {**dossiers[i]["candidate"], "elements": [*dossiers[i]["candidate"]["elements"], "In"]}}
+        parked = fe.scorecard(scarce, rows[i])
+        assert parked["queue_class"] == "PARK" and "far from the hull" not in parked["queue_reason"], i
+        assert fe.scorecard(dossiers[i], {**rows[i], "is_experimentally_known": False})["queue_class"] == "PARK", i
+
+
+def test_a_known_compound_that_is_not_on_the_list_stays_parked_for_its_hull_distance():
+    far_and_known = [c for c in fe.build_scorecards(_summary()) if c["queue_reason"] == "far from the hull"
+                     and c["synthesizable"]["experimentally_known_phase"]]
+    assert far_and_known
+    assert all(c["queue_class"] == "PARK" and c["stable"]["made_and_stable"] is None for c in far_and_known)
 
 
 def test_scorecards_are_ordered_by_class_then_window_probability():

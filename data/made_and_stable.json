@@ -1,0 +1,74 @@
+{
+  "rule": "A compound listed here is not parked for its hull distance. Entry needs an opened source that this structure was made, an opened source that it survives at room temperature, and no source on file that it exists only under pressure or falls apart on cooling. It says the compound exists, not that it is a good absorber. See docs/MADE_BUT_PARKED.md.",
+  "compounds": {
+    "mp-22996": {
+      "formula": "SbSeI",
+      "space_group": "Pnma",
+      "made": {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+        "doi": "10.1002/advs.202003172",
+        "title": "Efficient and Stable Antimony Selenoiodide Solar Cells",
+        "says": "\"well-indexed to the SbSeI orthorhombic phase with a Pnma (62) group\"",
+        "opened": true,
+        "read": "full text searched"
+      },
+      "survives": {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8061406/fullTextXML",
+        "doi": "10.1002/advs.202003172",
+        "title": "Efficient and Stable Antimony Selenoiodide Solar Cells",
+        "says": "\"retained 89.3% of the initial PCE after storage for 360 h\" (cells without encapsulation, about 80% relative humidity, room temperature)",
+        "opened": true,
+        "read": "full text searched"
+      },
+      "contrary_evidence": [],
+      "open_problem": "voltage about 1.2 V below the gap; best cell 4.10%, from 2021",
+      "checked_on": "2026-12-24"
+    },
+    "mp-22987": {
+      "formula": "BiOI",
+      "space_group": "P4/nmm",
+      "made": {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10147687/fullTextXML",
+        "doi": "10.1038/s41467-023-38008-4",
+        "title": "Layered BiOI single crystals capable of detecting low dose rates of X-rays",
+        "says": "\"BiOI has a layered structure belonging to the space group P4/nmm\"",
+        "opened": true,
+        "read": "full text searched"
+      },
+      "survives": {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1002/adma.201702176",
+        "doi": "10.1002/adma.201702176",
+        "title": "Strongly Enhanced Photovoltaic Performance and Defect Physics of Air-Stable Bismuth Oxyiodide (BiOI)",
+        "says": "\"maintain the same tetragonal phase in ambient air for at least 197 d\"",
+        "opened": true,
+        "read": "abstract only"
+      },
+      "contrary_evidence": [],
+      "open_problem": "light emission lives only 2 ns at room temperature, even in crystals",
+      "checked_on": "2026-12-24"
+    },
+    "mp-23116": {
+      "formula": "BiCuOSe",
+      "space_group": "P4/nmm",
+      "made": {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5455453/fullTextXML",
+        "doi": "10.3390/ma8031043",
+        "title": "Structure and Transport Properties of the BiCuSeO-BiCuSO Solid Solution",
+        "says": "\"Both BiCuSeO and BiCuSO crystallize in the ZrCuSiAs structure type with P4/nmm space group\"",
+        "opened": true,
+        "read": "full text searched"
+      },
+      "survives": {
+        "url": "https://www.osti.gov/biblio/22443539",
+        "doi": "10.1016/j.jssc.2014.11.001",
+        "title": "Studies on the thermal stability of BiCuSeO",
+        "says": "\"stable in inert atmosphere up to 650 °C\"; \"BiCuSeO starts oxidizing for temperatures as low as 200 °C\"",
+        "opened": true,
+        "read": "abstract only"
+      },
+      "contrary_evidence": [],
+      "open_problem": "10^18 to 10^19 holes per cm3 without added impurities, too many for a normal solar absorber; oxidises in air from about 200 C",
+      "checked_on": "2026-12-24"
+    }
+  }
+}
