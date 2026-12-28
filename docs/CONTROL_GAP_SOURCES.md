@@ -1,6 +1,6 @@
 # Where the measured gaps of the controls come from
 
-Written 2026-12-24. Of the 24 controls of the run in the database's cell, 14 had a measured gap that we knew only second-hand. This is the result of tracing them. **No value in the data files was changed.** The control list and its rule were published before the runs and are scored as published.
+Written 2026-12-24. Of the 24 controls of the run in the database's cell, 14 had a measured gap that we knew only second-hand. This is the result of tracing them. **In force since 2026-12-28 (decision D61): 3.72 eV for ZnS and 1.90 eV for SbSI in `data/gap_benchmark.csv`.** "In use" below means before that date. The control list and its rule were published before the runs and are scored as published.
 
 Verdicts, fixed before the search: CONFIRMED means an opened original source is within 0.10 eV; WRONG means opened originals agree on a value more than 0.10 eV away; CONFLICTING means originals differ by more than 0.2 eV.
 
@@ -40,3 +40,5 @@ Fixed on 2026-12-24, while 18 of the 24 controls had no result yet (known: ZnS, 
 3. Changing the two values in `data/gap_benchmark.csv` also changes the gap estimates of the whole screen. That is a separate decision for the owner.
 
 **Result of 2026-12-25:** typical error 0.290 eV and bar 0.384 eV with the published values, 0.297 and 0.393 eV with the corrected ones (`DFT_RUN_KIT.md`, decision D60).
+
+**2026-12-28:** the owner approved both corrections and the larger bar. `data/database_cell_controls.json` keeps the published values and lists the corrected ones apart; `data/database_cell_results.json` holds both scores (decision D61).

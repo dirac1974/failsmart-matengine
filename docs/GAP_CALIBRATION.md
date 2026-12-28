@@ -124,6 +124,8 @@ Sections 3 to 5 describe the first calibration pass. Three things were wrong wit
 
 Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-element, halide and oxygen terms) were compared by the same cross-validation; none beat this form on leave-one-family-out error. About `0.44` eV is the floor for a correction built on PBE gaps and composition for this chemistry.
 
+**Since 2026-12-28 (54 rows; ZnS 3.72 and SbSI 1.90 eV, decision D61):** coefficients `(1.237, 0.0, 3.0303)`, leave-one-out MAE / RMSE `0.3479` / `0.4240` eV, leave-one-family-out `0.3914` / `0.4673` eV, error bar `0.42` eV. The table above is kept as the record of the audit.
+
 ### 6.2 Which gap the pipeline uses
 
 `gap_model.resolve_gap` returns the best available value and records it in `gap_basis`:
@@ -131,7 +133,7 @@ Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-
 | Order | `gap_basis` | Source | Error bar (eV) |
 | :---: | :--- | :--- | :--- |
 | 1 | `LITERATURE` | measured optical gap for the same `mp_id` in `data/gap_benchmark.csv`, verified rows only | `0.10` (`ASSUMED`) |
-| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | `0.38` for runs in the database's cell, from 23 controls in that cell (decision D60); `0.20` in the experimental cell |
+| 2 | `COMPUTED_HERE` | `data/dft_results.json`, written by the DFT run kit | `0.39` for runs in the database's cell, from 23 controls in that cell (decisions D60 and D61); `0.21` in the experimental cell |
 | 3 | `HEURISTIC` | calibrated correction above | `0.43` |
 
 ### 6.3 Gate, layer and ranking

@@ -2,7 +2,8 @@
 
 Candidates are calculated in the cell stored by Materials Project, so only controls run in that
 cell say how wrong a candidate's gap may be. The compounds, their measured gaps and the rule were
-written down before any of the runs (data/database_cell_controls.json, decision D55).
+written down before any of the runs (data/database_cell_controls.json, decision D55). Measured gaps
+corrected later are scored beside the published ones, and the larger error bar is used (decision D61).
 
     python -m failsmart_matengine.candidate_error_bar ID=FOLDER [ID=FOLDER ...]
 """
@@ -67,8 +68,10 @@ def judge(named: Mapping[str, Mapping[str, Any]], errors: Mapping[str, float]) -
 def collect(folders: Mapping[str, Sequence[str | Path]], out: Optional[str | Path] = RESULTS_JSON,
             named_path: str | Path = NAMED_JSON) -> Dict[str, Any]:
     """Read the run folders, check that each used the stored database cell, and apply the rule."""
-    named = json.loads(Path(named_path).read_text(encoding="utf-8"))["controls"]
-    unknown = set(folders) - set(named)
+    listed = json.loads(Path(named_path).read_text(encoding="utf-8"))
+    named = listed["controls"]
+    corrected = {i: v["gap_ev"] for i, v in listed.get("corrected_measured_gaps", {}).get("values", {}).items()}
+    unknown = (set(folders) | set(corrected)) - set(named)
     if unknown:
         raise ValueError(f"not on the list fixed beforehand: {sorted(unknown)}")
     results: Dict[str, Any] = {}
@@ -83,7 +86,10 @@ def collect(folders: Mapping[str, Sequence[str | Path]], out: Optional[str | Pat
             errors[i] = err
         results[i] = {"formula": named[i]["formula"], "measured_gap_ev": named[i]["measured_gap_ev"],
                       "computed_gap_ev": r["best_gap_ev"] if counted else None, "error_ev": err, "counted": counted, "run": r}
-    payload = {"judgement": judge(named, errors), "results": results}
+    published = judge(named, errors)
+    better = judge(named, {i: round(results[i]["computed_gap_ev"] - corrected[i], 4) if i in corrected else e for i, e in errors.items()})
+    payload = {"bar_in_force_ev": max(published["bar_ev"], better["bar_ev"]), "judgement": published,
+               "judgement_with_corrected_gaps": better, "results": results}
     if out is not None:
         Path(out).write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
     return payload
@@ -101,7 +107,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     got = collect(folders, a.out)
     for i, r in got["results"].items():
         print(i, r["formula"], r["measured_gap_ev"], r["computed_gap_ev"], r["error_ev"], *r["run"]["problems"], sep=" | ")
-    print(json.dumps(got["judgement"], indent=1))
+    print(json.dumps({k: v for k, v in got.items() if k != "results"}, indent=1))
     return 0
 
 

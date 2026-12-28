@@ -2300,5 +2300,20 @@
     ]
    }
   }
+ },
+ "corrected_measured_gaps": {
+  "decided_on": "2026-12-28",
+  "decision": "D61",
+  "note": "Not part of the list fixed beforehand. The published values above stay; the larger of the two error bars is used.",
+  "values": {
+   "mp-10695": {
+    "gap_ev": 3.72,
+    "source": "10.1063/1.363937"
+   },
+   "mp-23041": {
+    "gap_ev": 1.9,
+    "source": "10.1039/d5ta07038d"
+   }
+  }
  }
 }

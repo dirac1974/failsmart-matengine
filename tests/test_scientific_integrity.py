@@ -1492,7 +1492,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
 
             # 12. Stage 5 optical SLME / sub-gap transmittance gate
             # The optical thresholds never reject; they flag when the gap is measured or computed.
-            # mp-23041 (SbSI) has a measured gap of 2.05 eV in data/gap_benchmark.csv. This was mp-22982
+            # mp-23041 (SbSI) has a measured gap of 1.90 eV in data/gap_benchmark.csv. This was mp-22982
             # (CuBiS2) until the audit of 2026-12-22 could not verify its 1.65 eV.
             d_opt = build_live_mp_candidate_dossier(cache_by_id["mp-23041"], priors, ledger)
             self.assertEqual(d_opt["electronics"]["gap_basis"], "LITERATURE")

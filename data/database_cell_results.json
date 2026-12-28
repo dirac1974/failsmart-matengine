@@ -1,4 +1,5 @@
 {
+ "bar_in_force_ev": 0.3933,
  "judgement": {
   "bar_ev": 0.3842,
   "own_error_trusted": false,
@@ -6,6 +7,23 @@
   "rmse_ev": 0.2898,
   "upper_limit_95_ev": 0.3842,
   "mean_error_ev": -0.1147,
+  "n_counted": 23,
+  "n_planned": 24,
+  "with_element": {
+   "Cu": 5,
+   "Sb": 6
+  },
+  "without_number": [
+   "mp-15221"
+  ]
+ },
+ "judgement_with_corrected_gaps": {
+  "bar_ev": 0.3933,
+  "own_error_trusted": false,
+  "not_enough_evidence": [],
+  "rmse_ev": 0.2967,
+  "upper_limit_95_ev": 0.3933,
+  "mean_error_ev": -0.1134,
   "n_counted": 23,
   "n_planned": 24,
   "with_element": {

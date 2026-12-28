@@ -221,7 +221,7 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     """Usable first-principles gaps from the DFT run kit, keyed by id (COMPUTED_HERE).
 
     Entries not marked usable (for example a semilocal gap of a control compound) are dropped.
-    A run in the database's cell gets the error bar of the controls run in that cell (decision D55),
+    A run in the database's cell gets the error bar of the controls run in that cell (decisions D55 and D61),
     not the one of the controls in the experimental cell."""
     if not DFT_RESULTS_JSON.exists():
         return {}
@@ -230,7 +230,7 @@ def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     floor = 0.0 if trusted else SIGMA_DFT_DEFAULT_EV
     database_cell_bar = None
     if DATABASE_CELL_RESULTS_JSON.exists():
-        database_cell_bar = float(json.loads(DATABASE_CELL_RESULTS_JSON.read_text(encoding="utf-8"))["judgement"]["bar_ev"])
+        database_cell_bar = float(json.loads(DATABASE_CELL_RESULTS_JSON.read_text(encoding="utf-8"))["bar_in_force_ev"])
 
     def bar(v: Dict[str, Any]) -> float:
         if database_cell_bar is not None and v.get("experimental_geometry") is not True:

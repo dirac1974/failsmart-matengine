@@ -6,7 +6,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.2746,
     "pbesol_nosoc_same_mesh_ev": 0.5706,
@@ -172,7 +172,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 3.3193,
     "pbesol_nosoc_same_mesh_ev": 1.952,
@@ -554,7 +554,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.9814,
     "pbesol_nosoc_same_mesh_ev": 2.1866,
@@ -768,7 +768,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.0621,
     "pbesol_nosoc_same_mesh_ev": 1.4966,
@@ -982,7 +982,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.5423,
     "pbesol_nosoc_same_mesh_ev": 1.269,
@@ -1260,7 +1260,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.3852,
     "pbesol_nosoc_same_mesh_ev": 0.9663,
@@ -1450,7 +1450,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.6389,
     "pbesol_nosoc_same_mesh_ev": 0.9083,
@@ -1664,7 +1664,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.0341,
     "pbesol_nosoc_same_mesh_ev": 0.4091,
@@ -1878,7 +1878,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.4594,
     "pbesol_nosoc_same_mesh_ev": 1.1551,
@@ -2068,7 +2068,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.6137,
     "pbesol_nosoc_same_mesh_ev": 1.0209,
@@ -2258,7 +2258,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 0.6991,
     "pbesol_nosoc_same_mesh_ev": 0.2465,
@@ -2566,7 +2566,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.6337,
     "pbesol_nosoc_same_mesh_ev": 0.7597,
@@ -2780,7 +2780,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 1.546,
     "pbesol_nosoc_same_mesh_ev": 0.4117,
@@ -2994,7 +2994,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.2089,
     "pbesol_nosoc_same_mesh_ev": 1.5932,
@@ -3295,7 +3295,7 @@
    "usable_as_candidate_gap": true,
    "method": "screened hybrid without SOC, plus PBEsol SOC shift (dft_slice)",
    "provenance": "COMPUTED_HERE",
-   "sigma_ev": 0.1992,
+   "sigma_ev": 0.2141,
    "components": {
     "hybrid_nosoc_ev": 2.0621,
     "pbesol_nosoc_same_mesh_ev": 1.4802,
@@ -3514,11 +3514,11 @@
    "counted_in_sigma": false
   },
   "mp-10695": {
-   "measured_gap_ev": 3.6,
-   "measured_source": "10.3390/nano12142501",
+   "measured_gap_ev": 3.72,
+   "measured_source": "10.1063/1.363937",
    "computed_gap_ev": 3.3102,
    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
-   "error_ev": -0.2898,
+   "error_ev": -0.4098,
    "counted_in_sigma": true
   },
   "mp-406": {
@@ -3618,11 +3618,11 @@
    "counted_in_sigma": true
   },
   "mp-23041": {
-   "measured_gap_ev": 2.05,
-   "measured_source": "10.1002/advs.202413131",
+   "measured_gap_ev": 1.9,
+   "measured_source": "10.1039/d5ta07038d",
    "computed_gap_ev": 1.9429,
    "gap_level": "HYBRID_PLUS_SOC_SHIFT",
-   "error_ev": -0.1071,
+   "error_ev": 0.0429,
    "counted_in_sigma": true
   },
   "mp-1079541": {
@@ -3643,7 +3643,7 @@
   }
  },
  "sigma": {
-  "sigma_ev": 0.1992,
+  "sigma_ev": 0.2141,
   "n_controls": 12,
   "basis": "RMSE of controls (COMPUTED_HERE vs LITERATURE)"
  }

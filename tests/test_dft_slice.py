@@ -131,7 +131,7 @@ def test_best_gap_rule_and_sigma_need_three_controls(tmp_path, monkeypatch):
 
     gaps.update(entry("mp-5342", 2.65))
     r = _collect_fake(tmp_path, monkeypatch, gaps)
-    errs = [1.4 - 1.5, 3.3 - 3.6, 2.45 - 2.65]
+    errs = [1.4 - 1.5, 3.3 - 3.72, 2.45 - 2.65]
     assert r["sigma"]["sigma_ev"] == pytest.approx((sum(x * x for x in errs) / 3) ** 0.5, abs=1e-4)
     assert r["results"]["mp-1218912"]["sigma_ev"] == r["sigma"]["sigma_ev"]
 
