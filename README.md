@@ -35,7 +35,7 @@ Only a hull distance above 50 meV per atom, or a measured gap more than one erro
 
 **Gap estimate** (used where no measured or computed gap exists)
 
-`E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)` with c0 = 1.2336, c1 = 0.0, c2 = 3.0095, fitted to 54 measured gaps. Leave-one-out error: MAE 0.34 eV, RMSE 0.42 eV. With an error bar of 0.42 eV, even a perfectly placed estimate has at most a 0.19 chance of being inside the top window and 0.14 inside the bottom window.
+`E_g = max(0, E_PBE + c0 + c1 / max(4.5, eps_inf) - c2 * soc_raw)` with c0 = 1.237, c1 = 0.0, c2 = 3.0303, fitted to 54 measured gaps. Leave-one-out error: MAE 0.35 eV, RMSE 0.42 eV. With an error bar of 0.42 eV, even a perfectly placed estimate has at most a 0.19 chance of being inside the top window and 0.14 inside the bottom window.
 
 **Does the ranking work?** (`python scripts/retrospective_ranking_test.py`)
 
@@ -43,13 +43,13 @@ Only a hull distance above 50 meV per atom, or a measured gap more than one erro
 
 | Ranking | window 0.20 eV wide (95% interval) | window 0.45 eV wide (95% interval) |
 |---|---|---|
-| calibrated, compound left out | 2.16 (1.30 to 3.06) | 1.94 (1.22 to 2.72) |
-| calibrated, family left out | 2.03 (1.05 to 2.69) | 1.87 (1.13 to 2.49) |
-| PBE plus constant shift | 1.50 (0.81 to 2.36) | 1.68 (1.10 to 2.27) |
-| raw PBE | 1.13 (0.43 to 1.74) | 0.97 (0.53 to 1.52) |
-| perfect knowledge | 5.40 | 4.48 |
+| calibrated, compound left out | 2.11 (1.04 to 2.98) | 1.88 (1.21 to 2.66) |
+| calibrated, family left out | 2.04 (0.96 to 2.70) | 1.81 (1.11 to 2.46) |
+| PBE plus constant shift | 1.56 (0.77 to 2.36) | 1.62 (1.06 to 2.24) |
+| raw PBE | 1.03 (0.52 to 1.69) | 1.02 (0.56 to 1.56) |
+| perfect knowledge | 5.40 | 4.45 |
 
-The calibrated ranking is better than random and **not shown to beat** adding one constant to the PBE gap, although its gap error is smaller (0.42 against 0.62 eV).
+The calibrated ranking is **not shown to beat random order for a chemistry it was not fitted to** and **not shown to beat** adding one constant to the PBE gap, although its gap error is smaller (0.42 against 0.63 eV).
 
 **This tests the gap ranking, not the queue below.** The queue also sorts by class and computing cost. Its first 10 have a mean chance of 0.13 of being in the window, all 203 have 0.10, and the 10 most likely have 0.19: the order favours cheap calculations on known phases, not likely hits.
 
@@ -59,15 +59,15 @@ The calibrated ranking is better than random and **not shown to beat** adding on
 |---|---|---|---|---|---|---|---|
 | mp-1192595 | Ba2SnSe4 | top | 1.90 +/- 0.10 | LITERATURE | 0.62 | yes | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | mp-22987 | BiOI | top | 1.80 +/- 0.10 | LITERATURE | 0.62 | yes | HEAVY_CARRIER_MASS_HEURISTIC, SOFT_LATTICE |
+| mp-23041 | SbSI | top | 1.90 +/- 0.10 | LITERATURE | 0.62 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-23116 | BiCuOSe | bottom | 0.80 +/- 0.10 | LITERATURE | 0.53 | yes | - |
 | mp-22996 | SbSeI | top | 1.74 +/- 0.10 | LITERATURE | 0.44 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-1195713 | Ba3FeS4Br | top | 1.71 +/- 0.10 | LITERATURE | 0.34 | yes | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | mp-23324 | BiSBr | top | 1.71 +/- 0.10 | LITERATURE | 0.34 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | mp-23514 | BiSI | top | 1.67 +/- 0.10 | LITERATURE | 0.21 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | mp-28711 | Sb2OS2 | top | 2.04 +/- 0.10 | LITERATURE | 0.18 | yes | SOFT_LATTICE |
-| mp-23041 | SbSI | top | 2.05 +/- 0.10 | LITERATURE | 0.16 | yes | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
-| mp-29678 | AgBiS2 | bottom | 0.80 +/- 0.38 | COMPUTED_HERE | 0.15 | yes | HIGH_ELEMENT_COST |
-| mp-1218912 | SnSSe | top | 1.50 +/- 0.38 | COMPUTED_HERE | 0.14 | no | - |
+| mp-29678 | AgBiS2 | bottom | 0.80 +/- 0.39 | COMPUTED_HERE | 0.15 | yes | HIGH_ELEMENT_COST |
+| mp-1218912 | SnSSe | top | 1.50 +/- 0.39 | COMPUTED_HERE | 0.14 | no | - |
 
 **Far from the hull in the database, but not parked** (shown to be made and to survive at room temperature, [rule](docs/MADE_BUT_PARKED.md); this says they exist, not that they are good absorbers)
 
@@ -83,10 +83,10 @@ This is a list of what to calculate next, not a list of predicted absorbers.
 
 | Rank | ID | Formula | Layer | Class | Gap (eV) | P(window) | Relative cost | Priority | Made before | Measured gap in the literature, not used | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | mp-973217 | SbSI | top | CALCULATE_FIRST | 2.00 +/- 0.42 | 0.18 | 1.44 | 0.1228 | yes | 2.05 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
+| 1 | mp-973217 | SbSI | top | CALCULATE_FIRST | 2.00 +/- 0.42 | 0.18 | 1.44 | 0.1228 | yes | 1.90 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, SOFT_LATTICE |
 | 2 | mp-27891 | Bi2O2S | bottom | CALCULATE_FIRST | 1.10 +/- 0.42 | 0.11 | 1.00 | 0.1054 | yes | 1.50 eV (same phase, ultrathin nanosheets, not bulk) | - |
-| 3 | mp-1095595 | SbSI | top | CALCULATE_FIRST | 2.18 +/- 0.42 | 0.14 | 1.44 | 0.0965 | yes | 2.05 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
-| 4 | mp-23318 | BiSCl | top | CALCULATE_FIRST | 2.39 +/- 0.42 | 0.08 | 1.44 | 0.0581 | yes | 2.08 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
+| 3 | mp-1095595 | SbSI | top | CALCULATE_FIRST | 2.18 +/- 0.42 | 0.14 | 1.44 | 0.0965 | yes | 1.90 eV (other phase, mp-23041) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
+| 4 | mp-23318 | BiSCl | top | CALCULATE_FIRST | 2.38 +/- 0.42 | 0.09 | 1.44 | 0.0598 | yes | 2.08 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
 | 5 | mp-1205419 | SnSrS3 | top | CALCULATE_FIRST | 1.86 +/- 0.42 | 0.19 | 4.00 | 0.0470 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 6 | mp-1183370 | BaSnS3 | top | CALCULATE_FIRST | 1.88 +/- 0.42 | 0.19 | 4.00 | 0.0469 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 7 | mp-17324 | SnZrS3 | top | CALCULATE_FIRST | 2.02 +/- 0.42 | 0.17 | 4.00 | 0.0434 | yes | 1.15 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
@@ -102,15 +102,15 @@ This is a list of what to calculate next, not a list of predicted absorbers.
 | 17 | mp-17691 | Cu3SbS3 | top | CALCULATE_FIRST | 2.06 +/- 0.42 | 0.17 | 7.84 | 0.0212 | yes | 1.70 eV (other phase) | ION_MIGRATION_HEURISTIC |
 | 18 | mp-17954 | BaCu2SnS4 | top | CALCULATE_FIRST | 1.45 +/- 0.42 | 0.12 | 5.76 | 0.0209 | yes | 2.01 eV (phase not stated) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 19 | mp-556507 | FeSr2O3Br | top | CALCULATE_FIRST | 2.22 +/- 0.42 | 0.13 | 7.84 | 0.0164 | yes | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 20 | mp-17835 | Sb2Sn2S5 | top | CALCULATE_FIRST | 1.66 +/- 0.42 | 0.17 | 12.96 | 0.0131 | yes | 1.50 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
-| 21 | mp-29558 | Bi3O4Cl | top | CALCULATE_FIRST | 2.64 +/- 0.42 | 0.03 | 2.56 | 0.0130 | yes | 2.67 eV (phase not stated) | LOW_WINDOW_PROBABILITY |
+| 20 | mp-29558 | Bi3O4Cl | top | CALCULATE_FIRST | 2.63 +/- 0.42 | 0.03 | 2.56 | 0.0135 | yes | 2.67 eV (phase not stated) | LOW_WINDOW_PROBABILITY |
+| 21 | mp-17835 | Sb2Sn2S5 | top | CALCULATE_FIRST | 1.66 +/- 0.42 | 0.17 | 12.96 | 0.0131 | yes | 1.50 eV (phase not stated) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED |
 | 22 | mp-1195160 | Al2Bi2Cu2S3Cl8 | top | CALCULATE_FIRST | 2.16 +/- 0.42 | 0.14 | 11.56 | 0.0125 | yes | 1.60 eV (phase not stated) | - |
 | 23 | mp-1199946 | Ba2FeSbS5 | top | CALCULATE_FIRST | 1.61 +/- 0.42 | 0.16 | 12.96 | 0.0124 | yes | 0.95 eV (same phase) | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 24 | mp-27802 | BaSn2S3 | top | CALCULATE_FIRST | 2.25 +/- 0.42 | 0.12 | 12.96 | 0.0093 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 25 | mp-28397 | Bi6Sr4Se13 | bottom | CALCULATE_FIRST | 0.73 +/- 0.42 | 0.14 | 21.16 | 0.0067 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 25 | mp-28397 | Bi6Sr4Se13 | bottom | CALCULATE_FIRST | 0.72 +/- 0.42 | 0.14 | 21.16 | 0.0066 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 26 | mp-1200177 | Cu2SnSe3 | bottom | CALCULATE_FIRST | 0.83 +/- 0.42 | 0.14 | 23.04 | 0.0061 | yes | 0.49 eV (phase not stated) | - |
 | 27 | mp-540977 | Bi5O7I | top | CALCULATE_FIRST | 2.64 +/- 0.42 | 0.03 | 6.76 | 0.0049 | yes | 3.07 eV (other phase) | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
-| 28 | mp-29284 | Ca2Sb2S5 | top | CALCULATE_FIRST | 2.49 +/- 0.42 | 0.06 | 12.96 | 0.0046 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
+| 28 | mp-29284 | Ca2Sb2S5 | top | CALCULATE_FIRST | 2.50 +/- 0.42 | 0.06 | 12.96 | 0.0045 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 29 | mp-29447 | Bi3O4Br | top | CALCULATE_FIRST | 2.57 +/- 0.42 | 0.04 | 10.24 | 0.0043 | yes | 2.38 eV (phase not stated) | LOW_WINDOW_PROBABILITY |
 | 30 | mp-552934 | Ba2CuO2Br | top | CALCULATE_FIRST | 3.36 +/- 0.42 | 0.00 | 0.36 | 0.0009 | yes | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 31 | mp-29573 | Sb4S5Cl2 | top | CALCULATE_FIRST | 2.79 +/- 0.42 | 0.02 | 19.36 | 0.0008 | yes | - | HEAVY_CARRIER_MASS_HEURISTIC, LOW_DIMENSIONAL_ORIENTATION_REQUIRED, LOW_WINDOW_PROBABILITY |
@@ -118,24 +118,24 @@ This is a list of what to calculate next, not a list of predicted absorbers.
 | 33 | mp-551456 | Ba2CuO2Cl | top | CALCULATE_FIRST | 3.44 +/- 0.42 | 0.00 | 0.36 | 0.0005 | yes | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 34 | mp-561179 | Ba2CuO2I | top | CALCULATE_FIRST | 3.19 +/- 0.42 | 0.00 | 5.76 | 0.0002 | yes | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 35 | mp-866503 | Ca2SnS4 | top | CALCULATE_FIRST | 3.36 +/- 0.42 | 0.00 | 7.84 | 0.0000 | yes | 2.32 eV (same phase) | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
-| 36 | mp-3519 | ZrOS | top | CALCULATE_FIRST | 3.56 +/- 0.42 | 0.00 | 1.44 | 0.0000 | yes | - | DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
-| 37 | mp-30294 | SnSr2S4 | top | CALCULATE_FIRST | 3.53 +/- 0.42 | 0.00 | 1.96 | 0.0000 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
+| 36 | mp-3519 | ZrOS | top | CALCULATE_FIRST | 3.57 +/- 0.42 | 0.00 | 1.44 | 0.0000 | yes | - | DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
+| 37 | mp-30294 | SnSr2S4 | top | CALCULATE_FIRST | 3.54 +/- 0.42 | 0.00 | 1.96 | 0.0000 | yes | - | HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 | 38 | mp-556428 | Ba3Fe2O5Br2 | top | CALCULATE_FIRST | 3.45 +/- 0.42 | 0.00 | 5.76 | 0.0000 | yes | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
-| 39 | mp-1227238 | BiCaO2I | top | CALCULATE_NEXT | 2.33 +/- 0.42 | 0.10 | 0.25 | 0.3966 | no | - | HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED |
+| 39 | mp-1227238 | BiCaO2I | top | CALCULATE_NEXT | 2.32 +/- 0.42 | 0.10 | 0.25 | 0.4072 | no | - | HEAVY_CARRIER_MASS_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 40 | mp-866818 | Ca2SnS4 | top | CALCULATE_NEXT | 2.14 +/- 0.42 | 0.15 | 0.49 | 0.3040 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
-| 41 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.11 +/- 0.42 | 0.16 | 1.00 | 0.1559 | no | 2.04 eV (other phase, mp-28711) | - |
+| 41 | mp-861911 | Sb2OS2 | top | CALCULATE_NEXT | 2.12 +/- 0.42 | 0.15 | 1.00 | 0.1537 | no | 2.04 eV (other phase, mp-28711) | - |
 | 42 | mp-1229027 | AlCuSnSe4 | bottom | CALCULATE_NEXT | 1.26 +/- 0.42 | 0.07 | 0.49 | 0.1495 | no | 1.87 eV (phase not stated) | - |
 | 43 | mp-1218960 | Sn2SSe | top | CALCULATE_NEXT | 1.34 +/- 0.42 | 0.09 | 0.64 | 0.1426 | no | - | - |
 | 44 | mp-866311 | Bi3O4Br | bottom | CALCULATE_NEXT | 1.18 +/- 0.42 | 0.09 | 0.64 | 0.1398 | no | 2.38 eV (other phase) | - |
 | 45 | mp-1228961 | AlCuSnS4 | top | CALCULATE_NEXT | 1.77 +/- 0.42 | 0.18 | 1.96 | 0.0943 | no | 1.42 eV (other phase) | - |
 | 46 | mp-1225180 | Cu2FeSn3S8 | top | CALCULATE_NEXT | 1.67 +/- 0.42 | 0.17 | 1.96 | 0.0877 | no | 1.46 eV (other phase) | - |
 | 47 | mp-1225738 | Bi5CuS8 | bottom | CALCULATE_NEXT | 0.63 +/- 0.42 | 0.13 | 1.96 | 0.0682 | no | - | - |
-| 48 | mp-2756056 | Bi3O4Cl | bottom | CALCULATE_NEXT | 0.97 +/- 0.42 | 0.13 | 2.56 | 0.0498 | no | 2.67 eV (other phase) | - |
+| 48 | mp-2756056 | Bi3O4Cl | bottom | CALCULATE_NEXT | 0.96 +/- 0.42 | 0.13 | 2.56 | 0.0503 | no | 2.67 eV (other phase) | - |
 | 49 | mp-1227486 | BiSbS3 | top | CALCULATE_NEXT | 1.94 +/- 0.42 | 0.18 | 4.00 | 0.0460 | no | 1.22 eV (phase not stated) | - |
 | 50 | mp-1208730 | Sn2Sr3S7 | top | CALCULATE_NEXT | 1.44 +/- 0.42 | 0.12 | 5.76 | 0.0205 | no | - | HIGH_TEMPERATURE_ROUTE_EXPECTED |
 | 51 | mp-1227508 | BiSbSe3 | bottom | CALCULATE_NEXT | 1.24 +/- 0.42 | 0.08 | 4.00 | 0.0193 | no | - | - |
 | 52 | mp-1225965 | Cu2SnS3 | bottom | CALCULATE_NEXT | 1.08 +/- 0.42 | 0.11 | 5.76 | 0.0190 | no | 0.88 eV (other phase) | - |
-| 53 | mp-1228061 | Ba4Cu2O4BrI | top | CALCULATE_NEXT | 3.19 +/- 0.42 | 0.00 | 1.44 | 0.0009 | no | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
+| 53 | mp-1228061 | Ba4Cu2O4BrI | top | CALCULATE_NEXT | 3.20 +/- 0.42 | 0.00 | 1.44 | 0.0008 | no | - | AQUEOUS_LEACHING_HEURISTIC, DEEP_DEFECT_HEURISTIC, HIGH_TEMPERATURE_ROUTE_EXPECTED, LOW_WINDOW_PROBABILITY |
 
 A further 150 compounds are parked (critical elements, far from the hull, or large cells).
 

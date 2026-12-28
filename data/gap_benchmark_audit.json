@@ -328,14 +328,24 @@
     "mp-23041": {
       "formula": "SbSI",
       "value_before_ev": 2.05,
-      "value_now_ev": 2.05,
-      "verdict": "SECOND_HAND",
+      "value_now_ev": 1.9,
+      "verdict": "WRONG_VALUE",
       "in_benchmark": true,
-      "quote": "The bandgap gradually decreased from 2.05 to 1.69 eV",
-      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML",
+      "quote": "reflecting the decrease in the bandgap values from 1.9 eV in SbSI to 1.5 eV in BiSI",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12658473/fullTextXML",
       "opened": true,
-      "note": "2.05 eV is the x = 0 end (SbSI) of a film series Sb(S1-xSex)I. The review gives Pnma for SbSI; the ferroelectric transition is near 291 K (PMC6523164), so room temperature is at the edge of the Pnma phase.",
+      "note": "Corrected on 2026-12-28 (decision D61): was 2.05 eV, the x = 0 end of a film series Sb(S1-xSex)I cited in PMC12097054, whose original could not be opened. Reflectance of crystals gives 1.9 eV; nanowires 1.86 eV and a film 1.91 eV agree. The review gives Pnma for SbSI; the ferroelectric transition is near 291 K (PMC6523164), so room temperature is at the edge of the Pnma phase.",
       "other_measured_values": [
+        {
+          "gap_ev": 2.05,
+          "what": "value used until 2026-12-28; film series, cited, original not opened",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12097054/fullTextXML"
+        },
+        {
+          "gap_ev": 1.91,
+          "what": "luminescence, film",
+          "url": "https://arxiv.org/abs/2505.14208"
+        },
         {
           "gap_ev": 1.862,
           "what": "diffuse reflectance, nanowires, indirect forbidden",
@@ -381,14 +391,30 @@
     "mp-10695": {
       "formula": "ZnS",
       "value_before_ev": 3.6,
-      "value_now_ev": 3.6,
-      "verdict": "SECOND_HAND",
+      "value_now_ev": 3.72,
+      "verdict": "WRONG_VALUE",
       "in_benchmark": true,
-      "quote": "from 3.6 eV (pure ZnS)",
-      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12909901/fullTextXML",
+      "quote": "enabled the room temperature band gap of ZnS to be unambiguously determined as 3.723 eV",
+      "url": "https://api.openalex.org/works/doi:10.1063/1.363937",
       "opened": true,
-      "note": "The sentence is about sphalerite, the F-43m phase.",
-      "other_measured_values": []
+      "note": "Corrected on 2026-12-28 (decision D61): was 3.60 eV, a cited value. The new value is from the abstract of the original (free-exciton luminescence of epitaxial films on GaAs); the abstract does not name the phase, so it stays SECOND_HAND. A cubic crystal agrees: absorption edge 3.69 eV, band edge 3.77 eV.",
+      "other_measured_values": [
+        {
+          "gap_ev": 3.6,
+          "what": "value used until 2026-12-28, cited for sphalerite",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12909901/fullTextXML"
+        },
+        {
+          "gap_ev": 3.69,
+          "what": "absorption edge, cubic crystal",
+          "url": "https://doi.org/10.1021/acsomega.8b00260"
+        },
+        {
+          "gap_ev": 3.77,
+          "what": "band edge, cubic crystal",
+          "url": "https://doi.org/10.1021/acsomega.8b00260"
+        }
+      ]
     },
     "mp-23116": {
       "formula": "BiCuSeO",

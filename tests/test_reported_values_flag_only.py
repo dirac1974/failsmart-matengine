@@ -162,7 +162,7 @@ def test_only_experimental_cells_set_the_error_bar():
     assert data["sigma"]["n_controls"] == len(counted) == 12
     assert all(data["controls"][c]["counted_in_sigma"] for c in ("mp-4468", "mp-23041"))
     rmse = (sum(c["error_ev"] ** 2 for c in counted) / len(counted)) ** 0.5
-    assert data["sigma"]["sigma_ev"] == pytest.approx(rmse, abs=1e-3) == pytest.approx(0.199, abs=1e-3)
+    assert data["sigma"]["sigma_ev"] == pytest.approx(rmse, abs=1e-3) == pytest.approx(0.214, abs=1e-3)
 
 
 def test_runs_in_the_database_cell_or_unfinished_are_still_refused(tmp_path):

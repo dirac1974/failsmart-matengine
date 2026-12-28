@@ -93,8 +93,9 @@ def test_c4_measured_gap_overrides_the_estimate():
     # that value (data/gap_benchmark_audit.json). SbSI covers the same case, and CuBiS2 must now be estimated.
     sbsi = recs["mp-23041"]
     assert sbsi["electronics"]["gap_basis"] == "LITERATURE"
-    assert sbsi["electronics"]["gap_est_indirect_ev"] == pytest.approx(2.05, abs=0.01)
-    # 2.05 +/- 0.10 eV touches the window at 1.95; absorption is not evaluated.
+    assert sbsi["electronics"]["gap_est_indirect_ev"] == pytest.approx(1.90, abs=0.01)
+    # 1.90 +/- 0.10 eV overlaps the window (1.75 to 1.95); absorption is not evaluated. The pin was 2.05 until
+    # 2026-12-28, when the owner approved the corrected measurement (decision D61).
     assert sbsi["status"] == "PROMOTED"
     assert "LOW_MODELLED_ABSORPTION" not in sbsi["screening_flags"]
     assert recs["mp-22982"]["electronics"]["gap_basis"] == "HEURISTIC"

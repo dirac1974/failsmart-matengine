@@ -3,14 +3,14 @@
  "test": {
   "controls": 11,
   "controls_planned": 13,
-  "rmse_ev": 0.417,
-  "mean_error_ev": -0.002,
+  "rmse_ev": 0.434,
+  "mean_error_ev": -0.013,
   "largest_error_ev": 0.883,
-  "simple_estimate_rmse_ev": 0.52,
+  "simple_estimate_rmse_ev": 0.533,
   "first_nine": {
    "controls": 9,
-   "rmse_ev": 0.387,
-   "simple_estimate_rmse_ev": 0.498
+   "rmse_ev": 0.411,
+   "simple_estimate_rmse_ev": 0.514
   },
   "accepted": false
  },
@@ -22,9 +22,9 @@
    "cell_pbe_ev": 2.052,
    "cell_hybrid_ev": 3.001,
    "gap_ev": 2.968,
-   "measured_ev": 3.6,
-   "error_ev": -0.632,
-   "estimate_error_ev": -0.456
+   "measured_ev": 3.72,
+   "error_ev": -0.752,
+   "estimate_error_ev": -0.578
   },
   "mp-1183370": {
    "formula": "BaSnS3",
@@ -44,7 +44,7 @@
    "gap_ev": 1.966,
    "measured_ev": 2.7,
    "error_ev": -0.734,
-   "estimate_error_ev": -0.704
+   "estimate_error_ev": -0.703
   },
   "mp-1192595": {
    "formula": "Ba2SnSe4",
@@ -75,7 +75,7 @@
    "gap_ev": 2.397,
    "measured_ev": 2.35,
    "error_ev": 0.047,
-   "estimate_error_ev": 0.193
+   "estimate_error_ev": 0.195
   },
   "mp-1205419": {
    "formula": "SrSnS3",
@@ -104,7 +104,7 @@
    "gap_ev": 2.26,
    "measured_ev": 2.4,
    "error_ev": -0.14,
-   "estimate_error_ev": 0.227
+   "estimate_error_ev": 0.229
   },
   "mp-12364": {
    "formula": "BaCu2SnSe4",
@@ -160,7 +160,7 @@
    "gap_ev": 1.406,
    "measured_ev": 1.28,
    "error_ev": 0.126,
-   "estimate_error_ev": 0.477
+   "estimate_error_ev": 0.478
   },
   "mp-2242": {
    "formula": "GeS",
@@ -171,7 +171,7 @@
    "gap_ev": 1.925,
    "measured_ev": 1.6,
    "error_ev": 0.325,
-   "estimate_error_ev": 0.812
+   "estimate_error_ev": 0.815
   },
   "mp-27802": {
    "formula": "BaSn2S3",
@@ -191,7 +191,7 @@
    "gap_ev": 1.84,
    "measured_ev": 1.7,
    "error_ev": 0.14,
-   "estimate_error_ev": 0.501
+   "estimate_error_ev": 0.502
   },
   "mp-28711": {
    "formula": "Sb2OS2",
@@ -202,7 +202,7 @@
    "gap_ev": 1.896,
    "measured_ev": 2.04,
    "error_ev": -0.144,
-   "estimate_error_ev": 0.108
+   "estimate_error_ev": 0.109
   },
   "mp-30294": {
    "formula": "Sr2SnS4",
@@ -211,7 +211,7 @@
    "cell_pbe_ev": 2.578,
    "cell_hybrid_ev": 3.63,
    "gap_ev": 3.53,
-   "simple_estimate_ev": 3.53
+   "simple_estimate_ev": 3.54
   },
   "mp-4468": {
    "formula": "CuSbS2",
@@ -222,7 +222,7 @@
    "gap_ev": 1.438,
    "measured_ev": 1.41,
    "error_ev": 0.028,
-   "estimate_error_ev": 0.314
+   "estimate_error_ev": 0.316
   },
   "mp-541832": {
    "formula": "Ba2SnS4",
@@ -242,7 +242,7 @@
    "gap_ev": 3.183,
    "measured_ev": 2.3,
    "error_ev": 0.883,
-   "estimate_error_ev": 0.966
+   "estimate_error_ev": 0.969
   },
   "mp-866503": {
    "formula": "Ca2SnS4",

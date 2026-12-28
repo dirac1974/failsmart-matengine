@@ -85,7 +85,7 @@ def test_only_runs_in_the_database_cell_get_this_error_bar(tmp_path, monkeypatch
     try:
         gap_model.clear_caches()
         assert {v["sigma_ev"] for v in gap_model.dft_gap_table().values()} == {0.2}
-        (tmp_path / "bar.json").write_text(json.dumps({"judgement": {"bar_ev": 0.45}}), encoding="utf-8")
+        (tmp_path / "bar.json").write_text(json.dumps({"bar_in_force_ev": 0.45}), encoding="utf-8")
         gap_model.clear_caches()
         assert {k: v["sigma_ev"] for k, v in gap_model.dft_gap_table().items()} == {"candidate": 0.45, "control": 0.2, "unknown": 0.45}
     finally:
@@ -108,8 +108,20 @@ def test_committed_result_follows_from_the_archived_runs(tmp_path):
     assert judged["without_number"] == ["mp-15221"] and judged["n_counted"] == 23 and not judged["own_error_trusted"]
 
 
+def test_corrected_gaps_are_scored_beside_the_published_ones():
+    listed = json.loads(ceb.NAMED_JSON.read_text(encoding="utf-8"))
+    got = json.loads(ceb.RESULTS_JSON.read_text(encoding="utf-8"))
+    values = listed["corrected_measured_gaps"]["values"]
+    assert {i: listed["controls"][i]["measured_gap_ev"] for i in values} == {"mp-10695": 3.6, "mp-23041": 2.05}  # as published
+    assert {i: v["gap_ev"] for i, v in values.items()} == {i: gap_model.measured_gap_table()[i]["gap_ev"] for i in values}
+    errors = [r["computed_gap_ev"] - values.get(i, {"gap_ev": r["measured_gap_ev"]})["gap_ev"] for i, r in got["results"].items() if r["counted"]]
+    better = got["judgement_with_corrected_gaps"]
+    assert better["rmse_ev"] == pytest.approx(math.sqrt(sum(e * e for e in errors) / len(errors)), abs=1e-4)
+    assert got["bar_in_force_ev"] == max(got["judgement"]["bar_ev"], better["bar_ev"])
+
+
 def test_the_screen_uses_this_error_bar_for_its_calculated_candidates():
-    bar = json.loads(ceb.RESULTS_JSON.read_text(encoding="utf-8"))["judgement"]["bar_ev"]
+    bar = json.loads(ceb.RESULTS_JSON.read_text(encoding="utf-8"))["bar_in_force_ev"]
     records = json.loads((ROOT / "outputs" / "live_mp_discovery_summary.json").read_text(encoding="utf-8"))["all_mp_records"]
     used = {r["electronics"]["candidate_id"]: r["electronics"]["gap_error_bar_ev"] for r in records
             if (r.get("electronics") or {}).get("gap_basis") == "COMPUTED_HERE"}

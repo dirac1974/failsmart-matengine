@@ -56,18 +56,18 @@ Rule, fixed before the runs (decision D43): gap = database PBE gap + (hybrid min
 | Control | Fast hybrid gap (eV) | Measured (eV) | Error (eV) | Error of the simple estimate (eV) |
 |---|---|---|---|---|
 | BaSnS2 | 2.26 | 2.40 | -0.14 | +0.23 |
-| BaSn2S5 | 2.40 | 2.35 | +0.05 | +0.19 |
+| BaSn2S5 | 2.40 | 2.35 | +0.05 | +0.20 |
 | Ba3Sn2S7 | 3.18 | 2.30 | +0.88 | +0.97 |
 | Ba2SnSe4 | 1.98 | 1.90 | +0.08 | +0.08 |
-| ZnS | 2.97 | 3.60 | -0.63 | -0.46 |
-| CuSbS2 | 1.44 | 1.41 | +0.03 | +0.31 |
+| ZnS | 2.97 | 3.72 | -0.75 | -0.58 |
+| CuSbS2 | 1.44 | 1.41 | +0.03 | +0.32 |
 | Sb2OS2 | 1.90 | 2.04 | -0.14 | +0.11 |
 | SnS | 1.41 | 1.28 | +0.13 | +0.48 |
 | GeS | 1.93 | 1.60 | +0.33 | +0.81 |
 | ZnSe (added, D44) | 1.97 | 2.70 | -0.73 | -0.70 |
 | Sb2S3 (added, D44) | 1.84 | 1.70 | +0.14 | +0.50 |
 
-Error on the nine: **0.39 eV**, against 0.50 eV for the simple estimate. Error on all 11 finished controls: 0.42 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45).
+Error on the nine: **0.41 eV**, against 0.51 eV for the simple estimate. Error on all 11 finished controls: 0.43 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45). Decision D45 quotes 0.39 and 0.50 eV, from before the measured gap of ZnS was corrected (decision D61).
 
 The gaps of candidates below are for information only. They are not used in the screen.
 

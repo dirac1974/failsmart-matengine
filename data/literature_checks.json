@@ -438,8 +438,8 @@
     "mp-23041": {
       "formula": "SbSI",
       "phase_synthesised": true,
-      "measured_gap_ev": 2.05,
-      "gap_method": "Optical gap quoted by a review for the SbSI end of the Sb(S,Se)I series; the primary paper was not opened",
+      "measured_gap_ev": 1.9,
+      "gap_method": "Diffuse reflectance of crystals, measured by the paper itself (10.1039/d5ta07038d)",
       "gap_phase_matches_entry": true,
       "reported_device": {
         "type": "solar cell",
@@ -482,10 +482,18 @@
           "doi": "10.1002/smll.202505430",
           "opened": true,
           "read": "full text searched"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12658473/fullTextXML",
+          "title": "Tailoring optical and ferroelectric properties in Sb1-xBixSI van der Waals chalcohalides",
+          "says": "\"reflecting the decrease in the bandgap values from 1.9 eV in SbSI to 1.5 eV in BiSI\"",
+          "doi": "10.1039/d5ta07038d",
+          "opened": true,
+          "read": "full text searched"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Already a benchmark row (2.05 eV). The review table assigns SbSX to Pnma as a group."
+      "checked_on": "2026-12-28",
+      "note": "Benchmark row, 1.90 eV since 2026-12-28 (was 2.05 eV, decision D61). The review table assigns SbSX to Pnma as a group. The crystal structure changes near 291 K."
     },
     "mp-22982": {
       "formula": "BiCuS2",
