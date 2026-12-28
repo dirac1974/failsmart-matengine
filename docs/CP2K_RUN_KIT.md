@@ -55,37 +55,37 @@ Rule, fixed before the runs (decision D43): gap = database PBE gap + (hybrid min
 
 | Control | Fast hybrid gap (eV) | Measured (eV) | Error (eV) | Error of the simple estimate (eV) |
 |---|---|---|---|---|
-| BaSnS2 | 2.26 | 2.40 | -0.14 | +0.23 |
-| BaSn2S5 | 2.40 | 2.35 | +0.05 | +0.20 |
-| Ba3Sn2S7 | 3.18 | 2.30 | +0.88 | +0.97 |
-| Ba2SnSe4 | 1.98 | 1.90 | +0.08 | +0.08 |
-| ZnS | 2.97 | 3.72 | -0.75 | -0.58 |
-| CuSbS2 | 1.44 | 1.41 | +0.03 | +0.32 |
-| Sb2OS2 | 1.90 | 2.04 | -0.14 | +0.11 |
-| SnS | 1.41 | 1.28 | +0.13 | +0.48 |
-| GeS | 1.93 | 1.60 | +0.33 | +0.81 |
-| ZnSe (added, D44) | 1.97 | 2.70 | -0.73 | -0.70 |
-| Sb2S3 (added, D44) | 1.84 | 1.70 | +0.14 | +0.50 |
+| BaSnS2 | 2.26 | 2.40 | -0.14 | +0.24 |
+| BaSn2S5 | 2.40 | 2.35 | +0.05 | +0.21 |
+| Ba3Sn2S7 | 3.18 | 2.30 | +0.88 | +0.98 |
+| Ba2SnSe4 | 1.98 | 1.90 | +0.08 | +0.09 |
+| ZnS | 2.97 | 3.72 | -0.75 | -0.56 |
+| CuSbS2 | 1.44 | 1.41 | +0.03 | +0.33 |
+| Sb2OS2 | 1.90 | 2.04 | -0.14 | +0.12 |
+| SnS | 1.41 | 1.28 | +0.13 | +0.49 |
+| GeS | 1.93 | 1.60 | +0.33 | +0.83 |
+| ZnSe (added, D44) | 1.97 | 2.70 | -0.73 | -0.69 |
+| Sb2S3 (added, D44) | 1.84 | 1.70 | +0.14 | +0.52 |
 
-Error on the nine: **0.41 eV**, against 0.51 eV for the simple estimate. Error on all 11 finished controls: 0.43 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45). Decision D45 quotes 0.39 and 0.50 eV, from before the measured gap of ZnS was corrected (decision D61).
+Error on the nine: **0.41 eV**, against 0.52 eV for the simple estimate. Error on all 11 finished controls: 0.43 eV. The limit of 0.36 eV was missed, so the method is not used (decision D45). Decision D45 quotes 0.39 and 0.50 eV, from before the measured gap of ZnS was corrected (decision D61).
 
-The gaps of candidates below are for information only. They are not used in the screen.
+The gaps of candidates below are for information only. They are not used in the screen. Three have a measured gap since 2026-12-28, and the method is far too low for them: BaCu2SnSe4 1.72 eV and Cu2SrSnS4 (both mirror images) 2.01 eV.
 
 | Candidate | Fast hybrid gap (eV) | Simple estimate (eV) |
 |---|---|---|
-| BaSnS3 `mp-1183370` | 1.59 | 1.88 |
-| Mg2SnSe4 `mp-1194265` | 2.23 | 2.06 |
-| SrSnS3 `mp-1205419` | 1.60 | 1.86 |
-| Sr3Sn2S7 `mp-1208730` | 1.23 | 1.44 |
-| BaCu2SnSe4 `mp-12364` | 1.23 | 1.22 |
-| SrCu2SnS4 `mp-16988` | 1.25 | 1.47 |
-| SrCu2SnS4 `mp-17322` | 1.25 | 1.47 |
-| ZrSnS3 `mp-17324` | 1.59 | 2.02 |
-| BaCu2SnS4 `mp-17954` | 1.23 | 1.45 |
-| BaSn2S3 `mp-27802` | 1.90 | 2.25 |
-| Sr2SnS4 `mp-30294` | 3.53 | 3.53 |
-| Ba2SnS4 `mp-541832` | 2.87 | 3.01 |
-| Ca2SnS4 `mp-866503` | 3.27 | 3.36 |
-| Ca2SnS4 `mp-866818` | 1.93 | 2.14 |
+| BaSnS3 `mp-1183370` | 1.59 | 1.90 |
+| Mg2SnSe4 `mp-1194265` | 2.23 | 2.07 |
+| SrSnS3 `mp-1205419` | 1.60 | 1.88 |
+| Sr3Sn2S7 `mp-1208730` | 1.23 | 1.46 |
+| BaCu2SnSe4 `mp-12364` | 1.23 | 1.23 |
+| SrCu2SnS4 `mp-16988` | 1.25 | 1.49 |
+| SrCu2SnS4 `mp-17322` | 1.25 | 1.49 |
+| ZrSnS3 `mp-17324` | 1.59 | 2.04 |
+| BaCu2SnS4 `mp-17954` | 1.23 | 1.47 |
+| BaSn2S3 `mp-27802` | 1.90 | 2.26 |
+| Sr2SnS4 `mp-30294` | 3.53 | 3.55 |
+| Ba2SnS4 `mp-541832` | 2.87 | 3.03 |
+| Ca2SnS4 `mp-866503` | 3.27 | 3.38 |
+| Ca2SnS4 `mp-866818` | 1.93 | 2.16 |
 
 For the copper-tin compounds the method looks far too low: values of 1.98 eV (SrCu2SnS4) and 1.72 eV (BaCu2SnSe4) are on file from the literature, without a statement of the crystal form.

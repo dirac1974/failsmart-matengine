@@ -126,6 +126,8 @@ Before the audit, five alternative linear models (PBE gap with `Cu`/`Ag`, heavy-
 
 **Since 2026-12-28 (54 rows; ZnS 3.72 and SbSI 1.90 eV, decision D61):** coefficients `(1.237, 0.0, 3.0303)`, leave-one-out MAE / RMSE `0.3479` / `0.4240` eV, leave-one-family-out `0.3914` / `0.4673` eV, error bar `0.42` eV. The table above is kept as the record of the audit.
 
+**Since the second change of 2026-12-28 (60 rows, seven published gaps added, decision D64):** coefficients `(1.258, 0.0, 3.0958)`, leave-one-out MAE / RMSE `0.3629` / `0.4344` eV, leave-one-family-out `0.3974` / `0.4667` eV, error bar `0.43` eV. Two of the new entries are mirror images of one compound, which counts once in the fit.
+
 ### 6.2 Which gap the pipeline uses
 
 `gap_model.resolve_gap` returns the best available value and records it in `gap_basis`:

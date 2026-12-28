@@ -200,7 +200,19 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found."
+      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOTHING_FOUND",
+        "note": "Only calculated gaps. A 2022 theory paper (https://www.osti.gov/servlets/purl/1867613) states there were no reports on its band structure.",
+        "other_measured_values": [],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+            "says": "SrSnS3 Pnma (no. 62)NH4CdCl3"
+          }
+        ]
+      }
     },
     "mp-1183370": {
       "formula": "BaSnS3",
@@ -241,7 +253,19 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found."
+      "note": "Made at high pressure according to the 1970 title. Only calculated gaps and simulated cells were found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOTHING_FOUND",
+        "note": "No measured gap opened. Lead: a 2026 paper on sprayed BaSnS3 films used in photodetectors (10.1016/j.jallcom.2026.193114) probably reports one; it is closed and has no public abstract. Its title says chalcogenide perovskite, so its phase may not be this needle-type Pnma structure.",
+        "other_measured_values": [],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+            "says": "BaSnS3 Pnma (no. 62)NH4CdCl3"
+          }
+        ]
+      }
     },
     "mp-973217": {
       "formula": "SbSI",
@@ -333,7 +357,39 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The abstract with the 1.15 eV gap does not state the space group, so the match is left open. The value is far below the pipeline estimate for this entry."
+      "note": "The abstract with the 1.15 eV gap does not state the space group, so the match is left open. The value is far below the pipeline estimate for this entry.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "CONFLICTING",
+        "note": "Phase is not the problem: every sample seen is the Pnma needle type. The value is: 1.15 to 1.5 eV, no clean direct/indirect fit. The one own measurement with a stated phase is 1.40 eV by a crude method. Every measured value is 1.5 eV or below.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.15,
+            "what": "UV-vis, abstract; solid-state powder, phase not in the abstract",
+            "doi": "10.1088/1402-4896/aebb02"
+          },
+          {
+            "gap_ev": "1.2-1.4",
+            "what": "range cited by a paper on SnZrSe3",
+            "doi": "PMC10445849"
+          },
+          {
+            "gap_ev": 1.5,
+            "what": "optical, Pnma, per band-gap database https://demo.mdi.ruhr-uni-bochum.de/object/zrsns3-5886",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://zenodo.org/records/21723304/files/Synthesis%20and%20thermal%20stability%20of%20ternary%20chalcogenides%20ABS3.pdf",
+            "says": "we estimate bandgaps for the SnZrS3, SnHfS3, EuZrS3, and EuHfS3 to be 1.40, 1.54, 1.02, and 1.26 eV, respectively"
+          },
+          {
+            "url": "https://zenodo.org/records/21723304/files/Synthesis%20and%20thermal%20stability%20of%20ternary%20chalcogenides%20ABS3.pdf",
+            "says": "Crystal structure of SnZrS3, needle-like phase (orthorhombic, Pnma)"
+          }
+        ]
+      }
     },
     "mp-17835": {
       "formula": "Sb2Sn2S5",
@@ -377,7 +433,39 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The composition has been made as orthorhombic films; the space group is not stated, so neither synthesis of the Pnma entry nor the gap match is confirmed."
+      "note": "The composition has been made as orthorhombic films; the space group is not stated, so neither synthesis of the Pnma entry nor the gap match is confirmed.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOT_SETTLED",
+        "note": "Films only, 1.3 to 1.8 eV mostly, never with a space group; one abstract says orthorhombic. The phase quote is about the ingot, not the film.",
+        "other_measured_values": [
+          {
+            "gap_ev": "1.5-1.72",
+            "what": "evaporated films, orthorhombic, abstract",
+            "doi": "10.1002/crat.201400170"
+          },
+          {
+            "gap_ev": "1.30-1.48",
+            "what": "chemical bath films, direct, abstract",
+            "doi": "10.1515/zna-2020-0166"
+          },
+          {
+            "gap_ev": "1.6-2.5",
+            "what": "ellipsometry",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.chalcogen.ro/163_Gassoumi.pdf",
+            "says": "are estimated to be in the range 1.52–1.78 eV"
+          },
+          {
+            "url": "https://www.chalcogen.ro/163_Gassoumi.pdf",
+            "says": "only a homogenous Sn2Sb2S5 phase was present in the ingot"
+          }
+        ]
+      }
     },
     "mp-17691": {
       "formula": "Cu3SbS3",
@@ -433,7 +521,34 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "The entry is the low-temperature form. At room temperature the material is monoclinic, and the measured 1.7 eV belongs to that phase."
+      "note": "The entry is the low-temperature form. At room temperature the material is monoclinic, and the measured 1.7 eV belongs to that phase.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "OTHER_PHASE",
+        "note": "The entry is the low-temperature form, stable only below about -9 C (previous check, 10.1557/mre.2018.10). No room-temperature gap can exist for it. 1.7 eV belongs to the monoclinic form.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.86,
+            "what": "cubic I-43m nanocrystals",
+            "doi": "not recorded"
+          },
+          {
+            "gap_ev": 1.87,
+            "what": "nanocrystals",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9822502/fullTextXML",
+            "says": "prepared in the laboratory mill was determined to be 1.7 eV with UV–Vis spectroscopy"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9822502/fullTextXML",
+            "says": "The crystal structure of skinnerite was monoclinic, with a space group of P121/c1"
+          }
+        ]
+      }
     },
     "mp-23041": {
       "formula": "SbSI",
@@ -544,7 +659,39 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page. Added 2026-12-24: 1.24 eV was measured on nanocrystals of about 4 nm with far too little copper (Bi/Cu/S 35.6/7.6/56.7), and films gave 2.33 to 2.44 eV (doi 10.1515/msp-2017-0056). Neither is taken as the gap of the compound."
+      "note": "No measured gap was opened in this check. The 1.65 eV carried by the benchmark until 2026-12-22 was withdrawn by the benchmark audit (data/gap_benchmark_audit.json); its source_url returned an \"Account Suspended\" page. Added 2026-12-24: 1.24 eV was measured on nanocrystals of about 4 nm with far too little copper (Bi/Cu/S 35.6/7.6/56.7), and films gave 2.33 to 2.44 eV (doi 10.1515/msp-2017-0056). Neither is taken as the gap of the compound.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "CONFLICTING",
+        "note": "Values run from 1.24 to 2.6 eV. No gap for a well-characterised Pnma (emplectite) bulk sample was found; the quoted film paper even calls its films monoclinic.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.24,
+            "what": "copper-poor nanocrystals of about 4 nm",
+            "doi": "10.1039/c7ta08078f"
+          },
+          {
+            "gap_ev": "2.33-2.44",
+            "what": "films",
+            "doi": "10.1515/msp-2017-0056"
+          },
+          {
+            "gap_ev": 1.8,
+            "what": "film, cited by the paper quoted here",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.chalcogen.ro/637_Balasubramanian.pdf",
+            "says": "band gap of CuBiS2 as 2.62 eV, 2.35 eV and 2.19 eV which agrees with the reported value"
+          },
+          {
+            "url": "https://www.chalcogen.ro/637_Balasubramanian.pdf",
+            "says": "polycrystalline nature with monoclinic structure"
+          }
+        ]
+      }
     },
     "mp-1191223": {
       "formula": "Sb4SnS7",
@@ -599,7 +746,29 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Film gaps from different groups disagree widely (1.45-1.80 and 2.3-2.85 eV). The film papers say monoclinic at most, with no space group, so no benchmark row."
+      "note": "Film gaps from different groups disagree widely (1.45-1.80 and 2.3-2.85 eV). The film papers say monoclinic at most, with no space group, so no benchmark row.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOT_SETTLED",
+        "note": "The phase quote is from the structure paper, not the gap paper: the film papers give no space group. The two groups disagree by about 1 eV.",
+        "other_measured_values": [
+          {
+            "gap_ev": "2.3-2.85",
+            "what": "150 nm films, abstract",
+            "doi": "10.1007/s00339-017-0879-4"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://eld.bl.uk/catalog/100057430019_0x000001",
+            "says": "direct band gap in the range 1.45–1.80 eV"
+          },
+          {
+            "url": "https://api.openalex.org/works/https://doi.org/10.3749/canmin.48.5.1119",
+            "says": "It crystallizes in the monoclinic system, space group P 2 1 / m"
+          }
+        ]
+      }
     },
     "mp-607291": {
       "formula": "BiCu3S3",
@@ -767,7 +936,19 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "No measured gap or device was found."
+      "note": "No measured gap or device was found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOTHING_FOUND",
+        "note": "The structure is known (1978), but only calculated gaps were found (10.1016/j.cplett.2019.06.056).",
+        "other_measured_values": [],
+        "sources": [
+          {
+            "url": "https://api.openalex.org/works/https://doi.org/10.1515/znb-1978-0503",
+            "says": "space group C2/m (No. 12), Z = 4"
+          }
+        ]
+      }
     },
     "mp-1095595": {
       "formula": "SbSI",
@@ -812,9 +993,9 @@
     "mp-16988": {
       "formula": "Cu2SnSrS4",
       "phase_synthesised": null,
-      "measured_gap_ev": 1.98,
-      "gap_method": "Tauc analysis of ellipsometry on a film; other reported optical values run up to 2.09 eV",
-      "gap_phase_matches_entry": null,
+      "measured_gap_ev": 2.01,
+      "gap_method": "UV-vis-NIR diffuse reflectance",
+      "gap_phase_matches_entry": true,
       "reported_device": {
         "type": "thin-film solar cell",
         "efficiency_percent": 0.59,
@@ -850,15 +1031,57 @@
           "doi": "10.1021/acsami.0c14578"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_121. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs."
+      "checked_on": "2026-12-28",
+      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_121. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "The paper gives P3_221; this entry is its mirror image (P3_121), the same material with the same gap. P3_1 in the film papers is the older description of the same cell. The entry cell (6.347, 15.59) is about 1 percent larger than measured (6.2887, 15.575), normal for PBE. Whether the 2.01 eV fit is direct or indirect is not stated in the supporting file.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.98,
+            "what": "direct Tauc from ellipsometry, sulfurised film, described as P3_1",
+            "doi": "10.1021/acsaem.9b01322"
+          },
+          {
+            "gap_ev": 1.95,
+            "what": "quantum efficiency edge of a cell, same paper (1.94-1.95); photoluminescence peak 1.93",
+            "doi": "10.1021/acsaem.9b01322"
+          },
+          {
+            "gap_ev": 2.09,
+            "what": "film, fit with exciton separated (also 2.06)",
+            "doi": "10.1021/acsami.0c14578"
+          },
+          {
+            "gap_ev": 2.06,
+            "what": "OTHER phase: beta form, Ama2",
+            "doi": "10.1021/acs.chemmater.9b04842"
+          },
+          {
+            "gap_ev": 1.49,
+            "what": "nanocrystals, outlier",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "α-SrCu2SnS4 P3221 2.01 0.7 × AGS @ 2090 nm PM This work"
+          },
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "crystal system Trigonal Orthorhombic space group cell parameter a (Å) P3221 6.2887(7) Ama2 10.514(3)"
+          }
+        ]
+      }
     },
     "mp-17322": {
       "formula": "Cu2SnSrS4",
       "phase_synthesised": null,
-      "measured_gap_ev": 1.98,
-      "gap_method": "Tauc analysis of ellipsometry on a film; other reported optical values run up to 2.09 eV",
-      "gap_phase_matches_entry": null,
+      "measured_gap_ev": 2.01,
+      "gap_method": "UV-vis-NIR diffuse reflectance",
+      "gap_phase_matches_entry": true,
       "reported_device": {
         "type": "thin-film solar cell",
         "efficiency_percent": 0.59,
@@ -894,15 +1117,57 @@
           "doi": "10.1021/acsami.0c14578"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_221. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs."
+      "checked_on": "2026-12-28",
+      "note": "Trigonal films have been made and measured, but the papers assign space group P3_1 and this entry is P3_221. The two entries mp-16988 and mp-17322 are mirror images of one structure (StructureMatcher), so they are one material in the queue. No benchmark row because the stated space group differs.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "The paper gives this space group exactly. P3_1 in the film papers is the older description of the same cell. The entry cell (6.347, 15.59) is about 1 percent larger than measured (6.2887, 15.575), normal for PBE. Whether the 2.01 eV fit is direct or indirect is not stated in the supporting file.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.98,
+            "what": "direct Tauc from ellipsometry, sulfurised film, described as P3_1",
+            "doi": "10.1021/acsaem.9b01322"
+          },
+          {
+            "gap_ev": 1.95,
+            "what": "quantum efficiency edge of a cell, same paper (1.94-1.95); photoluminescence peak 1.93",
+            "doi": "10.1021/acsaem.9b01322"
+          },
+          {
+            "gap_ev": 2.09,
+            "what": "film, fit with exciton separated (also 2.06)",
+            "doi": "10.1021/acsami.0c14578"
+          },
+          {
+            "gap_ev": 2.06,
+            "what": "OTHER phase: beta form, Ama2",
+            "doi": "10.1021/acs.chemmater.9b04842"
+          },
+          {
+            "gap_ev": 1.49,
+            "what": "nanocrystals, outlier",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "α-SrCu2SnS4 P3221 2.01 0.7 × AGS @ 2090 nm PM This work"
+          },
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "crystal system Trigonal Orthorhombic space group cell parameter a (Å) P3221 6.2887(7) Ama2 10.514(3)"
+          }
+        ]
+      }
     },
     "mp-17954": {
       "formula": "BaCu2SnS4",
       "phase_synthesised": true,
-      "measured_gap_ev": 2.01,
-      "gap_method": "Optical gap of solution-processed trigonal film",
-      "gap_phase_matches_entry": null,
+      "measured_gap_ev": 1.96,
+      "gap_method": "diffuse reflectance / absorption (value cited; an independent powder measurement gives 1.95 eV direct, 1.88 eV indirect)",
+      "gap_phase_matches_entry": true,
       "reported_device": {
         "type": "thin-film solar cell, pure sulfide",
         "efficiency_percent": 2.03,
@@ -955,8 +1220,55 @@
           "read": "database record"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "The sources with a measured gap say trigonal or P3_1, not P3_121, so there is no benchmark row. The 2017 single-crystal paper may settle this; its publisher page refused access."
+      "checked_on": "2026-12-28",
+      "note": "The sources with a measured gap say trigonal or P3_1, not P3_121, so there is no benchmark row. The 2017 single-crystal paper may settle this; its publisher page refused access.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "The entry is the mirror image (P3_121) of the reported P3_221; same gap. The 1.96 eV is a table row citing an earlier paper (10.1039/c7ra05022d, publisher refused access). Measured cells 6.366, 15.829 against the entry 6.437, 15.831. Spread of the bulk values is 1.88 to 1.96 eV, films 2.00 to 2.04.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.95,
+            "what": "bulk powder, direct Tauc fit of diffuse reflectance, read from the image of Figure S3; 1.88 indirect",
+            "doi": "10.1021/acs.chemmater.6b01832"
+          },
+          {
+            "gap_ev": 1.88,
+            "what": "UV-vis diffuse reflectance, P3_221, room temperature, per band-gap database",
+            "doi": "10.1021/acs.inorgchem.9b01742"
+          },
+          {
+            "gap_ev": 2.02,
+            "what": "optical, described as P3_1, per band-gap database",
+            "doi": "not recorded"
+          },
+          {
+            "gap_ev": 2.04,
+            "what": "nanocrystals",
+            "doi": "PMC12186472"
+          },
+          {
+            "gap_ev": 2.12,
+            "what": "film with exciton separated",
+            "doi": "10.1021/acsami.0c14578"
+          },
+          {
+            "gap_ev": 1.78,
+            "what": "chemical bath film, outlier",
+            "doi": "10.1039/d5ra05156h"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "Cu2BaSnS4 P3221 1.96 1.6"
+          },
+          {
+            "url": "https://ndownloader.figshare.com/files/21500085",
+            "says": "Cu2BaSnS4 P3221 1.96 1.6"
+          }
+        ]
+      }
     },
     "mp-27802": {
       "formula": "BaSn2S3",
@@ -1041,14 +1353,71 @@
       ],
       "checked_on": "2026-12-22",
       "note": "The 1.5 eV sample is ultrathin nanosheets whose gap the authors compare with a calculated trilayer, so it is not a bulk value and no benchmark row was added. Photodetectors are reported, but none was opened.",
-      "not_used_because": "ultrathin nanosheets, not bulk"
+      "not_used_because": "ultrathin nanosheets, not bulk",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "CONFLICTING",
+        "note": "The phase matches (Pnnm in several papers). The value does not settle: most indirect values fall at 1.04 to 1.18 eV, others at 1.27 to 1.5 eV, and no clearly bulk, unconfined sample with a stated phase was found. The 1.5 eV now recorded is at the top of the range. If one number is needed, 1.18 eV (two groups) is the best supported.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.18,
+            "what": "indirect, spectroscopic ellipsometry, room temperature, abstract; phase not named",
+            "doi": "10.1088/2053-1583/ad50ad"
+          },
+          {
+            "gap_ev": 1.18,
+            "what": "indirect, 92 nm epitaxial film (1.53 direct); thinner films 0.70 and 0.80",
+            "doi": "PMC11986903"
+          },
+          {
+            "gap_ev": 1.12,
+            "what": "indirect, Pnnm, per band-gap database https://demo.mdi.ruhr-uni-bochum.de/object/bi2o2s-3744",
+            "doi": "10.1021/am5092159"
+          },
+          {
+            "gap_ev": 1.5,
+            "what": "indirect, Pnnm, same database page",
+            "doi": "not recorded"
+          },
+          {
+            "gap_ev": 1.27,
+            "what": "nanostructure",
+            "doi": "PMC12787738"
+          },
+          {
+            "gap_ev": 1.32,
+            "what": "nanostructure",
+            "doi": "PMC11783549"
+          },
+          {
+            "gap_ev": 1.49,
+            "what": "plates about 20 nm thick",
+            "doi": "PMC13802047"
+          },
+          {
+            "gap_ev": "2.07-2.3",
+            "what": "impure films, outlier",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://par.nsf.gov/servlets/purl/10504438",
+            "says": "the band gap of Bi2O2S nanoplatelets is lower (~1.04 eV), while for Bi2O2S nanosheets is ~ 1.10 eV"
+          },
+          {
+            "url": "https://par.nsf.gov/servlets/purl/10504438",
+            "says": "the indexed peaks correspond to the orthorhombic Pnnm space group"
+          }
+        ]
+      }
     },
     "mp-23318": {
       "formula": "BiSCl",
       "phase_synthesised": true,
-      "measured_gap_ev": 2.08,
-      "gap_method": "UV-visible on solution-grown film of one of two polymorphs (the other gives 1.81 eV)",
-      "gap_phase_matches_entry": null,
+      "measured_gap_ev": 1.81,
+      "gap_method": "UV-visible on a solution-grown film of the red form (abstract)",
+      "gap_phase_matches_entry": true,
       "reported_device": {
         "type": "photoelectrochemical cell with iodide/triiodide electrolyte",
         "efficiency_percent": 1.36,
@@ -1091,15 +1460,52 @@
           "read": "database record"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Two polymorphs with different gaps are reported and the abstract does not name their space groups, so the match is open."
+      "checked_on": "2026-12-28",
+      "note": "Two polymorphs with different gaps are reported and the abstract does not name their space groups, so the match is open.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "Abstract only: its own measurement on a solution-grown film of the red form. The database entry has the structure of the 1980 crystal (COD 8103601), the long-known red form, so 2.08 eV (yellow form, first reported in 2022) does not apply. Both forms are Pnma. Other values for or near the red form: 1.89 (handbook, 300 K, along c), 1.91 and 1.96 eV.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.81,
+            "what": "red polymorph r-BiSCl, UV-vis on solution-grown film, abstract",
+            "doi": "10.1021/acs.jpclett.4c01923"
+          },
+          {
+            "gap_ev": 2.08,
+            "what": "OTHER polymorph, yellow y-BiSCl, film; this is the value now recorded in the repository",
+            "doi": "10.1021/acs.jpclett.4c01923"
+          },
+          {
+            "gap_ev": 1.96,
+            "what": "nanofibres, abstract; polymorph not stated",
+            "doi": "10.1002/cssc.202101161"
+          },
+          {
+            "gap_ev": 1.91,
+            "what": "nanowires, diffuse reflectance; polymorph not stated",
+            "doi": "PMC11434017"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://api.openalex.org/works/https://doi.org/10.1021/acs.jpclett.4c01923",
+            "says": "two polymorphs exhibit significantly different band gaps of 2.08 eV (y-BiSCl) and 1.81 eV (r-BiSCl)"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9311208/fullTextXML",
+            "says": "the estimated band gap of the known BiSCl polymorph was 1.83 eV, i.e. about 300 meV smaller than that of our BiSCl NCs"
+          }
+        ]
+      }
     },
     "mp-12364": {
       "formula": "BaCu2SnSe4",
       "phase_synthesised": true,
       "measured_gap_ev": 1.72,
-      "gap_method": "Value cited second-hand by a computational paper; the primary measurement was not opened",
-      "gap_phase_matches_entry": null,
+      "gap_method": "diffuse reflectance, direct Tauc fit (indirect fit 1.64 eV)",
+      "gap_phase_matches_entry": true,
       "reported_device": null,
       "search_terms": [
         "Cu2BaSnSe4 band gap Ama2",
@@ -1138,8 +1544,40 @@
           "read": "database record"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "The 6.17 percent device uses a mixed sulfide-selenide absorber, not this pure selenide, so no device is recorded. No benchmark row because the gap is second-hand."
+      "checked_on": "2026-12-28",
+      "note": "The 6.17 percent device uses a mixed sulfide-selenide absorber, not this pure selenide, so no device is recorded. No benchmark row because the gap is second-hand.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "own_measurement refers to 10.1021/acs.chemmater.6b01832: its supporting file prints 1.72 (direct) and 1.64 eV (indirect) inside the image of Figure S3, which was viewed; the numbers are not in the text layer, so gap_quote comes from a later paper that cites the bulk value. The older 0.48 eV (10.1021/cm050102u) is a slope of ln(conductivity) against 1/T, not an optical gap, and is not a conflict.",
+        "other_measured_values": [
+          {
+            "gap_ev": 1.74,
+            "what": "diffuse reflectance, Ama2, per band-gap database https://demo.mdi.ruhr-uni-bochum.de/object/cu2basnse4-5201",
+            "doi": "10.1021/acs.chemmater.8b03380"
+          },
+          {
+            "gap_ev": 1.9,
+            "what": "photoluminescence, same database row set",
+            "doi": "10.1021/acs.chemmater.8b03380"
+          },
+          {
+            "gap_ev": 1.79,
+            "what": "nanocrystals, Ama2, own value of the paper behind gap_quote",
+            "doi": "PMC12186472"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12186472/fullTextXML",
+            "says": "slightly larger than the reported 1.72 eV for the bulk orthorhombic Cu2BaSnSe4"
+          },
+          {
+            "url": "https://ndownloader.figshare.com/files/5453807",
+            "says": "Pawley fit (red) to the orthorhombic SrCu2GeSe4-type structure3,4 (Ama2) gives a = 11.1105(2)"
+          }
+        ]
+      }
     },
     "mp-1078366": {
       "formula": "Bi2OS2",
@@ -1418,7 +1856,14 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "No experimental paper on this compound was found. Only the computed entry was opened."
+      "note": "No experimental paper on this compound was found. Only the computed entry was opened.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOTHING_FOUND",
+        "note": "No experimental paper on this compound was found at all, so it may never have been made.",
+        "other_measured_values": [],
+        "sources": []
+      }
     },
     "mp-29573": {
       "formula": "Sb4S5Cl2",
@@ -1868,7 +2313,7 @@
       "formula": "Ba2FeSbS5",
       "phase_synthesised": true,
       "measured_gap_ev": 0.95,
-      "gap_method": "UV-vis-NIR optical absorption, as cited by a later paper on the same compound; the primary full text was not opened",
+      "gap_method": "UV-vis-NIR optical absorption, cited by a later paper on the same compound",
       "gap_phase_matches_entry": true,
       "reported_device": null,
       "search_terms": [
@@ -1918,8 +2363,24 @@
           "read": "database record"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Conflict: a gap database lists 1.34 eV, but on a page headed with a different compound (Ba2LaGaSe5) and with an untraced reference, so it was not used. The 0.95 eV is second-hand. No device was found."
+      "checked_on": "2026-12-28",
+      "note": "Conflict: a gap database lists 1.34 eV, but on a page headed with a different compound (Ba2LaGaSe5) and with an untraced reference, so it was not used. The 0.95 eV is second-hand. No device was found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "Why unused: only rows of data/gap_benchmark.csv replace the estimate and none was added, because the value is second-hand and a 1.34 eV value looked contradictory. That 1.34 eV very probably belongs to another compound: the database page is for Ba2LaGaSe5, cites a paper on Ba2REGaSe5 selenides, and lists \"Ba2SbFeS5\" in the column headed StructureType. The primary paper (10.1021/ic102597y) could not be opened; its abstract gives 0.93 and 1.22 eV as calculated. The same database lists 0.93 as measured, which contradicts that abstract, so the measured value is 0.95 by the citing paper only.",
+        "other_measured_values": [],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11632765/fullTextXML",
+            "says": "semiconductors with band gaps of 0.95 and 1.28 eV for Ba2FeSbS5 and Ba2FeBiS5"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11632765/fullTextXML",
+            "says": "Both materials are isostructural, crystallize in the Pnma space group"
+          }
+        ]
+      }
     },
     "mp-1195713": {
       "formula": "Ba3FeS4Br",
@@ -2063,7 +2524,39 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Measured gaps conflict: 0.49 eV (ellipsometry), 0.84 eV (older monoclinic value quoted in the same abstract) and 1.3 eV (monoclinic nanocrystals). The 0.49 eV abstract does not state its sample's form. Three Cc cells exist (24, 48 and 96 atoms); eight inequivalent Cu sites suggest this entry is the 96-atom one, which is an inference. Device efficiencies are second-hand and their crystal form is not stated. No benchmark row recommended."
+      "note": "Measured gaps conflict: 0.49 eV (ellipsometry), 0.84 eV (older monoclinic value quoted in the same abstract) and 1.3 eV (monoclinic nanocrystals). The 0.49 eV abstract does not state its sample's form. Three Cc cells exist (24, 48 and 96 atoms); eight inequivalent Cu sites suggest this entry is the 96-atom one, which is an inference. Device efficiencies are second-hand and their crystal form is not stated. No benchmark row recommended.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "CONFLICTING",
+        "note": "The 0.843 eV sample is the 24-atom Cc cell; the entry is a 96-atom Cc superstructure (COD 2017655), so sharing the symbol Cc does not make them the same ordering. The two room-temperature values differ by 0.35 eV. Both are far below the solar range.",
+        "other_measured_values": [
+          {
+            "gap_ev": 0.49,
+            "what": "direct, ellipsometry, abstract only; phase of the sample not stated there",
+            "doi": "10.1063/1.4907202"
+          },
+          {
+            "gap_ev": 1.3,
+            "what": "nanocrystals",
+            "doi": "10.1021/ic301141w"
+          },
+          {
+            "gap_ev": "0.5-0.83",
+            "what": "cubic form, 300 K, handbook values, per band-gap database",
+            "doi": "not recorded"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://api.openalex.org/works/https://doi.org/10.1063/1.1383984",
+            "says": "From the analysis of the optical absorption spectra at room temperature, the fundamental energy gap was determined to be 0.843 eV"
+          },
+          {
+            "url": "https://api.openalex.org/works/https://doi.org/10.1063/1.1383984",
+            "says": "crystallizes in a monoclinic structure, space group Cc, with unit cell parameters a=6.5936(1)"
+          }
+        ]
+      }
     },
     "mp-1225180": {
       "formula": "FeCu2Sn3S8",
@@ -2388,14 +2881,46 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Measured gaps 2.29-2.38 eV; the 2.34 eV sample is Er-doped. The 2.29 eV paper says \"calculated\", but it recorded diffuse reflectance of the samples; its supplementary figure was not opened. The samples are orthorhombic, and the only orthorhombic structure found is Pnan (= Pnna), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found."
+      "note": "Measured gaps 2.29-2.38 eV; the 2.34 eV sample is Er-doped. The 2.29 eV paper says \"calculated\", but it recorded diffuse reflectance of the samples; its supplementary figure was not opened. The samples are orthorhombic, and the only orthorhombic structure found is Pnan (= Pnna), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOT_SETTLED",
+        "note": "Values agree well (2.29 to 2.40 eV) but no gap paper names the space group; they say orthorhombic, some with card JCPDS 84-0793. The only orthorhombic structure found (COD 1529574, 1984) is Pnan, another setting of Pnna, so the match is likely but inferred. All samples are thin sheets or powders of unstated thickness. All values are above 2.2 eV.",
+        "other_measured_values": [
+          {
+            "gap_ev": 2.4,
+            "what": "powder, thesis (Mandela University)",
+            "doi": "not recorded"
+          },
+          {
+            "gap_ev": 2.29,
+            "what": "diffuse reflectance, thin layers",
+            "doi": "PMC6599015"
+          },
+          {
+            "gap_ev": 2.34,
+            "what": "Er-doped, not the pure compound",
+            "doi": "10.1002/advs.202412214"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13202528/fullTextXML",
+            "says": "the estimated band gap is approximately 2.38 eV"
+          },
+          {
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13202528/fullTextXML",
+            "says": "orthorhombic Bi3O4Br"
+          }
+        ]
+      }
     },
     "mp-29558": {
       "formula": "Bi3O4Cl",
       "phase_synthesised": true,
-      "measured_gap_ev": 2.67,
-      "gap_method": "UV-vis diffuse reflectance, Tauc plot (indirect), powder",
-      "gap_phase_matches_entry": null,
+      "measured_gap_ev": 2.85,
+      "gap_method": "UV-visible diffuse reflectance, absorption against photon energy extrapolated to zero",
+      "gap_phase_matches_entry": true,
       "reported_device": null,
       "search_terms": [
         "TITLE:\"Bi3O4Cl\"",
@@ -2452,8 +2977,50 @@
           "read": "full text"
         }
       ],
-      "checked_on": "2026-12-22",
-      "note": "Measured gaps disagree: 2.38, 2.67, 2.78 and 2.86 eV for undoped samples. 2.67 eV is a middle value from a paper that states both the phase and the method, not a consensus. The samples are monoclinic and the only monoclinic structure found is I2/a (= C2/c), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found."
+      "checked_on": "2026-12-28",
+      "note": "Measured gaps disagree: 2.38, 2.67, 2.78 and 2.86 eV for undoped samples. 2.67 eV is a middle value from a paper that states both the phase and the method, not a consensus. The samples are monoclinic and the only monoclinic structure found is I2/a (= C2/c), so a match is likely; no gap paper states the space group, so it is left open. No photovoltaic device was found.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "SAME_PHASE_MEASURED",
+        "note": "I2/a is another setting of C2/c (both number 15). 'respectively' in the quote refers to BiOCl and Bi3O4Cl. Four of five other values lie within 0.18 eV; 2.38 eV is an outlier. The extrapolation in the paper uses alpha*h*nu to the first power, not a standard direct or indirect Tauc exponent, so allow about 0.1 eV.",
+        "other_measured_values": [
+          {
+            "gap_ev": 2.79,
+            "what": "solid-state powder, abstract; phase not in the abstract",
+            "doi": "10.1021/jp065373m"
+          },
+          {
+            "gap_ev": 2.67,
+            "what": "diffuse reflectance, hydrothermal hierarchical powder, monoclinic",
+            "doi": "10.3390/nano12050767"
+          },
+          {
+            "gap_ev": 2.78,
+            "what": "monoclinic powder",
+            "doi": "10.1039/c8ra07482h"
+          },
+          {
+            "gap_ev": 2.86,
+            "what": "Kubelka-Munk, ultrathin nanosheets",
+            "doi": "10.3390/molecules29245979"
+          },
+          {
+            "gap_ev": 2.38,
+            "what": "outlier",
+            "doi": "10.3389/fmicb.2023.1210790"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://koreascience.kr/article/JAKO201021751974286.pdf",
+            "says": "determined by the extrapolation to the zero absorption coefficient, were 3.4 eV and 2.85 eV, respectively"
+          },
+          {
+            "url": "https://koreascience.kr/article/JAKO201021751974286.pdf",
+            "says": "all the diffraction peaks corresponded to the monoclinic phase (I2/a space group, JCPDS: 86-2221)"
+          }
+        ]
+      }
     },
     "mp-540977": {
       "formula": "Bi5O7I",
@@ -2838,7 +3405,23 @@
         }
       ],
       "checked_on": "2026-12-22",
-      "note": "Synthesis and gap rest on the database entry citing Zhou et al.; no abstract or full text could be opened (publisher HTTP 403). Several computed Pnma entries of Ca2SnS4 exist (also mp-866474, mp-866496, mp-866539). The match to mp-866503 is inferred from its description (CaS6 octahedra and SnS4 tetrahedra), which fits the olivine type; lattice constants were not compared. No device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used."
+      "note": "Synthesis and gap rest on the database entry citing Zhou et al.; no abstract or full text could be opened (publisher HTTP 403). Several computed Pnma entries of Ca2SnS4 exist (also mp-866474, mp-866496, mp-866539). The match to mp-866503 is inferred from its description (CaS6 octahedra and SnS4 tetrahedra), which fits the olivine type; lattice constants were not compared. No device found. Search limits: OpenAlex keyword search was rate-limited (single records by DOI worked); Europe PMC, Crossref and web search were used.",
+      "recheck": {
+        "checked_on": "2026-12-28",
+        "verdict": "NOT_SETTLED",
+        "note": "Why unused: no benchmark row was added because the value rests on one database line; the primary paper is closed and has no public abstract. Phase: the entry was checked and is olivine type (CaS6 octahedra 2.81-2.90, SnS4 tetrahedra 2.37-2.41 angstrom). Doubt about the value: PBE gives 2.30 eV for this entry, almost equal to the reported measurement, while PBE normally falls well short, and the same source lists a calculated 2.72 eV. The database also mislabels at least one calculated value as measured (Ba2FeSbS5). Recommend reading the paper before the value is allowed to exclude the compound.",
+        "other_measured_values": [],
+        "sources": [
+          {
+            "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ca2sns4-3712",
+            "says": "Orthorhombic olivine Pnma 2.32 0 616 UV-vis-NIR diffuse reflectance spectroscopy. Single crystal"
+          },
+          {
+            "url": "https://demo.mdi.ruhr-uni-bochum.de/object/ca2sns4-3712",
+            "says": "Orthorhombic olivine Pnma 2.32 0 616"
+          }
+        ]
+      }
     },
     "mp-30294": {
       "formula": "Sr2SnS4",
