@@ -1,0 +1,14 @@
+{
+  "decided_by": "dirac1974 (repository owner)",
+  "decided_on": "2026-12-24",
+  "recorded_on": "2026-12-28",
+  "assumed_top_cell_quality": null,
+  "tolerance_abs_pct": 1.0,
+  "top_window_ev": [
+    1.75,
+    1.95
+  ],
+  "keep_bottom_layer": true,
+  "analysis": "docs/WINDOW_DECISION_BRIEF.md",
+  "note": "Option A: the window stays as it is. The owner named no top-cell quality; the brief says option A stays good from 60% to 100% of the limit. The bottom layer was not discussed separately: it stays because nothing was to change."
+}

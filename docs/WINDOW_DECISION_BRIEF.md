@@ -1,5 +1,7 @@
 # Top-window decision brief (task V4)
 
+**Answered: option A, the window stays at 1.75 to 1.95 eV** (owner, 2026-12-24; recorded 2026-12-28 in `data/window_decision.json`, decision D62). The text below is the brief as it was put to the owner.
+
 **Two questions for the owner:** which top window, and does the bottom layer stay? Nothing changes until you answer; the code keeps option A.
 
 | Option | Top window (eV) | Meaning | Shortlisted compounds inside (with a measured gap) | Best possible chance of being inside, for an estimate / a hybrid calculation / a measurement | Benchmark compounds with a measured gap inside |
