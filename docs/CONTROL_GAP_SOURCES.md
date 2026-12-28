@@ -38,3 +38,5 @@ Fixed on 2026-12-24, while 18 of the 24 controls had no result yet (known: ZnS, 
 1. The control set is scored with the published values. That result counts for the rule.
 2. The same score with 3.72 for ZnS and 1.9 for SbSI is reported beside it. If the two lead to different error bars, the larger one is proposed.
 3. Changing the two values in `data/gap_benchmark.csv` also changes the gap estimates of the whole screen. That is a separate decision for the owner.
+
+**Result of 2026-12-25:** typical error 0.290 eV and bar 0.384 eV with the published values, 0.297 and 0.393 eV with the corrected ones (`DFT_RUN_KIT.md`, decision D60).

@@ -40,6 +40,7 @@ BENCHMARK_CSV = _REPO_ROOT / "data" / "gap_benchmark.csv"
 MODEL_JSON = _REPO_ROOT / "data" / "gap_model.json"
 DFT_RESULTS_JSON = _REPO_ROOT / "data" / "dft_results.json"
 SUPERCELL_HYBRID_JSON = _REPO_ROOT / "data" / "cp2k_hybrid_gaps.json"
+DATABASE_CELL_RESULTS_JSON = _REPO_ROOT / "data" / "database_cell_results.json"
 
 # Target windows (eV)
 WINDOWS: Dict[str, Tuple[float, float]] = {
@@ -219,14 +220,25 @@ def measured_gap_table() -> Dict[str, Dict[str, Any]]:
 def dft_gap_table() -> Dict[str, Dict[str, Any]]:
     """Usable first-principles gaps from the DFT run kit, keyed by id (COMPUTED_HERE).
 
-    Entries not marked usable (for example a semilocal gap of a control compound) are dropped."""
+    Entries not marked usable (for example a semilocal gap of a control compound) are dropped.
+    A run in the database's cell gets the error bar of the controls run in that cell (decision D55),
+    not the one of the controls in the experimental cell."""
     if not DFT_RESULTS_JSON.exists():
         return {}
     data = json.loads(DFT_RESULTS_JSON.read_text(encoding="utf-8"))
     trusted = data.get("sigma", {}).get("n_controls", 0) >= MIN_CONTROLS_TO_TRUST_KIT_SIGMA
     floor = 0.0 if trusted else SIGMA_DFT_DEFAULT_EV
+    database_cell_bar = None
+    if DATABASE_CELL_RESULTS_JSON.exists():
+        database_cell_bar = float(json.loads(DATABASE_CELL_RESULTS_JSON.read_text(encoding="utf-8"))["judgement"]["bar_ev"])
+
+    def bar(v: Dict[str, Any]) -> float:
+        if database_cell_bar is not None and v.get("experimental_geometry") is not True:
+            return database_cell_bar
+        return max(floor, v.get("sigma_ev") or SIGMA_DFT_DEFAULT_EV)
+
     return {
-        k: {**v, "sigma_ev": max(floor, v.get("sigma_ev") or SIGMA_DFT_DEFAULT_EV)} for k, v in data.get("results", {}).items()
+        k: {**v, "sigma_ev": bar(v)} for k, v in data.get("results", {}).items()
         if v.get("best_gap_ev") is not None
         and v.get("usable_as_candidate_gap") is True
         and v.get("gap_level") == "HYBRID_PLUS_SOC_SHIFT"
