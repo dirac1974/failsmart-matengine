@@ -71,10 +71,13 @@ def _ranking_test(rows: Dict[str, Any], queue: Sequence[str]) -> List[str]:
     ours = [t["calibrated, compound left out"] for t in res["enrichment"].values()]
     # New candidates mostly come from chemistries outside the benchmark, so the family test counts too
     unseen = [t["calibrated, family left out"] for t in res["enrichment"].values()]
-    beats_random = all(e["interval_95"][0] > 1.0 for e in ours + unseen)
+    above_one = lambda entries: all(e["interval_95"][0] > 1.0 for e in entries)
+    against_random = ("better than random" if above_one(ours + unseen) else
+                      "**not shown to beat random order for a chemistry it was not fitted to**" if above_one(ours) else
+                      "**not shown to beat random order**")
     beats_shift = all(e["minus_constant_shift_95"][0] > 0.0 for e in ours)
     out += [
-        "The calibrated ranking is " + ("better than random" if beats_random else "**not shown to beat random order for a chemistry it was not fitted to**")
+        "The calibrated ranking is " + against_random
         + " and " + ("better than" if beats_shift else "**not shown to beat**")
         + " adding one constant to the PBE gap, although its gap error is smaller "
         f"({res['rmse_ev']['calibrated, compound left out']:.2f} against {res['rmse_ev']['PBE plus constant shift']:.2f} eV).",

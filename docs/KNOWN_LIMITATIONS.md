@@ -86,4 +86,21 @@ The estimates were made with the model as it stood before the refresh; the measu
 
 RMSE 0.55 eV, against 0.43 eV quoted at the time. The estimate is good for bismuth oxyhalides and far too high for two tin(IV) sulfides, whose measured gaps lie close to the PBE value. Ba2SnSe4 does not share this (estimate 1.98, measured 1.90 eV). The estimates for other tin(IV) sulfides, such as SrSnS3 (1.86 eV) and BaSnS3 (1.88 eV), may therefore be too high. A faster hybrid calculation on 2026-12-23 gave 1.60 and 1.59 eV for these two, but that method missed its accuracy limit and is not used (decision D45, `CP2K_RUN_KIT.md`). It also gave 3.18 eV for Ba3Sn2S7, so the measured 2.3 eV needs a check in the full paper.
 
-Five of the nine then joined the fit, and a gap-source error was fixed (decision D39), so the present error bar of 0.42 eV is not a blind result.
+Five of the nine then joined the fit, and a gap-source error was fixed (decision D39), so the error bar quoted since (0.42 eV, then 0.43 eV) is not a blind result.
+
+## Second comparison, 2026-12-28: the ranking is no longer shown to work
+
+Published gaps of six more compounds were matched to their crystal phase. The estimates below were made before these compounds joined the fit. Their literature values were partly known to the project, so this is a held-out test, not a blind one.
+
+| Compound | PBE (eV) | Estimate (eV) | Measured (eV) | Error (eV) |
+|---|---|---|---|---|
+| Bi3O4Cl | 2.31 | 2.63 | 2.85 | -0.22 |
+| BaCu2SnSe4 | 0.45 | 1.22 | 1.72 | -0.50 |
+| Cu2SrSnS4 | 0.40 | 1.47 | 2.01 | -0.54 |
+| BaCu2SnS4 | 0.38 | 1.45 | 1.96 | -0.51 |
+| BiSCl | 1.96 | 2.38 | 1.81 | +0.57 |
+| Ba2FeSbS5 | 0.53 | 1.61 | 0.95 | +0.66 |
+
+RMSE 0.52 eV, close to the 0.55 eV of the first test and above the quoted error bar. All three copper tin compounds come out about 0.5 eV too low.
+
+With these compounds in the ranking test (60 instead of 54), the calibrated ranking is not shown to beat random order (README). **Do not read the order of estimated gaps as evidence.** A measured gap decides; the estimate only helps to see what is plainly out of range.

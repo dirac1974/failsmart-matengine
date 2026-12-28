@@ -929,7 +929,11 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
                 0.05,
                 f"{pid}: Abeles TMM vs Rouard/Airy discrepancy {st['rouard_airy_redundancy_diff_percent']}% > 0.05%",
             )
-            self.assertGreater(st["tmm_mean_front_reflectance_percent"], 8.0, f"{pid}: Expected realistic front reflectance > 8%")
+            # Reflectance falls with the absorber's index. 8% holds for eps_inf >= 9; BiSCl (6.03, first included
+            # 2026-12-28) gives 6.72%, confirmed with a separate solver. Down to eps_inf 4 the model stays above 5.6%.
+            eps_inf = finalists_by_id[st["top_mp_id"]]["electronics"]["eps_inf"]
+            floor = 8.0 if eps_inf >= 9.0 else 5.6
+            self.assertGreater(st["tmm_mean_front_reflectance_percent"], floor, f"{pid}: Expected realistic front reflectance > {floor}%")
             self.assertGreater(st["tmm_sub_bandgap_transmittance_percent"], 80.0, f"{pid}: Expected sub-bandgap T > 80%")
             self.assertLess(st["scalar_to_tmm_delta_pce_percent"], 0.0, f"{pid}: Coherent TMM 4T must be lower than scalar idealization")
 
@@ -1826,7 +1830,7 @@ class TestScientificIntegrityAndRedundancyV2(unittest.TestCase):
             self.assertIn(el["gap_basis"], ("HEURISTIC", "LITERATURE", "COMPUTED_HERE"))
             if el["gap_basis"] == "HEURISTIC":
                 # sigma is the leave-one-out RMSE in data/gap_model.json
-                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.42, places=2)  # leave-one-out RMSE; 0.43 before the refresh and gap-source fix of 2026-12-22
+                self.assertAlmostEqual(el["gap_error_bar_ev"], 0.43, places=2)  # leave-one-out RMSE; 0.42 before seven published gaps were added on 2026-12-28 (D64)
                 self.assertLessEqual(el["window_probability"], 0.19)  # ceiling: 0.188 at 0.42 eV, 0.184 at 0.43 eV
             self.assertGreater(el["window_probability"], 0.0)
 

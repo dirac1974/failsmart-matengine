@@ -17,7 +17,7 @@ If you are a coding agent: read `AGENTS.md`, then this file, then the task file 
 | Reconciling `main` with the reviewed work | Done and merged (pull request #6) |
 | Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done and merged (pull request #7) |
 | V4 top window | Done: the owner keeps 1.75 to 1.95 eV (decision D62) |
-| Error bar of calculated gaps | 0.39 eV for candidates, from 23 controls in the database's cell; 0.21 eV in the experimental cell (decisions D60 and D61). The estimate has 0.42 eV |
+| Error bar of calculated gaps | 0.39 eV for candidates, from 23 controls in the database's cell; 0.21 eV in the experimental cell (decisions D60 and D61). The estimate has 0.43 eV |
 | **F4** device records | **Open, and not closable today.** SnZrS3 has records since 2026-12-28. For most of the other 17 compounds no fabricated device was found (`data/device_search.json`, decision D63) |
 | First-principles calculations | 15 compounds with a usable plane-wave hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`); a second method for larger cells (`CP2K_RUN_KIT.md`); native defects of Ba2SnSe4 (`BA2SNSE4.md`) |
 
@@ -25,15 +25,15 @@ What the pipeline can and cannot say today: it produces a queue of candidates fo
 
 ### Next steps, in order
 
-1. **Settle published gaps before calculating.** Many compounds at the top of the queue have a published gap that is not used, mostly because the crystal phase is not stated. Reading costs less than a calculation, and a measured gap has an error of about 0.10 eV instead of 0.39 eV.
-2. **Calculate candidates in the experimental cell** where one is published. In the database's cell a calculation (0.39 eV) is hardly better than the estimate (0.42 eV). Ask the owner before the runs.
+1. **Look for what limits the compounds with a measured gap in or near the window,** before more gaps: BiSCl, Ba2SnSe4, BiOI, SbSI, BiCuOSe, BaCu2SnS4 and SbSeI. Their gaps are settled; whether they lose too much voltage is not. Published gaps of the first 20 queue entries were settled as far as open papers allow on 2026-12-28 (decision D64).
+2. **Calculate candidates in the experimental cell** where one is published. In the database's cell a calculation (0.39 eV) is hardly better than the estimate (0.43 eV). Ask the owner before the runs.
 
 Done or standing:
 
 - Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33), and again on 2026-12-24 with the repaired hull as a second way in (228 compounds, decision D54).
 - More controls for the run kit until there are ten: done on 2026-12-23 (12). Copper compounds are still thin: one of the 12.
-- Ba2SnSe4: the synthesis paper is read (2026-12-24); the paper with the 1.79 eV value is not. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
-- A better queue rule: today it favours cheap calculations over likely hits (README, ranking test). The owner left the order as it is on 2026-12-24.
+- Ba2SnSe4: the synthesis paper is read (2026-12-24); the paper with the 1.79 eV value is closed. Its free supporting file has optical data only for another compound (KBa2SnSe4Cl), so 1.79 eV was probably not measured there. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
+- A better queue rule: today it favours cheap calculations over likely hits (README, ranking test). Since 2026-12-28 the gap ranking itself is not shown to beat random order (`KNOWN_LIMITATIONS.md`). The owner left the order as it is on 2026-12-24.
 
 ---
 

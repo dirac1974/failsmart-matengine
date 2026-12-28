@@ -52,6 +52,10 @@ WINDOWS: Dict[str, Tuple[float, float]] = {
 # can reject a compound. Other benchmark rows stay in the fit only.
 SERVED_VERIFICATIONS = ("CONFIRMED", "SECOND_HAND")
 
+# Two database entries that are mirror images of each other are one material. The measured gap serves both, but the
+# compound enters the fit once: with both rows, leaving one out would leave its twin in.
+MIRROR_IMAGES = {"mp-16988": "mp-17322"}  # Cu2SrSnS4, P3_121 and P3_221
+
 # Error bars (eV, one standard deviation) by basis.
 # ASSUMED: spread between reported optical gaps of the same compound (method, temperature, film vs crystal).
 SIGMA_LITERATURE_EV = 0.10
@@ -102,12 +106,14 @@ def _design_row(pbe_gap_ev: float, stoich: Dict[str, float], eps_inf: Optional[f
 # Benchmark and fit
 # ----------------------------------------------------------------------------
 
-def load_benchmark(path: Path = BENCHMARK_CSV) -> List[Dict[str, Any]]:
-    """Benchmark rows that have both a Materials Project PBE gap and a measured gap."""
+def load_benchmark(path: Path = BENCHMARK_CSV, mirror_images: bool = False) -> List[Dict[str, Any]]:
+    """Benchmark rows that have both a Materials Project PBE gap and a measured gap, each material once unless asked."""
     rows: List[Dict[str, Any]] = []
     with open(path, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if not r.get("mp_pbe_gap_ev") or not r.get("measured_gap_ev") or not r.get("mp_id"):
+                continue
+            if r["mp_id"].strip() in MIRROR_IMAGES and not mirror_images:
                 continue
             rows.append(
                 {
@@ -209,7 +215,7 @@ def measured_gap_table() -> Dict[str, Dict[str, Any]]:
     """Verified measured optical gaps keyed by Materials Project id (LITERATURE)."""
     table: Dict[str, Dict[str, Any]] = {}
     if BENCHMARK_CSV.exists():
-        for r in load_benchmark():
+        for r in load_benchmark(mirror_images=True):
             if r["verification"] not in SERVED_VERIFICATIONS:
                 continue
             table[r["mp_id"]] = {"gap_ev": r["measured"], "doi": r["doi"], "url": r["url"], "formula": r["formula"]}
@@ -369,8 +375,9 @@ def refresh_benchmark_estimates(path: Path = BENCHMARK_CSV) -> None:
         reader = csv.DictReader(fh)
         fields, table = list(reader.fieldnames or []), list(reader)
     for row in table:
-        if row["mp_id"].strip() in by_id:
-            f, h = by_id[row["mp_id"].strip()]
+        mp_id = MIRROR_IMAGES.get(row["mp_id"].strip(), row["mp_id"].strip())
+        if mp_id in by_id:
+            f, h = by_id[mp_id]
             row["refit_gap_est_ev"], row["loocv_gap_est_ev"] = str(round(float(f), 3)), str(round(float(h), 3))
     with open(path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fields, lineterminator="\n")

@@ -10,7 +10,7 @@ from unittest import mock
 import pytest
 
 import failsmart_matengine.mp_live_discovery as mld
-from failsmart_matengine import dft_slice
+from failsmart_matengine import dft_slice, gap_model
 from failsmart_matengine.ledger import ContrastiveFailureLedger
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,3 +178,13 @@ def test_runs_in_the_database_cell_or_unfinished_are_still_refused(tmp_path):
     assert [round(got["results"][c]["best_gap_ev"], 2) for c in ("mp-4468", "mp-23041")] == [1.47, 2.05]
     assert not any(got["results"][c]["experimental_geometry"] for c in ("mp-4468", "mp-23041"))
     assert got["results"]["mp-1079541"]["usable_as_candidate_gap"] is False
+
+
+# Mirror-image entries ---------------------------------------------------------------------------
+
+def test_a_mirror_image_is_served_as_measured_but_counts_once_in_the_fit():
+    served = gap_model.measured_gap_table()
+    fitted = [r["mp_id"] for r in gap_model.load_benchmark()]
+    for twin, original in gap_model.MIRROR_IMAGES.items():
+        assert served[twin]["gap_ev"] == served[original]["gap_ev"]
+        assert original in fitted and twin not in fitted
