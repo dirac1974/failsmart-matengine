@@ -95,6 +95,7 @@ def test_every_device_record_has_a_source_and_a_known_family():
     families = {
         "PNICTOGEN_CHALCOGENIDE", "PNICTOGEN_CHALCOHALIDE", "COINAGE_PNICTOGEN_CHALCOGENIDE",
         "TIN_CHALCOGENIDE", "TIN_CHALCOHALIDE", "COINAGE_TIN_CHALCOGENIDE", "BISMUTH_OXYHALIDE",
+        "TIN_ZIRCONIUM_CHALCOGENIDE",
     }
     for r in rows:
         assert r["source_url"].startswith("https://"), r["record_id"]
@@ -116,6 +117,8 @@ def test_every_device_record_has_a_source_and_a_known_family():
         (["Sn", "S", "I"], "TIN_CHALCOHALIDE"),
         (["Sn", "Sb", "S", "I"], "TIN_CHALCOHALIDE"),
         (["Bi", "O", "I"], "BISMUTH_OXYHALIDE"),
+        (["Sn", "Zr", "S"], "TIN_ZIRCONIUM_CHALCOGENIDE"),
+        (["Ba", "Sn", "Zr", "S"], None),
         (["Ba", "Sn", "S"], None),
         (["Ba", "Zr", "S"], None),
     ],
@@ -132,6 +135,12 @@ def test_analog_evidence_is_labelled_as_analogy_and_only_flags():
     assert fe.analog_device_evidence(["Ba", "Zr", "S"])["records"] == []
 
 
+def test_a_record_without_a_named_mechanism_adds_no_flag():
+    ev = fe.analog_device_evidence(["Sn", "Zr", "S"])
+    assert "NOT_STATED" in ev["analog_mechanisms"] and ev["flags"] == ["ANALOG_TRAP_STATES"]
+    assert ev["best_analog_efficiency_percent"] is None  # photodetectors and transistors, no solar cell
+
+
 def test_mitigations_are_listed_but_change_no_flag_efficiency_or_limit():
     records = {r["record_id"]: r for r in fe.device_records()}
     for elements in (["Sb", "S"], ["Ag", "Bi", "S"], ["Cu", "Sn", "S"], ["Sn", "S"]):
@@ -143,7 +152,7 @@ def test_mitigations_are_listed_but_change_no_flag_efficiency_or_limit():
 
 
 def test_every_family_that_can_be_assigned_has_device_records():
-    for elements in (["Sn", "S"], ["Sn", "S", "I"], ["Cu", "Sn", "S"], ["Bi", "O", "I"], ["Bi", "S", "I"]):
+    for elements in (["Sn", "S"], ["Sn", "S", "I"], ["Cu", "Sn", "S"], ["Bi", "O", "I"], ["Bi", "S", "I"], ["Sn", "Zr", "S"]):
         assert fe.analog_device_evidence(elements)["records"], elements
 
 
@@ -260,7 +269,8 @@ def test_f3_recipe_totals_match_their_header():
 
 
 # Reopened 2026-12-22: the 46 records cover the queue of 30, but task V2 widened the queue to alkaline-earth
-# and zirconium tin sulfides, for which no device record is on file.
+# and zirconium tin sulfides, for which no device record was on file. 2026-12-28: SnZrS3 now has records. For most
+# of the others no fabricated device was found (data/device_search.json), so the task stays open.
 @pytest.mark.xfail(strict=True, reason=f"F4 {OPEN_F}")
 def test_f4_device_table_covers_the_shortlist_families():
     assert len(fe.device_records()) >= 30

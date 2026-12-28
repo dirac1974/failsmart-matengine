@@ -46,6 +46,7 @@ PNICTOGENS = frozenset({"Bi", "Sb"})
 COINAGE = frozenset({"Cu", "Ag"})
 # Cations allowed beside Sn in the tin(II) chalcogenide family (SnS relatives)
 TIN_LIKE = frozenset({"Sn", "Ge", "Pb"})
+ZIRCONIUM_LIKE = frozenset({"Zr", "Hf"})
 
 # Judgement thresholds (ASSUMED). Change them here, not in the logic below.
 RULES: Dict[str, Any] = {
@@ -335,6 +336,8 @@ def material_family(elements: Iterable[str]) -> Optional[str]:
             return "COINAGE_TIN_CHALCOGENIDE"
         if els <= TIN_LIKE | CHALCOGENS:
             return "TIN_CHALCOGENIDE"
+        if els & ZIRCONIUM_LIKE and els <= {"Sn"} | ZIRCONIUM_LIKE | CHALCOGENS:
+            return "TIN_ZIRCONIUM_CHALCOGENIDE"
     return None
 
 
@@ -350,7 +353,7 @@ def analog_device_evidence(elements: Sequence[str]) -> Dict[str, Any]:
     eff = [r["value"] for r in recs if r["finding_type"] in ("record_efficiency", "certified_efficiency")]
     lim = [r["value"] for r in recs if r["finding_type"] == "theoretical_efficiency_limit"]
     mechanisms = sorted({r["mechanism_class"] for r in recs})
-    flags = [f"ANALOG_{m}" for m in mechanisms]
+    flags = [f"ANALOG_{m}" for m in mechanisms if m != "NOT_STATED"]  # a source that names no loss mechanism warns of nothing
     return {
         "family": fam,
         "records": [r["record_id"] for r in recs],

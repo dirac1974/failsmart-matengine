@@ -18,7 +18,7 @@ If you are a coding agent: read `AGENTS.md`, then this file, then the task file 
 | Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done and merged (pull request #7) |
 | V4 top window | Done: the owner keeps 1.75 to 1.95 eV (decision D62) |
 | Error bar of calculated gaps | 0.39 eV for candidates, from 23 controls in the database's cell; 0.21 eV in the experimental cell (decisions D60 and D61). The estimate has 0.42 eV |
-| **F4** device records | **Reopened**: alkaline-earth and zirconium tin sulfides have no fabricated device on record |
+| **F4** device records | **Open, and not closable today.** SnZrS3 has records since 2026-12-28. For most of the other 17 compounds no fabricated device was found (`data/device_search.json`, decision D63) |
 | First-principles calculations | 15 compounds with a usable plane-wave hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`); a second method for larger cells (`CP2K_RUN_KIT.md`); native defects of Ba2SnSe4 (`BA2SNSE4.md`) |
 
 What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. All 14 rejections rest on measured gaps. Section 3 below is kept as the record of the order that was followed.
