@@ -257,7 +257,6 @@ def test_v3_positive_controls_survive_every_gate_that_may_not_reject():
     assert any(ROOT.glob("scripts/run_positive_controls*")), "commit the script that produced the results"
 
 
-@pytest.mark.xfail(strict=True, reason=f"V4 {OPEN_V} (owner decision)")
 def test_v4_the_top_window_is_a_recorded_owner_decision():
     from failsmart_matengine.gap_model import WINDOWS
 

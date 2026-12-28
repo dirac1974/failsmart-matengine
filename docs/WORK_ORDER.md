@@ -1,6 +1,6 @@
 # Work Order
 
-**This is the plan.** It says where the project stands, what to do next, and in what order. The detailed steps for each task are in the task files linked below. Updated 2026-12-22.
+**This is the plan.** It says where the project stands, what to do next, and in what order. The detailed steps for each task are in the task files linked below. Updated 2026-12-28.
 
 If you are a coding agent: read `AGENTS.md`, then this file, then the task file for the task you are about to do. Do not work from `docs/PLAN.md`; that file is the original design target and is kept for history.
 
@@ -14,21 +14,26 @@ If you are a coding agent: read `AGENTS.md`, then this file, then the task file 
 | Calibrated gap estimate used by the pipeline | Done |
 | Failure-evidence module, scorecards, evaluation rules | Done |
 | Methodology review, gate audit, queue and window analysis | Done |
-| Reconciling `main` with the reviewed work | Done on branch `integrate-main`; **waiting for the owner to merge it** (M1) |
-| Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done on 2026-12-22 on branch `overnight/2026-12-22`; **waiting for the owner to merge it** |
-| **V4** top window | **Open: owner decision**, see `WINDOW_DECISION_BRIEF.md` |
+| Reconciling `main` with the reviewed work | Done and merged (pull request #6) |
+| Tasks M2 to M5, G1 to G9, F1, F2, F3, F5, V2, V3, V5 to V10 | Done and merged (pull request #7) |
+| V4 top window | Done: the owner keeps 1.75 to 1.95 eV (decision D62) |
+| Error bar of calculated gaps | 0.39 eV for candidates, from 23 controls in the database's cell; 0.21 eV in the experimental cell (decisions D60 and D61). The estimate has 0.42 eV |
 | **F4** device records | **Reopened**: alkaline-earth and zirconium tin sulfides have no fabricated device on record |
 | First-principles calculations | 15 compounds with a usable plane-wave hybrid gap, 2 of them candidates (`DFT_RUN_KIT.md`); a second method for larger cells (`CP2K_RUN_KIT.md`); native defects of Ba2SnSe4 (`BA2SNSE4.md`) |
 
-What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. All rejections now rest on measured gaps. Section 3 below is kept as the record of the order that was followed.
+What the pipeline can and cannot say today: it produces a queue of candidates for calculation, with flags. It does not identify a working absorber. All 14 rejections rest on measured gaps. Section 3 below is kept as the record of the order that was followed.
 
 ### Next steps, in order
 
-1. Owner: merge, and answer the window brief.
-2. Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33), and again on 2026-12-24 with the repaired hull as a second way in (228 compounds, decision D54).
-3. More controls for the run kit until there are ten: done on 2026-12-23 (12). Copper compounds are still thin: one of the 12.
-4. Ba2SnSe4: the synthesis paper is read (2026-12-24); the paper with the 1.79 eV value is not. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
-5. A better queue rule: today it favours cheap calculations over likely hits (README, ranking test).
+1. **Settle published gaps before calculating.** Many compounds at the top of the queue have a published gap that is not used, mostly because the crystal phase is not stated. Reading costs less than a calculation, and a measured gap has an error of about 0.10 eV instead of 0.39 eV.
+2. **Calculate candidates in the experimental cell** where one is published. In the database's cell a calculation (0.39 eV) is hardly better than the estimate (0.42 eV). Ask the owner before the runs.
+
+Done or standing:
+
+- Refresh the Materials Project cache with an API key: done on 2026-12-22 on branch `mp-refresh-2026-12-22` (117 to 162 compounds, decision D33), and again on 2026-12-24 with the repaired hull as a second way in (228 compounds, decision D54).
+- More controls for the run kit until there are ten: done on 2026-12-23 (12). Copper compounds are still thin: one of the 12.
+- Ba2SnSe4: the synthesis paper is read (2026-12-24); the paper with the 1.79 eV value is not. Its carrier masses and a first set of defects are done (`BA2SNSE4.md`).
+- A better queue rule: today it favours cheap calculations over likely hits (README, ranking test). The owner left the order as it is on 2026-12-24.
 
 ---
 

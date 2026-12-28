@@ -46,7 +46,7 @@ Update this table in every pull request.
 | V2 | The funnel rejects only on strong evidence | done 2026-12-22 | G4, F2 merged |
 | V3 | Positive controls | done 2026-12-22 (key not needed: public release) | V2; **HUMAN GATE** (Materials Project key) |
 | V6 | Queue ordered by expected results per unit cost | done 2026-12-22 | F1 merged |
-| V4 | Top window: analysis, then owner decision | brief written, waiting for the owner | V2; **HUMAN GATE** (decision) |
+| V4 | Top window: analysis, then owner decision | done 2026-12-28: the owner keeps 1.75 to 1.95 eV (decision D62) | V2; **HUMAN GATE** (decision) |
 | V5 | Published hybrid-functional gaps, tested before use | done 2026-12-22: tested, not adopted | network access to figshare |
 | V7 | Temperature: fix the label, report the deficit formula | done 2026-12-22 | |
 | V8 | Benchmark the band-edge estimate | done 2026-12-22: estimate no better than the mean | |
