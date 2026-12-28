@@ -67,7 +67,7 @@ All new files. Nothing existing was edited, so this does not collide with the ph
 | File | What it is |
 |---|---|
 | `failsmart_matengine/failure_evidence.py` | Synthesis evidence with shrinkage and 90% intervals; analog device evidence; four-axis scorecards; the ablation |
-| `data/device_failure_records.csv` | 46 records on why related materials underperform, each with a source opened on the stated date |
+| `data/device_failure_records.csv` | 50 records on why related materials underperform, each with a source opened on the stated date. `data/device_search.json` lists what was searched on 2026-12-28 for compounds without a record |
 | `data/failure_ablation.json` | The ablation result above (reproducible; a test compares it with a fresh run) |
 | `scorecards` in `outputs/live_mp_discovery_summary.json` | One card per shortlist entry |
 | `docs/MATERIAL_EVALUATION_RULES.md` | Rules R1 to R9, evidence tiers, thresholds |

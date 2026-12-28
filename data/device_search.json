@@ -1,0 +1,362 @@
+{
+ "checked_on": "2026-12-28",
+ "scope": "Simulated cells excluded. coverage: DIRECT, PARTIAL, WEAK, EXISTING_ANALOG or NONE.",
+ "used_in_the_screen": "Only TIN_ZIRCONIUM_CHALCOGENIDE (DF47 to DF50, for SnZrS3). The other proposed families are suggestions of the search and are not used: Sn2S3 and SnS2 are distant relatives of SrSnS3 and BaSnS3, the elements alone cannot tell those from Ba2SnS4, and ZrOS was only a contact layer.",
+ "test_can_be_met_honestly": false,
+ "bazrs3": {
+  "used": false,
+  "why": "Corner-sharing perovskite network, against edge-sharing chains (SnZrS3, SrSnS3, BaSnS3) and ZrO3S4 polyhedra (ZrOS). Not needed for the compounds that have direct data.",
+  "opened": [
+   "https://arxiv.org/abs/2102.10486v2 (photodetector, film)",
+   "https://api.openalex.org/works/https://doi.org/10.24435/materialscloud:sz-c0 (crystal: lifetime 1.0 +/- 0.2 ns)"
+  ],
+  "fabricated_solar_cell": "none found; the solar-cell hits seen were simulations"
+ },
+ "limits": [
+  "OpenAlex keyword search stopped answering (HTTP 429) near the end, so the last searches used Europe PMC and Crossref.",
+  "ScienceDirect refused access (HTTP 403).",
+  "Several records rest on abstracts only, as marked in records.csv."
+ ],
+ "compounds": {
+  "Ba2SnSe4": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Separated SnSe4 tetrahedra. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Ba2SnSe4\" (Europe PMC 1 hit, OpenAlex 8)",
+    "Ba2SnSe4 photocurrent; Ba2SnSe4 optoelectronic device",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1021/acs.cgd.3c00575",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "Only gap and nonlinear-optics papers."
+  },
+  "Ba3FeS4Br": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Separated Fe(III)S4 tetrahedra in a Ba-Br framework. Pyrite FeS2 (low-spin Fe(II), octahedral, S2 pairs) and CuFeS2 (connected network with copper) are not fair analogs; no thioferrate(III) photodevice was found.",
+   "search_terms": [
+    "\"Ba3FeS4Br\"; \"Ba3(FeS4)Br\" (Europe PMC 0 and 2 hits, OpenAlex 2)",
+    "barium iron sulfide thin film photoresponse",
+    "thioferrate photocurrent photodetector; KFeS2 CsFeS2 photodetector"
+   ],
+   "sources_opened": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4630630/fullTextXML",
+    "https://api.openalex.org/works/https://doi.org/10.1002/ejic.201500946"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "Measured on the compound itself: resistance of a pressed pellet follows variable-range hopping (\"can be fitted by the VRH model\"), a sign of poor carrier transport. No number is given, so it cannot be a table row. A second paper gives a gap of 1.65 eV for the bromide against 1.71 eV on file."
+  },
+  "SrSnS3": {
+   "coverage": "PARTIAL",
+   "proposed_family": "TIN_IV_RIBBON_CHALCOGENIDE",
+   "analog_is_fair": true,
+   "why": "Same structure type (NH4CdCl3) and the same edge-sharing Sn(IV)S6 double chains as Sn2S3, which is mixed Sn(II)/Sn(IV). Fair for the conduction band, transport direction and tin(IV) defects; weaker for the valence band, because Sn(II) in Sn2S3 has a lone pair and Sr or Ba does not. Sn2S3 evidence is a film, not a finished cell.",
+   "search_terms": [
+    "\"SrSnS3\" (Europe PMC 6 hits, OpenAlex 26)",
+    "SrSnS3 photodetector thin film (Crossref)",
+    "\"Sn2S3\" solar cell or photodetector"
+   ],
+   "sources_opened": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5450010/fullTextXML",
+    "https://www.osti.gov/api/v1/records?doi=10.17188/1736534",
+    "https://api.openalex.org/works/https://doi.org/10.1007/s10971-025-07103-x",
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.apsusc.2019.144162?fields=title,abstract"
+   ],
+   "device_result": "no fabricated device found for SrSnS3 itself (light-driven)",
+   "notes": "A 2026 abstract reports hydrothermal SrSnS3 as a supercapacitor electrode; that is not a photodevice."
+  },
+  "BaSnS3": {
+   "coverage": "PARTIAL",
+   "proposed_family": "TIN_IV_RIBBON_CHALCOGENIDE",
+   "analog_is_fair": true,
+   "why": "Same structure type (NH4CdCl3) and the same edge-sharing Sn(IV)S6 double chains as Sn2S3, which is mixed Sn(II)/Sn(IV). Fair for the conduction band, transport direction and tin(IV) defects; weaker for the valence band, because Sn(II) in Sn2S3 has a lone pair and Sr or Ba does not. Sn2S3 evidence is a film, not a finished cell.",
+   "search_terms": [
+    "\"BaSnS3\" (Europe PMC 6 hits, OpenAlex 39)",
+    "BaSnS3 thin film photodetector",
+    "BaSnS3 spray pyrolysis photodetector (web)"
+   ],
+   "sources_opened": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13621485/fullTextXML",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5450010/fullTextXML",
+    "https://www.osti.gov/api/v1/records?doi=10.17188/1718066",
+    "https://api.crossref.org/works/10.1016/j.jallcom.2026.193114 (title only)",
+    "https://www.cheersonic.com/?p=36218 (vendor page)"
+   ],
+   "device_result": "A BaSnS3 thin-film photodetector is reported (2026 paper title), but no value could be opened",
+   "notes": "See held_back_records. The publisher page refused access (HTTP 403). It should be read by someone with journal access: it could replace the analog with direct evidence."
+  },
+  "ZrSnS3": {
+   "coverage": "DIRECT",
+   "proposed_family": "TIN_ZIRCONIUM_CHALCOGENIDE",
+   "analog_is_fair": true,
+   "why": "Direct: a nanowire photodetector and a flake transistor of this compound. SnHfS3 has the same structure type and is a close relative. BaZrS3 is not used: SnZrS3 has edge-sharing ZrS6 columns and Sn(II) lone pairs, chalcogenide perovskites have a corner-sharing network and no lone pair.",
+   "search_terms": [
+    "\"ZrSnS3\" OR \"SnZrS3\" (Europe PMC, OpenAlex)",
+    "HfSnS3 photodetector",
+    "SnZrS3 solar cell"
+   ],
+   "sources_opened": [
+    "https://arxiv.org/pdf/2608.22700",
+    "https://api.crossref.org/works/10.2139/ssrn.6903682",
+    "https://api.openalex.org/works/https://doi.org/10.1002/smll.202303903",
+    "https://api.openalex.org/works/https://doi.org/10.1088/1402-4896/aebb02",
+    "https://zenodo.org/records/21723304",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10445849/fullTextXML"
+   ],
+   "device_result": "Photodetector found; no fabricated solar cell found",
+   "notes": "The two preprints disagree with each other or earlier work on the gap: 1.40 eV (indirect, 10.2139/ssrn.6903682) against 1.15 eV (10.1088/1402-4896/aebb02). The SSRN abstract, on chemical-vapour-transport crystals, is not yet in literature_checks.json."
+  },
+  "Mg2SnSe4": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "SnSe4 tetrahedra in the olivine form. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Mg2SnSe4\" (Europe PMC 0 hits, OpenAlex 1)",
+    "Mg2SnS4 photodetector (Crossref)",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1515/znb-1964-1021",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "Side finding: a 1964 note (10.1515/znb-1964-1021) reports ternary chalcogenides A2BX4 with A = Mg, Ca; B = Si, Ge, Sn; X = S, Se, several of olivine type. The table naming the confirmed ones was not opened, so it does not prove Mg2SnSe4."
+  },
+  "Sr2FeO3Br": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Fe(III) in an oxide-halide layer or cage. No photodevice of any alkaline-earth iron(III) oxyhalide was found. Bismuth oxyhalides are not a fair analog (their band edges come from Bi 6s and 6p), nor is a polymer composite containing FeOCl. Hematite shares Fe(III)-O chemistry but is a different structure and a much broader family; not proposed.",
+   "search_terms": [
+    "\"Sr2FeO3Br\" (Europe PMC, OpenAlex 5)",
+    "\"Sr2FeO3Cl\" (Europe PMC, OpenAlex 9)",
+    "FeOCl photodetector; Fe oxychloride photoanode",
+    "Sr2FeO3Cl photocatalyst OR photoelectrode (web)"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1109/jsen.2025.3618509",
+    "https://www.osti.gov/pages/servlets/purl/2573363"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "Relatives Sr2FeO3Cl and Ca2FeO3Cl are antiferromagnetic semiconductors with measured gaps near 2.1 eV (10.1103/PhysRevMaterials.9.034002); crystals and powders only."
+  },
+  "BaSn2S3": {
+   "coverage": "EXISTING_ANALOG",
+   "proposed_family": "TIN_CHALCOGENIDE (existing records DF20, DF21)",
+   "analog_is_fair": true,
+   "why": "All tin is tin(II) with three to four short bonds to sulfur, as in SnS; Ba is a spacer ion. The SnS records on tin(II) sulfide loss (sulfur vacancies, deep trap) are a sensible warning. No new record is needed.",
+   "search_terms": [
+    "\"BaSn2S3\" OR \"BaSnS2\" (Europe PMC 3 hits, OpenAlex 1)"
+   ],
+   "sources_opened": [
+    "https://www.osti.gov/api/v1/records?doi=10.17188/1201980"
+   ],
+   "device_result": "no fabricated device found for BaSn2S3 itself",
+   "notes": "Must be assigned by tin oxidation state (from the formula), not from the element list: Ba, Sn, S alone cannot tell BaSn2S3 from Ba2SnS4."
+  },
+  "Ba2SnS4": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Separated SnS4 tetrahedra. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Ba2SnS4\" (Europe PMC 3 hits, OpenAlex 13)",
+    "Ba2SnS4 photoluminescence",
+    "barium tin sulfide solar cell thin film fabricated",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://www.osti.gov/api/v1/records/2205358",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "Sputtered Ba2SnS4 films have been made (10.1039/d3ta04431a, abstract only). No device or loss value is in the abstract; the full text could not be opened."
+  },
+  "Ba2CuO2I": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Copper is Cu(I) here (Ba2CuO2X: +4 -4 -1 leaves +1), not Cu(II). Layered cuprate oxyhalides such as Sr2CuO2Cl2 are Cu(II) magnetic insulators and are NOT a fair analog, although the formula looks alike. Cu2O and SrCu2O2 share Cu(I)-O chemistry but have no halide and a connected or different network; they are possible warnings, not proposed as cover.",
+   "search_terms": [
+    "\"Ba2CuO2I\" OR \"Ba2CuO2Br\" OR \"Ba2CuO2Cl\" (Europe PMC 0 hits)",
+    "Ba2CuO2X copper(I) oxyhalide thin film photodetector (web)",
+    "copper(I) oxyhalide photocathode; SrCu2O2 heterojunction device"
+   ],
+   "sources_opened": [],
+   "device_result": "no fabricated device found",
+   "notes": "Only search-result lists were read for this compound; no source with device content exists to open."
+  },
+  "Ba2CuO2Br": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Copper is Cu(I) here (Ba2CuO2X: +4 -4 -1 leaves +1), not Cu(II). Layered cuprate oxyhalides such as Sr2CuO2Cl2 are Cu(II) magnetic insulators and are NOT a fair analog, although the formula looks alike. Cu2O and SrCu2O2 share Cu(I)-O chemistry but have no halide and a connected or different network; they are possible warnings, not proposed as cover.",
+   "search_terms": [
+    "\"Ba2CuO2Br\" (OpenAlex 4 hits, structure or computed records)",
+    "Ba2CuO2X copper(I) oxyhalide thin film photodetector (web)",
+    "copper(I) oxyhalide photocathode; SrCu2O2 heterojunction device"
+   ],
+   "sources_opened": [],
+   "device_result": "no fabricated device found",
+   "notes": "Only search-result lists were read for this compound; no source with device content exists to open."
+  },
+  "Ba2CuO2Cl": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Copper is Cu(I) here (Ba2CuO2X: +4 -4 -1 leaves +1), not Cu(II). Layered cuprate oxyhalides such as Sr2CuO2Cl2 are Cu(II) magnetic insulators and are NOT a fair analog, although the formula looks alike. Cu2O and SrCu2O2 share Cu(I)-O chemistry but have no halide and a connected or different network; they are possible warnings, not proposed as cover.",
+   "search_terms": [
+    "\"Ba2CuO2Cl\" OR \"Ba2CuClO2\" (Europe PMC 0 hits)",
+    "Ba2CuO2X copper(I) oxyhalide thin film photodetector (web)",
+    "copper(I) oxyhalide photocathode; SrCu2O2 heterojunction device"
+   ],
+   "sources_opened": [],
+   "device_result": "no fabricated device found",
+   "notes": "Only search-result lists were read for this compound; no source with device content exists to open."
+  },
+  "Ca2SnS4": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Tin sulfide with alkaline-earth spacer ions; SnS4 tetrahedra in the olivine form. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Ca2SnS4\" OR \"Sr2SnS4\" (Europe PMC 1 hit)",
+    "Ca2SnS4 photodetector (Crossref)",
+    "Ca2SnS4 phosphor",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.jcrysgro.2015.10.032 (no abstract)",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "The one CaSnS3 solar-cell paper is held back, see held_back_records."
+  },
+  "Ba3Fe2O5Br2": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Fe(III) in an oxide-halide layer or cage. No photodevice of any alkaline-earth iron(III) oxyhalide was found. Bismuth oxyhalides are not a fair analog (their band edges come from Bi 6s and 6p), nor is a polymer composite containing FeOCl. Hematite shares Fe(III)-O chemistry but is a different structure and a much broader family; not proposed.",
+   "search_terms": [
+    "\"Ba3Fe2O5Br2\" (Europe PMC 0 hits, OpenAlex 4)",
+    "\"Ba3Fe2O5Cl2\" (Europe PMC 1 hit)"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1109/jsen.2025.3618509",
+    "https://www.osti.gov/pages/servlets/purl/2573363"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": ""
+  },
+  "Sr2SnS4": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Separated SnS4 tetrahedra. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Ca2SnS4\" OR \"Sr2SnS4\" (Europe PMC 1 hit)",
+    "Sr2SnS4 phosphor luminescence (OpenAlex 0 hits)",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": ""
+  },
+  "ZrOS": {
+   "coverage": "WEAK",
+   "proposed_family": "ZIRCONIUM_OXYSULFIDE",
+   "analog_is_fair": true,
+   "why": "Same composition, but in the fabricated photoelectrode ZrOS is a thin hole-collecting and protective skin on ZrS3, not the light absorber, and the abstract does not say which crystal form it is.",
+   "search_terms": [
+    "\"ZrOS\" AND (photodetector OR photocatalyst OR photoelectrochemical) (Europe PMC 3 hits)",
+    "ZrOS photodetector (Crossref, web)",
+    "ZrOS single crystal photoluminescence"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1002/anie.202414209",
+    "https://arxiv.org/pdf/2506.16695",
+    "https://api.openalex.org/works/https://doi.org/10.1039/d2mh01495e"
+   ],
+   "device_result": "Photoelectrode found with ZrOS as contact layer; no device with ZrOS as absorber found",
+   "notes": "A device record on file would switch the test to covered while telling nothing about ZrOS as an absorber. Owner decision."
+  },
+  "Sr3Sn2S7": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "The queue entry (Pbam) has not been made. The only tin(IV) sulfides with opened device or film data (Sn2S3, SnS2) have edge-sharing SnS6 octahedra, and the copper tin sulfides have a copper valence band; neither describes separated tin(IV) tetrahedra between alkaline-earth ions. Lithium thiostannate spinel films were checked and contain copper.",
+   "search_terms": [
+    "\"Sr3Sn2S7\" OR \"Ba3Sn2S7\" (Europe PMC 2 hits, OpenAlex 1)",
+    "alkaline earth thiostannate thin film photoelectrochemical (OpenAlex)",
+    "\"thiostannate\" AND (photodetector OR photoelectrochemical OR photocurrent) (Europe PMC, 3 hits, none alkaline-earth)"
+   ],
+   "sources_opened": [
+    "https://api.openalex.org/works/https://doi.org/10.1021/acs.inorgchem.6c04188",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13692705/fullTextXML"
+   ],
+   "device_result": "no fabricated device found",
+   "notes": "The compound that was made is C2/m with SnS5 and SnS4 units. Analogs for the Pbam entry have little meaning."
+  },
+  "Ba4Cu2O4BrI": {
+   "coverage": "NONE",
+   "proposed_family": null,
+   "analog_is_fair": false,
+   "why": "Copper is Cu(I) here (Ba2CuO2X: +4 -4 -1 leaves +1), not Cu(II). Layered cuprate oxyhalides such as Sr2CuO2Cl2 are Cu(II) magnetic insulators and are NOT a fair analog, although the formula looks alike. Cu2O and SrCu2O2 share Cu(I)-O chemistry but have no halide and a connected or different network; they are possible warnings, not proposed as cover.",
+   "search_terms": [
+    "\"Ba4Cu2O4BrI\" and other element orders (Europe PMC 0 hits)",
+    "Ba2CuO2X copper(I) oxyhalide thin film photodetector (web)",
+    "copper(I) oxyhalide photocathode; SrCu2O2 heterojunction device"
+   ],
+   "sources_opened": [],
+   "device_result": "no fabricated device found",
+   "notes": "Only search-result lists were read for this compound; no source with device content exists to open."
+  }
+ },
+ "held_back_records": [
+  {
+   "formula": "CaSnS3",
+   "would_cover": "SrSnS3, BaSnS3 and by a stretch the other alkaline-earth tin(IV) sulfides",
+   "url": "https://chalcogen.ro/543_JiaJT.pdf",
+   "doi": "10.15251/CL.2024.217.543",
+   "device_type": "photovoltaic (liquid-electrolyte sensitised cell)",
+   "claim": "2.5 percent, 0.55 V, 11.5 mA/cm2, fill factor 0.62",
+   "quote": "demonstrating power conversion efficiency of 2.5% under AM1.5G",
+   "reason": "Rejected as unreliable. The printed current, voltage and fill factor multiply to 3.9 percent, not 2.5. Mobility 8 cm2/V/s is given at room temperature in one place and at 50 K in another. The text contains a stray software token (\"theGetNextResponse\"). Only three diffraction lines are assigned, and the authors index them as a Pnma perovskite. No independent confirmation was found."
+  },
+  {
+   "formula": "BaSnS3",
+   "would_cover": "BaSnS3 (direct)",
+   "url": "https://api.crossref.org/works/10.1016/j.jallcom.2026.193114",
+   "doi": "10.1016/j.jallcom.2026.193114",
+   "device_type": "photodetector (from the title)",
+   "claim": "UV-Vis-NIR self-driven photodetection; no value",
+   "quote": "From concept to UV-Vis-NIR self-driven photodetection",
+   "reason": "Only the title could be opened; no abstract in Crossref, OpenAlex or Semantic Scholar, publisher page HTTP 403."
+  },
+  {
+   "formula": "Ba-Sn-Zr-S mixed film (BaZrS3 + BaSnS3)",
+   "would_cover": "none cleanly",
+   "url": "https://www.cheersonic.com/?p=36218",
+   "doi": "10.1016/j.solmat.2026.114285",
+   "device_type": "photodetector",
+   "claim": "20 to 27 x 10^-6 mA/W, 2 to 6 x 10^11 Jones, gap 1.46 eV",
+   "quote": null,
+   "reason": "Equipment-maker page without citation, read only through a page summary; link to this DOI is inferred from matching content. The film is a mixture, and a detectivity that high with a responsivity that low is hard to reconcile."
+  }
+ ]
+}
